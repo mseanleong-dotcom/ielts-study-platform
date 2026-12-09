@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { LESSONS, TYPE_NAMES } from "@/content/lessons";
-import { PLACEMENT_TEST, READING_TESTS } from "@/content/tests";
+import { PLACEMENT_TEST, playableTests } from "@/content/tests";
 import { lessonStatus, useProgress } from "@/lib/progress";
 
 export function LessonList() {
@@ -36,7 +36,7 @@ export function RecentResults() {
       <tbody>
         {attempts.slice(0, 8).map((a) => {
           const weak = [...a.byType].sort((x, y) => x.correct / x.total - y.correct / y.total)[0];
-          const title = [...READING_TESTS, PLACEMENT_TEST].find((t) => t.id === a.testId)?.title ?? a.testId;
+          const title = [...playableTests(), PLACEMENT_TEST].find((t) => t.id === a.testId)?.title ?? a.testId;
           return (
             <tr key={a.submittedAt}>
               <td>{new Date(a.submittedAt).toLocaleDateString()}</td>

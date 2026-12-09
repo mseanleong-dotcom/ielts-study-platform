@@ -6,13 +6,14 @@ import { lessonForType, TYPE_NAMES } from "@/content/lessons";
 import { diagnose, PATTERN_TEXT, weeklyPlan, weeksUntil } from "@/lib/advice";
 import { gapToTarget } from "@/lib/placement";
 import { useProgress } from "@/lib/progress";
+import { allGroups } from "@/content/tests";
 
 const PRACTICE = "/test/green-roofs";
 const lessonHref = (t: QuestionType) => `/learn/${lessonForType(t)?.slug ?? ""}`;
 
 export function ImprovePlan({ test, answers, band }: { test: ReadingTest; answers: Record<number, string>; band: number }) {
   const { goal } = useProgress();
-  const advice = diagnose(test.groups, answers)
+  const advice = diagnose(allGroups(test), answers)
     .filter((a) => a.correct < a.total)
     .sort((a, b) => a.correct / a.total - b.correct / b.total);
   const weeks = weeksUntil(goal?.examDate, new Date());

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { LessonList, RecentResults } from "@/components/LessonList";
 import { PlacementBanner } from "@/components/PlacementBanner";
 import { READING_TESTS } from "@/content/tests";
+import { FULL_TESTS } from "@/content/full-tests";
 
 export default function Home() {
   return (
@@ -24,6 +25,22 @@ export default function Home() {
         <h2>Practice tests</h2>
         <ul className="tests">
           {READING_TESTS.map((t) => (
+            <li key={t.id}>
+              <div>
+                <span className="nm">{t.title}</span>
+                <span className="st">{t.subtitle} · {t.durationMin} minutes</span>
+              </div>
+              <Link className="btn primary" href={`/test/${t.id}`}>Start</Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section>
+        <h2>Full tests</h2>
+        <p className="muted">Three passages and 40 questions in 60 minutes, as in the real exam.</p>
+        <ul className="tests">
+          {FULL_TESTS.map((t) => (
             <li key={t.id}>
               <div>
                 <span className="nm">{t.title}</span>
