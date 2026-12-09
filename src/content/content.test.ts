@@ -54,6 +54,15 @@ describe("full tests", () => {
     expect(allQuestions(t)).toHaveLength(40);
     expect(t.durationMin).toBe(60);
   });
+
+  it.each(FULL_TESTS.flatMap((t) => t.parts.map((p) => [p.passage.title, p] as const)))(
+    "passage %s is exam length (700 to 900 words)",
+    (_title, p) => {
+      const words = p.passage.paragraphs.reduce((n, para) => n + para.text.trim().split(/\s+/).length, 0);
+      expect(words).toBeGreaterThanOrEqual(700);
+      expect(words).toBeLessThanOrEqual(900);
+    },
+  );
 });
 
 describe("lessons", () => {
