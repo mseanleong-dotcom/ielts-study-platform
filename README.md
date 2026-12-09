@@ -11,6 +11,7 @@ This is stage 1 (foundations) of the [product plan](https://claude.ai/artifact/D
 | Learning path home, lesson pages, test player, results | `src/app`, `src/components` |
 | Optional entry placement test: goal, starting band, lesson order, baseline | `src/app/start`, `src/components/Onboarding.tsx`, `src/lib/placement.ts` |
 | Original lessons and the first practice passage | `src/content` |
+| How to improve: mistake patterns, tips and a weekly plan (rule-based) | `src/lib/advice.ts`, `src/components/ImprovePlan.tsx` |
 | Answer checking and raw-score-to-band conversion | `src/lib/scoring.ts` (tests in `scoring.test.ts`) |
 | Progress (browser storage, synced to Supabase when signed in) | `src/lib/progress.ts` |
 | Database schema with row-level security | `supabase/migrations/0001_init.sql` |

@@ -8,6 +8,7 @@ import { lessonForType, TYPE_NAMES } from "@/content/lessons";
 import { normalize, scoreTest, type Score } from "@/lib/scoring";
 import { recordAttempt } from "@/lib/progress";
 import { AnswerInput } from "./AnswerInput";
+import { ImprovePlan } from "./ImprovePlan";
 
 const fmt = (s: number) => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
 
@@ -242,6 +243,7 @@ export function Result({
           )}
         </div>
       </div>}
+      <ImprovePlan test={test} answers={answers} band={score.band} />
       <div className="review">
         <h2>Answer review</h2>
         {test.groups.flatMap((g) => g.questions).map((q) => {
