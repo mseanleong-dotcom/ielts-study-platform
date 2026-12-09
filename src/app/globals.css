@@ -221,3 +221,7 @@ mark{background:var(--hl);color:inherit;padding:0 2px;border-radius:3px}
 .d-note{font:13px var(--font-sans),sans-serif;fill:var(--soft)}
 .d-flow{stroke:var(--soft);stroke-width:2}
 .d-arrowhead{fill:var(--soft)}
+.d-tyre{fill:none;stroke:var(--ink);stroke-width:7}
+.d-rim{fill:none;stroke:var(--soft);stroke-width:1.5}
+.d-frame{fill:none;stroke:var(--blue);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.d-chain{fill:none;stroke:var(--soft);stroke-width:2;stroke-dasharray:4 3}
