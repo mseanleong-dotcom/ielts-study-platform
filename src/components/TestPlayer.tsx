@@ -9,6 +9,7 @@ import { normalize, scoreTest, type Score } from "@/lib/scoring";
 import { recordAttempt } from "@/lib/progress";
 import { AnswerInput } from "./AnswerInput";
 import { ImprovePlan } from "./ImprovePlan";
+import { Diagram } from "@/content/diagrams";
 
 const fmt = (s: number) => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
 
@@ -125,7 +126,8 @@ export function TestPlayer({
             <div className="group" key={g.title}>
               <h3>{g.title}</h3>
               <p className="ins">{g.instructions}</p>
-              {g.options && (
+              {g.diagram && <Diagram id={g.diagram} />}
+              {g.options && g.type === "matching_headings" && (
                 <div className="optbox">
                   {g.options.map((o) => <div key={o.value}><b>{o.value}</b><span>{o.label}</span></div>)}
                 </div>
@@ -148,7 +150,7 @@ export function TestPlayer({
                     <AnswerInput
                       id={`q${q.number}`}
                       type={q.type}
-                      options={g.options}
+                      options={q.options ?? g.options}
                       label={`Answer to question ${q.number}`}
                       value={answers[q.number] ?? ""}
                       onChange={(v) => answer(q.number, v)}
@@ -208,7 +210,7 @@ export function Result({
   const { score, used, timeUp } = result;
   const weakLesson = score.weakest ? lessonForType(score.weakest.type) : undefined;
   const optionLabel = (v: string) => {
-    const o = test.groups.flatMap((g) => g.options ?? []).find((x) => x.value === v);
+    const o = test.groups.filter((g) => g.type === "matching_headings").flatMap((g) => g.options ?? []).find((x) => x.value === v);
     return o ? `${o.value}. ${o.label}` : v;
   };
   return (
@@ -249,7 +251,15 @@ export function Result({
         {test.groups.flatMap((g) => g.questions).map((q) => {
           const ok = score.results[q.number];
           const yours = answers[q.number] ? answers[q.number] : "No answer";
-          const show = q.type === "matching_headings" ? optionLabel : (v: string) => v;
+          const show =
+            q.type === "matching_headings"
+              ? optionLabel
+              : q.type === "multiple_choice"
+                ? (v: string) => {
+                    const o = q.options?.find((x) => x.value === v);
+                    return o ? `${o.value}. ${o.label}` : v;
+                  }
+                : (v: string) => v;
           return (
             <div className="rv" key={q.number}>
               <span className="n">{q.number}</span>

@@ -93,7 +93,7 @@ function PlacementResult({ r, target }: { r: Submitted; target: number }) {
                 return (
                   <li key={t}>
                     <Link href={`/learn/${l.slug}`}>{TYPE_NAMES[t]}</Link>
-                    <span className="v">{tr ? `${tr.correct} / ${tr.total}` : ""}</span>
+                    <span className="v">{tr ? `${tr.correct} / ${tr.total}` : "not tested yet"}</span>
                   </li>
                 );
               })}

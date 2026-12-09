@@ -7,6 +7,11 @@ export type PatternId =
   | "false_vs_not_given"
   | "not_given_as_true"
   | "true_false_swapped"
+  | "no_vs_not_given"
+  | "not_given_as_yes"
+  | "yes_no_swapped"
+  | "wrong_paragraph"
+  | "mc_distractor"
   | "heading_distractor"
   | "heading_other_paragraph"
   | "over_word_limit"
@@ -30,6 +35,11 @@ export const PATTERN_TEXT: Record<PatternId, string> = {
   false_vs_not_given: "Mixed up FALSE and NOT GIVEN",
   not_given_as_true: "Answered TRUE when the passage does not say",
   true_false_swapped: "Chose the opposite of what the passage says",
+  no_vs_not_given: "Mixed up NO and NOT GIVEN",
+  not_given_as_yes: "Answered YES when the writer gives no view",
+  yes_no_swapped: "Chose the opposite of the writer's view",
+  wrong_paragraph: "Chose a paragraph that mentions the topic but not the detail",
+  mc_distractor: "Chose an option that does not answer the question",
   heading_distractor: "Chose a heading that fits no paragraph",
   heading_other_paragraph: "Chose a heading that belongs to another paragraph",
   over_word_limit: "Went over the word limit",
@@ -53,6 +63,26 @@ const TIPS: Record<PatternId, string[]> = {
   true_false_swapped: [
     "Read the statement twice and find its key claim before you look back at the passage.",
     "Watch for negatives and opposites: rarely and often, increase and decrease.",
+  ],
+  no_vs_not_given: [
+    "Ask: does the writer disagree? Then it is NO. Does the writer give no opinion on it? Then it is NOT GIVEN.",
+    "Point to the sentence where the writer gives their own view. If there is none, the answer is NOT GIVEN.",
+  ],
+  not_given_as_yes: [
+    "A view the writer reports (\u201csome argue\u201d, \u201ccritics say\u201d) is not the writer's own view.",
+    "Look for the writer's own voice: I think, in my view, clearly, it is wrong to.",
+  ],
+  yes_no_swapped: [
+    "Check whether the writer agrees with a view or argues against it. Words like however and yet often turn the argument.",
+    "Read one sentence beyond the one you found. The writer's real position often comes next.",
+  ],
+  wrong_paragraph: [
+    "Decide what kind of information you need (a reason, an example, a comparison) and look for that, not for the topic.",
+    "Remember that statements are not in paragraph order, and a paragraph can be used more than once.",
+  ],
+  mc_distractor: [
+    "Answer the question in your own words before you read the options.",
+    "Wrong options are often true facts from the passage that answer a different question. Check each one against the exact question.",
   ],
   heading_distractor: [
     "Distractor headings often repeat a word from the paragraph. Match the main idea, not a word.",
@@ -98,6 +128,16 @@ export function classify(q: Question, response: string | undefined, group?: Ques
     if (right === "true" && r === "not given") return "false_vs_not_given";
     return "true_false_swapped";
   }
+  if (q.type === "ynng") {
+    const right = normalize(q.answers[0]);
+    const pair = new Set([right, r]);
+    if (pair.has("no") && pair.has("not given")) return "no_vs_not_given";
+    if (right === "not given" && r === "yes") return "not_given_as_yes";
+    if (right === "yes" && r === "not given") return "no_vs_not_given";
+    return "yes_no_swapped";
+  }
+  if (q.type === "matching_information") return "wrong_paragraph";
+  if (q.type === "multiple_choice") return "mc_distractor";
   if (q.type === "matching_headings") {
     const usedElsewhere = group?.questions.some((o) => o.number !== q.number && o.answers.map(normalize).includes(r));
     return usedElsewhere ? "heading_other_paragraph" : "heading_distractor";

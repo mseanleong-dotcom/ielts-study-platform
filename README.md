@@ -1,6 +1,6 @@
 # IELTS Academic Prep
 
-A web app where self-study students learn IELTS Academic first and then assess themselves. Each Reading question type has a short lesson and a guided drill with hints; timed practice passages are auto-scored to an estimated band, and the weakest question type links back to its lesson.
+A web app where self-study students learn IELTS Academic first and then assess themselves. Each of the 7 Academic Reading question types has a short lesson and a guided drill with hints; timed practice passages are auto-scored to an estimated band, and the weakest question type links back to its lesson.
 
 This is stage 1 (foundations) of the [product plan](https://claude.ai/artifact/DrySvzewpeoyvCeeLXaPdm).
 

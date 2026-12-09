@@ -6,6 +6,8 @@ import type { Lesson } from "@/content/types";
 import { isCorrect } from "@/lib/scoring";
 import { EMPTY_LESSON, lessonStatus, recordDrillCheck, syncLessonPractised, useProgress } from "@/lib/progress";
 import { AnswerInput } from "./AnswerInput";
+import { Diagram } from "@/content/diagrams";
+import { TYPED_TYPES } from "@/content/types";
 
 type Feedback = { kind: "ok" | "no" | "hint"; text: string };
 
@@ -26,7 +28,7 @@ export function LessonView({ lesson, next }: { lesson: Lesson; next: Lesson }) {
   const [responses, setResponses] = useState<Record<number, string>>({});
   const [feedback, setFeedback] = useState<Record<number, Feedback>>({});
   const status = lessonStatus(progress, lesson.drill.length);
-  const wordLimit = lesson.type === "sentence_completion" ? 2 : undefined;
+  const wordLimit = TYPED_TYPES.includes(lesson.type) ? 2 : undefined;
 
   function check(i: number) {
     const item = lesson.drill[i];
@@ -69,7 +71,8 @@ export function LessonView({ lesson, next }: { lesson: Lesson; next: Lesson }) {
       <h2>Guided drill</h2>
       <p className="ins">{lesson.drillInstructions}</p>
       {lesson.drillExtract && <div className="extract">{lesson.drillExtract}</div>}
-      {lesson.drillOptions && (
+      {lesson.drillDiagram && <Diagram id={lesson.drillDiagram} />}
+      {lesson.drillOptions && lesson.type !== "matching_information" && (
         <div className="optbox">
           {lesson.drillOptions.map((o) => <div key={o.value}><b>{o.value}</b><span>{o.label}</span></div>)}
         </div>
@@ -83,13 +86,16 @@ export function LessonView({ lesson, next }: { lesson: Lesson; next: Lesson }) {
             {isPara ? (
               <div className="extract tight">{item.prompt}</div>
             ) : (
-              <span className="t">{item.prompt} ______{item.tail ? ` ${item.tail}` : lesson.type === "sentence_completion" ? "." : ""}</span>
+              <span className="t">
+                {item.prompt}
+                {lesson.type === "sentence_completion" && (item.tail ? ` ______ ${item.tail}` : " ______.")}
+              </span>
             )}
             <div className="ctl">
               <AnswerInput
                 id={`drill-${lesson.slug}-${i}`}
                 type={lesson.type}
-                options={lesson.drillOptions}
+                options={item.options ?? lesson.drillOptions}
                 label={`Drill question ${i + 1}`}
                 value={responses[i] ?? progress.ok[i] ?? ""}
                 onChange={(v) => setResponses((r) => ({ ...r, [i]: v }))}
