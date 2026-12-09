@@ -17,6 +17,13 @@ describe("recommendLessonOrder", () => {
     );
     expect(order).toEqual(["tfng", "sentence_completion", "matching_headings"]);
   });
+  it("puts types the test did not cover last, in path order", () => {
+    const order = recommendLessonOrder(
+      [{ type: "tfng", correct: 4, total: 4 }],
+      ["matching_headings", "tfng", "ynng"],
+    );
+    expect(order).toEqual(["tfng", "matching_headings", "ynng"]);
+  });
   it("keeps path order on ties", () => {
     const order = recommendLessonOrder(
       PATH.map((type) => ({ type, correct: 2, total: 4 })),

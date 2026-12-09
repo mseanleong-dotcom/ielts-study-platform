@@ -1,4 +1,14 @@
-export type QuestionType = "matching_headings" | "tfng" | "sentence_completion";
+export type QuestionType =
+  | "matching_headings"
+  | "matching_information"
+  | "tfng"
+  | "ynng"
+  | "multiple_choice"
+  | "sentence_completion"
+  | "diagram_labelling";
+
+/** Types answered by typing words from the passage. */
+export const TYPED_TYPES: QuestionType[] = ["sentence_completion", "diagram_labelling"];
 
 export type Option = { value: string; label: string };
 
@@ -8,6 +18,8 @@ export type Question = {
   prompt: string;
   /** Text after the gap, for sentence completion. */
   tail?: string;
+  /** Choices for this question only (multiple choice). */
+  options?: Option[];
   /** Every accepted answer. Comparison ignores case, extra spaces and end punctuation. */
   answers: string[];
   /** Word limit for gap-fill answers. */
@@ -21,6 +33,8 @@ export type QuestionGroup = {
   title: string;
   instructions: string;
   options?: Option[];
+  /** Id of a diagram in src/content/diagrams.tsx, for diagram labelling. */
+  diagram?: string;
   questions: Question[];
 };
 
@@ -39,6 +53,7 @@ export type ReadingTest = {
 export type DrillItem = {
   prompt: string;
   tail?: string;
+  options?: Option[];
   answers: string[];
   hint: string;
   why: string;
@@ -55,6 +70,7 @@ export type Lesson = {
   drillInstructions: string;
   drillExtract?: string;
   drillOptions?: Option[];
+  drillDiagram?: string;
   /** For matching headings, each item's prompt is a whole paragraph. */
   drill: DrillItem[];
   tip: string;

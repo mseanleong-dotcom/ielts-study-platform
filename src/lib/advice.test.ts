@@ -28,6 +28,21 @@ describe("classify", () => {
   });
 });
 
+describe("classify, newer question types", () => {
+  const yn = { number: 1, type: "ynng" as const, prompt: "", answers: ["NOT GIVEN"], paragraph: "A", explanation: "" };
+  it("spots YES given when the writer gives no view, and NO / NOT GIVEN confusion", () => {
+    expect(classify(yn, "YES")).toBe("not_given_as_yes");
+    expect(classify(yn, "NO")).toBe("no_vs_not_given");
+  });
+  it("names matching-information and multiple-choice mistakes", () => {
+    expect(classify({ ...yn, type: "matching_information", answers: ["B"] }, "C")).toBe("wrong_paragraph");
+    expect(classify({ ...yn, type: "multiple_choice", answers: ["A"] }, "B")).toBe("mc_distractor");
+  });
+  it("treats diagram labels like other typed answers", () => {
+    expect(classify({ ...yn, type: "diagram_labelling", answers: ["gutter"], wordLimit: 2 }, "guttter")).toBe("spelling");
+  });
+});
+
 describe("diagnose", () => {
   it("groups patterns per type, most frequent first, with up to 3 tips", () => {
     const advice = diagnose(test.groups, { 5: "TRUE", 6: "NOT GIVEN", 7: "NOT GIVEN", 8: "FALSE", 9: "TRUE" });
