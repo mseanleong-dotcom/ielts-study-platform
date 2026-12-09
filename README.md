@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# IELTS Academic Prep
 
-## Getting Started
+A web app where self-study students learn IELTS Academic first and then assess themselves. Each Reading question type has a short lesson and a guided drill with hints; timed practice passages are auto-scored to an estimated band, and the weakest question type links back to its lesson.
 
-First, run the development server:
+This is stage 1 (foundations) of the [product plan](https://claude.ai/artifact/DrySvzewpeoyvCeeLXaPdm).
+
+## What is here
+
+| Area | Where |
+| --- | --- |
+| Learning path home, lesson pages, test player, results | `src/app`, `src/components` |
+| Original lessons and the first practice passage | `src/content` |
+| Answer checking and raw-score-to-band conversion | `src/lib/scoring.ts` (tests in `scoring.test.ts`) |
+| Progress (browser storage, synced to Supabase when signed in) | `src/lib/progress.ts` |
+| Database schema with row-level security | `supabase/migrations/0001_init.sql` |
+
+All passages, questions and lessons are original. Do not add Cambridge or official IELTS material.
+
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
+npm test           # scoring tests
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Without Supabase settings the app runs in **guest mode**: everything works and progress is saved in the browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Turn on accounts (Supabase)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Create a Supabase project.
+2. Run `supabase/migrations/0001_init.sql` in its SQL editor (or `supabase db push` with the Supabase CLI).
+3. Copy `.env.example` to `.env.local` and fill in `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` (Project settings > API).
+4. In Authentication > URL configuration, add your site URL (for example `http://localhost:3000`) as a redirect URL.
 
-## Learn More
+Students then sign in with an emailed link, and each submitted test is also saved to `attempts` and `answers`.
 
-To learn more about Next.js, take a look at the following resources:
+## Band scores
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+IELTS publishes only benchmark points for Academic Reading (15 = band 5, 23 = 6, 30 = 7, 35 = 8 out of 40) and says exact cut-offs vary by test version. The table in `scoring.ts` matches those points, so results are always labelled as an estimate. A single passage is scaled to 40 questions.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Stack
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Next.js (App Router, TypeScript), Supabase (Postgres, Auth, Storage), Vitest. Planned hosting: Vercel.
