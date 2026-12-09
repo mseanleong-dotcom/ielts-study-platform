@@ -13,7 +13,7 @@ export default function LoginPage() {
     const sb = getSupabase();
     if (!sb) return;
     setState("sending");
-    const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: window.location.origin } });
+    const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: `${window.location.origin}/start` } });
     if (error) {
       setError(error.message);
       setState("error");

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LessonList, RecentResults } from "@/components/LessonList";
+import { PlacementBanner } from "@/components/PlacementBanner";
 import { READING_TESTS } from "@/content/tests";
 
 export default function Home() {
@@ -11,6 +12,7 @@ export default function Home() {
           Every Reading question type has a short lesson and a guided drill with hints. When you are ready, take a timed
           passage and get an estimated band. Your weakest type sends you back to its lesson.
         </p>
+        <PlacementBanner />
       </section>
 
       <section>

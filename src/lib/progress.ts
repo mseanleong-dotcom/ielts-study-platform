@@ -24,9 +24,17 @@ export type AttemptRecord = {
   byType: { type: QuestionType; correct: number; total: number }[];
 };
 
+export type Goal = { targetBand: number; examDate?: string };
+
+export type PlacementRecord = AttemptRecord & { recommended: QuestionType[] };
+
 export type ProgressState = {
   lessons: Partial<Record<QuestionType, LessonProgress>>;
   attempts: AttemptRecord[];
+  goal?: Goal;
+  /** The entry placement test result: the baseline for progress tracking. */
+  placement?: PlacementRecord;
+  placementSkipped?: boolean;
 };
 
 const KEY = "ielts:progress:v1";
@@ -43,7 +51,7 @@ function read(): ProgressState {
     const raw = localStorage.getItem(KEY);
     if (raw) {
       const parsed = JSON.parse(raw) as Partial<ProgressState>;
-      state = { lessons: parsed.lessons ?? {}, attempts: parsed.attempts ?? [] };
+      state = { ...parsed, lessons: parsed.lessons ?? {}, attempts: parsed.attempts ?? [] };
     }
   } catch {
     // Storage blocked or corrupt: start empty.
@@ -105,6 +113,45 @@ export async function syncLessonPractised(type: QuestionType, bestScore: number)
   });
 }
 
+async function currentUser() {
+  const sb = getSupabase();
+  if (!sb) return null;
+  const { data } = await sb.auth.getUser();
+  return data.user ? { sb, user: data.user } : null;
+}
+
+export async function saveGoal(goal: Goal) {
+  const s = read();
+  write({ ...s, goal });
+  const ctx = await currentUser();
+  if (!ctx) return;
+  await ctx.sb.from("profiles").update({ target_band: goal.targetBand, exam_date: goal.examDate ?? null }).eq("id", ctx.user.id);
+}
+
+export function skipPlacement() {
+  write({ ...read(), placementSkipped: true });
+}
+
+/** Save the placement result as the student's baseline. */
+export async function recordPlacement(
+  testId: string,
+  score: Score,
+  secondsUsed: number,
+  questions: Question[],
+  answers: Record<number, string>,
+  recommended: QuestionType[],
+) {
+  // recordAttempt saves locally before its first await, so the baseline is set at once.
+  const saving = recordAttempt(testId, score, secondsUsed, questions, answers);
+  const s = read();
+  const [latest] = s.attempts;
+  write({ ...s, placement: { ...latest, recommended }, placementSkipped: false });
+  const attemptId = await saving;
+  const ctx = await currentUser();
+  if (!ctx || !attemptId) return;
+  await ctx.sb.from("profiles").update({ baseline_attempt_id: attemptId }).eq("id", ctx.user.id);
+}
+
 /** Save a submitted test locally, and to Supabase when signed in. */
 export async function recordAttempt(
   testId: string,
@@ -112,7 +159,7 @@ export async function recordAttempt(
   secondsUsed: number,
   questions: Question[],
   answers: Record<number, string>,
-) {
+): Promise<string | null> {
   const record: AttemptRecord = {
     testId,
     submittedAt: new Date().toISOString(),
@@ -127,9 +174,9 @@ export async function recordAttempt(
   write({ ...s, attempts: [record, ...s.attempts].slice(0, 50) });
 
   const sb = getSupabase();
-  if (!sb) return;
+  if (!sb) return null;
   const { data } = await sb.auth.getUser();
-  if (!data.user) return;
+  if (!data.user) return null;
   const { data: attempt, error } = await sb
     .from("attempts")
     .insert({
@@ -145,7 +192,7 @@ export async function recordAttempt(
     })
     .select("id")
     .single();
-  if (error || !attempt) return;
+  if (error || !attempt) return null;
   await sb.from("answers").insert(
     questions.map((q) => ({
       attempt_id: attempt.id,
@@ -155,4 +202,5 @@ export async function recordAttempt(
       is_correct: score.results[q.number] ?? false,
     })),
   );
+  return attempt.id as string;
 }

@@ -9,6 +9,7 @@ This is stage 1 (foundations) of the [product plan](https://claude.ai/artifact/D
 | Area | Where |
 | --- | --- |
 | Learning path home, lesson pages, test player, results | `src/app`, `src/components` |
+| Optional entry placement test: goal, starting band, lesson order, baseline | `src/app/start`, `src/components/Onboarding.tsx`, `src/lib/placement.ts` |
 | Original lessons and the first practice passage | `src/content` |
 | Answer checking and raw-score-to-band conversion | `src/lib/scoring.ts` (tests in `scoring.test.ts`) |
 | Progress (browser storage, synced to Supabase when signed in) | `src/lib/progress.ts` |
@@ -34,7 +35,7 @@ Without Supabase settings the app runs in **guest mode**: everything works and p
 3. Copy `.env.example` to `.env.local` and fill in `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` (Project settings > API).
 4. In Authentication > URL configuration, add your site URL (for example `http://localhost:3000`) as a redirect URL.
 
-Students then sign in with an emailed link, and each submitted test is also saved to `attempts` and `answers`.
+Students then sign in with an emailed link (which lands on the placement page), and each submitted test is also saved to `attempts` and `answers`.
 
 ## Band scores
 
