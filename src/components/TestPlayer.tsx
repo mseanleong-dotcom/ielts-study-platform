@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { ReadingTest } from "@/content/types";
-import { allQuestions } from "@/content/tests";
+import { allGroups, allQuestions } from "@/content/tests";
 import { lessonForType, TYPE_NAMES } from "@/content/lessons";
 import { normalize, scoreTest, type Score } from "@/lib/scoring";
 import { recordAttempt } from "@/lib/progress";
@@ -35,6 +35,15 @@ export function TestPlayer({
   const [confirming, setConfirming] = useState(false);
   const [result, setResult] = useState<{ score: Score; used: number; timeUp: boolean } | null>(null);
   const [tab, setTab] = useState<"passage" | "questions">("passage");
+  const [partIndex, setPartIndex] = useState(0);
+  const multi = test.parts.length > 1;
+  const part = test.parts[partIndex];
+  const partQs = part.groups.flatMap((g) => g.questions);
+  const partOf = (n: number) => test.parts.findIndex((p) => p.groups.some((g) => g.questions.some((q) => q.number === n)));
+  const showPart = (i: number) => {
+    setPartIndex(i);
+    requestAnimationFrame(() => document.querySelectorAll(".pane").forEach((el) => el.scrollTo({ top: 0 })));
+  };
   const answersRef = useRef(answers);
   useEffect(() => {
     answersRef.current = answers;
@@ -76,6 +85,7 @@ export function TestPlayer({
 
   function goTo(n: number) {
     setTab("questions");
+    setPartIndex(partOf(n));
     requestAnimationFrame(() => {
       const row = document.getElementById(`row-${n}`);
       row?.scrollIntoView({ block: "center" });
@@ -106,6 +116,21 @@ export function TestPlayer({
         <button type="button" className="btn primary" onClick={() => setConfirming(true)}>Submit</button>
       </div>
 
+      {multi && (
+        <div className="parts" role="tablist" aria-label="Passages">
+          {test.parts.map((p, i) => {
+            const qs = p.groups.flatMap((g) => g.questions);
+            const done = qs.filter((q) => normalize(answers[q.number])).length;
+            return (
+              <button type="button" role="tab" key={p.passage.title} aria-selected={i === partIndex} onClick={() => showPart(i)}>
+                <b>Passage {i + 1}</b>
+                <span>Questions {qs[0].number} to {qs.at(-1)!.number} · {done} answered</span>
+              </button>
+            );
+          })}
+        </div>
+      )}
+
       <div className="tabs" role="tablist">
         <button type="button" role="tab" aria-selected={tab === "passage"} onClick={() => setTab("passage")}>Passage</button>
         <button type="button" role="tab" aria-selected={tab === "questions"} onClick={() => setTab("questions")}>Questions</button>
@@ -113,16 +138,20 @@ export function TestPlayer({
 
       <div className="panes" data-tab={tab}>
         <article className="pane passage">
-          <p className="note">You should spend about {test.durationMin} minutes on Questions 1 to {questions.length}.</p>
-          <h2>{test.passage.title}</h2>
-          <p className="lede">{test.passage.lede}</p>
-          {test.passage.paragraphs.map((p) => (
+          <p className="note">
+            {multi
+              ? `Reading Passage ${partIndex + 1}. You should spend about 20 minutes on Questions ${partQs[0].number} to ${partQs.at(-1)!.number}.`
+              : `You should spend about ${test.durationMin} minutes on Questions 1 to ${questions.length}.`}
+          </p>
+          <h2>{part.passage.title}</h2>
+          <p className="lede">{part.passage.lede}</p>
+          {part.passage.paragraphs.map((p) => (
             <p className="para" key={p.label}><b>{p.label}</b><span>{p.text}</span></p>
           ))}
         </article>
 
         <section className="pane questions" aria-label="Questions">
-          {test.groups.map((g) => (
+          {part.groups.map((g) => (
             <div className="group" key={g.title}>
               <h3>{g.title}</h3>
               <p className="ins">{g.instructions}</p>
@@ -209,10 +238,7 @@ export function Result({
 }) {
   const { score, used, timeUp } = result;
   const weakLesson = score.weakest ? lessonForType(score.weakest.type) : undefined;
-  const optionLabel = (v: string) => {
-    const o = test.groups.filter((g) => g.type === "matching_headings").flatMap((g) => g.options ?? []).find((x) => x.value === v);
-    return o ? `${o.value}. ${o.label}` : v;
-  };
+  const groupOf = (n: number) => allGroups(test).find((g) => g.questions.some((q) => q.number === n));
   return (
     <div className="result">
       {!hideHero && <div className="hero">
@@ -226,7 +252,7 @@ export function Result({
             {score.weakest ? `, and ${TYPE_NAMES[score.weakest.type]} is the one to work on` : ", a perfect passage"}
           </h1>
           <p>
-            {timeUp ? "Time ran out. " : ""}You used {fmt(used)} of {fmt(test.durationMin * 60)}. Scaled to a full 40-question test that is about {score.raw40} / 40. One passage is a rough guide only: a full test gives a steadier estimate.
+            {timeUp ? "Time ran out. " : ""}You used {fmt(used)} of {fmt(test.durationMin * 60)}. {score.total === 40 ? `That is ${score.raw40} / 40.` : `Scaled to a full 40-question test that is about ${score.raw40} / 40.`} {test.parts.length === 1 ? " One passage is a rough guide only: a full test gives a steadier estimate." : ""}
           </p>
           <div className="types">
             {score.byType.map((t) => (
@@ -248,23 +274,19 @@ export function Result({
       <ImprovePlan test={test} answers={answers} band={score.band} />
       <div className="review">
         <h2>Answer review</h2>
-        {test.groups.flatMap((g) => g.questions).map((q) => {
+        {allQuestions(test).map((q) => {
           const ok = score.results[q.number];
           const yours = answers[q.number] ? answers[q.number] : "No answer";
-          const show =
-            q.type === "matching_headings"
-              ? optionLabel
-              : q.type === "multiple_choice"
-                ? (v: string) => {
-                    const o = q.options?.find((x) => x.value === v);
-                    return o ? `${o.value}. ${o.label}` : v;
-                  }
-                : (v: string) => v;
+          const opts = q.type === "multiple_choice" ? q.options : q.type === "matching_headings" ? groupOf(q.number)?.options : undefined;
+          const show = (v: string) => {
+            const o = opts?.find((x) => x.value === v);
+            return o ? `${o.value}. ${o.label}` : v;
+          };
           return (
             <div className="rv" key={q.number}>
               <span className="n">{q.number}</span>
               <div>
-                <span className={`mark ${ok ? "ok" : "no"}`}>{ok ? "Correct" : "Incorrect"}</span> · {TYPE_NAMES[q.type]} · Paragraph {q.paragraph}
+                <span className={`mark ${ok ? "ok" : "no"}`}>{ok ? "Correct" : "Incorrect"}</span> · {TYPE_NAMES[q.type]} · {test.parts.length > 1 ? `Passage ${test.parts.findIndex((p) => p.groups.some((g) => g.questions.includes(q))) + 1}, paragraph ${q.paragraph}` : `Paragraph ${q.paragraph}`}
                 {q.type !== "matching_headings" && <><br />{q.prompt}{q.type === "sentence_completion" ? " ______" : ""}</>}
                 <br />Your answer: <b>{show(yours)}</b>
                 {!ok && <> · Correct: <b>{show(q.answers[0])}</b></>}

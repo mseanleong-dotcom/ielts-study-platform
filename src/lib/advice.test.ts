@@ -3,8 +3,8 @@ import { getTest } from "@/content/tests";
 import { classify, diagnose, weeklyPlan, weeksUntil } from "./advice";
 
 const test = getTest("green-roofs")!;
-const [mh, tf, sc] = test.groups;
-const q = (n: number) => test.groups.flatMap((g) => g.questions).find((x) => x.number === n)!;
+const [mh, tf, sc] = test.parts[0].groups;
+const q = (n: number) => test.parts[0].groups.flatMap((g) => g.questions).find((x) => x.number === n)!;
 
 describe("classify", () => {
   it("spots FALSE / NOT GIVEN confusion both ways", () => {
@@ -45,7 +45,7 @@ describe("classify, newer question types", () => {
 
 describe("diagnose", () => {
   it("groups patterns per type, most frequent first, with up to 3 tips", () => {
-    const advice = diagnose(test.groups, { 5: "TRUE", 6: "NOT GIVEN", 7: "NOT GIVEN", 8: "FALSE", 9: "TRUE" });
+    const advice = diagnose(test.parts[0].groups, { 5: "TRUE", 6: "NOT GIVEN", 7: "NOT GIVEN", 8: "FALSE", 9: "TRUE" });
     const t = advice.find((a) => a.type === "tfng")!;
     expect(t.correct).toBe(1);
     expect(t.patterns[0]).toEqual({ id: "false_vs_not_given", count: 3, questions: [6, 7, 8] });

@@ -209,3 +209,15 @@ mark{background:var(--hl);color:inherit;padding:0 2px;border-radius:3px}
 .d-gap{fill:var(--bg);stroke:var(--blue);stroke-width:2}
 .d-gapn{font:800 15px var(--font-sans),sans-serif;fill:var(--blue)}
 .d-label{font:600 14px var(--font-sans),sans-serif;fill:var(--ink)}
+
+/* Full tests: passage tabs */
+.parts{display:flex;gap:0;border-bottom:1px solid var(--line);overflow-x:auto}
+.parts button{flex:1 0 auto;display:grid;text-align:left;gap:2px;min-height:52px;padding:8px max(16px,2vw);border:0;border-bottom:3px solid transparent;background:none}
+.parts button b{font-size:15px}
+.parts button span{font-size:13px;color:var(--soft);white-space:nowrap}
+.parts button[aria-selected=true]{border-color:var(--blue);background:var(--panel)}
+.parts button[aria-selected=true] b{color:var(--blue)}
+.d-salt{fill:light-dark(#ffffff,#e9ecf1);stroke:var(--soft);stroke-width:1.5}
+.d-note{font:13px var(--font-sans),sans-serif;fill:var(--soft)}
+.d-flow{stroke:var(--soft);stroke-width:2}
+.d-arrowhead{fill:var(--soft)}

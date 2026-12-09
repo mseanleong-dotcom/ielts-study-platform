@@ -40,14 +40,18 @@ export type QuestionGroup = {
 
 export type Paragraph = { label: string; text: string };
 
+export type Passage = { title: string; lede: string; paragraphs: Paragraph[] };
+
+/** One passage with its questions. A full test has three. */
+export type TestPart = { passage: Passage; groups: QuestionGroup[] };
+
 export type ReadingTest = {
   id: string;
   title: string;
   subtitle: string;
   mode: "practice" | "full";
   durationMin: number;
-  passage: { title: string; lede: string; paragraphs: Paragraph[] };
-  groups: QuestionGroup[];
+  parts: TestPart[];
 };
 
 export type DrillItem = {

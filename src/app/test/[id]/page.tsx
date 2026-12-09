@@ -1,9 +1,9 @@
 import { notFound } from "next/navigation";
 import { TestPlayer } from "@/components/TestPlayer";
-import { getTest, READING_TESTS } from "@/content/tests";
+import { getTest, playableTests } from "@/content/tests";
 
 export function generateStaticParams() {
-  return READING_TESTS.map((t) => ({ id: t.id }));
+  return playableTests().map((t) => ({ id: t.id }));
 }
 
 export default async function TestPage({ params }: PageProps<"/test/[id]">) {
