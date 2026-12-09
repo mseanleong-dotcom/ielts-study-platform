@@ -156,3 +156,16 @@ mark{background:var(--hl);color:inherit;padding:0 2px;border-radius:3px}
 .results th:nth-child(5),.results td:nth-child(5){display:none}
 }
 @media (max-width:760px){:root{--head:98px}}
+
+/* Placement and onboarding */
+.banner{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:24px;padding:16px 20px;border:1px solid color-mix(in srgb,var(--blue) 40%,var(--line));background:color-mix(in srgb,var(--blue) 7%,var(--bg));border-radius:12px}
+.banner p{margin:2px 0 0;color:var(--soft);font-size:15px}
+.figs{display:flex;gap:24px;flex-wrap:wrap;font-size:15px;color:var(--soft)}
+.figs b{font-size:24px;color:var(--ink);font-variant-numeric:tabular-nums;margin-right:4px}
+.onboard label{font-weight:600;margin-top:6px}
+.onboard input[type=date]{min-height:44px;font-size:16px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:0 12px;max-width:340px}
+.row.start{justify-content:flex-start}
+.hero h2.sm{font-size:17px;margin:8px 0 8px}
+.recs{margin:0 0 4px;padding-left:1.4em;display:grid;gap:6px;max-width:420px}
+.recs li{font-size:16px}
+.recs .v{float:right;font-variant-numeric:tabular-nums;color:var(--soft);font-weight:600}

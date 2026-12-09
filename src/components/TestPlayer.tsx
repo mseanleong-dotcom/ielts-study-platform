@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { ReadingTest } from "@/content/types";
 import { allQuestions } from "@/content/tests";
 import { lessonForType, TYPE_NAMES } from "@/content/lessons";
@@ -11,7 +11,19 @@ import { AnswerInput } from "./AnswerInput";
 
 const fmt = (s: number) => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
 
-export function TestPlayer({ test }: { test: ReadingTest }) {
+export type Submitted = { score: Score; used: number; timeUp: boolean; answers: Record<number, string> };
+
+export function TestPlayer({
+  test,
+  onSubmitted,
+  renderResult,
+}: {
+  test: ReadingTest;
+  /** Replaces the default save (a practice attempt). */
+  onSubmitted?: (r: Submitted) => void;
+  /** Replaces the default results screen. */
+  renderResult?: (r: Submitted) => ReactNode;
+}) {
   const limit = test.durationMin * 60;
   const questions = allQuestions(test);
   const [answers, setAnswers] = useState<Record<number, string>>({});
@@ -33,7 +45,8 @@ export function TestPlayer({ test }: { test: ReadingTest }) {
     setRunning(false);
     setConfirming(false);
     setResult({ score, used, timeUp });
-    void recordAttempt(test.id, score, used, questions, a);
+    if (onSubmitted) onSubmitted({ score, used, timeUp, answers: a });
+    else void recordAttempt(test.id, score, used, questions, a);
   };
   const submitRef = useRef(submit);
   useEffect(() => {
@@ -71,7 +84,10 @@ export function TestPlayer({ test }: { test: ReadingTest }) {
   const answeredCount = questions.filter((q) => normalize(answers[q.number])).length;
   const flaggedCount = Object.values(flags).filter(Boolean).length;
 
-  if (result) return <Result test={test} result={result} answers={answers} />;
+  if (result) {
+    if (renderResult) return renderResult({ ...result, answers });
+    return <Result test={test} result={result} answers={answers} />;
+  }
 
   return (
     <div className="player">
@@ -177,14 +193,16 @@ export function TestPlayer({ test }: { test: ReadingTest }) {
   );
 }
 
-function Result({
+export function Result({
   test,
   result,
   answers,
+  hideHero,
 }: {
   test: ReadingTest;
   result: { score: Score; used: number; timeUp: boolean };
   answers: Record<number, string>;
+  hideHero?: boolean;
 }) {
   const { score, used, timeUp } = result;
   const weakLesson = score.weakest ? lessonForType(score.weakest.type) : undefined;
@@ -194,7 +212,7 @@ function Result({
   };
   return (
     <div className="result">
-      <div className="hero">
+      {!hideHero && <div className="hero">
         <div className="band">
           <div className="big">{score.band.toFixed(1)}</div>
           <div className="cap">Estimated Reading band</div>
@@ -223,7 +241,7 @@ function Result({
             </>
           )}
         </div>
-      </div>
+      </div>}
       <div className="review">
         <h2>Answer review</h2>
         {test.groups.flatMap((g) => g.questions).map((q) => {
