@@ -96,7 +96,74 @@ function SaltWorks() {
   );
 }
 
+/** Pencil making as a five-stage flow: gaps 6 to 9. */
+function PencilProcess() {
+  const xs = [20, 150, 280, 410, 540];
+  return (
+    <svg viewBox="0 0 660 220" role="img" aria-label="How pencils are made, five stages with four numbered gaps to label">
+      <defs>
+        <marker id="pencil-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0L10 5L0 10z" className="d-arrowhead" />
+        </marker>
+      </defs>
+      {xs.map((x) => <rect key={x} x={x} y={70} width={100} height={70} rx="8" className="d-shape" />)}
+      {xs.slice(0, 4).map((x) => <line key={x} x1={x + 102} y1={105} x2={x + 128} y2={105} className="d-flow" markerEnd="url(#pencil-arrow)" />)}
+      <text x={70} y={100} textAnchor="middle" className="d-label">graphite +</text>
+      <Gap x={70} y={120} n={6} />
+      <text x={200} y={100} textAnchor="middle" className="d-label">baked in a</text>
+      <Gap x={200} y={120} n={7} />
+      <text x={330} y={100} textAnchor="middle" className="d-label">cut into</text>
+      <Gap x={330} y={120} n={8} />
+      <text x={460} y={100} textAnchor="middle" className="d-label">leads laid</text>
+      <text x={460} y={122} textAnchor="middle" className="d-label">in grooves</text>
+      <text x={590} y={100} textAnchor="middle" className="d-label">shaped and</text>
+      <Gap x={590} y={120} n={9} />
+      <text x={70} y={170} textAnchor="middle" className="d-note">mixed with water</text>
+      <text x={200} y={170} textAnchor="middle" className="d-note">rods hardened</text>
+      <text x={330} y={170} textAnchor="middle" className="d-note">wood prepared</text>
+      <text x={460} y={170} textAnchor="middle" className="d-note">glued, then closed</text>
+      <text x={590} y={170} textAnchor="middle" className="d-note">finished pencils</text>
+    </svg>
+  );
+}
+
+/** A safety bicycle seen from the side: gaps 1 to 4. */
+function Bicycle() {
+  return (
+    <svg viewBox="0 0 620 330" role="img" aria-label="A safety bicycle with four numbered parts to label">
+      <circle cx="150" cy="220" r="80" className="d-tyre" />
+      <circle cx="150" cy="220" r="68" className="d-rim" />
+      <circle cx="450" cy="220" r="80" className="d-tyre" />
+      <circle cx="450" cy="220" r="68" className="d-rim" />
+      <polyline points="150,220 290,220 250,110 150,220" className="d-frame" />
+      <polyline points="290,220 420,120 250,110" className="d-frame" />
+      <line x1="420" y1="120" x2="450" y2="220" className="d-frame" />
+      <line x1="250" y1="110" x2="240" y2="88" className="d-frame" />
+      <rect x="214" y="78" width="54" height="12" rx="6" className="d-metal" />
+      <line x1="420" y1="120" x2="412" y2="88" className="d-frame" />
+      <line x1="396" y1="86" x2="436" y2="86" className="d-frame" />
+      <circle cx="290" cy="220" r="20" className="d-metal" />
+      <path d="M150 208 L290 200 M150 232 L290 240" className="d-chain" />
+      <line x1="290" y1="220" x2="306" y2="258" className="d-frame" />
+      <rect x="294" y="256" width="26" height="8" rx="3" className="d-metal" />
+      <Label x={424} y={74} anchor="middle">handlebars</Label>
+      <Label x={290} y={186} anchor="middle">chainwheel</Label>
+      <line x1="205" y1="203" x2="98" y2="128" className="d-lead" />
+      <Gap x={86} y={118} n={1} />
+      <line x1="241" y1="78" x2="241" y2="46" className="d-lead" />
+      <Gap x={241} y={32} n={2} />
+      <line x1="530" y1="220" x2="572" y2="220" className="d-lead" />
+      <Gap x={590} y={220} n={3} />
+      <line x1="320" y1="258" x2="360" y2="276" className="d-lead" />
+      <Gap x={378} y={278} n={4} />
+      <line x1="10" y1="302" x2="610" y2="302" className="d-ground" />
+    </svg>
+  );
+}
+
 const DIAGRAMS: Record<string, { title: string; draw: () => ReactNode }> = {
+  "pencil-process": { title: "How pencils are made", draw: PencilProcess },
+  "bicycle": { title: "A safety bicycle", draw: Bicycle },
   "rain-harvest": { title: "A rainwater harvesting system", draw: RainHarvest },
   "salt-works": { title: "A solar salt works", draw: SaltWorks },
 };

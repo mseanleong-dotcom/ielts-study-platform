@@ -189,4 +189,349 @@ export const FULL_TEST_1: ReadingTest = {
   ],
 };
 
-export const FULL_TESTS: ReadingTest[] = [FULL_TEST_1];
+export const FULL_TEST_2: ReadingTest = {
+  id: "full-2",
+  title: "Full Reading Test 2",
+  subtitle: "3 passages · 40 questions",
+  mode: "full",
+  durationMin: 60,
+  parts: [
+    {
+      passage: {
+        title: "The humble pencil",
+        lede: "An everyday tool with a surprisingly complicated history and manufacture.",
+        paragraphs: [
+          { label: "A", text: "The pencil is so ordinary that it is easy to forget how much thought has gone into it. Billions are made every year, and a single one can draw a line many kilometres long before it is used up. Yet the object we know today is the result of several centuries of experiment, accident and steady improvement, and its name still carries a reminder of a mistake." },
+          { label: "B", text: "That mistake concerns the material in its core. People still speak of pencil lead, but pencils have never contained the metal. In the sixteenth century, a large deposit of unusually pure graphite was found in northern England. At the time, the black, greasy substance was thought to be a form of lead, and it was named accordingly. Shepherds are said to have used it to mark their sheep, and before long it was being cut into sticks for writing and drawing." },
+          { label: "C", text: "Pure graphite of that quality turned out to be rare, and the English deposit was guarded closely. Elsewhere, makers had to find ways to use poorer graphite, and the most important breakthrough came at the end of the eighteenth century, when powdered graphite was mixed with clay and water, formed into thin rods and baked. This method made it possible to produce good pencils almost anywhere. It also allowed makers to control hardness: the more clay in the mixture, the harder the pencil and the paler its line, while more graphite gives a softer, darker mark." },
+          { label: "D", text: "The modern process follows the same principle. The graphite and clay are ground together, mixed with water into a paste and pressed through a narrow opening to form long strings, which are cut into lengths and dried. The rods are then baked in a kiln at a very high temperature, which hardens them, before being soaked in wax so that they glide smoothly across paper. Meanwhile, the wood is prepared separately. Blocks of cedar are cut into thin slats, and parallel grooves are cut into each slat. The leads are laid in the grooves, a second slat is glued on top, and the sandwich is pressed until the glue sets. Finally, the blocks are cut into individual pencils, which are shaped and painted, and many are fitted with an eraser." },
+          { label: "E", text: "The choice of wood matters more than most users realise. A good pencil wood must be soft enough to sharpen easily, yet straight-grained so that it does not split. Cedar has long been preferred for these reasons, and manufacturers have increasingly turned to wood from managed forests. Some companies have experimented with pencils made from recycled paper or plastic, though these are usually harder to sharpen cleanly." },
+          { label: "F", text: "Despite the spread of computers and tablets, the pencil has not disappeared. Artists value the range of tones it can produce, carpenters use it to mark measurements on wood, and many students prefer it for mathematics because mistakes can be rubbed out. It needs no battery, works at almost any angle and can even write in conditions where ink would freeze, which helps to explain why the simple pencil has survived every new technology so far." },
+        ],
+      },
+      groups: [
+        {
+          type: "tfng",
+          title: "Questions 1 to 5",
+          instructions: TFNG_INS,
+          questions: [
+            { number: 1, type: "tfng", prompt: "Pencils have always contained a small amount of lead.", answers: ["FALSE"], paragraph: "B", explanation: "B: “pencils have never contained the metal”." },
+            { number: 2, type: "tfng", prompt: "The graphite found in England was at first believed to be lead.", answers: ["TRUE"], paragraph: "B", explanation: "B: it “was thought to be a form of lead”." },
+            { number: 3, type: "tfng", prompt: "The English graphite deposit was the largest in the world.", answers: ["NOT GIVEN"], paragraph: "B", explanation: "B calls it a large deposit, but never compares it with deposits elsewhere." },
+            { number: 4, type: "tfng", prompt: "Adding more clay to the mixture produces a darker line.", answers: ["FALSE"], paragraph: "C", explanation: "C: more clay makes the pencil harder “and the paler its line”." },
+            { number: 5, type: "tfng", prompt: "Pencils made from recycled materials are often harder to sharpen.", answers: ["TRUE"], paragraph: "E", explanation: "E: they “are usually harder to sharpen cleanly”." },
+          ],
+        },
+        {
+          type: "diagram_labelling",
+          title: "Questions 6 to 9",
+          instructions: "Complete the flow chart. Choose NO MORE THAN TWO WORDS from the passage for each answer.",
+          diagram: "pencil-process",
+          questions: [
+            { number: 6, type: "diagram_labelling", prompt: "Gap 6: graphite is ground and mixed with", answers: ["clay"], wordLimit: 2, paragraph: "D", explanation: "D: “The graphite and clay are ground together”." },
+            { number: 7, type: "diagram_labelling", prompt: "Gap 7: the rods are hardened in a", answers: ["kiln"], wordLimit: 2, paragraph: "D", explanation: "D: “The rods are then baked in a kiln”." },
+            { number: 8, type: "diagram_labelling", prompt: "Gap 8: blocks of cedar are cut into", answers: ["thin slats", "slats"], wordLimit: 2, paragraph: "D", explanation: "D: “Blocks of cedar are cut into thin slats”." },
+            { number: 9, type: "diagram_labelling", prompt: "Gap 9: the pencils are shaped and", answers: ["painted"], wordLimit: 2, paragraph: "D", explanation: "D: the pencils “are shaped and painted”." },
+          ],
+        },
+        {
+          type: "multiple_choice",
+          title: "Questions 10 to 13",
+          instructions: "Choose the correct letter, A, B, C or D.",
+          questions: [
+            { number: 10, type: "multiple_choice", prompt: "What was the importance of the late eighteenth-century method?", options: abcd("It made the English graphite last longer.", "It allowed good pencils to be made from poorer graphite.", "It removed the need to bake the leads.", "It made pencils cheaper than pens."), answers: ["B"], paragraph: "C", explanation: "C: mixing graphite with clay “made it possible to produce good pencils almost anywhere”, using poorer graphite." },
+            { number: 11, type: "multiple_choice", prompt: "Why are the leads soaked in wax?", options: abcd("to make them darker", "to protect them from water", "to help them move smoothly on paper", "to make them stick to the wood"), answers: ["C"], paragraph: "D", explanation: "D: they are soaked in wax “so that they glide smoothly across paper”." },
+            { number: 12, type: "multiple_choice", prompt: "According to paragraph E, a good pencil wood must be", options: abcd("hard and heavy.", "soft and straight-grained.", "dark and smooth.", "cheap and recycled."), answers: ["B"], paragraph: "E", explanation: "E: “soft enough to sharpen easily, yet straight-grained”." },
+            { number: 13, type: "multiple_choice", prompt: "Which advantage of pencils is NOT mentioned in paragraph F?", options: abcd("They need no battery.", "They work at almost any angle.", "They are cheaper than other tools.", "They can write where ink would freeze."), answers: ["C"], paragraph: "F", explanation: "F mentions batteries, angles and freezing ink, but not price." },
+          ],
+        },
+      ],
+    },
+    {
+      passage: {
+        title: "Taking back the city centre",
+        lede: "Should cars be banned from the heart of our cities? A transport writer argues the case, with some reservations.",
+        paragraphs: [
+          { label: "A", text: "Walk through the centre of almost any large city and you will notice how much of the space is given to cars, moving or parked. Pavements are narrow, crossings are few, and the noise rarely stops. Over the past twenty years, a number of cities have begun to reverse this, closing central streets to private vehicles and handing them back to people on foot and on bicycles. I believe this is one of the most sensible changes a city can make." },
+          { label: "B", text: "The usual objection comes from shopkeepers, who fear that customers who cannot drive to their door will go elsewhere. It is an understandable worry, but in my experience it is usually mistaken. Surveys of shoppers repeatedly show that business owners overestimate how many of their customers arrive by car. People on foot tend to visit more often, stay longer and look in more windows than people who drive in, park and leave." },
+          { label: "C", text: "The benefits for health are harder to dispute. Fewer cars mean cleaner air, and cleaner air means fewer breathing problems, particularly among children and older people. Quieter streets also make it easier to sleep, talk and think. And when walking and cycling feel safe and pleasant, people do more of them, which brings further gains." },
+          { label: "D", text: "None of this means that closing streets is simple. A ban introduced overnight, without good public transport in place, simply pushes traffic onto neighbouring roads and makes life harder for people who have no alternative to driving. Disabled people, delivery drivers and those who work unusual hours all need to be considered from the start, not as an afterthought. The cities that have done this well have phased the changes in over several years and kept exemptions for those who genuinely need them." },
+          { label: "E", text: "There is also the question of who benefits. When a city centre becomes calmer and more attractive, rents often rise, and the small shops and residents that gave the area its character can be pushed out. I do not think this is a reason to keep the cars, but it is a reason for city governments to protect affordable housing and local businesses as part of the same plan." },
+          { label: "F", text: "Perhaps the strongest argument for car-free centres is the simplest: people like them. In city after city, the initial protests have faded once the changes were in place, and few residents would now vote to bring the traffic back. The question for most cities is no longer whether to reduce cars in the centre, but how quickly and how fairly to do it." },
+        ],
+      },
+      groups: [
+        {
+          type: "ynng",
+          title: "Questions 14 to 19",
+          instructions: YNNG_INS,
+          questions: [
+            { number: 14, type: "ynng", prompt: "Closing central streets to cars is a sensible policy.", answers: ["YES"], paragraph: "A", explanation: "A: “I believe this is one of the most sensible changes a city can make.”" },
+            { number: 15, type: "ynng", prompt: "Shopkeepers are usually right to fear losing customers.", answers: ["NO"], paragraph: "B", explanation: "B: the worry is understandable “but in my experience it is usually mistaken”." },
+            { number: 16, type: "ynng", prompt: "Shoppers on foot visit shops more often than those who drive.", answers: ["YES"], paragraph: "B", explanation: "B: “People on foot tend to visit more often”." },
+            { number: 17, type: "ynng", prompt: "Car bans should be introduced as quickly as possible.", answers: ["NO"], paragraph: "D", explanation: "D: a ban introduced overnight causes problems; good cities “phased the changes in over several years”." },
+            { number: 18, type: "ynng", prompt: "Rising rents are a good reason to keep cars in city centres.", answers: ["NO"], paragraph: "E", explanation: "E: “I do not think this is a reason to keep the cars”." },
+            { number: 19, type: "ynng", prompt: "Electric cars should be allowed in car-free areas.", answers: ["NOT GIVEN"], paragraph: "D", explanation: "The writer never mentions electric cars." },
+          ],
+        },
+        {
+          type: "matching_information",
+          title: "Questions 20 to 23",
+          instructions: "The passage has six paragraphs, A to F. Which paragraph contains the following information? You may use any letter more than once.",
+          options: letters("A", "B", "C", "D", "E", "F"),
+          questions: [
+            { number: 20, type: "matching_information", prompt: "groups of people whose needs must be planned for", answers: ["D"], paragraph: "D", explanation: "D: disabled people, delivery drivers and those who work unusual hours." },
+            { number: 21, type: "matching_information", prompt: "a description of how city centres look today", answers: ["A"], paragraph: "A", explanation: "A: narrow pavements, few crossings, constant noise." },
+            { number: 22, type: "matching_information", prompt: "a possible unwanted effect on local residents", answers: ["E"], paragraph: "E", explanation: "E: rising rents can push out residents and small shops." },
+            { number: 23, type: "matching_information", prompt: "a change in public opinion over time", answers: ["F"], paragraph: "F", explanation: "F: initial protests faded once the changes were in place." },
+          ],
+        },
+        {
+          type: "sentence_completion",
+          title: "Questions 24 to 26",
+          instructions: two("sentences"),
+          questions: [
+            { number: 24, type: "sentence_completion", prompt: "Business owners tend to overestimate how many customers arrive by", answers: ["car"], wordLimit: 2, paragraph: "B", explanation: "B: owners “overestimate how many of their customers arrive by car”." },
+            { number: 25, type: "sentence_completion", prompt: "Without good", tail: "in place, a sudden ban moves traffic onto other roads.", answers: ["public transport"], wordLimit: 2, paragraph: "D", explanation: "D: “without good public transport in place”." },
+            { number: 26, type: "sentence_completion", prompt: "City governments should protect local businesses and", answers: ["affordable housing"], wordLimit: 2, paragraph: "E", explanation: "E: “protect affordable housing and local businesses”." },
+          ],
+        },
+      ],
+    },
+    {
+      passage: {
+        title: "Sleep and memory",
+        lede: "Scientists increasingly see sleep not as time lost, but as time the brain uses to learn.",
+        paragraphs: [
+          { label: "A", text: "For much of history, sleep was seen as a period of rest in which little of importance happened. Over the past few decades, however, researchers have built up a very different picture. While the body is still, the brain remains busy, and a growing body of evidence suggests that some of this activity helps to strengthen and organise what we learnt during the day." },
+          { label: "B", text: "A typical night's sleep is made up of several cycles, each lasting roughly ninety minutes. Within each cycle, the brain moves through lighter stages of sleep into deep, slow-wave sleep and then into rapid eye movement, or REM, sleep, the stage most strongly associated with vivid dreams. Deep sleep is more common in the first half of the night, while REM sleep becomes longer towards the morning." },
+          { label: "C", text: "Many studies follow a similar design. Volunteers learn something, such as a list of word pairs or a sequence of finger movements, and are then tested after a period that either includes sleep or does not. Again and again, those who have slept remember more. Recordings of brain activity suggest that during deep sleep, memories of recent events are replayed, as if the brain were rehearsing them and transferring them into longer-term storage." },
+          { label: "D", text: "Sleep does not only preserve memories; it may also help us to make sense of them. In one well-known type of experiment, volunteers solved problems that contained a hidden rule which made the task much quicker. People who slept between attempts were considerably more likely to discover the rule than those who stayed awake for the same length of time. Some researchers believe that REM sleep, in particular, helps the brain to link new information with what it already knows." },
+          { label: "E", text: "Even a short sleep during the day can help. Naps of under half an hour have been found to improve alertness and performance on some memory tasks, without leaving people feeling heavy and confused afterwards, which can happen when a nap lasts long enough to reach deep sleep." },
+          { label: "F", text: "These findings have practical consequences. Students who stay up all night before an examination may be undermining the very learning they are trying to secure. The problem is made worse for teenagers, whose body clocks naturally shift later during adolescence, so that they find it hard to fall asleep early but must still get up for school. This has led some schools to experiment with later start times, and several have reported improvements in attendance and attention." },
+        ],
+      },
+      groups: [
+        {
+          type: "matching_headings",
+          title: "Questions 27 to 32",
+          instructions: "The passage has six paragraphs, A to F. Choose the correct heading for each paragraph from the list below. There are more headings than paragraphs.",
+          options: [
+            { value: "i", label: "How sleep is organised through the night" },
+            { value: "ii", label: "Implications for young people and schools" },
+            { value: "iii", label: "A changing view of what sleep is for" },
+            { value: "iv", label: "The benefits of a brief rest" },
+            { value: "v", label: "Seeing patterns after sleeping" },
+            { value: "vi", label: "Why some people need less sleep" },
+            { value: "vii", label: "Testing memory with and without sleep" },
+            { value: "viii", label: "The dangers of sleeping pills" },
+          ],
+          questions: [
+            { number: 27, type: "matching_headings", prompt: "Paragraph A", answers: ["iii"], paragraph: "A", explanation: "A: sleep was seen as rest, but researchers now have “a very different picture”." },
+            { number: 28, type: "matching_headings", prompt: "Paragraph B", answers: ["i"], paragraph: "B", explanation: "B: cycles, stages, and when each stage occurs." },
+            { number: 29, type: "matching_headings", prompt: "Paragraph C", answers: ["vii"], paragraph: "C", explanation: "C: volunteers are tested after a period with or without sleep." },
+            { number: 30, type: "matching_headings", prompt: "Paragraph D", answers: ["v"], paragraph: "D", explanation: "D: sleepers were more likely to discover a hidden rule." },
+            { number: 31, type: "matching_headings", prompt: "Paragraph E", answers: ["iv"], paragraph: "E", explanation: "E: naps of under half an hour." },
+            { number: 32, type: "matching_headings", prompt: "Paragraph F", answers: ["ii"], paragraph: "F", explanation: "F: students, teenagers' body clocks and later school start times." },
+          ],
+        },
+        {
+          type: "tfng",
+          title: "Questions 33 to 36",
+          instructions: TFNG_INS,
+          questions: [
+            { number: 33, type: "tfng", prompt: "Each sleep cycle lasts around an hour and a half.", answers: ["TRUE"], paragraph: "B", explanation: "B: each cycle lasts “roughly ninety minutes”." },
+            { number: 34, type: "tfng", prompt: "REM sleep is longest at the start of the night.", answers: ["FALSE"], paragraph: "B", explanation: "B: REM sleep “becomes longer towards the morning”." },
+            { number: 35, type: "tfng", prompt: "Most people dream in colour.", answers: ["NOT GIVEN"], paragraph: "B", explanation: "Dreams are mentioned, but not whether they are in colour." },
+            { number: 36, type: "tfng", prompt: "Long naps can leave people feeling confused.", answers: ["TRUE"], paragraph: "E", explanation: "E: a nap long enough to reach deep sleep can leave people “heavy and confused”." },
+          ],
+        },
+        {
+          type: "sentence_completion",
+          title: "Questions 37 to 40",
+          instructions: two("sentences"),
+          questions: [
+            { number: 37, type: "sentence_completion", prompt: "During deep sleep, recent memories appear to be", answers: ["replayed"], wordLimit: 2, paragraph: "C", explanation: "C: “memories of recent events are replayed”." },
+            { number: 38, type: "sentence_completion", prompt: "Volunteers who slept were more likely to find a", tail: "that made the task quicker.", answers: ["hidden rule"], wordLimit: 2, paragraph: "D", explanation: "D: problems “contained a hidden rule which made the task much quicker”." },
+            { number: 39, type: "sentence_completion", prompt: "During adolescence, teenagers' body clocks naturally", answers: ["shift later"], wordLimit: 2, paragraph: "F", explanation: "F: “whose body clocks naturally shift later”." },
+            { number: 40, type: "sentence_completion", prompt: "Some schools with later start times report better attention and", answers: ["attendance"], wordLimit: 2, paragraph: "F", explanation: "F: “improvements in attendance and attention”." },
+          ],
+        },
+      ],
+    },
+  ],
+};
+
+export const FULL_TEST_3: ReadingTest = {
+  id: "full-3",
+  title: "Full Reading Test 3",
+  subtitle: "3 passages · 40 questions",
+  mode: "full",
+  durationMin: 60,
+  parts: [
+    {
+      passage: {
+        title: "The long road to the modern bicycle",
+        lede: "The bicycle took most of the nineteenth century to reach the shape we know today.",
+        paragraphs: [
+          { label: "A", text: "The bicycle looks so simple that it is tempting to think it was invented all at once. In fact, its familiar form emerged slowly, through a series of designs that each solved one problem while creating another. Several of those designs were popular for a time and then disappeared almost completely." },
+          { label: "B", text: "The earliest ancestor, which appeared in the early nineteenth century, had two wheels in a line and a wooden frame, but no pedals at all. Riders sat astride it and pushed themselves along with their feet, rather like a child on a modern balance bike. These running machines were briefly fashionable among wealthy young men, but they were heavy, hard to steer and of little practical use on the rough roads of the time." },
+          { label: "C", text: "The next important step was to attach pedals directly to the front wheel. This allowed riders to keep their feet off the ground, but it created a new limitation: with each turn of the pedals, the wheel turned exactly once, so the only way to travel faster was to make the front wheel bigger. The result was the high-wheeler, whose front wheel could be taller than a man. It was fast on a good road, but the rider sat so high that a sudden stop could throw him over the handlebars, and riding it was regarded as a dangerous sport for the young and athletic." },
+          { label: "D", text: "The design that finally replaced it became known as the safety bicycle. Its two wheels were of similar size, and the rider sat between them on a saddle low enough to put a foot on the ground. The key change was the chain, which connected the pedals to the rear wheel through a large chainwheel and a smaller sprocket. Because the chainwheel had more teeth than the sprocket, each turn of the pedals turned the rear wheel more than once, so speed no longer depended on wheel size." },
+          { label: "E", text: "One more improvement made the safety bicycle truly comfortable: the pneumatic tyre, a rubber tube filled with air. Earlier bicycles had run on solid rubber or even iron rims, and every stone in the road was felt by the rider. Air-filled tyres absorbed much of this shaking and also allowed bicycles to roll more easily." },
+          { label: "F", text: "With these changes in place, the bicycle spread rapidly. For many people it offered a cheap form of personal transport for the first time, allowing workers to live further from factories and making it easier to travel between villages. It was also widely seen as giving women greater freedom of movement, and it encouraged changes in clothing that made riding practical." },
+        ],
+      },
+      groups: [
+        {
+          type: "diagram_labelling",
+          title: "Questions 1 to 4",
+          instructions: "Label the diagram. Choose NO MORE THAN TWO WORDS from the passage for each answer.",
+          diagram: "bicycle",
+          questions: [
+            { number: 1, type: "diagram_labelling", prompt: "Label 1: connects the pedals to the rear wheel", answers: ["chain"], wordLimit: 2, paragraph: "D", explanation: "D: “the chain, which connected the pedals to the rear wheel”." },
+            { number: 2, type: "diagram_labelling", prompt: "Label 2: where the rider sits", answers: ["saddle"], wordLimit: 2, paragraph: "D", explanation: "D: “the rider sat between them on a saddle”." },
+            { number: 3, type: "diagram_labelling", prompt: "Label 3: a rubber tube filled with air", answers: ["pneumatic tyre", "pneumatic tyres", "pneumatic tire"], wordLimit: 2, paragraph: "E", explanation: "E: “the pneumatic tyre, a rubber tube filled with air”." },
+            { number: 4, type: "diagram_labelling", prompt: "Label 4: what the rider pushes with their feet", answers: ["pedals", "pedal"], wordLimit: 2, paragraph: "D", explanation: "D: the chain connected “the pedals to the rear wheel”." },
+          ],
+        },
+        {
+          type: "tfng",
+          title: "Questions 5 to 9",
+          instructions: TFNG_INS,
+          questions: [
+            { number: 5, type: "tfng", prompt: "The earliest two-wheeled machines had no pedals.", answers: ["TRUE"], paragraph: "B", explanation: "B: it had “no pedals at all”." },
+            { number: 6, type: "tfng", prompt: "Running machines were widely used by working people.", answers: ["FALSE"], paragraph: "B", explanation: "B: they were fashionable among wealthy young men and “of little practical use”." },
+            { number: 7, type: "tfng", prompt: "On a high-wheeler, the front wheel turned once for each turn of the pedals.", answers: ["TRUE"], paragraph: "C", explanation: "C: “with each turn of the pedals, the wheel turned exactly once”." },
+            { number: 8, type: "tfng", prompt: "High-wheelers were cheaper to buy than safety bicycles.", answers: ["NOT GIVEN"], paragraph: "C", explanation: "The passage never compares the prices of the two designs." },
+            { number: 9, type: "tfng", prompt: "Pneumatic tyres made bicycles harder to push along.", answers: ["FALSE"], paragraph: "E", explanation: "E: they “allowed bicycles to roll more easily”." },
+          ],
+        },
+        {
+          type: "multiple_choice",
+          title: "Questions 10 to 13",
+          instructions: "Choose the correct letter, A, B, C or D.",
+          questions: [
+            { number: 10, type: "multiple_choice", prompt: "Why did high-wheelers have such large front wheels?", options: abcd("to make them easier to steer", "to make them faster", "to make them safer to stop", "to carry heavier riders"), answers: ["B"], paragraph: "C", explanation: "C: “the only way to travel faster was to make the front wheel bigger”." },
+            { number: 11, type: "multiple_choice", prompt: "What was the main danger of riding a high-wheeler?", options: abcd("The wheels often broke.", "The rider could be thrown forward when stopping suddenly.", "The pedals were hard to reach.", "It could not be ridden on rough roads."), answers: ["B"], paragraph: "C", explanation: "C: “a sudden stop could throw him over the handlebars”." },
+            { number: 12, type: "multiple_choice", prompt: "On the safety bicycle, speed no longer depended on", options: abcd("the size of the wheels.", "the weight of the rider.", "the type of tyre.", "the height of the saddle."), answers: ["A"], paragraph: "D", explanation: "D: “speed no longer depended on wheel size”." },
+            { number: 13, type: "multiple_choice", prompt: "According to paragraph F, the bicycle allowed workers to", options: abcd("work shorter hours.", "live further from their workplace.", "earn higher wages.", "travel abroad more easily."), answers: ["B"], paragraph: "F", explanation: "F: “allowing workers to live further from factories”." },
+          ],
+        },
+      ],
+    },
+    {
+      passage: {
+        title: "Letting nature back in",
+        lede: "Rewilding projects let land return to a wilder state. A conservation writer weighs the idea.",
+        paragraphs: [
+          { label: "A", text: "Traditional conservation has often meant protecting particular species or habitats by managing them closely: cutting back scrub, controlling water levels, planting the right trees. Rewilding takes a different approach. Instead of deciding in detail what a piece of land should look like, it aims to restore natural processes, such as grazing, flooding and the movement of animals, and then to step back and let the landscape find its own shape." },
+          { label: "B", text: "I find much of this appealing. Many managed nature reserves are small and isolated, and keeping them in a fixed state requires constant work and money. A larger area where natural processes are allowed to operate may, over time, support a greater variety of wildlife and need less intervention. On several former farms where rewilding has been tried, the number of birds, insects and plants has risen markedly within a decade." },
+          { label: "C", text: "The most controversial part of rewilding is the return of animals that have long been absent, particularly large ones. Bringing back grazing animals such as wild cattle or horses is now fairly common, and I think it is justified, because their feeding and trampling create the varied patchwork of habitats on which many smaller species depend. The return of predators such as wolves or lynx is a different matter, and I understand why farmers who keep sheep are anxious about it." },
+          { label: "D", text: "Critics also argue that rewilding takes land out of food production at a time when the world needs more food. This argument deserves an answer, but it is weaker than it first appears. Much of the land used for rewilding has been poor farmland that produced little and depended heavily on public money. Using it to store carbon, hold back floodwater and support wildlife may be a better use of that money." },
+          { label: "E", text: "What concerns me more is that rewilding is sometimes presented as a project that excludes people. If local communities see it as something imposed on them by outsiders, it will fail, however good the science. The most successful schemes I have seen involve local people from the beginning, create jobs in tourism and land management, and allow traditional activities such as walking to continue." },
+          { label: "F", text: "Rewilding is not a replacement for every other kind of conservation, and it will not suit every landscape. But as one approach among several, it offers something that careful management alone cannot: the chance to see what nature does when it is given room." },
+        ],
+      },
+      groups: [
+        {
+          type: "matching_headings",
+          title: "Questions 14 to 18",
+          instructions: "The passage has six paragraphs, A to F. Choose the correct heading for paragraphs A to E from the list below. There are more headings than paragraphs.",
+          options: [
+            { value: "i", label: "A different way of protecting nature" },
+            { value: "ii", label: "Bringing animals back, with one reservation" },
+            { value: "iii", label: "The importance of local support" },
+            { value: "iv", label: "Answering a concern about food" },
+            { value: "v", label: "Early results that are encouraging" },
+            { value: "vi", label: "The history of national parks" },
+            { value: "vii", label: "How rewilding is funded abroad" },
+          ],
+          questions: [
+            { number: 14, type: "matching_headings", prompt: "Paragraph A", answers: ["i"], paragraph: "A", explanation: "A: rewilding takes “a different approach” to conservation." },
+            { number: 15, type: "matching_headings", prompt: "Paragraph B", answers: ["v"], paragraph: "B", explanation: "B: numbers of birds, insects and plants “risen markedly within a decade”." },
+            { number: 16, type: "matching_headings", prompt: "Paragraph C", answers: ["ii"], paragraph: "C", explanation: "C: grazing animals are justified; predators are “a different matter”." },
+            { number: 17, type: "matching_headings", prompt: "Paragraph D", answers: ["iv"], paragraph: "D", explanation: "D: responds to the argument that rewilding takes land out of food production." },
+            { number: 18, type: "matching_headings", prompt: "Paragraph E", answers: ["iii"], paragraph: "E", explanation: "E: schemes fail if local communities feel excluded." },
+          ],
+        },
+        {
+          type: "ynng",
+          title: "Questions 19 to 23",
+          instructions: YNNG_INS,
+          questions: [
+            { number: 19, type: "ynng", prompt: "Small, isolated nature reserves are expensive to keep in a fixed state.", answers: ["YES"], paragraph: "B", explanation: "B: keeping them fixed “requires constant work and money”." },
+            { number: 20, type: "ynng", prompt: "Reintroducing grazing animals cannot be justified.", answers: ["NO"], paragraph: "C", explanation: "C: “I think it is justified”." },
+            { number: 21, type: "ynng", prompt: "Sheep farmers' worries about predators are understandable.", answers: ["YES"], paragraph: "C", explanation: "C: “I understand why farmers who keep sheep are anxious”." },
+            { number: 22, type: "ynng", prompt: "Wolves should be returned to every country where they once lived.", answers: ["NOT GIVEN"], paragraph: "C", explanation: "The writer gives no view on returning wolves everywhere." },
+            { number: 23, type: "ynng", prompt: "Rewilding should replace all other forms of conservation.", answers: ["NO"], paragraph: "F", explanation: "F: “Rewilding is not a replacement for every other kind of conservation”." },
+          ],
+        },
+        {
+          type: "multiple_choice",
+          title: "Questions 24 to 26",
+          instructions: "Choose the correct letter, A, B, C or D.",
+          questions: [
+            { number: 24, type: "multiple_choice", prompt: "What does rewilding mainly aim to restore?", options: abcd("particular rare species", "natural processes", "traditional farming methods", "planted forests"), answers: ["B"], paragraph: "A", explanation: "A: “it aims to restore natural processes”." },
+            { number: 25, type: "multiple_choice", prompt: "Why does the writer support the return of grazing animals?", options: abcd("They attract tourists.", "They reduce the risk of fire.", "They create a variety of habitats for smaller species.", "They provide meat for local people."), answers: ["C"], paragraph: "C", explanation: "C: they create “the varied patchwork of habitats on which many smaller species depend”." },
+            { number: 26, type: "multiple_choice", prompt: "What does the writer say about much of the land used for rewilding?", options: abcd("It was very productive farmland.", "It was poor farmland that relied on public money.", "It had never been farmed.", "It belonged to national parks."), answers: ["B"], paragraph: "D", explanation: "D: it “has been poor farmland that produced little and depended heavily on public money”." },
+          ],
+        },
+      ],
+    },
+    {
+      passage: {
+        title: "Why we put things off",
+        lede: "Procrastination is often blamed on laziness. Research suggests a different explanation.",
+        paragraphs: [
+          { label: "A", text: "Almost everyone delays tasks they know they should do, and for some people the habit causes real harm, from missed deadlines to unpaid bills. Procrastination is commonly treated as a problem of time management or simple laziness. Psychologists who study it increasingly describe it in another way: as a problem of managing emotions." },
+          { label: "B", text: "On this view, people do not put off tasks because they are unaware of the time, but because the task brings an unpleasant feeling, such as boredom, anxiety or self-doubt. Delaying it provides immediate relief from that feeling. The relief is real but short-lived, and it comes at a cost later, when the task still has to be done in less time, often accompanied by guilt. Because the relief arrives at once and the cost arrives later, the habit is easily reinforced." },
+          { label: "C", text: "This also helps to explain why some tasks are delayed more than others. Tasks that are unclear, with no obvious first step, are particularly likely to be postponed, as are those that seem to test a person's ability. A student who believes that an essay will reveal whether they are really intelligent may find it far harder to begin than one who sees it as a routine exercise." },
+          { label: "D", text: "Perhaps surprisingly, harsh self-criticism tends to make matters worse. In one study, students who forgave themselves for putting off revision before a first examination procrastinated less before the next one than those who had been hard on themselves. Self-criticism seems to add to the negative feelings attached to the task, making it even more tempting to avoid." },
+          { label: "E", text: "Several practical techniques follow from this research. One is to make the first step very small and specific, such as writing a single sentence or opening a document, so that starting feels less threatening. Another is to remove distractions in advance, for example by leaving a phone in another room. A third is to set an implementation intention, a plan that states exactly when and where a task will be done." },
+          { label: "F", text: "None of these methods works for everyone, and occasional delay is normal. But understanding procrastination as a response to feelings, rather than a flaw of character, may itself help people to approach it more calmly and therefore more successfully." },
+        ],
+      },
+      groups: [
+        {
+          type: "matching_information",
+          title: "Questions 27 to 31",
+          instructions: "The passage has six paragraphs, A to F. Which paragraph contains the following information? You may use any letter more than once.",
+          options: letters("A", "B", "C", "D", "E", "F"),
+          questions: [
+            { number: 27, type: "matching_information", prompt: "an explanation of why the habit of delay continues", answers: ["B"], paragraph: "B", explanation: "B: relief comes at once and the cost later, so the habit is reinforced." },
+            { number: 28, type: "matching_information", prompt: "examples of the harm that delay can cause", answers: ["A"], paragraph: "A", explanation: "A: “from missed deadlines to unpaid bills”." },
+            { number: 29, type: "matching_information", prompt: "a study comparing two attitudes students took towards themselves", answers: ["D"], paragraph: "D", explanation: "D: students who forgave themselves versus those who were hard on themselves." },
+            { number: 30, type: "matching_information", prompt: "a way of keeping distractions away", answers: ["E"], paragraph: "E", explanation: "E: “leaving a phone in another room”." },
+            { number: 31, type: "matching_information", prompt: "types of task that people are especially likely to delay", answers: ["C"], paragraph: "C", explanation: "C: unclear tasks and tasks that seem to test ability." },
+          ],
+        },
+        {
+          type: "sentence_completion",
+          title: "Questions 32 to 36",
+          instructions: two("sentences"),
+          questions: [
+            { number: 32, type: "sentence_completion", prompt: "Psychologists increasingly see procrastination as a problem of managing", answers: ["emotions"], wordLimit: 2, paragraph: "A", explanation: "A: “as a problem of managing emotions”." },
+            { number: 33, type: "sentence_completion", prompt: "Delaying a task gives immediate", tail: "from unpleasant feelings.", answers: ["relief"], wordLimit: 2, paragraph: "B", explanation: "B: “Delaying it provides immediate relief from that feeling.”" },
+            { number: 34, type: "sentence_completion", prompt: "Tasks with no obvious", tail: "are especially likely to be put off.", answers: ["first step"], wordLimit: 2, paragraph: "C", explanation: "C: “Tasks that are unclear, with no obvious first step”." },
+            { number: 35, type: "sentence_completion", prompt: "Harsh", tail: "tends to make procrastination worse.", answers: ["self-criticism"], wordLimit: 2, paragraph: "D", explanation: "D: “harsh self-criticism tends to make matters worse”." },
+            { number: 36, type: "sentence_completion", prompt: "A plan stating exactly when and where a task will be done is called an implementation", answers: ["intention"], wordLimit: 2, paragraph: "E", explanation: "E: “an implementation intention, a plan that states exactly when and where”." },
+          ],
+        },
+        {
+          type: "tfng",
+          title: "Questions 37 to 40",
+          instructions: TFNG_INS,
+          questions: [
+            { number: 37, type: "tfng", prompt: "People mainly procrastinate because they lose track of time.", answers: ["FALSE"], paragraph: "B", explanation: "B: people do not put off tasks “because they are unaware of the time”." },
+            { number: 38, type: "tfng", prompt: "Students who forgave themselves procrastinated less before their next examination.", answers: ["TRUE"], paragraph: "D", explanation: "D: they “procrastinated less before the next one”." },
+            { number: 39, type: "tfng", prompt: "Procrastination is more common among older adults than among students.", answers: ["NOT GIVEN"], paragraph: "A", explanation: "The passage never compares age groups." },
+            { number: 40, type: "tfng", prompt: "The techniques described work for everybody.", answers: ["FALSE"], paragraph: "F", explanation: "F: “None of these methods works for everyone”." },
+          ],
+        },
+      ],
+    },
+  ],
+};
+
+export const FULL_TESTS: ReadingTest[] = [FULL_TEST_1, FULL_TEST_2, FULL_TEST_3];
