@@ -70,8 +70,8 @@ function SaltWorks() {
       <Gap x={93} y={68} n={6} />
       {/* reservoir */}
       <rect x="106" y="80" width="120" height="130" rx="8" className="d-water" />
-      <Label x={166} y={140} anchor="middle">reservoir</Label>
-      <text x={166} y={160} textAnchor="middle" className="d-note">sand and mud settle</text>
+      <Label x={166} y={150} anchor="middle">reservoir</Label>
+      <text x={166} y={232} textAnchor="middle" className="d-note">sand and mud settle here</text>
       <line x1="226" y1="145" x2="246" y2="145" className="d-flow" markerEnd="url(#salt-arrow)" />
       {/* evaporation ponds */}
       {ponds.map((i) => (
