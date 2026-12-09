@@ -169,3 +169,22 @@ mark{background:var(--hl);color:inherit;padding:0 2px;border-radius:3px}
 .recs{margin:0 0 4px;padding-left:1.4em;display:grid;gap:6px;max-width:420px}
 .recs li{font-size:16px}
 .recs .v{float:right;font-variant-numeric:tabular-nums;color:var(--soft);font-weight:600}
+
+/* How to improve */
+.improve{padding:clamp(24px,4vw,40px) max(16px,5vw) 0;max-width:1100px}
+.improve h2{font-size:24px;margin:0 0 6px}
+.improve .lead{margin:0 0 18px;color:var(--soft);max-width:65ch}
+.advice{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19em),1fr));gap:14px}
+.acard{border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.acard header{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.acard h3{font-size:17px;margin:0}
+.acard .v{font-weight:700;color:var(--red);font-variant-numeric:tabular-nums;white-space:nowrap}
+.acard .why{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:15px}
+.acard .qs{color:var(--soft);font-size:13px;white-space:nowrap}
+.acard .tips{margin:0;padding-left:1.3em;display:grid;gap:6px;font-size:15px}
+.acard .btn{align-self:flex-start;margin-top:auto}
+.planh{font-size:19px;margin:28px 0 8px}
+.plan{list-style:none;margin:0;padding:0;display:grid;gap:0;border-top:1px solid var(--line)}
+.plan>li{display:grid;grid-template-columns:6em minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.plan .wk{font-weight:800;color:var(--blue);white-space:nowrap}
+.plan ul{margin:4px 0 0;padding-left:1.1em;font-size:15px}
