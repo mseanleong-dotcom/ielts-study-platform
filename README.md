@@ -38,10 +38,21 @@ Without Supabase settings the app runs in **guest mode**: everything works and p
 
 Students then sign in with an emailed link (which lands on the placement page), and each submitted test is also saved to `attempts` and `answers`.
 
+## Deploy to Vercel
+
+The app is ready to import as it is; no `vercel.json` is needed.
+
+1. In Vercel, choose **Add New > Project** and import `ielts-study-platform` from GitHub.
+2. Keep the detected settings: framework **Next.js**, build command `next build`, Node.js 20.9 or later (set in `package.json`).
+3. Leave environment variables empty and press **Deploy**. The site runs in **guest mode**: every lesson and test works, and progress is saved in each student's browser.
+4. Each push to `main` redeploys automatically, and each pull request gets its own preview link.
+
+To turn on accounts later, add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` under Project settings > Environment Variables, redeploy, and add the Vercel URL (for example `https://your-app.vercel.app/**`) as a redirect URL in Supabase (Authentication > URL configuration).
+
 ## Band scores
 
 IELTS publishes only benchmark points for Academic Reading (15 = band 5, 23 = 6, 30 = 7, 35 = 8 out of 40) and says exact cut-offs vary by test version. The table in `scoring.ts` matches those points, so results are always labelled as an estimate. A single passage is scaled to 40 questions.
 
 ## Stack
 
-Next.js (App Router, TypeScript), Supabase (Postgres, Auth, Storage), Vitest. Planned hosting: Vercel.
+Next.js (App Router, TypeScript), Supabase (Postgres, Auth, Storage), Vitest. Hosting: Vercel.
