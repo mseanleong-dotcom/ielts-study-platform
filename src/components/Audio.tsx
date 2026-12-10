@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import type { ScriptLine, VoiceSpec } from "@/content/types";
-import { useScriptPlayer } from "@/lib/speech";
+import { useRecording } from "@/lib/recording";
 
 export const SPEEDS = [0.85, 1, 1.15];
 
@@ -55,18 +55,26 @@ export function Transcript({
 }
 
 /** A short recording for a lesson: play, pause and replay as often as you like. */
+export function AudioFailed() {
+  return <p className="fb no" role="alert">The recording could not start. Check your connection, then press play again.</p>;
+}
+
 export function AudioClip({
+  id,
   script,
   speakers,
   evidence,
   label = "recording",
 }: {
+  /** Audio segment id, for the recorded MP3. */
+  id: string;
   script: ScriptLine[];
   speakers: Record<string, VoiceSpec>;
   evidence?: string[];
   label?: string;
 }) {
-  const p = useScriptPlayer([{ speakers, script }]);
+  const segments = useMemo(() => [{ id, speakers, script }], [id, speakers, script]);
+  const p = useRecording(segments);
   const [show, setShow] = useState(false);
   const playing = p.state === "playing" || p.state === "loading";
   return (
@@ -94,6 +102,7 @@ export function AudioClip({
         </button>
       </div>
       {!p.supported && <NoSpeech />}
+      {p.failed && <AudioFailed />}
       {(show || !p.supported) && <Transcript script={script} active={playing ? p.pos.line : undefined} evidence={evidence} />}
     </div>
   );

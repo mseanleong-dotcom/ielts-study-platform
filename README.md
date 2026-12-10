@@ -57,11 +57,21 @@ IELTS publishes only benchmark points for Academic Reading (15 = band 5, 23 = 6,
 
 ## Listening audio
 
-Listening recordings are not audio files. Each script is read aloud by the browser's built-in text-to-speech (the Web Speech API): it is free, needs no hosting, and lets us add or edit recordings by editing text. Each speaker is given a different English voice of the right sex where the device has one (British voices first), and a different pitch where it does not. Voice quality depends on the device: Chrome, Edge and Safari have good voices; a browser with none shows the transcript instead.
+Every listening script (lesson examples, drills and tests) has a recorded MP3 in `public/audio`, made with the open-source [Kokoro](https://github.com/hexgrad/kokoro) voice model (Apache 2.0) in British voices. `src/content/audio-manifest.json` holds each file's line timings, so the player follows the transcript and counts down reading time. A script that has been edited since its audio was made, or has none, falls back to the browser's built-in voices, and a test fails until the audio is regenerated.
+
+To regenerate after editing a script:
+
+```bash
+python3 -m venv /tmp/tts && /tmp/tts/bin/pip install kokoro-onnx soundfile
+# download kokoro-v1.0.onnx and voices-v1.0.bin from
+# https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0 into /tmp/kmodel
+npx tsx scripts/export-audio-scripts.ts > /tmp/audio-scripts.json
+/tmp/tts/bin/python scripts/generate-audio.py /tmp/audio-scripts.json /tmp/kmodel
+```
+
+Only changed scripts are regenerated. ffmpeg is needed.
 
 Tests follow the real format: the recording plays once, with reading time before each section and two minutes to check at the end (one minute in the placement test). Lessons can be replayed and show the transcript. Results show where each answer was heard.
-
-If more natural audio is wanted later, the same scripts can be turned into MP3 files with a neural text-to-speech service and stored in Supabase Storage (`sections.audio_path` already exists).
 
 Listening bands use the common Academic Listening table, which matches the IELTS published benchmarks (16 = band 5, 23 = 6, 30 = 7, 35 = 8).
 

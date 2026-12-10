@@ -7,11 +7,12 @@ import { listeningGroups, listeningQuestions } from "@/content/listening-tests";
 import { lessonForType, TYPE_NAMES } from "@/content/lessons";
 import { LISTENING_BANDS, normalize, scoreTest, type Score } from "@/lib/scoring";
 import { recordAttempt } from "@/lib/progress";
-import { useScriptPlayer } from "@/lib/speech";
+import { useRecording } from "@/lib/recording";
+import { testSegmentId } from "@/content/audio";
 import { Diagram } from "@/content/diagrams";
 import { AnswerInput } from "./AnswerInput";
 import { ImprovePlan } from "./ImprovePlan";
-import { NoSpeech, SPEEDS, Transcript } from "./Audio";
+import { AudioFailed, NoSpeech, SPEEDS, Transcript } from "./Audio";
 import type { Submitted } from "./TestPlayer";
 
 const fmt = (s: number) => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
@@ -28,7 +29,7 @@ export function ListeningPlayer({
   renderResult?: (r: Submitted) => ReactNode;
 }) {
   const questions = listeningQuestions(test);
-  const segments = useMemo(() => test.parts.map((p) => ({ speakers: p.speakers, script: p.script })), [test]);
+  const segments = useMemo(() => test.parts.map((p, i) => ({ id: testSegmentId(test.id, i), speakers: p.speakers, script: p.script })), [test]);
   const [answers, setAnswers] = useState<Record<number, string>>({});
   const [flags, setFlags] = useState<Record<number, boolean>>({});
   const [confirming, setConfirming] = useState(false);
@@ -42,7 +43,7 @@ export function ListeningPlayer({
     answersRef.current = answers;
   }, [answers]);
 
-  const player = useScriptPlayer(segments, () => setCheckLeft(test.checkSec));
+  const player = useRecording(segments, () => setCheckLeft(test.checkSec));
   const playing = player.state === "playing" || player.state === "loading";
   // Follow the recording from part to part, unless the student picked another part during this one.
   const partIndex = playing && view.atSegment !== player.pos.segment ? player.pos.segment : view.part;
@@ -114,7 +115,7 @@ export function ListeningPlayer({
   if (!player.supported) status = readOnly ? "Reading the transcript (not exam conditions)" : "Audio not available";
   else if (checking) status = `Recording finished. Check your answers: ${fmt(checkLeft ?? 0)} left`;
   else if (player.state === "idle") status = `The recording plays once and lasts about ${test.audioMin} minutes.`;
-  else if (player.state === "loading") status = "Loading voices...";
+  else if (player.state === "loading") status = player.recorded ? "Loading the recording..." : "Loading voices...";
   else if (player.state === "paused") status = `Paused in ${multi ? `Part ${player.pos.segment + 1}` : "the recording"}`;
   else if (player.waiting > 0) status = `${multi ? `Part ${player.pos.segment + 1} · ` : ""}Reading time: ${player.waiting} s`;
   else status = multi ? `Playing Part ${player.pos.segment + 1} of ${test.parts.length}` : "Playing";
@@ -161,6 +162,7 @@ export function ListeningPlayer({
           )}
         </div>
       )}
+      {player.failed && <div className="lnotice"><AudioFailed /></div>}
       {player.state === "idle" && player.supported && (
         <p className="lnotice note">
           Use headphones if you can. As in the real test, you hear each part once, with time to read the questions

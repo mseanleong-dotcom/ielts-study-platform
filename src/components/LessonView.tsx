@@ -9,6 +9,7 @@ import { AnswerInput } from "./AnswerInput";
 import { Diagram } from "@/content/diagrams";
 import { gapText, TYPED_TYPES } from "@/content/types";
 import { AudioClip, Highlighted } from "./Audio";
+import { lessonSegmentId } from "@/content/audio";
 
 type Feedback = { kind: "ok" | "no" | "hint"; text: string };
 
@@ -60,7 +61,7 @@ export function LessonView({ lesson, next }: { lesson: Lesson; next: Lesson }) {
           <p className="ins">{lesson.example.text} Listen, then open the transcript to see where the answer is.</p>
           <p>{lesson.example.question}</p>
           {lesson.drillDiagram && <Diagram id={lesson.drillDiagram} />}
-          <AudioClip script={lesson.example.script} speakers={lesson.drillSpeakers ?? {}} evidence={[lesson.example.evidence]} label="example" />
+          <AudioClip id={lessonSegmentId(lesson.slug, "example")} script={lesson.example.script} speakers={lesson.drillSpeakers ?? {}} evidence={[lesson.example.evidence]} label="example" />
         </>
       ) : (
         <div className="extract"><Highlighted text={lesson.example.text} evidence={lesson.example.evidence} /></div>
@@ -73,7 +74,7 @@ export function LessonView({ lesson, next }: { lesson: Lesson; next: Lesson }) {
       {lesson.drillExtract && <div className="extract">{lesson.drillExtract}</div>}
       {lesson.drillDiagram && !lesson.example.script && <Diagram id={lesson.drillDiagram} />}
       {lesson.drillScript && (
-        <AudioClip script={lesson.drillScript} speakers={lesson.drillSpeakers ?? {}} label="drill recording" />
+        <AudioClip id={lessonSegmentId(lesson.slug, "drill")} script={lesson.drillScript} speakers={lesson.drillSpeakers ?? {}} label="drill recording" />
       )}
       {lesson.drillDiagram && lesson.example.script && <Diagram id={lesson.drillDiagram} />}
       {lesson.drillOptions && lesson.type !== "matching_information" && lesson.type !== "l_map_labelling" && (

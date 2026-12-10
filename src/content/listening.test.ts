@@ -115,3 +115,17 @@ describe("castVoices", () => {
     expect(cast.A.voice?.name).toContain("Zira");
   });
 });
+
+describe("recorded audio", () => {
+  it("has an up-to-date MP3 for every listening script (run scripts/generate-audio.py after editing one)", async () => {
+    const { allAudioSegments, recordingFor } = await import("./audio");
+    const fs = await import("node:fs");
+    for (const seg of allAudioSegments()) {
+      const rec = recordingFor(seg);
+      expect(rec, `${seg.id} needs new audio`).toBeTruthy();
+      expect(fs.existsSync(`public${rec!.src}`), rec!.src).toBe(true);
+      const starts = rec!.lines.map(([s]) => s);
+      expect(starts).toEqual([...starts].sort((a, b) => a - b));
+    }
+  });
+});
