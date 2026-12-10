@@ -225,3 +225,33 @@ mark{background:var(--hl);color:inherit;padding:0 2px;border-radius:3px}
 .d-rim{fill:none;stroke:var(--soft);stroke-width:1.5}
 .d-frame{fill:none;stroke:var(--blue);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
 .d-chain{fill:none;stroke:var(--soft);stroke-width:2;stroke-dasharray:4 3}
+
+/* Listening plans */
+.d-grass{fill:color-mix(in srgb,var(--green,#3a7d44) 10%,var(--bg));stroke:var(--soft);stroke-width:1.5}
+.d-walk{fill:none;stroke:color-mix(in srgb,var(--soft) 30%,var(--bg));stroke-width:16;stroke-linecap:round}
+.d-walk.thin{stroke-width:8}
+.d-pond{fill:color-mix(in srgb,var(--blue) 22%,var(--bg));stroke:var(--blue);stroke-width:1.5}
+.d-gate{fill:var(--soft)}
+
+/* Listening */
+.audiobar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:8px max(16px,2vw);border-bottom:1px solid var(--line);background:var(--panel)}
+.audiobar .meter{flex:1 1 10em;max-width:24em}
+.audiobar .st{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.speed{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--soft)}
+.speed select{min-height:32px;padding:2px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+.lnotice{margin:0;padding:8px max(16px,2vw);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.lpane{flex:1;min-height:0;overflow-y:auto;padding:20px max(16px,3vw) 40px}
+.lpane>*{max-width:860px;margin-left:auto;margin-right:auto}
+.lpane .diagram svg{max-height:420px}
+.clip{margin:0 0 16px;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--panel)}
+.clipbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.clipmeter{flex:1 1 6em;min-width:4em}
+.transcript{margin-top:12px;font-size:15px}
+.transcript p{display:grid;grid-template-columns:minmax(0,7em) minmax(0,1fr);gap:10px;margin:0;padding:6px 8px;border-radius:6px}
+.transcript p b{color:var(--soft);font-size:13px;padding-top:2px}
+.transcript p.now{background:color-mix(in srgb,var(--blue) 10%,transparent)}
+.tdetails{margin:0 0 12px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)}
+.tdetails summary{cursor:pointer;font-weight:700}
+.heard{color:var(--soft);font-style:italic}
+@media (max-width:600px){.transcript p{grid-template-columns:minmax(0,1fr);gap:0}}
+.bands{display:flex;gap:clamp(20px,4vw,40px);flex-wrap:wrap;justify-content:center}

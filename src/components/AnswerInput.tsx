@@ -1,6 +1,6 @@
 "use client";
 
-import type { Option, QuestionType } from "@/content/types";
+import { SELECT_TYPES, type Option, type QuestionType } from "@/content/types";
 
 const CHOICES: Partial<Record<QuestionType, string[]>> = {
   tfng: ["TRUE", "FALSE", "NOT GIVEN"],
@@ -45,7 +45,7 @@ export function AnswerInput({
       </div>
     );
   }
-  if (type === "multiple_choice") {
+  if (type === "multiple_choice" || type === "l_multiple_choice") {
     return (
       <div className="mc" role="radiogroup" aria-label={label}>
         {options?.map((o) => (
@@ -66,12 +66,14 @@ export function AnswerInput({
       </div>
     );
   }
-  if (type === "matching_headings" || type === "matching_information") {
+  if (SELECT_TYPES.includes(type)) {
+    const placeholder =
+      type === "matching_headings" ? "Choose a heading" : type === "matching_information" ? "Choose a paragraph" : "Choose a letter";
     return (
       <select id={id} aria-label={label} value={value} disabled={disabled} onChange={(e) => onChange(e.target.value)}>
-        <option value="">{type === "matching_headings" ? "Choose a heading" : "Choose a paragraph"}</option>
+        <option value="">{placeholder}</option>
         {options?.map((o) => (
-          <option key={o.value} value={o.value}>{o.value}. {o.label}</option>
+          <option key={o.value} value={o.value}>{o.label ? `${o.value}. ${o.label}` : o.value}</option>
         ))}
       </select>
     );

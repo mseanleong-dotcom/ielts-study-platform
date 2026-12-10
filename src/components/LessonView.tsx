@@ -7,28 +7,19 @@ import { isCorrect } from "@/lib/scoring";
 import { EMPTY_LESSON, lessonStatus, recordDrillCheck, syncLessonPractised, useProgress } from "@/lib/progress";
 import { AnswerInput } from "./AnswerInput";
 import { Diagram } from "@/content/diagrams";
-import { TYPED_TYPES } from "@/content/types";
+import { gapText, TYPED_TYPES } from "@/content/types";
+import { AudioClip, Highlighted } from "./Audio";
 
 type Feedback = { kind: "ok" | "no" | "hint"; text: string };
-
-function Highlighted({ text, evidence }: { text: string; evidence: string }) {
-  const i = text.indexOf(evidence);
-  if (i < 0) return <>{text}</>;
-  return (
-    <>
-      {text.slice(0, i)}
-      <mark>{evidence}</mark>
-      {text.slice(i + evidence.length)}
-    </>
-  );
-}
 
 export function LessonView({ lesson, next }: { lesson: Lesson; next: Lesson }) {
   const progress = useProgress().lessons[lesson.type] ?? EMPTY_LESSON;
   const [responses, setResponses] = useState<Record<number, string>>({});
   const [feedback, setFeedback] = useState<Record<number, Feedback>>({});
   const status = lessonStatus(progress, lesson.drill.length);
-  const wordLimit = TYPED_TYPES.includes(lesson.type) ? 2 : undefined;
+  const wordLimit = TYPED_TYPES.includes(lesson.type) ? (lesson.drillWordLimit ?? 2) : undefined;
+  const listening = lesson.skill === "listening";
+  const practiceHref = lesson.practiceHref ?? "/test/green-roofs";
 
   function check(i: number) {
     const item = lesson.drill[i];
@@ -52,7 +43,7 @@ export function LessonView({ lesson, next }: { lesson: Lesson; next: Lesson }) {
 
   return (
     <article className="lesson">
-      <p className="crumb"><Link href="/">Learning path</Link> · Reading</p>
+      <p className="crumb"><Link href="/">Learning path</Link> · {listening ? "Listening" : "Reading"}</p>
       <h1>{lesson.name}</h1>
       <p className="what">{lesson.what}</p>
       <p className={`status ${status.practised ? "ok" : ""}`}>{status.label}</p>
@@ -64,15 +55,28 @@ export function LessonView({ lesson, next }: { lesson: Lesson; next: Lesson }) {
       <p className="trap"><b>Common trap:</b> {lesson.trap}</p>
 
       <h2>Worked example</h2>
-      <div className="extract"><Highlighted text={lesson.example.text} evidence={lesson.example.evidence} /></div>
-      <p>{lesson.example.question}</p>
+      {lesson.example.script ? (
+        <>
+          <p className="ins">{lesson.example.text} Listen, then open the transcript to see where the answer is.</p>
+          <p>{lesson.example.question}</p>
+          {lesson.drillDiagram && <Diagram id={lesson.drillDiagram} />}
+          <AudioClip script={lesson.example.script} speakers={lesson.drillSpeakers ?? {}} evidence={[lesson.example.evidence]} label="example" />
+        </>
+      ) : (
+        <div className="extract"><Highlighted text={lesson.example.text} evidence={lesson.example.evidence} /></div>
+      )}
+      {!lesson.example.script && <p>{lesson.example.question}</p>}
       <p><b>Answer: {lesson.example.answer}.</b> {lesson.example.why}</p>
 
       <h2>Guided drill</h2>
       <p className="ins">{lesson.drillInstructions}</p>
       {lesson.drillExtract && <div className="extract">{lesson.drillExtract}</div>}
-      {lesson.drillDiagram && <Diagram id={lesson.drillDiagram} />}
-      {lesson.drillOptions && lesson.type !== "matching_information" && (
+      {lesson.drillDiagram && !lesson.example.script && <Diagram id={lesson.drillDiagram} />}
+      {lesson.drillScript && (
+        <AudioClip script={lesson.drillScript} speakers={lesson.drillSpeakers ?? {}} label="drill recording" />
+      )}
+      {lesson.drillDiagram && lesson.example.script && <Diagram id={lesson.drillDiagram} />}
+      {lesson.drillOptions && lesson.type !== "matching_information" && lesson.type !== "l_map_labelling" && (
         <div className="optbox">
           {lesson.drillOptions.map((o) => <div key={o.value}><b>{o.value}</b><span>{o.label}</span></div>)}
         </div>
@@ -88,7 +92,7 @@ export function LessonView({ lesson, next }: { lesson: Lesson; next: Lesson }) {
             ) : (
               <span className="t">
                 {item.prompt}
-                {lesson.type === "sentence_completion" && (item.tail ? ` ______ ${item.tail}` : " ______.")}
+                {gapText(lesson.type, item.tail)}
               </span>
             )}
             <div className="ctl">
@@ -111,8 +115,12 @@ export function LessonView({ lesson, next }: { lesson: Lesson; next: Lesson }) {
       })}
 
       <div className="next">
-        <p>{status.practised ? "Drill complete. Now try this question type under time pressure." : "Finish the drill, then test yourself on a timed passage."}</p>
-        <Link className={`btn ${status.practised ? "primary" : ""}`} href="/test/green-roofs">Take the practice test</Link>
+        <p>
+          {status.practised
+            ? listening ? "Drill complete. Now try this question type in a test, where the recording plays once." : "Drill complete. Now try this question type under time pressure."
+            : listening ? "Finish the drill, then test yourself on a recording that plays once." : "Finish the drill, then test yourself on a timed passage."}
+        </p>
+        <Link className={`btn ${status.practised ? "primary" : ""}`} href={practiceHref}>Take the practice test</Link>
         <Link className="btn" href={`/learn/${next.slug}`}>Next lesson: {next.name}</Link>
       </div>
     </article>

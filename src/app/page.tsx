@@ -3,6 +3,7 @@ import { LessonList, RecentResults } from "@/components/LessonList";
 import { PlacementBanner } from "@/components/PlacementBanner";
 import { READING_TESTS } from "@/content/tests";
 import { FULL_TESTS } from "@/content/full-tests";
+import { LISTENING_TESTS } from "@/content/listening-tests";
 
 export default function Home() {
   return (
@@ -10,8 +11,8 @@ export default function Home() {
       <section className="intro">
         <h1>Learn each question type, then test yourself</h1>
         <p>
-          Every Reading question type has a short lesson and a guided drill with hints. When you are ready, take a timed
-          passage and get an estimated band. Your weakest type sends you back to its lesson.
+          Every Reading and Listening question type has a short lesson and a guided drill with hints. When you are ready,
+          take a test and get an estimated band. Your weakest type sends you back to its lesson.
         </p>
         <PlacementBanner />
       </section>
@@ -20,9 +21,8 @@ export default function Home() {
         <h2>Reading lessons</h2>
         <LessonList />
       </section>
-
       <section>
-        <h2>Practice tests</h2>
+        <h2>Reading practice</h2>
         <ul className="tests">
           {READING_TESTS.map((t) => (
             <li key={t.id}>
@@ -35,9 +35,8 @@ export default function Home() {
           ))}
         </ul>
       </section>
-
       <section>
-        <h2>Full tests</h2>
+        <h2>Full Reading tests</h2>
         <p className="muted">Three passages and 40 questions in 60 minutes, as in the real exam.</p>
         <ul className="tests">
           {FULL_TESTS.map((t) => (
@@ -51,7 +50,26 @@ export default function Home() {
           ))}
         </ul>
       </section>
-
+      <section>
+        <h2>Listening lessons</h2>
+        <p className="muted">Recordings are read aloud by your browser&apos;s built-in voices, so turn your sound on. Each lesson lets you replay and read the transcript.</p>
+        <LessonList skill="listening" />
+      </section>
+      <section>
+        <h2>Listening tests</h2>
+        <p className="muted">The recording plays once, with reading time before each part and two minutes to check at the end, as in the real exam.</p>
+        <ul className="tests">
+          {LISTENING_TESTS.map((t) => (
+            <li key={t.id}>
+              <div>
+                <span className="nm">{t.title}</span>
+                <span className="st">{t.subtitle} · about {t.audioMin} minutes</span>
+              </div>
+              <Link className="btn primary" href={`/listening/${t.id}`}>Start</Link>
+            </li>
+          ))}
+        </ul>
+      </section>
       <section>
         <h2>Your results</h2>
         <RecentResults />

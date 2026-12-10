@@ -161,11 +161,83 @@ function Bicycle() {
   );
 }
 
+
+/** A lettered place on a plan, for listening map labelling. */
+function Spot({ x, y, l }: { x: number; y: number; l: string }) {
+  return (
+    <g>
+      <circle cx={x} cy={y} r="14" className="d-gap" />
+      <text x={x} y={y + 5} textAnchor="middle" className="d-gapn">{l}</text>
+    </g>
+  );
+}
+
+function North({ x, y }: { x: number; y: number }) {
+  return (
+    <g>
+      <path d={`M${x} ${y - 16} L${x + 7} ${y + 4} L${x} ${y} L${x - 7} ${y + 4} Z`} className="d-arrowhead" />
+      <text x={x} y={y + 20} textAnchor="middle" className="d-label">N</text>
+    </g>
+  );
+}
+
+/** Walled garden for the map labelling lesson. Entrance at the bottom; letters A to F. */
+function GardenPlan() {
+  return (
+    <svg viewBox="0 0 560 360" role="img" aria-label="Plan of a walled garden with places lettered A to F. The entrance is at the bottom middle and a fountain is in the centre.">
+      <rect x="30" y="20" width="500" height="300" rx="6" className="d-grass" />
+      <path d="M280 320 V40" className="d-walk" />
+      <path d="M60 170 H500" className="d-walk" />
+      <circle cx="280" cy="170" r="28" className="d-pond" />
+      <Label x={280} y={216} anchor="middle">fountain</Label>
+      <rect x="250" y="316" width="60" height="10" className="d-gate" />
+      <Label x={280} y={348} anchor="middle">Entrance</Label>
+      <Spot x={110} y={280} l="A" />
+      <Spot x={110} y={70} l="B" />
+      <Spot x={280} y={50} l="C" />
+      <Spot x={450} y={70} l="D" />
+      <Spot x={360} y={140} l="E" />
+      <Spot x={450} y={280} l="F" />
+      <North x={505} y={52} />
+    </svg>
+  );
+}
+
+/** Nature reserve for Full Listening Test 1, Part 2. Main gate at the bottom; letters A to I. */
+function ReservePlan() {
+  return (
+    <svg viewBox="0 0 640 400" role="img" aria-label="Map of a nature reserve with places lettered A to I. The main gate is at the bottom, a path runs north to a lake, and a cross path runs east to west.">
+      <rect x="20" y="20" width="600" height="340" rx="8" className="d-grass" />
+      <rect x="30" y="300" width="150" height="54" rx="4" className="d-shape" />
+      <Label x={105} y={332} anchor="middle">car park</Label>
+      <path d="M320 360 V170" className="d-walk" />
+      <path d="M90 240 H560" className="d-walk" />
+      <path d="M180 330 H320" className="d-walk thin" />
+      <ellipse cx="320" cy="110" rx="130" ry="58" className="d-pond" />
+      <Label x={320} y={115} anchor="middle">lake</Label>
+      <rect x="290" y="356" width="60" height="10" className="d-gate" />
+      <Label x={320} y={390} anchor="middle">Main gate</Label>
+      <Spot x={260} y={300} l="A" />
+      <Spot x={385} y={320} l="B" />
+      <Spot x={260} y={210} l="C" />
+      <Spot x={380} y={270} l="D" />
+      <Spot x={570} y={205} l="E" />
+      <Spot x={70} y={205} l="F" />
+      <Spot x={160} y={110} l="G" />
+      <Spot x={480} y={110} l="H" />
+      <Spot x={320} y={36} l="I" />
+      <North x={590} y={52} />
+    </svg>
+  );
+}
+
 const DIAGRAMS: Record<string, { title: string; draw: () => ReactNode }> = {
   "pencil-process": { title: "How pencils are made", draw: PencilProcess },
   "bicycle": { title: "A safety bicycle", draw: Bicycle },
   "rain-harvest": { title: "A rainwater harvesting system", draw: RainHarvest },
   "salt-works": { title: "A solar salt works", draw: SaltWorks },
+  "garden-plan": { title: "A walled garden", draw: GardenPlan },
+  "reserve-plan": { title: "Hollin Water nature reserve", draw: ReservePlan },
 };
 
 export function Diagram({ id }: { id: string }) {

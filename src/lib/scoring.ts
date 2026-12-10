@@ -36,6 +36,15 @@ export const ACADEMIC_READING_BANDS: [minRaw: number, band: number][] = [
   [15, 5], [13, 4.5], [10, 4], [8, 3.5], [6, 3], [4, 2.5], [2, 2], [1, 1], [0, 0],
 ];
 
+/**
+ * Academic Listening raw score (out of 40) to band.
+ * Consistent with the IELTS published benchmarks: 16 = 5, 23 = 6, 30 = 7, 35 = 8.
+ */
+export const LISTENING_BANDS: [minRaw: number, band: number][] = [
+  [39, 9], [37, 8.5], [35, 8], [32, 7.5], [30, 7], [26, 6.5], [23, 6], [18, 5.5],
+  [16, 5], [13, 4.5], [10, 4], [8, 3.5], [6, 3], [4, 2.5], [2, 2], [1, 1], [0, 0],
+];
+
 export function rawToBand(raw40: number, table = ACADEMIC_READING_BANDS): number {
   for (const [min, band] of table) if (raw40 >= min) return band;
   return 0;
@@ -54,7 +63,11 @@ export type Score = {
   results: Record<number, boolean>;
 };
 
-export function scoreTest(questions: Question[], answers: Record<number, string>): Score {
+export function scoreTest(
+  questions: Question[],
+  answers: Record<number, string>,
+  table = ACADEMIC_READING_BANDS,
+): Score {
   const results: Record<number, boolean> = {};
   const types = new Map<QuestionType, TypeScore>();
   let correct = 0;
@@ -75,7 +88,7 @@ export function scoreTest(questions: Question[], answers: Record<number, string>
     correct,
     total,
     raw40,
-    band: rawToBand(raw40),
+    band: rawToBand(raw40, table),
     byType,
     weakest: weakest && weakest.ratio < 1 ? weakest : null,
     results,

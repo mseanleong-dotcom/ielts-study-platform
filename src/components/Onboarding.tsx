@@ -3,19 +3,23 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { LESSONS, lessonForType, TYPE_NAMES } from "@/content/lessons";
+import { ALL_LESSONS, lessonForType, TYPE_NAMES } from "@/content/lessons";
 import { allQuestions, PLACEMENT_TEST } from "@/content/tests";
+import { listeningQuestions, PLACEMENT_LISTENING } from "@/content/listening-tests";
 import { gapToTarget, recommendLessonOrder } from "@/lib/placement";
-import { recordPlacement, saveGoal, skipPlacement, useProgress } from "@/lib/progress";
+import { recordPlacement, recordPlacementListening, saveGoal, skipPlacement, useProgress } from "@/lib/progress";
 import { Result, TestPlayer, type Submitted } from "./TestPlayer";
+import { ListeningPlayer, ListeningResult } from "./ListeningPlayer";
 
 const BANDS = [5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9];
-const PATH = LESSONS.map((l) => l.type);
+const PATH = ALL_LESSONS.map((l) => l.type);
 
 export function Onboarding() {
   const router = useRouter();
   const progress = useProgress();
-  const [step, setStep] = useState<"goal" | "test">("goal");
+  const [step, setStep] = useState<"goal" | "test" | "between" | "listening" | "done">("goal");
+  const [reading, setReading] = useState<Submitted | null>(null);
+  const [listening, setListening] = useState<Submitted | null>(null);
   const [target, setTarget] = useState<number>(progress.goal?.targetBand ?? 7);
   const [examDate, setExamDate] = useState(progress.goal?.examDate ?? "");
 
@@ -36,10 +40,47 @@ export function Onboarding() {
         onSubmitted={(r) => {
           const order = recommendLessonOrder(r.score.byType, PATH);
           void recordPlacement(PLACEMENT_TEST.id, r.score, r.used, allQuestions(PLACEMENT_TEST), r.answers, order);
+          setReading(r);
+          setStep("between");
         }}
-        renderResult={(r) => <PlacementResult r={r} target={target} />}
+        renderResult={() => null}
       />
     );
+  }
+
+  if (step === "between" && reading) {
+    return (
+      <div className="narrow onboard">
+        <h1>Reading part done. Now a short Listening part</h1>
+        <p>
+          You will hear one phone call and answer 6 questions. It takes about 4 minutes. The recording is read aloud by
+          your browser and plays once, as in the real test, so turn your sound on or use headphones.
+        </p>
+        <div className="row start">
+          <button className="btn primary" type="button" onClick={() => setStep("listening")}>Start the Listening part</button>
+          <button className="btn" type="button" onClick={() => setStep("done")}>Skip Listening and see my results</button>
+        </div>
+      </div>
+    );
+  }
+
+  if (step === "listening" && reading) {
+    return (
+      <ListeningPlayer
+        test={PLACEMENT_LISTENING}
+        onSubmitted={(r) => {
+          const order = recommendLessonOrder([...reading.score.byType, ...r.score.byType], PATH);
+          recordPlacementListening(PLACEMENT_LISTENING.id, r.score, r.used, listeningQuestions(PLACEMENT_LISTENING), r.answers, order);
+          setListening(r);
+          setStep("done");
+        }}
+        renderResult={() => null}
+      />
+    );
+  }
+
+  if (step === "done" && reading) {
+    return <PlacementResult r={reading} l={listening} target={target} />;
   }
 
   return (
@@ -59,45 +100,63 @@ export function Onboarding() {
         <button className="btn primary" type="submit">Take the placement test</button>
         <button className="btn" type="button" onClick={(e) => onGoal(e, false)}>Skip for now</button>
       </div>
-      <p className="note">The test has 12 Reading questions covering matching headings, True/False/Not Given and sentence completion.</p>
+      <p className="note">The test has 12 Reading questions, then an optional Listening part with 6 questions (about 4 minutes, sound needed).</p>
     </form>
   );
 }
 
-function PlacementResult({ r, target }: { r: Submitted; target: number }) {
-  const order = recommendLessonOrder(r.score.byType, PATH);
-  const gap = gapToTarget(r.score.band, target);
+function PlacementResult({ r, l, target }: { r: Submitted; l: Submitted | null; target: number }) {
+  const byType = [...r.score.byType, ...(l?.score.byType ?? [])];
+  const order = recommendLessonOrder(byType, PATH);
+  const tested = order.filter((t) => byType.some((b) => b.type === t));
+  const untested = order.filter((t) => !tested.includes(t));
+  const weaker = l && l.score.band < r.score.band ? { skill: "Listening", band: l.score.band } : { skill: "Reading", band: r.score.band };
+  const gap = gapToTarget(weaker.band, target);
   const first = lessonForType(order[0])!;
-  const perfect = r.score.correct === r.score.total;
+  const perfect = byType.every((b) => b.correct === b.total);
   return (
     <>
       <div className="result">
         <div className="hero">
-          <div className="band">
-            <div className="big">{r.score.band.toFixed(1)}</div>
-            <div className="cap">Starting Reading band</div>
+          <div className="bands">
+            <div className="band">
+              <div className="big">{r.score.band.toFixed(1)}</div>
+              <div className="cap">Starting Reading band</div>
+            </div>
+            {l && (
+              <div className="band">
+                <div className="big">{l.score.band.toFixed(1)}</div>
+                <div className="cap">Starting Listening band</div>
+              </div>
+            )}
           </div>
           <div>
             <h1>
-              {gap ? `${gap.toFixed(1)} bands to your target of ${target.toFixed(1)}` : `You are already at your target of ${target.toFixed(1)}`}
+              {gap
+                ? `${l ? `Your weaker skill, ${weaker.skill}, is ` : ""}${gap.toFixed(1)} bands ${l ? "below" : "to"} your target of ${target.toFixed(1)}`
+                : `You are already at your target of ${target.toFixed(1)}`}
             </h1>
             <p>
-              {r.score.correct} of {r.score.total} correct, about {r.score.raw40} / 40 on a full test. This is your baseline: your
-              progress is measured against it. A short test is a rough guide, so expect it to move as you practise.
+              Reading: {r.score.correct} of {r.score.total} correct, about {r.score.raw40} / 40 on a full test.
+              {l ? ` Listening: ${l.score.correct} of ${l.score.total} correct, about ${l.score.raw40} / 40.` : " You skipped the Listening part; you can take a Listening test at any time."}{" "}
+              This is your baseline: your progress is measured against it. A short test is a rough guide, so expect it to move as you practise.
             </p>
             <h2 className="sm">{perfect ? "Suggested next step" : "Do these lessons in this order"}</h2>
             <ol className="recs">
-              {order.map((t) => {
-                const tr = r.score.byType.find((b) => b.type === t);
-                const l = lessonForType(t)!;
+              {tested.map((t) => {
+                const tr = byType.find((b) => b.type === t)!;
+                const lesson = lessonForType(t)!;
                 return (
                   <li key={t}>
-                    <Link href={`/learn/${l.slug}`}>{TYPE_NAMES[t]}</Link>
-                    <span className="v">{tr ? `${tr.correct} / ${tr.total}` : "not tested yet"}</span>
+                    <Link href={`/learn/${lesson.slug}`}>{TYPE_NAMES[t]}</Link>
+                    <span className="v">{tr.correct} / {tr.total}</span>
                   </li>
                 );
               })}
             </ol>
+            {untested.length > 0 && (
+              <p className="note">Not tested yet, so they come after these: {untested.map((t) => TYPE_NAMES[t]).join(", ")}.</p>
+            )}
             <div className="row start">
               {perfect ? (
                 <Link className="btn primary" href="/test/green-roofs">Take a practice passage</Link>
@@ -110,6 +169,7 @@ function PlacementResult({ r, target }: { r: Submitted; target: number }) {
         </div>
       </div>
       <Result test={PLACEMENT_TEST} result={r} answers={r.answers} hideHero />
+      {l && <ListeningResult test={PLACEMENT_LISTENING} result={l} hideHero hidePlan />}
     </>
   );
 }

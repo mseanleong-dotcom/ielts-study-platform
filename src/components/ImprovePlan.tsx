@@ -1,31 +1,41 @@
 "use client";
 
 import Link from "next/link";
-import type { QuestionType, ReadingTest } from "@/content/types";
+import type { QuestionGroup, QuestionType, Skill } from "@/content/types";
 import { lessonForType, TYPE_NAMES } from "@/content/lessons";
 import { diagnose, PATTERN_TEXT, weeklyPlan, weeksUntil } from "@/lib/advice";
 import { gapToTarget } from "@/lib/placement";
 import { useProgress } from "@/lib/progress";
-import { allGroups } from "@/content/tests";
 
-const PRACTICE = "/test/green-roofs";
+const PRACTICE: Record<Skill, string> = { reading: "/test/green-roofs", listening: "/listening/listening-practice-1" };
 const lessonHref = (t: QuestionType) => `/learn/${lessonForType(t)?.slug ?? ""}`;
 
-export function ImprovePlan({ test, answers, band }: { test: ReadingTest; answers: Record<number, string>; band: number }) {
+export function ImprovePlan({
+  groups,
+  answers,
+  band,
+  skill = "reading",
+}: {
+  groups: QuestionGroup[];
+  answers: Record<number, string>;
+  band: number;
+  skill?: Skill;
+}) {
   const { goal } = useProgress();
-  const advice = diagnose(allGroups(test), answers)
+  const practice = PRACTICE[skill];
+  const advice = diagnose(groups, answers)
     .filter((a) => a.correct < a.total)
     .sort((a, b) => a.correct / a.total - b.correct / b.total);
   const weeks = weeksUntil(goal?.examDate, new Date());
-  const plan = weeklyPlan(advice.map((a) => a.type), weeks, lessonHref, PRACTICE);
+  const plan = weeklyPlan(advice.map((a) => a.type), weeks, lessonHref, practice, skill);
   const gap = gapToTarget(band, goal?.targetBand);
 
   if (!advice.length) {
     return (
       <section className="improve">
         <h2>How to improve</h2>
-        <p>No marks lost on this passage. Keep your level by taking a full timed test under exam conditions.</p>
-        <Link className="btn primary" href={PRACTICE}>Take a practice passage</Link>
+        <p>No marks lost{skill === "listening" ? "" : " on this passage"}. Keep your level by taking a full test under exam conditions.</p>
+        <Link className="btn primary" href={practice}>{skill === "listening" ? "Take a listening test" : "Take a practice passage"}</Link>
       </section>
     );
   }
