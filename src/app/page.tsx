@@ -52,7 +52,7 @@ export default function Home() {
       </section>
       <section>
         <h2>Listening lessons</h2>
-        <p className="muted">Recordings are read aloud by your browser&apos;s built-in voices, so turn your sound on. Each lesson lets you replay and read the transcript.</p>
+        <p className="muted">Recordings are read aloud by your browser&apos;s built-in voices, so turn your sound on. Microsoft Edge has the most natural voices; Chrome and Safari also work. Each lesson lets you replay and read the transcript.</p>
         <LessonList skill="listening" />
       </section>
       <section>

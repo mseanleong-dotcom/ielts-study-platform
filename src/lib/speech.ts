@@ -50,9 +50,15 @@ export function splitSentences(text: string): string[] {
   return out;
 }
 
-const FEMALE = /female|woman|samantha|karen|serena|kate|susan|hazel|libby|sonia|fiona|moira|tessa|victoria|zira|catherine|martha|stephanie|emma|amy|olivia|natasha|aria|jenny|maisie|joanna|salli|kendra|ava|allison|nicky|veena|abbie|bella|clara|heather|kathy|linda|lisa|mia|sara|sophie|zoe/i;
-const MALE = /\bmale|\bman\b|daniel|arthur|oliver|george|ryan|thomas|fred|alex\b|david|mark|rishi|gordon|james|guy|william|brian|russell|lee\b|aaron|tom\b|reed|eddy|ralph|noah|liam|jack|harry|ethan|connor|mitchell|nathan/i;
+const FEMALE = /female|woman|samantha|karen|serena|kate|susan|hazel|libby|sonia|fiona|moira|tessa|victoria|zira|catherine|martha|stephanie|emma|amy|olivia|natasha|aria|jenny|maisie|joanna|salli|kendra|ava|allison|nicky|veena|abbie|bella|clara|heather|linda|lisa|mia|sara|sophie|zoe|ada|bethany|hollie|jane|freya|ellie|ruth/i;
+const MALE = /\bmale|\bman\b|daniel|arthur|oliver|george|ryan|thomas|alex\b|david|mark|rishi|gordon|james|guy|william|brian|russell|lee\b|aaron|tom\b|noah|liam|jack|harry|ethan|connor|mitchell|nathan|alfie|elliot|ethan|ollie|andrew|christopher|eric|roger|steffan/i;
 const LANG_ORDER = ["en-GB", "en-AU", "en-NZ", "en-IE", "en-CA", "en-ZA", "en-US", "en"];
+
+/**
+ * Old or novelty voices that sound robotic: macOS joke and "Eloquence" voices, eSpeak,
+ * and Windows desktop voices that have a natural online version.
+ */
+const ROBOTIC = /\b(albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|fred|ralph|junior|kathy|princess|grandma|grandpa|eddy|flo|reed|rocko|sandy|shelley|espeak|pico)\b/i;
 
 export function voiceSex(v: SpeechSynthesisVoice): VoiceSpec["sex"] | undefined {
   if (FEMALE.test(v.name)) return "female";
@@ -66,28 +72,55 @@ function langRank(v: SpeechSynthesisVoice) {
   return i < 0 ? 99 : i;
 }
 
-/** Give each speaker a different English voice of the right sex where the device has one. */
-export function castVoices(
-  speakers: Record<string, VoiceSpec>,
-  voices: SpeechSynthesisVoice[],
-): Record<string, { voice?: SpeechSynthesisVoice; pitch: number; rate: number }> {
-  const english = voices.filter((v) => langRank(v) < 99).sort((a, b) => langRank(a) - langRank(b));
-  const used = new Set<SpeechSynthesisVoice>();
-  const cast: Record<string, { voice?: SpeechSynthesisVoice; pitch: number; rate: number }> = {};
+/**
+ * Higher is better. Neural voices (Edge "Natural", Apple "Premium"/"Enhanced", Google's online voices)
+ * sound close to a person; the rest are kept only as a fallback.
+ */
+export function voiceQuality(v: SpeechSynthesisVoice): number {
+  if (ROBOTIC.test(v.name)) return -10;
+  let q = 0;
+  if (/natural|neural|premium|enhanced|siri/i.test(v.name)) q += 6;
+  if (/^google/i.test(v.name)) q += 4;
+  if (/microsoft/i.test(v.name) && !/natural|online/i.test(v.name)) q -= 3;
+  if (!v.localService) q += 1;
+  return q;
+}
+
+/** Usable English voices, best first: quality, then accent preference. */
+export function rankVoices(voices: SpeechSynthesisVoice[]): SpeechSynthesisVoice[] {
+  return voices
+    .filter((v) => langRank(v) < 99 && voiceQuality(v) > -10)
+    .sort((a, b) => voiceQuality(b) - voiceQuality(a) || langRank(a) - langRank(b));
+}
+
+type Cast = { voice?: SpeechSynthesisVoice; pitch: number; rate: number };
+
+/**
+ * Give each speaker the best English voice of the right sex. A good voice is shared
+ * rather than falling back to a poor one; speakers sharing a voice get a slight pitch
+ * difference. Pitch is never pushed far, because that is what makes a voice sound robotic.
+ */
+export function castVoices(speakers: Record<string, VoiceSpec>, voices: SpeechSynthesisVoice[]): Record<string, Cast> {
+  const ranked = rankVoices(voices);
+  const best = ranked.length ? voiceQuality(ranked[0]) : 0;
+  // Only voices close to the best one on this device are worth using.
+  const good = ranked.filter((v) => voiceQuality(v) >= best - 2);
+  const uses = new Map<SpeechSynthesisVoice, number>();
+  const cast: Record<string, Cast> = {};
   // Narrator first, so it gets the same voice in every part.
   const names = Object.keys(speakers).sort((a, b) => Number(b === "Narrator") - Number(a === "Narrator"));
   for (const name of names) {
     const spec = speakers[name];
     const voice =
-      english.find((v) => !used.has(v) && voiceSex(v) === spec.sex) ??
-      english.find((v) => !used.has(v) && voiceSex(v) === undefined) ??
-      english.find((v) => voiceSex(v) === spec.sex) ??
-      english[0];
-    if (voice) used.add(voice);
-    // When the voice is unknown or shared, pitch keeps the speakers apart.
-    const matched = voice && voiceSex(voice) === spec.sex;
-    const pitch = spec.pitch ?? (matched ? 1 : spec.sex === "female" ? 1.2 : 0.8);
-    cast[name] = { voice, pitch, rate: spec.rate ?? 1 };
+      good.find((v) => !uses.has(v) && voiceSex(v) === spec.sex) ??
+      good.find((v) => voiceSex(v) === spec.sex) ??
+      good.find((v) => !uses.has(v) && voiceSex(v) === undefined) ??
+      good.find((v) => !uses.has(v)) ??
+      good[0];
+    const n = voice ? (uses.get(voice) ?? 0) : 0;
+    if (voice) uses.set(voice, n + 1);
+    const shift = [0, -0.08, 0.08, -0.14, 0.14][n] ?? 0;
+    cast[name] = { voice, pitch: spec.pitch ?? 1 + shift, rate: spec.rate ?? 1 };
   }
   return cast;
 }

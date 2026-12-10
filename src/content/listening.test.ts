@@ -3,7 +3,7 @@ import { LISTENING_LESSONS } from "./listening-lessons";
 import { FULL_LISTENING_1, LISTENING_TESTS, listeningGroups, listeningQuestions, PLACEMENT_LISTENING } from "./listening-tests";
 import { LISTENING_TYPES, SELECT_TYPES, TYPED_TYPES } from "./types";
 import { LISTENING_BANDS, scoreTest, wordCount } from "@/lib/scoring";
-import { splitSentences } from "@/lib/speech";
+import { castVoices, splitSentences } from "@/lib/speech";
 
 const ALL = [...LISTENING_TESTS, PLACEMENT_LISTENING];
 const lower = (s: string) => s.toLowerCase();
@@ -96,5 +96,22 @@ describe("splitSentences", () => {
     const parts = splitSentences(long);
     expect(parts.length).toBeGreaterThan(1);
     for (const p of parts) expect(p.length).toBeLessThanOrEqual(220);
+  });
+});
+
+describe("castVoices", () => {
+  const v = (name: string, lang = "en-GB", localService = true) => ({ name, lang, localService, default: false, voiceURI: name }) as SpeechSynthesisVoice;
+  it("prefers natural voices and never uses novelty or robotic ones", () => {
+    const voices = [v("Fred", "en-US"), v("Albert", "en-US"), v("Microsoft George - English (United Kingdom)"), v("Microsoft Sonia Online (Natural) - English (United Kingdom)", "en-GB", false), v("Microsoft Ryan Online (Natural) - English (United Kingdom)", "en-GB", false)];
+    const cast = castVoices({ Narrator: { sex: "male" }, Woman: { sex: "female" }, Man: { sex: "male" } }, voices);
+    expect(cast.Woman.voice?.name).toContain("Sonia");
+    expect(cast.Narrator.voice?.name).toContain("Ryan");
+    expect(cast.Man.voice?.name).toContain("Ryan");
+    expect(cast.Man.pitch).not.toBe(cast.Narrator.pitch);
+    expect(Math.abs(cast.Man.pitch - 1)).toBeLessThan(0.2);
+  });
+  it("still finds a voice on a device with only basic voices", () => {
+    const cast = castVoices({ A: { sex: "female" } }, [v("Fred", "en-US"), v("Microsoft Zira - English (United States)", "en-US")]);
+    expect(cast.A.voice?.name).toContain("Zira");
   });
 });
