@@ -20,7 +20,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Link href="/" className="brand">IELTS Academic Prep</Link>
           <nav>
             <Link href="/">Learning path</Link>
-            <Link href="/test/green-roofs">Practice test</Link>
+            <Link href="/test/green-roofs">Reading test</Link>
+            <Link href="/listening/listening-practice-1">Listening test</Link>
           </nav>
           <div className="grow" />
           <AuthStatus />

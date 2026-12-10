@@ -1,4 +1,5 @@
 import type { Lesson, QuestionType } from "./types";
+import { LISTENING_LESSONS } from "./listening-lessons";
 
 /** Lessons in learning-path order. Original content written for this platform. */
 export const LESSONS: Lesson[] = [
@@ -212,12 +213,28 @@ export const TYPE_NAMES: Record<QuestionType, string> = {
   multiple_choice: "Multiple choice",
   sentence_completion: "Sentence completion",
   diagram_labelling: "Diagram labelling",
+  l_form_completion: "Form and note completion",
+  l_multiple_choice: "Multiple choice (Listening)",
+  l_matching: "Matching (Listening)",
+  l_map_labelling: "Plan and map labelling",
+  l_sentence_completion: "Sentence completion (Listening)",
+  l_short_answer: "Short-answer questions",
 };
 
+export { LISTENING_LESSONS };
+
+/** Reading lessons, then Listening lessons. */
+export const ALL_LESSONS: Lesson[] = [...LESSONS, ...LISTENING_LESSONS];
+
+/** The lessons of one skill, in path order. */
+export function lessonsFor(skill: "reading" | "listening") {
+  return skill === "listening" ? LISTENING_LESSONS : LESSONS;
+}
+
 export function getLesson(slug: string) {
-  return LESSONS.find((l) => l.slug === slug);
+  return ALL_LESSONS.find((l) => l.slug === slug);
 }
 
 export function lessonForType(type: QuestionType) {
-  return LESSONS.find((l) => l.type === type);
+  return ALL_LESSONS.find((l) => l.type === type);
 }

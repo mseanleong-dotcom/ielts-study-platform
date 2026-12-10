@@ -1,6 +1,6 @@
 # IELTS Academic Prep
 
-A web app where self-study students learn IELTS Academic first and then assess themselves. Each of the 7 Academic Reading question types has a short lesson and a guided drill with hints; timed practice passages are auto-scored to an estimated band, and the weakest question type links back to its lesson.
+A web app where self-study students learn IELTS Academic first and then assess themselves. Each of the 7 Academic Reading question types and the 6 Listening question types has a short lesson and a guided drill with hints; tests are auto-scored to an estimated band, and the weakest question type links back to its lesson.
 
 This is stage 1 (foundations) of the [product plan](https://claude.ai/artifact/DrySvzewpeoyvCeeLXaPdm).
 
@@ -12,6 +12,8 @@ This is stage 1 (foundations) of the [product plan](https://claude.ai/artifact/D
 | Optional entry placement test: goal, starting band, lesson order, baseline | `src/app/start`, `src/components/Onboarding.tsx`, `src/lib/placement.ts` |
 | Original lessons and the first practice passage | `src/content` |
 | How to improve: mistake patterns, tips and a weekly plan (rule-based) | `src/lib/advice.ts`, `src/components/ImprovePlan.tsx` |
+| Listening lessons, tests and scripts (original) | `src/content/listening-lessons.ts`, `src/content/listening-tests.ts` |
+| Listening audio (browser speech), test player and results | `src/lib/speech.ts`, `src/components/Audio.tsx`, `src/components/ListeningPlayer.tsx` |
 | Answer checking and raw-score-to-band conversion | `src/lib/scoring.ts` (tests in `scoring.test.ts`) |
 | Progress (browser storage, synced to Supabase when signed in) | `src/lib/progress.ts` |
 | Database schema with row-level security | `supabase/migrations/0001_init.sql` |
@@ -32,7 +34,7 @@ Without Supabase settings the app runs in **guest mode**: everything works and p
 ## Turn on accounts (Supabase)
 
 1. Create a Supabase project.
-2. Run `supabase/migrations/0001_init.sql` in its SQL editor (or `supabase db push` with the Supabase CLI).
+2. Run the files in `supabase/migrations` in order in its SQL editor (or `supabase db push` with the Supabase CLI).
 3. Copy `.env.example` to `.env.local` and fill in `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` (Project settings > API).
 4. In Authentication > URL configuration, add your site URL (for example `http://localhost:3000`) as a redirect URL.
 
@@ -52,6 +54,26 @@ To turn on accounts later, add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPAB
 ## Band scores
 
 IELTS publishes only benchmark points for Academic Reading (15 = band 5, 23 = 6, 30 = 7, 35 = 8 out of 40) and says exact cut-offs vary by test version. The table in `scoring.ts` matches those points, so results are always labelled as an estimate. A single passage is scaled to 40 questions.
+
+## Listening audio
+
+Every listening script (lesson examples, drills and tests) has a recorded MP3 in `public/audio`, made with the open-source [Kokoro](https://github.com/hexgrad/kokoro) voice model (Apache 2.0) in British voices. `src/content/audio-manifest.json` holds each file's line timings, so the player follows the transcript and counts down reading time. A script that has been edited since its audio was made, or has none, falls back to the browser's built-in voices, and a test fails until the audio is regenerated.
+
+To regenerate after editing a script:
+
+```bash
+python3 -m venv /tmp/tts && /tmp/tts/bin/pip install kokoro-onnx soundfile
+# download kokoro-v1.0.onnx and voices-v1.0.bin from
+# https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0 into /tmp/kmodel
+npx tsx scripts/export-audio-scripts.ts > /tmp/audio-scripts.json
+/tmp/tts/bin/python scripts/generate-audio.py /tmp/audio-scripts.json /tmp/kmodel
+```
+
+Only changed scripts are regenerated. ffmpeg is needed.
+
+Tests follow the real format: the recording plays once, with reading time before each section and two minutes to check at the end (one minute in the placement test). Lessons can be replayed and show the transcript. Results show where each answer was heard.
+
+Listening bands use the common Academic Listening table, which matches the IELTS published benchmarks (16 = band 5, 23 = 6, 30 = 7, 35 = 8).
 
 ## Stack
 

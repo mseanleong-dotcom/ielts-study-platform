@@ -77,3 +77,14 @@ describe("weeklyPlan", () => {
     expect(weeklyPlan(["tfng"], 1, href, "/test/x").map((w) => w.focus)).toEqual(["tfng"]);
   });
 });
+
+describe("listening patterns", () => {
+  const base = { number: 1, paragraph: "1", explanation: "" };
+  it("names listening mistakes in listening terms", () => {
+    expect(classify({ ...base, type: "l_multiple_choice", prompt: "", answers: ["B"] }, "A")).toBe("listen_distractor");
+    expect(classify({ ...base, type: "l_map_labelling", prompt: "", answers: ["B"] }, "A")).toBe("map_position");
+    expect(classify({ ...base, type: "l_matching", prompt: "", answers: ["B"] }, "A")).toBe("listen_matching");
+    expect(classify({ ...base, type: "l_form_completion", prompt: "", answers: ["Lindqvist"], wordLimit: 1 }, "Lindquist")).toBe("listen_spelling");
+    expect(classify({ ...base, type: "l_form_completion", prompt: "", answers: ["Saturday"], wordLimit: 1 }, "Sunday")).toBe("missed_detail");
+  });
+});

@@ -271,7 +271,7 @@ export function Result({
           )}
         </div>
       </div>}
-      <ImprovePlan test={test} answers={answers} band={score.band} />
+      <ImprovePlan groups={allGroups(test)} answers={answers} band={score.band} />
       <div className="review">
         <h2>Answer review</h2>
         {allQuestions(test).map((q) => {

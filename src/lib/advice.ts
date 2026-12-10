@@ -16,7 +16,12 @@ export type PatternId =
   | "heading_other_paragraph"
   | "over_word_limit"
   | "spelling"
-  | "wrong_words";
+  | "wrong_words"
+  | "listen_distractor"
+  | "listen_matching"
+  | "map_position"
+  | "listen_spelling"
+  | "missed_detail";
 
 export type Pattern = { id: PatternId; count: number; questions: number[] };
 
@@ -45,6 +50,11 @@ export const PATTERN_TEXT: Record<PatternId, string> = {
   over_word_limit: "Went over the word limit",
   spelling: "Right word, wrong spelling",
   wrong_words: "Copied the wrong part of the passage",
+  listen_distractor: "Chose an option the speaker mentioned but then ruled out",
+  listen_matching: "Matched a comment to the wrong item",
+  map_position: "Lost track of the route or position on the plan",
+  listen_spelling: "Heard the right word but misspelt it",
+  missed_detail: "Wrote a different detail from the one asked for",
 };
 
 const TIPS: Record<PatternId, string[]> = {
@@ -104,7 +114,28 @@ const TIPS: Record<PatternId, string[]> = {
     "Predict the kind of word that fits the gap (a noun, a number, an adjective) before you scan.",
     "The sentence is a paraphrase. Find the synonym in the passage, then copy the words next to it.",
   ],
+  listen_distractor: [
+    "Expect every option to be mentioned. Wait for the one the speaker keeps, after but, actually or in the end.",
+    "Underline the key words in the question, not only the options, so you know exactly what is being asked.",
+  ],
+  listen_matching: [
+    "Paraphrase each option in the reading time: you will hear synonyms, not the same words.",
+    "Use the item names as signposts, and wait until the speaker finishes one item before choosing.",
+  ],
+  map_position: [
+    "In the reading time, find the starting point and imagine yourself standing there, facing the way the speaker faces.",
+    "Follow the route with your finger, and learn position words: opposite, beyond, at the far end, in the corner.",
+  ],
+  listen_spelling: [
+    "Names are spelt aloud letter by letter. Practise writing letters as you hear them, including double letters.",
+    "In the checking time, read each answer slowly for spelling and plurals.",
+  ],
+  missed_detail: [
+    "Speakers often correct themselves. Write the final answer, not the first one you hear.",
+    "Predict the type of answer (a number, a day, a name) in the reading time, so you know what to listen for.",
+  ],
 };
+
 
 /** Levenshtein distance, for spotting spelling slips. */
 function distance(a: string, b: string): number {
@@ -136,6 +167,9 @@ export function classify(q: Question, response: string | undefined, group?: Ques
     if (right === "yes" && r === "not given") return "no_vs_not_given";
     return "yes_no_swapped";
   }
+  if (q.type === "l_multiple_choice") return "listen_distractor";
+  if (q.type === "l_matching") return "listen_matching";
+  if (q.type === "l_map_labelling") return "map_position";
   if (q.type === "matching_information") return "wrong_paragraph";
   if (q.type === "multiple_choice") return "mc_distractor";
   if (q.type === "matching_headings") {
@@ -146,8 +180,8 @@ export function classify(q: Question, response: string | undefined, group?: Ques
   if (q.answers.some((a) => {
     const n = normalize(a);
     return n !== r && distance(n, r) <= Math.max(1, Math.floor(n.length / 6));
-  })) return "spelling";
-  return "wrong_words";
+  })) return q.type.startsWith("l_") ? "listen_spelling" : "spelling";
+  return q.type.startsWith("l_") ? "missed_detail" : "wrong_words";
 }
 
 export function diagnose(groups: QuestionGroup[], answers: Record<number, string>): TypeAdvice[] {
@@ -203,7 +237,11 @@ export function weeklyPlan(
   weeks: number,
   lessonHref: (t: QuestionType) => string,
   practiceHref: string,
+  skill: "reading" | "listening" = "reading",
 ): PlanWeek[] {
+  const timed = skill === "listening"
+    ? "Take a practice listening test and check this type's answers against the transcript"
+    : "Take a timed practice passage and check this type's answers";
   const plan: PlanWeek[] = [];
   const focusWeeks = weeks > 1 ? weeks - 1 : 1;
   for (let i = 0; i < focusWeeks && weakOrder.length; i++) {
@@ -214,7 +252,7 @@ export function weeklyPlan(
       focus: t,
       tasks: [
         { label: repeat ? "Review the lesson and redo the drill" : "Study the lesson and finish the guided drill", href: lessonHref(t) },
-        { label: "Take a timed practice passage and check this type's answers", href: practiceHref },
+        { label: timed, href: practiceHref },
       ],
     });
   }

@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import type { QuestionType, Question } from "@/content/types";
+import type { QuestionType, Question, Skill } from "@/content/types";
 import type { Score } from "./scoring";
 import { getSupabase } from "./supabase";
 
@@ -15,6 +15,8 @@ export type LessonProgress = {
 
 export type AttemptRecord = {
   testId: string;
+  /** Missing on attempts saved before Listening existed: those are Reading. */
+  skill?: Skill;
   submittedAt: string;
   secondsUsed: number;
   correct: number;
@@ -26,7 +28,13 @@ export type AttemptRecord = {
 
 export type Goal = { targetBand: number; examDate?: string };
 
-export type PlacementRecord = AttemptRecord & { recommended: QuestionType[] };
+export type PlacementRecord = AttemptRecord & {
+  recommended: QuestionType[];
+  /** The Listening part of the placement test, when it was taken. */
+  listening?: AttemptRecord;
+};
+
+
 
 export type ProgressState = {
   lessons: Partial<Record<QuestionType, LessonProgress>>;
@@ -152,6 +160,21 @@ export async function recordPlacement(
   await ctx.sb.from("profiles").update({ baseline_attempt_id: attemptId }).eq("id", ctx.user.id);
 }
 
+/** Add the Listening part of the placement test to the saved baseline, with the combined lesson order. */
+export function recordPlacementListening(
+  testId: string,
+  score: Score,
+  secondsUsed: number,
+  questions: Question[],
+  answers: Record<number, string>,
+  recommended: QuestionType[],
+) {
+  void recordAttempt(testId, score, secondsUsed, questions, answers, "listening");
+  const s = read();
+  if (!s.placement) return;
+  write({ ...s, placement: { ...s.placement, recommended, listening: s.attempts[0] } });
+}
+
 /** Save a submitted test locally, and to Supabase when signed in. */
 export async function recordAttempt(
   testId: string,
@@ -159,9 +182,11 @@ export async function recordAttempt(
   secondsUsed: number,
   questions: Question[],
   answers: Record<number, string>,
+  skill: Skill = "reading",
 ): Promise<string | null> {
   const record: AttemptRecord = {
     testId,
+    skill,
     submittedAt: new Date().toISOString(),
     secondsUsed,
     correct: score.correct,

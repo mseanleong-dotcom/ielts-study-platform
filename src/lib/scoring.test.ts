@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { allQuestions, getTest } from "@/content/tests";
-import { isCorrect, normalize, rawToBand, scoreTest, wordCount } from "./scoring";
+import { isCorrect, LISTENING_BANDS, normalize, rawToBand, scoreTest, wordCount } from "./scoring";
 
 describe("normalize and wordCount", () => {
   it("ignores case, spaces and end punctuation", () => {
@@ -34,6 +34,17 @@ describe("rawToBand", () => {
   it("covers the ends of the scale", () => {
     expect(rawToBand(40)).toBe(9);
     expect(rawToBand(0)).toBe(0);
+  });
+});
+
+describe("listening bands", () => {
+  it("match the IELTS published Listening benchmarks", () => {
+    expect(rawToBand(16, LISTENING_BANDS)).toBe(5);
+    expect(rawToBand(15, LISTENING_BANDS)).toBe(4.5);
+    expect(rawToBand(23, LISTENING_BANDS)).toBe(6);
+    expect(rawToBand(30, LISTENING_BANDS)).toBe(7);
+    expect(rawToBand(35, LISTENING_BANDS)).toBe(8);
+    expect(rawToBand(40, LISTENING_BANDS)).toBe(9);
   });
 });
 

@@ -20,7 +20,7 @@ export function PlacementBanner() {
     );
   }
 
-  const latest = placement.band;
+  const latest = Math.min(placement.band, placement.listening?.band ?? placement.band);
   const gap = gapToTarget(latest, goal?.targetBand);
   const nextType = placement.recommended.find((t) => {
     const l = lessonForType(t);
@@ -30,7 +30,8 @@ export function PlacementBanner() {
   return (
     <div className="banner">
       <div className="figs">
-        <span><b>{placement.band.toFixed(1)}</b> starting band</span>
+        <span><b>{placement.band.toFixed(1)}</b> starting Reading band</span>
+        {placement.listening && <span><b>{placement.listening.band.toFixed(1)}</b> starting Listening band</span>}
         {goal && <span><b>{goal.targetBand.toFixed(1)}</b> target{gap ? `, ${gap.toFixed(1)} to go` : ""}</span>}
         {goal?.examDate && <span><b>{new Date(`${goal.examDate}T00:00`).toLocaleDateString()}</b> exam</span>}
       </div>
