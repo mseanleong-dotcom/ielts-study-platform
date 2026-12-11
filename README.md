@@ -16,6 +16,10 @@ This is stage 1 (foundations) of the [product plan](https://claude.ai/artifact/D
 | Listening audio (browser speech), test player and results | `src/lib/speech.ts`, `src/components/Audio.tsx`, `src/components/ListeningPlayer.tsx` |
 | Answer checking and raw-score-to-band conversion | `src/lib/scoring.ts` (tests in `scoring.test.ts`) |
 | Progress (browser storage, synced to Supabase when signed in) | `src/lib/progress.ts` |
+| Writing lessons, Task 1 and Task 2 prompts and full tests (original) | `src/content/writing` |
+| Task 1 charts, tables, process diagram and maps (drawn from the prompt data) | `src/components/WritingVisual.tsx` |
+| Writing player, AI feedback view and writing progress | `src/components/Writing*.tsx`, `src/lib/writing-progress.ts` |
+| AI feedback: shared Claude client and band rounding; Writing marking route | `src/lib/ai`, `src/lib/writing-feedback.ts`, `src/app/api/feedback/writing` |
 | Database schema with row-level security | `supabase/migrations/0001_init.sql` |
 
 All passages, questions and lessons are original. Do not add Cambridge or official IELTS material.
@@ -50,6 +54,17 @@ The app is ready to import as it is; no `vercel.json` is needed.
 4. Each push to `main` redeploys automatically, and each pull request gets its own preview link.
 
 To turn on accounts later, add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` under Project settings > Environment Variables, redeploy, and add the Vercel URL (for example `https://your-app.vercel.app/**`) as a redirect URL in Supabase (Authentication > URL configuration).
+
+## Turn on AI feedback (Writing)
+
+Writing answers are marked by Claude (model `claude-opus-5-5`) through a server route, so the key never reaches the browser. Without a key, the Writing pages still work: lessons, drills and drafts are all there, and submitting shows a self-check list instead of feedback.
+
+1. Create an API key in the Claude Console (console.anthropic.com > API keys) and add some credit under Billing.
+2. In Vercel, open the project > Settings > Environment Variables, add `ANTHROPIC_API_KEY` with the key as its value (all environments), and redeploy. Locally, put it in `.env.local`.
+
+Each answer costs roughly 5 to 15 US cents to mark (most of it is the written feedback). To limit spending, each visitor can ask for 10 markings an hour (best effort, per server instance), answers are capped at 500 words (Task 1) and 800 words (Task 2), and you can set a monthly spend limit in the Claude Console.
+
+Bands: each criterion gets a whole band from 0 to 9, the task band is their average rounded as IELTS does (.25 up to .5, .75 up to the next band), and a full test combines the tasks with Task 2 counted twice. All are labelled as estimates.
 
 ## Band scores
 
