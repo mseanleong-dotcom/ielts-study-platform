@@ -4,6 +4,7 @@ import { PlacementBanner } from "@/components/PlacementBanner";
 import { READING_TESTS } from "@/content/tests";
 import { FULL_TESTS } from "@/content/full-tests";
 import { LISTENING_TESTS } from "@/content/listening-tests";
+import { SpeakingCriteriaSummary, SpeakingLessonList, SpeakingResultsTable, SpeakingTestList } from "@/components/SpeakingSection";
 
 export default function Home() {
   return (
@@ -70,9 +71,22 @@ export default function Home() {
           ))}
         </ul>
       </section>
+      <section id="speaking">
+        <h2>Speaking lessons</h2>
+        <p className="muted">One lesson on how Speaking is marked, then one for each part. Each has sample answers to listen to and a recorded practice with AI feedback.</p>
+        <SpeakingLessonList />
+      </section>
+      <section>
+        <h2>Speaking tests</h2>
+        <p className="muted">The examiner asks the questions aloud and you answer into your microphone. An AI examiner then estimates your band on the four criteria and gives feedback on every answer. Works best in Chrome, Edge or Safari.</p>
+        <SpeakingTestList />
+      </section>
       <section>
         <h2>Your results</h2>
         <RecentResults />
+        <h3>Speaking</h3>
+        <SpeakingCriteriaSummary />
+        <SpeakingResultsTable />
       </section>
     </div>
   );
