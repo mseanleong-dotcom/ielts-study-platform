@@ -18,6 +18,7 @@ export default function Home() {
           type, then get AI feedback on your answers.
         </p>
         <PlacementBanner />
+        <p className="note"><Link href="/criteria">What does each band look like?</Link> See the band criteria for all four sections.</p>
       </section>
 
       <section>
@@ -89,8 +90,32 @@ export default function Home() {
         <SpeakingLessonList />
       </section>
       <section>
+        <h2>Get used to the Speaking test</h2>
+        <ol className="path">
+          <li>
+            <Link href="/speaking/guide" className="pathcard">
+              <span className="step">1</span>
+              <span><span className="nm">Step-by-step guide</span><span className="st">What happens in each part, timings and what lifts your band</span></span>
+            </Link>
+          </li>
+          <li>
+            <Link href="/speaking/walkthrough/speaking-1" className="pathcard">
+              <span className="step">2</span>
+              <span><span className="nm">Guided walkthrough</span><span className="st">The whole test in order, with a coaching note before each stage</span></span>
+            </Link>
+          </li>
+          <li>
+            <Link href="/speaking/mock/speaking-1" className="pathcard">
+              <span className="step">3</span>
+              <span><span className="nm">Formal mock test</span><span className="st">ID check and Parts 1 to 3 under exam conditions, then a full AI report</span></span>
+            </Link>
+          </li>
+        </ol>
+        <p className="note"><Link href="/criteria#speaking">See what each Speaking band looks like</Link></p>
+      </section>
+      <section>
         <h2>Speaking tests</h2>
-        <p className="muted">The examiner asks the questions aloud and you answer into your microphone. An AI examiner then estimates your band on the four criteria and gives feedback on every answer. Works best in Chrome, Edge or Safari.</p>
+        <p className="muted">The examiner asks the questions aloud and you answer into your microphone. Practice lets you take one part at a time; the formal mock runs the whole test under exam conditions. An AI examiner then estimates your band on the four criteria and gives feedback on every answer. Works best in Chrome, Edge or Safari.</p>
         <SpeakingTestList />
       </section>
       <section>

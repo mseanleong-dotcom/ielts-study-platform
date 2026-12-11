@@ -33,6 +33,8 @@ export type SpeakingTest = {
   title: string;
   subtitle: string;
   examiner: VoiceSpec;
+  /** How the examiner introduces themselves in the formal mock. */
+  examinerName: string;
   part1: { topic: string; questions: string[] }[];
   part2: { card: CueCard; followUp: string };
   part3: { theme: string; questions: string[] }[];
@@ -52,6 +54,8 @@ export type ExaminerStep = {
   topic?: string;
   /** The Part 2 long turn: show the card, give a minute to prepare. */
   card?: CueCard;
+  /** Introduction and ID check: answered but never marked. */
+  check?: "name" | "id";
 };
 
 export type SpeakingLesson = {
@@ -256,6 +260,7 @@ export const SPEAKING_TESTS: SpeakingTest[] = [
     title: "Speaking Test 1",
     subtitle: "Mornings, bicycles, and a skill you learned from an older person",
     examiner: { sex: "female" },
+    examinerName: "Helen Carter",
     part1: [
       {
         topic: "Work or studies",
@@ -314,6 +319,7 @@ export const SPEAKING_TESTS: SpeakingTest[] = [
     title: "Speaking Test 2",
     subtitle: "Weather, photographs, and a place to meet friends",
     examiner: { sex: "male" },
+    examinerName: "David Morris",
     part1: [
       {
         topic: "Work or studies",
@@ -372,6 +378,7 @@ export const SPEAKING_TESTS: SpeakingTest[] = [
     title: "Speaking Test 3",
     subtitle: "Home, music, and a time you changed your mind",
     examiner: { sex: "female" },
+    examinerName: "Ruth Ellison",
     part1: [
       {
         topic: "Your home",
@@ -484,6 +491,22 @@ export function testSteps(test: SpeakingTest, parts: SpeakingPart[] = [1, 2, 3])
     say("p3-end", 3, "Thank you. That is the end of the speaking test.");
   }
   return steps;
+}
+
+/**
+ * The full test as in the exam: the examiner's introduction and ID check, then Parts 1 to 3.
+ * Used by the formal mock and the guided walkthrough.
+ */
+export function mockSteps(test: SpeakingTest): ExaminerStep[] {
+  const intro: ExaminerStep[] = [
+    { key: "id-hello", part: 1, text: `Good morning. My name is ${test.examinerName}, and I'm your examiner today. Can you tell me your full name, please?`, ask: true, maxSec: 20, check: "name" },
+    { key: "id-call", part: 1, text: "Thank you. And what can I call you?", ask: true, maxSec: 10, check: "name" },
+    { key: "id-card", part: 1, text: "Can I see your identification, please?", ask: true, maxSec: 0, check: "id" },
+  ];
+  const rest = testSteps(test).map((s) =>
+    s.key === "p1-intro" ? { ...s, key: "p1-intro-mock", text: "Thank you, that's fine. Now, in this first part, I'd like to ask you some questions about yourself." } : s,
+  );
+  return [...intro, ...rest];
 }
 
 /** The practice questions of a lesson, as examiner steps. */

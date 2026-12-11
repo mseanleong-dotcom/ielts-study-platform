@@ -36,7 +36,10 @@ export function SpeakingTestList() {
             <span className="nm">{t.title}</span>
             <span className="st">{t.subtitle} · 11 to 14 minutes, or one part at a time</span>
           </div>
-          <Link className="btn primary" href={`/speaking/test/${t.id}`}>Start</Link>
+          <div className="row">
+            <Link className="btn" href={`/speaking/test/${t.id}`}>Practice</Link>
+            <Link className="btn primary" href={`/speaking/mock/${t.id}`}>Formal mock</Link>
+          </div>
         </li>
       ))}
     </ul>

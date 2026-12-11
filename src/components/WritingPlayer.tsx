@@ -31,9 +31,9 @@ async function requestFeedback(promptId: string, answer: string): Promise<Writin
 }
 
 /** Write one task, or both tasks of a full test, then get AI feedback. */
-export function WritingPlayer({ prompts, test }: { prompts: WritingPrompt[]; test?: WritingTest }) {
+export function WritingPlayer({ prompts, test, formal = false }: { prompts: WritingPrompt[]; test?: WritingTest; formal?: boolean }) {
   const limit = (test?.minutes ?? prompts[0].minutes) * 60;
-  const draftKey = (p: WritingPrompt) => (test ? `${test.id}:${p.id}` : p.id);
+  const draftKey = (p: WritingPrompt) => (formal ? `mock:${test?.id}:${p.id}` : test ? `${test.id}:${p.id}` : p.id);
   const [texts, setTexts] = useState<Record<string, string>>({});
   const [loaded, setLoaded] = useState(false);
   const [active, setActive] = useState(0);
@@ -46,8 +46,16 @@ export function WritingPlayer({ prompts, test }: { prompts: WritingPrompt[]; tes
 
   // Restore drafts after mount (they live in localStorage).
   useEffect(() => {
+    if (formal) {
+      // A formal mock always starts from a blank page, with the clock running.
+      for (const p of prompts) saveDraft(draftKey(p), "");
+      startedAt.current = Date.now();
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- start the exam clock on mount
+      setRunning(true);
+      setLoaded(true);
+      return;
+    }
     const restored = Object.fromEntries(prompts.map((p) => [p.id, readDraft(draftKey(p))]));
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time restore from browser storage
     setTexts(restored);
     setLoaded(true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -58,6 +66,12 @@ export function WritingPlayer({ prompts, test }: { prompts: WritingPrompt[]; tes
     const id = setInterval(() => setLeft((s) => Math.max(0, s - 1)), 1000);
     return () => clearInterval(id);
   }, [running]);
+
+  // Formal mock: when time is up, the answers are collected, as in the exam.
+  useEffect(() => {
+    if (formal && left === 0 && phase.kind === "writing") void submit();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [formal, left]);
 
   const prompt = prompts[active];
   const words = (p: WritingPrompt) => countWords(texts[p.id] ?? "");
@@ -87,7 +101,7 @@ export function WritingPlayer({ prompts, test }: { prompts: WritingPrompt[]; tes
     }
   }
 
-  if (phase.kind === "done") return <Results results={phase.results} texts={texts} test={test} />;
+  if (phase.kind === "done") return <Results results={phase.results} texts={texts} test={test} formal={formal} />;
 
   const empty = prompts.some((p) => words(p) < 30);
 
@@ -95,13 +109,17 @@ export function WritingPlayer({ prompts, test }: { prompts: WritingPrompt[]; tes
     <div className="player wplayer">
       <div className="pbar">
         <div>
-          <h1>{test ? test.title : `Writing Task ${prompt.task}: ${prompt.title}`}</h1>
-          <span className="sub">{test ? `Task 1 and Task 2 · ${test.minutes} minutes` : `About ${prompt.minutes} minutes · at least ${prompt.minWords} words`}</span>
+          <h1>{formal && test ? `Formal mock: ${test.title}` : test ? test.title : `Writing Task ${prompt.task}: ${prompt.title}`}</h1>
+          <span className="sub">
+            {formal
+              ? `Exam conditions · ${test?.minutes ?? 60} minutes · the clock cannot be paused`
+              : test ? `Task 1 and Task 2 · ${test.minutes} minutes` : `About ${prompt.minutes} minutes · at least ${prompt.minWords} words`}
+          </span>
         </div>
         <div className="grow" />
         <span className={`clock ${left < 300 ? "warn" : ""}`} aria-label="Time left">{fmt(left)}</span>
         <button type="button" className="btn primary" disabled={phase.kind === "marking" || empty} onClick={() => (short.length ? setConfirming(true) : submit())}>
-          {phase.kind === "marking" ? "Marking…" : "Submit for feedback"}
+          {phase.kind === "marking" ? "Marking…" : formal ? "Finish and submit" : "Submit for feedback"}
         </button>
       </div>
       {test && (
@@ -132,17 +150,17 @@ export function WritingPlayer({ prompts, test }: { prompts: WritingPrompt[]; tes
             id={`ans-${prompt.id}`}
             value={texts[prompt.id] ?? ""}
             onChange={(e) => onType(prompt, e.target.value)}
-            disabled={!loaded || phase.kind === "marking"}
+            disabled={!loaded || phase.kind === "marking" || (formal && left === 0)}
             spellCheck={false}
             autoCorrect="off"
             autoCapitalize="sentences"
-            placeholder="Start writing here. The timer starts when you type. Spell check is off, as in the exam."
+            placeholder={formal ? "The clock is running. Spell check is off, as in the exam." : "Start writing here. The timer starts when you type. Spell check is off, as in the exam."}
           />
           <div className="wcount">
             <span className={words(prompt) >= prompt.minWords ? "okmsg" : ""}>{words(prompt)} words</span>
             <span className="muted"> · minimum {prompt.minWords} · saved in this browser</span>
           </div>
-          {left === 0 && phase.kind === "writing" && <p className="warnmsg">Time is up. In the exam you would stop now. You can still submit for feedback.</p>}
+          {!formal && left === 0 && phase.kind === "writing" && <p className="warnmsg">Time is up. In the exam you would stop now. You can still submit for feedback.</p>}
           {phase.kind === "marking" && <p className="okmsg" aria-live="polite">Marking your writing against the four IELTS criteria. This usually takes about a minute.</p>}
           {phase.kind === "failed" && <FailureNote failure={phase.failure} onRetry={submit} />}
         </div>
@@ -191,7 +209,7 @@ function FailureNote({ failure, onRetry }: { failure: Failure; onRetry: () => vo
   );
 }
 
-function Results({ results, texts, test }: { results: WritingFeedback[]; texts: Record<string, string>; test?: WritingTest }) {
+function Results({ results, texts, test, formal }: { results: WritingFeedback[]; texts: Record<string, string>; test?: WritingTest; formal?: boolean }) {
   const t1 = results.find((r) => r.task === 1);
   const t2 = results.find((r) => r.task === 2);
   const overall = test && t1 && t2 ? fullWritingBand(t1.band, t2.band) : results[0].band;
@@ -205,7 +223,7 @@ function Results({ results, texts, test }: { results: WritingFeedback[]; texts: 
           <div className="cap">{test ? "estimated Writing band" : `estimated Task ${results[0].task} band`}</div>
         </div>
         <div>
-          <h1>{test ? test.title : "Your feedback"}</h1>
+          <h1>{formal && test ? `Formal mock: ${test.title}` : test ? test.title : "Your feedback"}</h1>
           <p>
             {test && t1 && t2
               ? `Task 1 scored ${t1.band.toFixed(1)} and Task 2 scored ${t2.band.toFixed(1)}. Task 2 counts twice as much, so your Writing band is ${overall.toFixed(1)}.`
