@@ -1,4 +1,5 @@
 import type { ListeningTest, Option, Question, QuestionType } from "./types";
+import { FULL_LISTENING_2, FULL_LISTENING_3 } from "./listening-tests-2";
 
 /** Original listening content written for this platform. Audio is spoken by the browser from these scripts. */
 
@@ -383,7 +384,7 @@ export const FULL_LISTENING_1: ListeningTest = {
   ],
 };
 
-export const LISTENING_TESTS: ListeningTest[] = [LISTENING_PRACTICE_1, FULL_LISTENING_1];
+export const LISTENING_TESTS: ListeningTest[] = [LISTENING_PRACTICE_1, FULL_LISTENING_1, FULL_LISTENING_2, FULL_LISTENING_3];
 
 export function getListeningTest(id: string) {
   return [...LISTENING_TESTS, PLACEMENT_LISTENING].find((t) => t.id === id);

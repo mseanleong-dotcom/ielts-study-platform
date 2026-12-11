@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { LISTENING_LESSONS } from "./listening-lessons";
-import { FULL_LISTENING_1, LISTENING_TESTS, listeningGroups, listeningQuestions, PLACEMENT_LISTENING } from "./listening-tests";
+import { LISTENING_TESTS, listeningGroups, listeningQuestions, PLACEMENT_LISTENING } from "./listening-tests";
 import { LISTENING_TYPES, SELECT_TYPES, TYPED_TYPES } from "./types";
 import { LISTENING_BANDS, scoreTest, wordCount } from "@/lib/scoring";
 import { castVoices, splitSentences } from "@/lib/speech";
@@ -59,10 +59,13 @@ describe.each(ALL.map((t) => [t.id, t] as const))("listening test %s", (_id, tes
   });
 });
 
-describe("full listening test", () => {
-  it("has 4 parts of 10 questions", () => {
-    expect(FULL_LISTENING_1.parts).toHaveLength(4);
-    for (const p of FULL_LISTENING_1.parts) expect(p.groups.flatMap((g) => g.questions)).toHaveLength(10);
+describe("full listening tests", () => {
+  it.each(LISTENING_TESTS.filter((t) => t.mode === "full").map((t) => [t.id, t] as const))("%s has 4 parts of 10 questions", (_id, t) => {
+    expect(t.parts).toHaveLength(4);
+    for (const p of t.parts) expect(p.groups.flatMap((g) => g.questions)).toHaveLength(10);
+  });
+  it("has three full tests", () => {
+    expect(LISTENING_TESTS.filter((t) => t.mode === "full")).toHaveLength(3);
   });
 });
 

@@ -231,6 +231,38 @@ function ReservePlan() {
   );
 }
 
+/** Museum ground floor for Full Listening Test 3, Part 2. Entrance at the bottom; letters A to H. */
+function MuseumPlan() {
+  const rooms: [number, number, number, number, string][] = [
+    [50, 280, 130, 80, "A"],
+    [470, 280, 120, 80, "B"],
+    [50, 140, 110, 100, "C"],
+    [50, 40, 110, 80, "D"],
+    [230, 40, 180, 45, "E"],
+    [480, 40, 110, 80, "F"],
+    [480, 140, 110, 100, "G"],
+    [390, 290, 60, 70, "H"],
+  ];
+  return (
+    <svg viewBox="0 0 640 400" role="img" aria-label="Ground floor plan of a museum with rooms lettered A to H. The entrance and reception are at the bottom and the main gallery is in the middle.">
+      <rect x="40" y="30" width="560" height="340" rx="4" className="d-shape" />
+      {rooms.map(([x, y, w, h, l]) => (
+        <g key={l}>
+          <rect x={x} y={y} width={w} height={h} rx="3" className="d-room" />
+          <Spot x={x + w / 2} y={y + h / 2} l={l} />
+        </g>
+      ))}
+      <rect x="200" y="100" width="240" height="160" rx="4" className="d-gallery" />
+      <Label x={320} y={185} anchor="middle">Main gallery</Label>
+      <rect x="270" y="300" width="100" height="22" rx="4" className="d-metal" />
+      <Label x={320} y={345} anchor="middle">Reception</Label>
+      <rect x="290" y="366" width="60" height="10" className="d-gate" />
+      <Label x={320} y={394} anchor="middle">Entrance</Label>
+      <North x={618} y={52} />
+    </svg>
+  );
+}
+
 const DIAGRAMS: Record<string, { title: string; draw: () => ReactNode }> = {
   "pencil-process": { title: "How pencils are made", draw: PencilProcess },
   "bicycle": { title: "A safety bicycle", draw: Bicycle },
@@ -238,6 +270,7 @@ const DIAGRAMS: Record<string, { title: string; draw: () => ReactNode }> = {
   "salt-works": { title: "A solar salt works", draw: SaltWorks },
   "garden-plan": { title: "A walled garden", draw: GardenPlan },
   "reserve-plan": { title: "Hollin Water nature reserve", draw: ReservePlan },
+  "museum-plan": { title: "Ashford Museum: ground floor", draw: MuseumPlan },
 };
 
 export function Diagram({ id }: { id: string }) {
