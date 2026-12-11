@@ -13,7 +13,7 @@ export default function LoginPage() {
     const sb = getSupabase();
     if (!sb) return;
     setState("sending");
-    const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: `${window.location.origin}/start` } });
+    const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: `${window.location.origin}/` } });
     if (error) {
       setError(error.message);
       setState("error");
@@ -32,7 +32,8 @@ export default function LoginPage() {
   return (
     <form className="narrow" onSubmit={onSubmit}>
       <h1>Sign in</h1>
-      <p>We will email you a sign-in link. No password needed.</p>
+      <p>We will email you a sign-in link. No password needed. Open the link on this device.</p>
+      <p>Your progress is then saved to your account, so you can carry on from any device. Anything you have already done here as a guest is kept.</p>
       <label htmlFor="email">Email</label>
       <input id="email" type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
       <button className="btn primary" type="submit" disabled={state === "sending"}>

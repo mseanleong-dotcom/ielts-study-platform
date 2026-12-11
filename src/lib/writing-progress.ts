@@ -39,7 +39,7 @@ const KEY = "ielts:writing:v1";
 const EMPTY: WritingState = { lessons: {}, attempts: [], drafts: {} };
 export const EMPTY_WRITING_LESSON: WritingLessonProgress = { ok: {}, first: {}, tries: {} };
 /** Attempts that keep their full feedback and answer; older ones keep only the scores. */
-const KEEP_FULL = 10;
+export const KEEP_FULL = 10;
 
 let state: WritingState | null = null;
 const listeners = new Set<() => void>();
@@ -73,6 +73,18 @@ function subscribe(listener: () => void) {
   listeners.add(listener);
   return () => listeners.delete(listener);
 }
+
+/** For account sync: read, replace and watch the whole saved state. */
+export function getWriting(): WritingState {
+  return read();
+}
+export function replaceWriting(next: WritingState) {
+  write(next);
+}
+export function clearWriting() {
+  write(EMPTY);
+}
+export { subscribe as subscribeWriting };
 
 export function useWriting(): WritingState {
   return useSyncExternalStore(subscribe, read, () => EMPTY);

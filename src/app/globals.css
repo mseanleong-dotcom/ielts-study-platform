@@ -19,6 +19,10 @@ button{cursor:pointer}
 .guest{font-size:13px;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
 .who{display:flex;align-items:center;gap:10px;font-size:14px}
 .who .email{color:var(--soft)}
+.sync{width:8px;height:8px;border-radius:50%;background:var(--line);flex:none}
+.sync.saved{background:var(--green)}
+.sync.syncing{background:var(--amber)}
+.sync.error{background:var(--red)}
 
 /* Buttons and fields */
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-weight:600;font-size:15px;color:var(--ink);text-decoration:none}
