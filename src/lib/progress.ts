@@ -4,6 +4,8 @@ import { useSyncExternalStore } from "react";
 import type { QuestionType, Question, Skill } from "@/content/types";
 import type { Score } from "./scoring";
 import { getSupabase } from "./supabase";
+import type { SpeakingPart } from "@/content/speaking";
+import type { SpeakingFeedback, SpokenAnswer } from "./speaking-feedback";
 
 export type LessonProgress = {
   /** Drill items answered correctly, by index, with the accepted response. */
@@ -43,6 +45,8 @@ export type ProgressState = {
   /** The entry placement test result: the baseline for progress tracking. */
   placement?: PlacementRecord;
   placementSkipped?: boolean;
+  /** Speaking tests and lesson exercises, newest first. */
+  speaking?: SpeakingAttempt[];
 };
 
 const KEY = "ielts:progress:v1";
@@ -228,4 +232,40 @@ export async function recordAttempt(
     })),
   );
   return attempt.id as string;
+}
+
+/* Speaking ------------------------------------------------------------------ */
+
+export type SpeakingAttempt = {
+  kind: "test" | "lesson";
+  /** Speaking test id or lesson slug. */
+  id: string;
+  parts: SpeakingPart[];
+  submittedAt: string;
+  answers: SpokenAnswer[];
+  /** Missing when AI marking was not available. */
+  feedback?: SpeakingFeedback;
+};
+
+/** Save a Speaking test or lesson exercise locally, and to Supabase when signed in. */
+export async function recordSpeakingAttempt(attempt: SpeakingAttempt) {
+  const s = read();
+  write({ ...s, speaking: [attempt, ...(s.speaking ?? [])].slice(0, 30) });
+  const ctx = await currentUser();
+  if (!ctx) return;
+  const f = attempt.feedback;
+  await ctx.sb.from("speaking_attempts").insert({
+    user_id: ctx.user.id,
+    kind: attempt.kind,
+    source_id: attempt.id,
+    parts: attempt.parts,
+    submitted_at: attempt.submittedAt,
+    band: f?.overall ?? null,
+    fluency: f?.criteria.fluency.band ?? null,
+    lexical: f?.criteria.lexical.band ?? null,
+    grammar: f?.criteria.grammar.band ?? null,
+    pronunciation: f?.criteria.pronunciation.band ?? null,
+    answers: attempt.answers,
+    feedback: f ?? null,
+  });
 }
