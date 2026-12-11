@@ -263,6 +263,152 @@ function MuseumPlan() {
   );
 }
 
+/** Solar water heater for the Core diagram labelling set: gaps 1 to 6. */
+function SolarHeater() {
+  return (
+    <svg viewBox="0 0 680 350" role="img" aria-label="Solar water heater on a roof with six numbered parts to label: a panel, its tubes, a cylinder above it, a return pipe, a part inside the cylinder, and a pipe at the base of the cylinder">
+      {/* roof */}
+      <path d="M40 300 L360 140" className="d-ground" />
+      <Label x={70} y={330}>roof</Label>
+      {/* collector panel with tubes */}
+      <polygon points="110,262 320,157 340,182 130,287" className="d-shape" />
+      {[0, 1, 2, 3, 4].map((i) => (
+        <line key={i} x1={150 + i * 38} y1={262 - i * 19} x2={164 + i * 38} y2={279 - i * 19} className="d-flow" />
+      ))}
+      <line x1="160" y1="245" x2="92" y2="178" className="d-lead" />
+      <Gap x={78} y={166} n={1} />
+      <line x1="246" y1="236" x2="250" y2="306" className="d-lead" />
+      <Gap x={250} y={322} n={2} />
+      {/* flow pipe up to the cylinder */}
+      <path d="M330 168 V95 H390" className="d-pipe" />
+      {/* storage cylinder */}
+      <rect x="390" y="60" width="160" height="72" rx="30" className="d-tank" />
+      <rect x="394" y="64" width="152" height="64" rx="27" className="d-water" />
+      <line x1="410" y1="68" x2="372" y2="38" className="d-lead" />
+      <Gap x={356} y={30} n={3} />
+      {/* heating element */}
+      <path d="M430 100 l10 -10 l10 20 l10 -20 l10 20 l10 -20 l10 10" fill="none" className="d-flow" />
+      <line x1="482" y1="96" x2="600" y2="70" className="d-lead" />
+      <Gap x={616} y={66} n={5} />
+      {/* hot water out */}
+      <path d="M470 60 V28 H520" className="d-pipe" />
+      <Label x={528} y={33}>hot water to taps</Label>
+      {/* return pipe */}
+      <path d="M420 132 V300 H120 V284" className="d-pipe" />
+      <line x1="420" y1="230" x2="470" y2="240" className="d-lead" />
+      <Gap x={486} y={244} n={4} />
+      {/* cold-water inlet */}
+      <path d="M530 132 V190 H600" className="d-pipe" />
+      <line x1="600" y1="190" x2="612" y2="214" className="d-lead" />
+      <Gap x={620} y={230} n={6} />
+    </svg>
+  );
+}
+
+/** Ice house in cross-section for the Advanced diagram labelling set: gaps 1 to 6. */
+function IceHouse() {
+  return (
+    <svg viewBox="0 0 640 380" role="img" aria-label="Cross-section of an ice house with six numbered parts to label: on the mound, the mound itself, the chamber lining, the layers inside, the bottom of the chamber, and the passage">
+      {/* mound and trees */}
+      <path d="M110 150 Q320 20 530 150 Z" className="d-grass" />
+      {[250, 390].map((x) => (
+        <g key={x}>
+          <rect x={x - 4} y="70" width="8" height="26" className="d-metal" />
+          <circle cx={x} cy="58" r="22" className="d-grass" />
+        </g>
+      ))}
+      <line x1="410" y1="50" x2="470" y2="34" className="d-lead" />
+      <Gap x={486} y={30} n={1} />
+      <line x1="170" y1="125" x2="108" y2="92" className="d-lead" />
+      <Gap x={92} y={86} n={2} />
+      <line x1="20" y1="150" x2="620" y2="150" className="d-ground" />
+      <Label x={540} y={170}>ground level</Label>
+      {/* chamber */}
+      <ellipse cx="320" cy="250" rx="92" ry="88" fill="none" stroke="var(--soft)" strokeWidth="9" />
+      <line x1="404" y1="222" x2="500" y2="196" className="d-lead" />
+      <Gap x={516} y={190} n={3} />
+      {[205, 240, 275].map((y) => (
+        <g key={y}>
+          <rect x="262" y={y} width="116" height="26" rx="3" className="d-salt" />
+          <line x1="262" y1={y + 30} x2="378" y2={y + 30} stroke="var(--amber)" strokeWidth="4" />
+        </g>
+      ))}
+      <line x1="370" y1="270" x2="510" y2="292" className="d-lead" />
+      <Gap x={526} y={296} n={4} />
+      {/* drain */}
+      <path d="M320 336 V356 H430" className="d-pipe" />
+      <line x1="430" y1="356" x2="452" y2="346" className="d-lead" />
+      <Gap x={468} y={342} n={5} />
+      {/* passage with doors */}
+      <rect x="60" y="215" width="172" height="40" className="d-shape" />
+      <Label x={70} y={207}>passage</Label>
+      {[110, 160, 210].map((x) => (
+        <line key={x} x1={x} y1="215" x2={x} y2="255" stroke="var(--ink)" strokeWidth="4" />
+      ))}
+      <line x1="160" y1="255" x2="140" y2="296" className="d-lead" />
+      <Gap x={134} y={312} n={6} />
+      <Label x={320} y={200} anchor="middle">chamber</Label>
+    </svg>
+  );
+}
+
+/** Town square for the Core map labelling set. Bus stop at the bottom; letters A to H. */
+function TownSquare() {
+  return (
+    <svg viewBox="0 0 560 380" role="img" aria-label="Plan of a town square with places lettered A to H. The bus stop is at the bottom middle, a statue is in the centre and the town hall is at the top middle.">
+      <rect x="30" y="20" width="500" height="300" rx="6" className="d-grass" />
+      <path d="M280 320 V90" className="d-walk" />
+      <path d="M60 175 H500" className="d-walk" />
+      <rect x="220" y="30" width="120" height="50" rx="4" className="d-room" />
+      <Label x={280} y={60} anchor="middle">Town hall</Label>
+      <circle cx="280" cy="175" r="16" className="d-metal" />
+      <Label x={300} y={208}>statue</Label>
+      <rect x="250" y="320" width="60" height="10" className="d-gate" />
+      <Label x={280} y={352} anchor="middle">Bus stop</Label>
+      <Spot x={80} y={290} l="A" />
+      <Spot x={80} y={175} l="B" />
+      <Spot x={80} y={60} l="C" />
+      <Spot x={470} y={60} l="D" />
+      <Spot x={480} y={175} l="E" />
+      <Spot x={480} y={290} l="F" />
+      <Spot x={280} y={122} l="G" />
+      <Spot x={370} y={240} l="H" />
+      <North x={505} y={250} />
+    </svg>
+  );
+}
+
+/** University campus for the Advanced map labelling set. Main gate on the west side; letters A to I. */
+function CampusMap() {
+  return (
+    <svg viewBox="0 0 660 400" role="img" aria-label="Map of a university campus with places lettered A to I. The main gate is on the west side, a path runs east to a central lawn, the library is to the north and a lake is in the south-east.">
+      <rect x="60" y="20" width="580" height="360" rx="8" className="d-grass" />
+      <rect x="54" y="180" width="12" height="44" className="d-gate" />
+      <Label x={14} y={244}>Main</Label>
+      <Label x={14} y={262}>gate</Label>
+      <path d="M66 202 H250" className="d-walk" />
+      <ellipse cx="335" cy="202" rx="85" ry="55" className="d-grass" />
+      <Label x={335} y={207} anchor="middle">lawn</Label>
+      <rect x="290" y="34" width="90" height="44" rx="4" className="d-room" />
+      <Label x={335} y={61} anchor="middle">Library</Label>
+      <ellipse cx="575" cy="335" rx="52" ry="30" className="d-pond" />
+      <Label x={575} y={340} anchor="middle">lake</Label>
+      <rect x="388" y="96" width="62" height="44" rx="4" className="d-room" />
+      <rect x="530" y="160" width="96" height="86" rx="4" className="d-room" />
+      <Spot x={110} y={140} l="A" />
+      <Spot x={110} y={265} l="B" />
+      <Spot x={200} y={140} l="C" />
+      <Spot x={419} y={118} l="D" />
+      <Spot x={575} y={70} l="E" />
+      <Spot x={578} y={203} l="F" />
+      <Spot x={480} y={340} l="G" />
+      <Spot x={420} y={290} l="H" />
+      <Spot x={200} y={265} l="I" />
+      <North x={612} y={52} />
+    </svg>
+  );
+}
+
 const DIAGRAMS: Record<string, { title: string; draw: () => ReactNode }> = {
   "pencil-process": { title: "How pencils are made", draw: PencilProcess },
   "bicycle": { title: "A safety bicycle", draw: Bicycle },
@@ -271,6 +417,10 @@ const DIAGRAMS: Record<string, { title: string; draw: () => ReactNode }> = {
   "garden-plan": { title: "A walled garden", draw: GardenPlan },
   "reserve-plan": { title: "Hollin Water nature reserve", draw: ReservePlan },
   "museum-plan": { title: "Ashford Museum: ground floor", draw: MuseumPlan },
+  "solar-heater": { title: "A solar water heater", draw: SolarHeater },
+  "ice-house": { title: "A traditional ice house (cross-section)", draw: IceHouse },
+  "town-square": { title: "Market Square", draw: TownSquare },
+  "campus-map": { title: "Northfield University campus", draw: CampusMap },
 };
 
 export function Diagram({ id }: { id: string }) {

@@ -9,12 +9,16 @@ import { speakingLessonStatus } from "@/lib/speaking-advice";
 import { AudioClip } from "./Audio";
 import { MicCheck, PrivacyNote } from "./SpeakingBits";
 import { SpeakingSession } from "./SpeakingSession";
+import { isSet, levelsFor, SPEAKING_BAND_SAMPLES } from "@/content/levels";
+import { BandSamples, LevelSection, LevelSetPractice, LevelTipsBox } from "./LevelPractice";
 
 export function SpeakingLessonView({ lesson, next }: { lesson: SpeakingLesson; next: SpeakingLesson }) {
   const { speaking } = useProgress();
   const status = speakingLessonStatus(lesson.slug, speaking);
   const [practising, setPractising] = useState(false);
   const model = modelAnswerSegment(lesson);
+  const levels = levelsFor(lesson.slug);
+  const bands = SPEAKING_BAND_SAMPLES[lesson.slug];
 
   if (practising) {
     return (
@@ -56,6 +60,14 @@ export function SpeakingLessonView({ lesson, next }: { lesson: SpeakingLesson; n
       <AudioClip id={model.id} script={model.script} speakers={model.speakers} label="stronger answer" />
       <ul className="whylist">{lesson.example.notes.map((n) => <li key={n}>{n}</li>)}</ul>
 
+      {bands && (
+        <>
+          <h2>Answers at bands 5 to 8</h2>
+          <p className="ins">The same question answered at four bands: <b>{bands.question}</b></p>
+          <BandSamples criteriaHref="/criteria#speaking" samples={bands.samples} />
+        </>
+      )}
+
       <h2>Useful language</h2>
       <div className="phrases">
         {lesson.phrases.map((g) => (
@@ -65,6 +77,27 @@ export function SpeakingLessonView({ lesson, next }: { lesson: SpeakingLesson; n
           </div>
         ))}
       </div>
+
+      {levels && (
+        <LevelSection slug={lesson.slug} skill="speaking" intro="Check your understanding at your level, then say the questions out loud. Use Practise with feedback below to get a band estimate.">
+          {(level) => {
+            const lv = levels[level];
+            if (!isSet(lv)) return null;
+            return (
+              <>
+                <LevelTipsBox tips={lv} level={level} />
+                <LevelSetPractice slug={lesson.slug} level={level} set={lv} type="multiple_choice" />
+                {lv.speak && (
+                  <>
+                    <h3 className="sub3">Say it out loud</h3>
+                    <ol className="sayit">{lv.speak.map((q) => <li key={q}>{q}</li>)}</ol>
+                  </>
+                )}
+              </>
+            );
+          }}
+        </LevelSection>
+      )}
 
       <h2>Practise with feedback</h2>
       <p className="ins">{lesson.practice.instructions}</p>

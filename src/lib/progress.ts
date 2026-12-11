@@ -47,6 +47,8 @@ export type ProgressState = {
   placementSkipped?: boolean;
   /** Speaking tests and lesson exercises, newest first. */
   speaking?: SpeakingAttempt[];
+  /** Practice sets for each lesson level, keyed "slug:level" (Foundation drills stay in lessons). */
+  levels?: Record<string, LessonProgress>;
 };
 
 const KEY = "ielts:progress:v1";
@@ -119,6 +121,19 @@ export function recordDrillCheck(type: QuestionType, index: number, response: st
     tries: { ...prev.tries, [index]: (prev.tries[index] ?? 0) + 1 },
   };
   write({ ...s, lessons: { ...s.lessons, [type]: next } });
+  return next;
+}
+
+/** Record one check in a lesson level's practice set. */
+export function recordLevelCheck(key: string, index: number, response: string, correct: boolean) {
+  const s = read();
+  const prev = s.levels?.[key] ?? EMPTY_LESSON;
+  const next: LessonProgress = {
+    ok: correct ? { ...prev.ok, [index]: response } : prev.ok,
+    first: index in prev.first ? prev.first : { ...prev.first, [index]: correct },
+    tries: { ...prev.tries, [index]: (prev.tries[index] ?? 0) + 1 },
+  };
+  write({ ...s, levels: { ...s.levels, [key]: next } });
   return next;
 }
 

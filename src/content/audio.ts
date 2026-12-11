@@ -2,6 +2,7 @@ import type { ScriptLine, VoiceSpec } from "./types";
 import { LISTENING_LESSONS } from "./listening-lessons";
 import { LISTENING_TESTS, PLACEMENT_LISTENING } from "./listening-tests";
 import manifest from "./audio-manifest.json";
+import { isSet, LEVELS, levelSegmentId, LISTENING_LEVELS } from "./levels";
 import { EXAMINER, lessonSteps, mockSteps, SPEAKING_LESSONS, SPEAKING_TESTS, speakingSegmentId, testSteps, type SpeakingLesson } from "./speaking";
 
 /**
@@ -52,6 +53,11 @@ export function allAudioSegments(): AudioSegment[] {
     if (l.example.script) out.push({ id: lessonSegmentId(l.slug, "example"), speakers, script: l.example.script });
     if (l.drillScript) out.push({ id: lessonSegmentId(l.slug, "drill"), speakers, script: l.drillScript });
   }
+  for (const [slug, levels] of Object.entries(LISTENING_LEVELS))
+    for (const level of LEVELS) {
+      const set = levels[level];
+      if (isSet(set) && set.script) out.push({ id: levelSegmentId(slug, level), speakers: set.speakers ?? {}, script: set.script });
+    }
   for (const t of [...LISTENING_TESTS, PLACEMENT_LISTENING])
     t.parts.forEach((p, i) => out.push({ id: testSegmentId(t.id, i), speakers: p.speakers, script: p.script }));
   return [...out, ...speakingAudioSegments()];

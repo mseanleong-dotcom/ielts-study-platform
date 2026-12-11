@@ -6,6 +6,7 @@ import { LISTENING_TESTS, PLACEMENT_LISTENING } from "@/content/listening-tests"
 import type { Skill } from "@/content/types";
 import { PLACEMENT_TEST, playableTests } from "@/content/tests";
 import { lessonStatus, useProgress } from "@/lib/progress";
+import { LevelChip } from "./LevelPractice";
 
 export function LessonList({ skill = "reading" }: { skill?: Skill }) {
   const progress = useProgress();
@@ -18,7 +19,7 @@ export function LessonList({ skill = "reading" }: { skill?: Skill }) {
             <Link href={`/learn/${l.slug}`} className="pathcard">
               <span className="step">{i + 1}</span>
               <span>
-                <span className="nm">{l.name}</span>
+                <span className="nm">{l.name}<LevelChip slug={l.slug} skill={skill} foundation={{ progress: progress.lessons[l.type], length: l.drill.length }} /></span>
                 <span className={`st ${s.practised ? "ok" : ""}`}>{s.label}</span>
               </span>
             </Link>

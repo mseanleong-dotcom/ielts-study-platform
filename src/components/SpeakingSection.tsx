@@ -4,6 +4,7 @@ import Link from "next/link";
 import { CRITERIA, CRITERION_NAMES, getSpeakingLesson, getSpeakingTest, SPEAKING_LESSONS, SPEAKING_TESTS } from "@/content/speaking";
 import { useProgress } from "@/lib/progress";
 import { speakingLessonStatus, weakOrder } from "@/lib/speaking-advice";
+import { LevelChip } from "./LevelPractice";
 
 export function SpeakingLessonList() {
   const { speaking } = useProgress();
@@ -16,7 +17,7 @@ export function SpeakingLessonList() {
             <Link href={`/speaking/learn/${l.slug}`} className="pathcard">
               <span className="step">{i + 1}</span>
               <span>
-                <span className="nm">{l.name}</span>
+                <span className="nm">{l.name}<LevelChip slug={l.slug} skill="speaking" /></span>
                 <span className={`st ${s.practised ? "ok" : ""}`}>{s.label}</span>
               </span>
             </Link>

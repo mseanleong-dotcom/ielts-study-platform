@@ -1,46 +1,25 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
 import type { Lesson } from "@/content/types";
-import { isCorrect } from "@/lib/scoring";
 import { EMPTY_LESSON, lessonStatus, recordDrillCheck, syncLessonPractised, useProgress } from "@/lib/progress";
-import { AnswerInput } from "./AnswerInput";
+import { isSet, levelsFor } from "@/content/levels";
+import { DrillSet, LevelSection, LevelSetPractice, LevelTipsBox, SetStatus } from "./LevelPractice";
 import { Diagram } from "@/content/diagrams";
-import { gapText, TYPED_TYPES } from "@/content/types";
+import { TYPED_TYPES } from "@/content/types";
 import { AudioClip, Highlighted } from "./Audio";
 import { lessonSegmentId } from "@/content/audio";
 
-type Feedback = { kind: "ok" | "no" | "hint"; text: string };
+/** Types whose shared options are not listed above the drill (paragraph letters, map letters). */
+const NO_BOX = ["matching_information", "l_map_labelling"];
 
 export function LessonView({ lesson, next }: { lesson: Lesson; next: Lesson }) {
   const progress = useProgress().lessons[lesson.type] ?? EMPTY_LESSON;
-  const [responses, setResponses] = useState<Record<number, string>>({});
-  const [feedback, setFeedback] = useState<Record<number, Feedback>>({});
+  const levels = levelsFor(lesson.slug);
   const status = lessonStatus(progress, lesson.drill.length);
   const wordLimit = TYPED_TYPES.includes(lesson.type) ? (lesson.drillWordLimit ?? 2) : undefined;
   const listening = lesson.skill === "listening";
   const practiceHref = lesson.practiceHref ?? "/test/green-roofs";
-
-  function check(i: number) {
-    const item = lesson.drill[i];
-    const value = responses[i] ?? progress.ok[i] ?? "";
-    if (!value.trim()) {
-      setFeedback((f) => ({ ...f, [i]: { kind: "hint", text: "Choose or type an answer first." } }));
-      return;
-    }
-    const ok = isCorrect(item.answers, value, wordLimit);
-    const p = recordDrillCheck(lesson.type, i, value, ok);
-    let fb: Feedback;
-    if (ok) fb = { kind: "ok", text: `Correct. ${item.why}` };
-    else if ((p.tries[i] ?? 0) >= 2) fb = { kind: "no", text: `Not this time. The answer is ${item.answers[0]}. ${item.why}` };
-    else fb = { kind: "no", text: "Not quite. Look again, or use the hint." };
-    setFeedback((f) => ({ ...f, [i]: fb }));
-    if (Object.keys(p.ok).length === lesson.drill.length) {
-      const first = Object.values(p.first).filter(Boolean).length;
-      void syncLessonPractised(lesson.type, first / lesson.drill.length);
-    }
-  }
 
   return (
     <article className="lesson">
@@ -69,51 +48,40 @@ export function LessonView({ lesson, next }: { lesson: Lesson; next: Lesson }) {
       {!lesson.example.script && <p>{lesson.example.question}</p>}
       <p><b>Answer: {lesson.example.answer}.</b> {lesson.example.why}</p>
 
-      <h2>Guided drill</h2>
-      <p className="ins">{lesson.drillInstructions}</p>
-      {lesson.drillExtract && <div className="extract">{lesson.drillExtract}</div>}
-      {lesson.drillDiagram && !lesson.example.script && <Diagram id={lesson.drillDiagram} />}
-      {lesson.drillScript && (
-        <AudioClip id={lessonSegmentId(lesson.slug, "drill")} script={lesson.drillScript} speakers={lesson.drillSpeakers ?? {}} label="drill recording" />
-      )}
-      {lesson.drillDiagram && lesson.example.script && <Diagram id={lesson.drillDiagram} />}
-      {lesson.drillOptions && lesson.type !== "matching_information" && lesson.type !== "l_map_labelling" && (
-        <div className="optbox">
-          {lesson.drillOptions.map((o) => <div key={o.value}><b>{o.value}</b><span>{o.label}</span></div>)}
-        </div>
-      )}
-      {lesson.drill.map((item, i) => {
-        const fb = feedback[i] ?? (progress.ok[i] ? { kind: "ok", text: `Correct. ${item.why}` } : undefined);
-        const isPara = lesson.type === "matching_headings";
-        return (
-          <div className="q" key={i}>
-            <span className="n">{i + 1}</span>
-            {isPara ? (
-              <div className="extract tight">{item.prompt}</div>
-            ) : (
-              <span className="t">
-                {item.prompt}
-                {gapText(lesson.type, item.tail)}
-              </span>
-            )}
-            <div className="ctl">
-              <AnswerInput
-                id={`drill-${lesson.slug}-${i}`}
-                type={lesson.type}
-                options={item.options ?? lesson.drillOptions}
-                label={`Drill question ${i + 1}`}
-                value={responses[i] ?? progress.ok[i] ?? ""}
-                onChange={(v) => setResponses((r) => ({ ...r, [i]: v }))}
-              />
-            </div>
-            <div className="btns">
-              <button type="button" className="btn sm primary" onClick={() => check(i)}>Check</button>
-              <button type="button" className="btn sm" onClick={() => setFeedback((f) => ({ ...f, [i]: { kind: "hint", text: `Hint: ${item.hint}` } }))}>Hint</button>
-            </div>
-            <p className={`fb ${fb?.kind ?? ""}`} aria-live="polite">{fb?.text}</p>
-          </div>
-        );
-      })}
+      <LevelSection slug={lesson.slug} skill={listening ? "listening" : "reading"} foundation={{ progress, length: lesson.drill.length }}>
+        {(level) => {
+          const lv = levels?.[level];
+          if (level === "foundation" || !lv || !isSet(lv)) {
+            return (
+              <>
+                {lv && <LevelTipsBox tips={lv} level="foundation" />}
+                <DrillSet
+                  id={`drill-${lesson.slug}`}
+                  type={lesson.type}
+                  items={lesson.drill}
+                  instructions={lesson.drillInstructions}
+                  extract={lesson.drillExtract}
+                  options={lesson.drillOptions}
+                  showOptions={!NO_BOX.includes(lesson.type)}
+                  diagram={lesson.drillDiagram}
+                  audio={lesson.drillScript ? { id: lessonSegmentId(lesson.slug, "drill"), script: lesson.drillScript, speakers: lesson.drillSpeakers ?? {} } : undefined}
+                  wordLimit={wordLimit}
+                  progress={progress}
+                  record={(i, v, ok) => recordDrillCheck(lesson.type, i, v, ok)}
+                  onComplete={(p) => void syncLessonPractised(lesson.type, Object.values(p.first).filter(Boolean).length / lesson.drill.length)}
+                />
+                <SetStatus progress={progress} length={lesson.drill.length} level="foundation" />
+              </>
+            );
+          }
+          return (
+            <>
+              <LevelTipsBox tips={lv} level={level} />
+              <LevelSetPractice slug={lesson.slug} level={level} set={lv} type={lesson.type} />
+            </>
+          );
+        }}
+      </LevelSection>
 
       <div className="next">
         <p>
