@@ -1,4 +1,98 @@
 {
+ "lesson-listening-form-completion-advanced": {
+  "src": "/audio/lesson-listening-form-completion-advanced.mp3",
+  "hash": "361a9ae1",
+  "duration": 67.67,
+  "lines": [
+   [
+    0.0,
+    3.67
+   ],
+   [
+    4.12,
+    11.24
+   ],
+   [
+    11.49,
+    24.51
+   ],
+   [
+    24.76,
+    34.44
+   ],
+   [
+    34.69,
+    44.57
+   ],
+   [
+    44.82,
+    55.96
+   ],
+   [
+    56.21,
+    67.17
+   ]
+  ]
+ },
+ "lesson-listening-form-completion-core": {
+  "src": "/audio/lesson-listening-form-completion-core.mp3",
+  "hash": "a0f12622",
+  "duration": 60.0,
+  "lines": [
+   [
+    0.0,
+    6.02
+   ],
+   [
+    6.47,
+    8.92
+   ],
+   [
+    9.37,
+    13.32
+   ],
+   [
+    13.77,
+    15.9
+   ],
+   [
+    16.35,
+    20.77
+   ],
+   [
+    21.22,
+    22.45
+   ],
+   [
+    22.9,
+    28.36
+   ],
+   [
+    28.81,
+    38.18
+   ],
+   [
+    38.63,
+    42.02
+   ],
+   [
+    42.47,
+    44.73
+   ],
+   [
+    45.18,
+    50.32
+   ],
+   [
+    50.77,
+    54.0
+   ],
+   [
+    54.45,
+    59.5
+   ]
+  ]
+ },
  "lesson-listening-form-completion-drill": {
   "src": "/audio/lesson-listening-form-completion-drill.mp3",
   "hash": "5974607d",
@@ -69,6 +163,60 @@
    ]
   ]
  },
+ "lesson-listening-map-labelling-advanced": {
+  "src": "/audio/lesson-listening-map-labelling-advanced.mp3",
+  "hash": "b58e7939",
+  "duration": 48.76,
+  "lines": [
+   [
+    0.0,
+    5.4
+   ],
+   [
+    5.85,
+    17.82
+   ],
+   [
+    18.07,
+    27.09
+   ],
+   [
+    27.34,
+    39.73
+   ],
+   [
+    39.98,
+    48.26
+   ]
+  ]
+ },
+ "lesson-listening-map-labelling-core": {
+  "src": "/audio/lesson-listening-map-labelling-core.mp3",
+  "hash": "fcd1e153",
+  "duration": 34.64,
+  "lines": [
+   [
+    0.0,
+    4.37
+   ],
+   [
+    4.82,
+    13.4
+   ],
+   [
+    13.65,
+    21.31
+   ],
+   [
+    21.56,
+    30.24
+   ],
+   [
+    30.49,
+    34.14
+   ]
+  ]
+ },
  "lesson-listening-map-labelling-drill": {
   "src": "/audio/lesson-listening-map-labelling-drill.mp3",
   "hash": "fcd9d6c6",
@@ -107,10 +255,92 @@
    ]
   ]
  },
+ "lesson-listening-matching-advanced": {
+  "src": "/audio/lesson-listening-matching-advanced.mp3",
+  "hash": "a69f249a",
+  "duration": 70.17,
+  "lines": [
+   [
+    0.0,
+    6.57
+   ],
+   [
+    7.02,
+    10.24
+   ],
+   [
+    10.69,
+    20.65
+   ],
+   [
+    21.1,
+    23.17
+   ],
+   [
+    23.62,
+    36.27
+   ],
+   [
+    36.72,
+    38.73
+   ],
+   [
+    39.18,
+    45.99
+   ],
+   [
+    46.44,
+    47.74
+   ],
+   [
+    48.19,
+    58.51
+   ],
+   [
+    58.96,
+    60.56
+   ],
+   [
+    61.01,
+    69.67
+   ]
+  ]
+ },
+ "lesson-listening-matching-core": {
+  "src": "/audio/lesson-listening-matching-core.mp3",
+  "hash": "400a44e0",
+  "duration": 49.76,
+  "lines": [
+   [
+    0.0,
+    5.55
+   ],
+   [
+    6.0,
+    17.37
+   ],
+   [
+    17.62,
+    28.01
+   ],
+   [
+    28.26,
+    35.87
+   ],
+   [
+    36.12,
+    41.71
+   ],
+   [
+    41.96,
+    49.26
+   ]
+  ]
+ },
  "lesson-listening-matching-drill": {
   "src": "/audio/lesson-listening-matching-drill.mp3",
-  "hash": "e6d2633e",
-  "duration": 47.19,
+  "hash": "17e065a2",
+  "duration": 56.9,
   "lines": [
    [
     0.0,
@@ -139,6 +369,14 @@
    [
     34.68,
     46.69
+   ],
+   [
+    47.14,
+    48.21
+   ],
+   [
+    48.66,
+    56.4
    ]
   ]
  },
@@ -154,6 +392,108 @@
    [
     2.84,
     11.46
+   ]
+  ]
+ },
+ "lesson-listening-multiple-choice-advanced": {
+  "src": "/audio/lesson-listening-multiple-choice-advanced.mp3",
+  "hash": "483c794d",
+  "duration": 72.05,
+  "lines": [
+   [
+    0.0,
+    6.42
+   ],
+   [
+    6.87,
+    9.88
+   ],
+   [
+    10.33,
+    19.27
+   ],
+   [
+    19.72,
+    22.49
+   ],
+   [
+    22.94,
+    32.14
+   ],
+   [
+    32.59,
+    34.57
+   ],
+   [
+    35.02,
+    47.76
+   ],
+   [
+    48.21,
+    49.91
+   ],
+   [
+    50.36,
+    58.98
+   ],
+   [
+    59.43,
+    65.75
+   ],
+   [
+    66.2,
+    71.55
+   ]
+  ]
+ },
+ "lesson-listening-multiple-choice-core": {
+  "src": "/audio/lesson-listening-multiple-choice-core.mp3",
+  "hash": "66521559",
+  "duration": 58.31,
+  "lines": [
+   [
+    0.0,
+    4.82
+   ],
+   [
+    5.27,
+    10.5
+   ],
+   [
+    10.95,
+    16.45
+   ],
+   [
+    16.9,
+    19.65
+   ],
+   [
+    20.1,
+    25.89
+   ],
+   [
+    26.34,
+    31.18
+   ],
+   [
+    31.63,
+    37.71
+   ],
+   [
+    38.16,
+    41.19
+   ],
+   [
+    41.64,
+    48.68
+   ],
+   [
+    49.13,
+    51.43
+   ],
+   [
+    51.88,
+    57.81
    ]
   ]
  },
@@ -199,6 +539,68 @@
    ]
   ]
  },
+ "lesson-listening-sentence-completion-advanced": {
+  "src": "/audio/lesson-listening-sentence-completion-advanced.mp3",
+  "hash": "3b8912ec",
+  "duration": 69.06,
+  "lines": [
+   [
+    0.0,
+    3.82
+   ],
+   [
+    4.27,
+    14.74
+   ],
+   [
+    14.99,
+    28.03
+   ],
+   [
+    28.28,
+    42.14
+   ],
+   [
+    42.39,
+    57.86
+   ],
+   [
+    58.11,
+    68.56
+   ]
+  ]
+ },
+ "lesson-listening-sentence-completion-core": {
+  "src": "/audio/lesson-listening-sentence-completion-core.mp3",
+  "hash": "aaf4d0ed",
+  "duration": 56.01,
+  "lines": [
+   [
+    0.0,
+    4.8
+   ],
+   [
+    5.25,
+    16.6
+   ],
+   [
+    16.85,
+    27.62
+   ],
+   [
+    27.87,
+    39.69
+   ],
+   [
+    39.94,
+    48.2
+   ],
+   [
+    48.45,
+    55.51
+   ]
+  ]
+ },
  "lesson-listening-sentence-completion-drill": {
   "src": "/audio/lesson-listening-sentence-completion-drill.mp3",
   "hash": "ef7bcc5a",
@@ -237,10 +639,112 @@
    ]
   ]
  },
+ "lesson-listening-short-answer-advanced": {
+  "src": "/audio/lesson-listening-short-answer-advanced.mp3",
+  "hash": "6e2b81c3",
+  "duration": 68.81,
+  "lines": [
+   [
+    0.0,
+    3.93
+   ],
+   [
+    4.38,
+    9.13
+   ],
+   [
+    9.58,
+    20.12
+   ],
+   [
+    20.57,
+    21.96
+   ],
+   [
+    22.41,
+    32.09
+   ],
+   [
+    32.54,
+    34.4
+   ],
+   [
+    34.85,
+    46.22
+   ],
+   [
+    46.67,
+    48.42
+   ],
+   [
+    48.87,
+    59.56
+   ],
+   [
+    60.01,
+    61.14
+   ],
+   [
+    61.59,
+    68.31
+   ]
+  ]
+ },
+ "lesson-listening-short-answer-core": {
+  "src": "/audio/lesson-listening-short-answer-core.mp3",
+  "hash": "b1908d80",
+  "duration": 49.35,
+  "lines": [
+   [
+    0.0,
+    4.74
+   ],
+   [
+    5.19,
+    7.23
+   ],
+   [
+    7.68,
+    13.19
+   ],
+   [
+    13.64,
+    15.98
+   ],
+   [
+    16.43,
+    23.09
+   ],
+   [
+    23.54,
+    25.01
+   ],
+   [
+    25.46,
+    32.67
+   ],
+   [
+    33.12,
+    35.19
+   ],
+   [
+    35.64,
+    39.93
+   ],
+   [
+    40.38,
+    42.47
+   ],
+   [
+    42.92,
+    48.85
+   ]
+  ]
+ },
  "lesson-listening-short-answer-drill": {
   "src": "/audio/lesson-listening-short-answer-drill.mp3",
-  "hash": "850f579e",
-  "duration": 34.03,
+  "hash": "0acb5af8",
+  "duration": 43.87,
   "lines": [
    [
     0.0,
@@ -269,6 +773,14 @@
    [
     26.19,
     33.53
+   ],
+   [
+    33.98,
+    35.6
+   ],
+   [
+    36.05,
+    43.37
    ]
   ]
  },

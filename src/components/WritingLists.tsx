@@ -6,6 +6,7 @@ import { WRITING_LESSONS } from "@/content/writing/lessons";
 import { getPrompt, getWritingTest } from "@/content/writing/prompts";
 import { useWriting, writingLessonStatus } from "@/lib/writing-progress";
 import { WritingFeedbackView } from "./WritingFeedbackView";
+import { LevelChip } from "./LevelPractice";
 
 export function WritingLessonList() {
   const { lessons } = useWriting();
@@ -18,7 +19,7 @@ export function WritingLessonList() {
             <Link href={`/writing/learn/${l.slug}`} className="pathcard">
               <span className="step">{i + 1}</span>
               <span>
-                <span className="nm">{l.name}</span>
+                <span className="nm">{l.name}<LevelChip slug={l.slug} skill="writing" foundation={{ progress: lessons[l.slug], length: l.drill.length }} /></span>
                 <span className={`st ${s.practised ? "ok" : ""}`}>{s.label}</span>
               </span>
             </Link>

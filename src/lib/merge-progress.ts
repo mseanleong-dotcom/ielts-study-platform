@@ -46,6 +46,8 @@ export function mergeProgress(cloud: Partial<ProgressState> | null, local: Progr
     placement,
     placementSkipped: placement ? false : Boolean(cloud.placementSkipped || local.placementSkipped),
   };
+  const levels = mergeLessons(cloud.levels, local.levels) as Record<string, LessonProgress>;
+  if (Object.keys(levels).length) merged.levels = levels;
   const speaking = mergeByTime(cloud.speaking, local.speaking, speakingKey, 30);
   if (speaking.length) merged.speaking = speaking;
   for (const k of Object.keys(merged) as (keyof ProgressState)[]) if (merged[k] === undefined) delete merged[k];

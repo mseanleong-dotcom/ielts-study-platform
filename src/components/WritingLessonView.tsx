@@ -1,36 +1,20 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
 import type { WritingLesson } from "@/content/writing/types";
 import { getPrompt } from "@/content/writing/prompts";
 import { EMPTY_WRITING_LESSON, recordWritingDrill, useWriting, writingLessonStatus } from "@/lib/writing-progress";
 import { WritingVisual } from "./WritingVisual";
-
-type Feedback = { kind: "ok" | "no" | "hint"; text: string };
+import { isSet, levelsFor, WRITING_BAND_SAMPLES } from "@/content/levels";
+import { BandSamples, DrillSet, LevelSection, LevelSetPractice, LevelTipsBox, SetStatus } from "./LevelPractice";
 
 export function WritingLessonView({ lesson, next }: { lesson: WritingLesson; next: WritingLesson }) {
   const progress = useWriting().lessons[lesson.slug] ?? EMPTY_WRITING_LESSON;
-  const [responses, setResponses] = useState<Record<number, string>>({});
-  const [feedback, setFeedback] = useState<Record<number, Feedback>>({});
+  const levels = levelsFor(lesson.slug);
+  const bands = WRITING_BAND_SAMPLES[lesson.slug];
+  const drillItems = lesson.drill.map((d) => ({ prompt: d.prompt, options: d.options, answers: [d.answer], hint: d.hint, why: d.why }));
   const status = writingLessonStatus(progress, lesson.drill.length);
   const practice = getPrompt(lesson.practice);
-
-  function check(i: number) {
-    const item = lesson.drill[i];
-    const value = responses[i] ?? progress.ok[i] ?? "";
-    if (!value) {
-      setFeedback((f) => ({ ...f, [i]: { kind: "hint", text: "Choose an answer first." } }));
-      return;
-    }
-    const ok = value === item.answer;
-    const p = recordWritingDrill(lesson.slug, i, value, ok);
-    let fb: Feedback;
-    if (ok) fb = { kind: "ok", text: `Correct. ${item.why}` };
-    else if ((p.tries[i] ?? 0) >= 2) fb = { kind: "no", text: `Not this time. The answer is ${item.answer}. ${item.why}` };
-    else fb = { kind: "no", text: "Not quite. Look again, or use the hint." };
-    setFeedback((f) => ({ ...f, [i]: fb }));
-  }
 
   return (
     <article className="lesson">
@@ -58,41 +42,52 @@ export function WritingLessonView({ lesson, next }: { lesson: WritingLesson; nex
         ))}
       </div>
 
-      <h2>Model answer</h2>
+      <h2>{bands ? "Model answers by band" : "Model answer"}</h2>
       <p className="ins">{lesson.model.prompt}</p>
       {lesson.model.visual && <WritingVisual visual={lesson.model.visual} />}
-      <div className="extract essay">{lesson.model.answer}</div>
-      <h3 className="sub3">Why it works</h3>
-      <ul className="notes">{lesson.model.notes.map((n) => <li key={n}>{n}</li>)}</ul>
+      {bands ? (
+        <>
+          <p className="ins">The same question answered at four bands. Start with the band you are aiming for, then read the one above it.</p>
+          <BandSamples
+            criteriaHref="/criteria#writing"
+            samples={[...bands.samples, { band: 8, answer: lesson.model.answer, comments: lesson.model.notes, next: bands.band8Next }]}
+          />
+        </>
+      ) : (
+        <>
+          <div className="extract essay">{lesson.model.answer}</div>
+          <h3 className="sub3">Why it works</h3>
+          <ul className="notes">{lesson.model.notes.map((n) => <li key={n}>{n}</li>)}</ul>
+        </>
+      )}
 
-      <h2>Guided drill</h2>
-      <p className="ins">{lesson.drillInstructions}</p>
-      {lesson.drill.map((item, i) => {
-        const fb = feedback[i] ?? (progress.ok[i] ? { kind: "ok" as const, text: `Correct. ${item.why}` } : undefined);
-        const value = responses[i] ?? progress.ok[i] ?? "";
-        return (
-          <div className="q" key={i}>
-            <span className="n">{i + 1}</span>
-            <span className="t">{item.prompt}</span>
-            <div className="ctl">
-              <div className="mc" role="radiogroup" aria-label={`Drill question ${i + 1}`}>
-                {item.options.map((o) => (
-                  <label key={o.value}>
-                    <input type="radio" name={`wdrill-${lesson.slug}-${i}`} value={o.value} checked={value === o.value} onChange={() => setResponses((r) => ({ ...r, [i]: o.value }))} />
-                    <b>{o.value}</b>
-                    <span>{o.label}</span>
-                  </label>
-                ))}
-              </div>
-            </div>
-            <div className="btns">
-              <button type="button" className="btn sm primary" onClick={() => check(i)}>Check</button>
-              <button type="button" className="btn sm" onClick={() => setFeedback((f) => ({ ...f, [i]: { kind: "hint", text: `Hint: ${item.hint}` } }))}>Hint</button>
-            </div>
-            <p className={`fb ${fb?.kind ?? ""}`} aria-live="polite">{fb?.text}</p>
-          </div>
-        );
-      })}
+      <LevelSection slug={lesson.slug} skill="writing" foundation={{ progress, length: lesson.drill.length }}>
+        {(level) => {
+          const lv = levels?.[level];
+          if (level === "foundation" || !lv || !isSet(lv)) {
+            return (
+              <>
+                {lv && <LevelTipsBox tips={lv} level="foundation" />}
+                <DrillSet
+                  id={`wdrill-${lesson.slug}`}
+                  type="multiple_choice"
+                  items={drillItems}
+                  instructions={lesson.drillInstructions}
+                  progress={progress}
+                  record={(i, v, ok) => recordWritingDrill(lesson.slug, i, v, ok)}
+                />
+                <SetStatus progress={progress} length={lesson.drill.length} level="foundation" />
+              </>
+            );
+          }
+          return (
+            <>
+              <LevelTipsBox tips={lv} level={level} />
+              <LevelSetPractice slug={lesson.slug} level={level} set={lv} type="multiple_choice" />
+            </>
+          );
+        }}
+      </LevelSection>
 
       <div className="next">
         <p>
