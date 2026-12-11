@@ -4,6 +4,7 @@ import { PlacementBanner } from "@/components/PlacementBanner";
 import { READING_TESTS } from "@/content/tests";
 import { FULL_TESTS } from "@/content/full-tests";
 import { LISTENING_TESTS } from "@/content/listening-tests";
+import { WritingLessonList, WritingResults } from "@/components/WritingLists";
 import { SpeakingCriteriaSummary, SpeakingLessonList, SpeakingResultsTable, SpeakingTestList } from "@/components/SpeakingSection";
 
 export default function Home() {
@@ -13,7 +14,8 @@ export default function Home() {
         <h1>Learn each question type, then test yourself</h1>
         <p>
           Every Reading and Listening question type has a short lesson and a guided drill with hints. When you are ready,
-          take a test and get an estimated band. Your weakest type sends you back to its lesson.
+          take a test and get an estimated band. Your weakest type sends you back to its lesson. For Writing and Speaking, learn each task
+          type, then get AI feedback on your answers.
         </p>
         <PlacementBanner />
       </section>
@@ -71,6 +73,16 @@ export default function Home() {
           ))}
         </ul>
       </section>
+      <section>
+        <h2>Writing lessons</h2>
+        <p className="muted">Task 1 (charts, tables, processes and maps) and Task 2 (essays), with model answers and drills.</p>
+        <WritingLessonList />
+      </section>
+      <section>
+        <h2>Writing practice with AI feedback</h2>
+        <p className="muted">Write a Task 1 or Task 2 answer, or a full 60-minute test, and get an estimated band on the four official criteria, corrections and a rewritten paragraph.</p>
+        <Link className="btn primary" href="/writing">Choose a writing task</Link>
+      </section>
       <section id="speaking">
         <h2>Speaking lessons</h2>
         <p className="muted">One lesson on how Speaking is marked, then one for each part. Each has sample answers to listen to and a recorded practice with AI feedback.</p>
@@ -87,6 +99,10 @@ export default function Home() {
         <h3>Speaking</h3>
         <SpeakingCriteriaSummary />
         <SpeakingResultsTable />
+      </section>
+      <section>
+        <h2>Your writing</h2>
+        <WritingResults limit={5} />
       </section>
     </div>
   );
