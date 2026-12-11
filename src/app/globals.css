@@ -441,3 +441,54 @@ mark{background:var(--hl);color:inherit;padding:0 2px;border-radius:3px}
 .sfb{border-left:3px solid var(--blue);padding:4px 0 4px 12px;display:grid;gap:6px;font-size:15px}
 .better{color:var(--ink)}
 .pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--panel);border:1px solid var(--line);margin-right:6px;vertical-align:2px}
+
+/* Band criteria tables */
+.jump{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-weight:600}
+.home.criteriapage{max-width:1280px}
+.criteriapage .intro p{max-width:72ch}
+.criteriapage .crit4 .critcard{scroll-margin-top:calc(var(--head) + 12px)}
+.criteriapage .crit4 .critcard:target{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue)}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:8px 0 12px}
+.criteria{border-collapse:collapse;width:100%;min-width:900px;font-size:14px;line-height:1.5}
+.criteria.scores{min-width:640px}
+.criteria th,.criteria td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+.criteria thead th{background:var(--panel);font-size:13px;position:sticky;top:0}
+.criteria tbody th{white-space:nowrap;width:1%}
+.criteria tbody tr:last-child>*{border-bottom:0}
+.criteria .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.criteria tr.target>*{background:color-mix(in srgb,var(--blue) 10%,transparent)}
+.bandno{display:block;font-size:20px;font-weight:800}
+.bandlabel{display:block;font-size:12px;color:var(--soft);font-weight:600}
+
+/* Exam guides */
+.guide .rules,.lesson .rules{padding-left:1.2em;display:grid;gap:6px}
+.stages{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.gstage{border:1px solid var(--line);border-radius:10px;padding:16px 18px;scroll-margin-top:calc(var(--head) + 12px)}
+.gstage ul{margin:8px 0;padding-left:1.2em}
+.ghead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ghead h2,.ghead h3{margin:0;font-size:18px}
+.time{font-size:14px;font-weight:700;color:var(--blue);font-variant-numeric:tabular-nums;white-space:nowrap}
+.time.warn{color:var(--amber)}
+.lifts{background:var(--panel);border-radius:8px;padding:10px 14px;margin:10px 0}
+.lifts ul{margin:4px 0 0;padding-left:1.2em;display:grid;gap:4px}
+.kicker{margin:0;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--soft)}
+.critlink{font-weight:700}
+.critlink::after{content:":"}
+.tests li .row{margin-top:0}
+
+/* Speaking walkthrough coaching */
+.coach{border:2px solid var(--blue);border-radius:12px;padding:18px 22px;background:var(--panel)}
+.coach h2{margin:4px 0 8px;font-size:20px}
+.coach ul{margin:0;padding-left:1.2em;display:grid;gap:6px}
+
+/* Writing walkthrough */
+.walksteps{list-style:none;margin:0;padding:10px max(16px,2vw);display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.walksteps button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 12px;font-size:14px;min-height:36px}
+.walksteps .n{font-weight:800}
+.walksteps li.on button{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}
+.walksteps li.done button{background:var(--panel)}
+.walkbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;padding:20px max(16px,2vw) 48px}
+.walkwork{display:grid;gap:10px;align-content:start}
+.walkwork textarea{width:100%;font:16px/1.6 var(--font-serif),Georgia,serif;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);resize:vertical}
+.walkwork ul{margin:0;padding-left:1.2em}
+@media (max-width:860px){.walkbody{grid-template-columns:minmax(0,1fr)}}

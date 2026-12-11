@@ -14,7 +14,10 @@ function PromptList({ prompts }: { prompts: WritingPrompt[] }) {
             <span className="nm">{p.title}</span>
             <span className="st">{KIND[p.kind]} · {p.minutes} minutes · at least {p.minWords} words</span>
           </div>
-          <Link className="btn primary" href={`/writing/${p.id}`}>Write</Link>
+          <div className="row">
+            <Link className="btn" href={`/writing/walkthrough/${p.id}`}>Guided</Link>
+            <Link className="btn primary" href={`/writing/${p.id}`}>Write</Link>
+          </div>
         </li>
       ))}
     </ul>
@@ -55,7 +58,34 @@ export default function WritingHome() {
           <div><b>Lexical Resource</b><span>Is your vocabulary wide, precise and correctly spelt?</span></div>
           <div><b>Grammatical Range and Accuracy</b><span>Do you use a mix of sentence structures, mostly without errors?</span></div>
         </div>
-        <p className="note">Each criterion gets a band from 0 to 9. AI feedback gives an estimate to guide your practice, not an official score.</p>
+        <p className="note">
+          Each criterion gets a band from 0 to 9. AI feedback gives an estimate to guide your practice, not an official score.{" "}
+          <Link href="/criteria#writing">See what each band looks like</Link>.
+        </p>
+      </section>
+
+      <section>
+        <h2>Get used to the exam, step by step</h2>
+        <ol className="path">
+          <li>
+            <Link href="/writing/guide" className="pathcard">
+              <span className="step">1</span>
+              <span><span className="nm">Step-by-step guide</span><span className="st">What to do in each stage, with time targets and what lifts your band</span></span>
+            </Link>
+          </li>
+          <li>
+            <Link href="/writing/walkthrough/t1-cycling" className="pathcard">
+              <span className="step">2</span>
+              <span><span className="nm">Guided walkthrough</span><span className="st">Write a task one stage at a time, with tips. Or choose Guided on any task below</span></span>
+            </Link>
+          </li>
+          <li>
+            <Link href={`/writing/mock/${WRITING_TESTS[0].id}`} className="pathcard">
+              <span className="step">3</span>
+              <span><span className="nm">Formal mock test</span><span className="st">Both tasks in 60 minutes under exam conditions, then a full AI report</span></span>
+            </Link>
+          </li>
+        </ol>
       </section>
 
       <section>
@@ -80,7 +110,10 @@ export default function WritingHome() {
                 <span className="nm">{t.title}</span>
                 <span className="st">{t.subtitle} · {t.minutes} minutes</span>
               </div>
-              <Link className="btn primary" href={`/writing/${t.id}`}>Start</Link>
+              <div className="row">
+                <Link className="btn" href={`/writing/${t.id}`}>Practice</Link>
+                <Link className="btn primary" href={`/writing/mock/${t.id}`}>Formal mock</Link>
+              </div>
             </li>
           ))}
         </ul>

@@ -1525,6 +1525,39 @@
    ]
   ]
  },
+ "speaking-1-id-call": {
+  "src": "/audio/speaking-1-id-call.mp3",
+  "hash": "b5486056",
+  "duration": 2.31,
+  "lines": [
+   [
+    0.0,
+    1.81
+   ]
+  ]
+ },
+ "speaking-1-id-card": {
+  "src": "/audio/speaking-1-id-card.mp3",
+  "hash": "1449226f",
+  "duration": 2.76,
+  "lines": [
+   [
+    0.0,
+    2.26
+   ]
+  ]
+ },
+ "speaking-1-id-hello": {
+  "src": "/audio/speaking-1-id-hello.mp3",
+  "hash": "9620ccbd",
+  "duration": 6.24,
+  "lines": [
+   [
+    0.0,
+    5.74
+   ]
+  ]
+ },
  "speaking-1-p1-intro": {
   "src": "/audio/speaking-1-p1-intro.mp3",
   "hash": "b67b21e3",
@@ -1533,6 +1566,17 @@
    [
     0.0,
     4.07
+   ]
+  ]
+ },
+ "speaking-1-p1-intro-mock": {
+  "src": "/audio/speaking-1-p1-intro-mock.mp3",
+  "hash": "6e208a52",
+  "duration": 5.47,
+  "lines": [
+   [
+    0.0,
+    4.97
    ]
   ]
  },
@@ -1789,6 +1833,39 @@
    ]
   ]
  },
+ "speaking-2-id-call": {
+  "src": "/audio/speaking-2-id-call.mp3",
+  "hash": "1caf6acb",
+  "duration": 2.46,
+  "lines": [
+   [
+    0.0,
+    1.96
+   ]
+  ]
+ },
+ "speaking-2-id-card": {
+  "src": "/audio/speaking-2-id-card.mp3",
+  "hash": "dfe6a9bc",
+  "duration": 3.02,
+  "lines": [
+   [
+    0.0,
+    2.52
+   ]
+  ]
+ },
+ "speaking-2-id-hello": {
+  "src": "/audio/speaking-2-id-hello.mp3",
+  "hash": "e9f4fed9",
+  "duration": 7.39,
+  "lines": [
+   [
+    0.0,
+    6.89
+   ]
+  ]
+ },
  "speaking-2-p1-intro": {
   "src": "/audio/speaking-2-p1-intro.mp3",
   "hash": "eda334d4",
@@ -1797,6 +1874,17 @@
    [
     0.0,
     4.76
+   ]
+  ]
+ },
+ "speaking-2-p1-intro-mock": {
+  "src": "/audio/speaking-2-p1-intro-mock.mp3",
+  "hash": "4e4f3bf7",
+  "duration": 6.28,
+  "lines": [
+   [
+    0.0,
+    5.78
    ]
   ]
  },
@@ -2053,6 +2141,39 @@
    ]
   ]
  },
+ "speaking-3-id-call": {
+  "src": "/audio/speaking-3-id-call.mp3",
+  "hash": "b5486056",
+  "duration": 2.31,
+  "lines": [
+   [
+    0.0,
+    1.81
+   ]
+  ]
+ },
+ "speaking-3-id-card": {
+  "src": "/audio/speaking-3-id-card.mp3",
+  "hash": "1449226f",
+  "duration": 2.76,
+  "lines": [
+   [
+    0.0,
+    2.26
+   ]
+  ]
+ },
+ "speaking-3-id-hello": {
+  "src": "/audio/speaking-3-id-hello.mp3",
+  "hash": "5350a1a9",
+  "duration": 6.11,
+  "lines": [
+   [
+    0.0,
+    5.61
+   ]
+  ]
+ },
  "speaking-3-p1-intro": {
   "src": "/audio/speaking-3-p1-intro.mp3",
   "hash": "b67b21e3",
@@ -2061,6 +2182,17 @@
    [
     0.0,
     4.07
+   ]
+  ]
+ },
+ "speaking-3-p1-intro-mock": {
+  "src": "/audio/speaking-3-p1-intro-mock.mp3",
+  "hash": "6e208a52",
+  "duration": 5.47,
+  "lines": [
+   [
+    0.0,
+    4.97
    ]
   ]
  },

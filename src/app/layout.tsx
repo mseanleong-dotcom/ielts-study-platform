@@ -24,6 +24,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Link href="/listening/listening-practice-1">Listening test</Link>
             <Link href="/writing">Writing</Link>
             <Link href="/speaking/test/speaking-1">Speaking test</Link>
+            <Link href="/criteria">Band criteria</Link>
           </nav>
           <div className="grow" />
           <AuthStatus />

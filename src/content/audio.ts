@@ -2,7 +2,7 @@ import type { ScriptLine, VoiceSpec } from "./types";
 import { LISTENING_LESSONS } from "./listening-lessons";
 import { LISTENING_TESTS, PLACEMENT_LISTENING } from "./listening-tests";
 import manifest from "./audio-manifest.json";
-import { EXAMINER, lessonSteps, SPEAKING_LESSONS, SPEAKING_TESTS, speakingSegmentId, testSteps, type SpeakingLesson } from "./speaking";
+import { EXAMINER, lessonSteps, mockSteps, SPEAKING_LESSONS, SPEAKING_TESTS, speakingSegmentId, testSteps, type SpeakingLesson } from "./speaking";
 
 /**
  * Recorded audio for listening scripts. MP3s are generated from the scripts with the
@@ -79,9 +79,15 @@ export const LESSON_EXAMINER: VoiceSpec = { sex: "female" };
 /** One recording per thing the Speaking examiner says. */
 export function speakingAudioSegments(): AudioSegment[] {
   const out: AudioSegment[] = [];
-  for (const t of SPEAKING_TESTS)
-    for (const s of testSteps(t))
+  for (const t of SPEAKING_TESTS) {
+    const keys = new Set<string>();
+    // The formal mock adds the introduction and ID check to the test's own lines.
+    for (const s of [...testSteps(t), ...mockSteps(t)]) {
+      if (keys.has(s.key)) continue;
+      keys.add(s.key);
       out.push({ id: speakingSegmentId(t.id, s.key), speakers: { [EXAMINER]: t.examiner }, script: [{ speaker: EXAMINER, text: s.text }] });
+    }
+  }
   for (const l of SPEAKING_LESSONS) {
     out.push(modelAnswerSegment(l));
     for (const s of lessonSteps(l))
