@@ -16,6 +16,7 @@ This is stage 1 (foundations) of the [product plan](https://claude.ai/artifact/D
 | Listening audio (browser speech), test player and results | `src/lib/speech.ts`, `src/components/Audio.tsx`, `src/components/ListeningPlayer.tsx` |
 | Answer checking and raw-score-to-band conversion | `src/lib/scoring.ts` (tests in `scoring.test.ts`) |
 | Progress (browser storage, synced to Supabase when signed in) | `src/lib/progress.ts` |
+| Accounts: progress follows a signed-in student to any device; guest progress is merged on sign-in | `src/lib/cloud-sync.ts`, `src/lib/merge-progress.ts`, `supabase/migrations/0007_user_state.sql` |
 | Writing lessons, Task 1 and Task 2 prompts and full tests (original) | `src/content/writing` |
 | Task 1 charts, tables, process diagram and maps (drawn from the prompt data) | `src/components/WritingVisual.tsx` |
 | Writing player, AI feedback view and writing progress | `src/components/Writing*.tsx`, `src/lib/writing-progress.ts` |
@@ -42,7 +43,7 @@ Without Supabase settings the app runs in **guest mode**: everything works and p
 3. Copy `.env.example` to `.env.local` and fill in `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` (Project settings > API).
 4. In Authentication > URL configuration, add your site URL (for example `http://localhost:3000`) as a redirect URL.
 
-Students then sign in with an emailed link (which lands on the placement page), and each submitted test is also saved to `attempts` and `answers`.
+Students then sign in with an emailed link (which lands on the learning path). Progress still lives in the browser first; when signed in, the whole of it (lessons, tests, placement, Writing and Speaking) is copied to the `user_state` table a moment after each change and merged back in on sign-in and whenever the tab is reopened, so it follows the student to any device. Work done as a guest before signing in is merged into the account. Signing out clears the browser's copy, so a shared computer does not show the last student's progress. Each submitted test is also saved to `attempts` and `answers`.
 
 ## Deploy to Vercel
 

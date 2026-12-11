@@ -86,6 +86,18 @@ function subscribe(listener: () => void) {
   return () => listeners.delete(listener);
 }
 
+/** For account sync: read, replace and watch the whole saved state. */
+export function getProgress(): ProgressState {
+  return read();
+}
+export function replaceProgress(next: ProgressState) {
+  write(next);
+}
+export function clearProgress() {
+  write(EMPTY);
+}
+export { subscribe as subscribeProgress };
+
 export function useProgress(): ProgressState {
   return useSyncExternalStore(subscribe, read, () => EMPTY);
 }
