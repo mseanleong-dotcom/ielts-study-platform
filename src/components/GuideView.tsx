@@ -6,7 +6,7 @@ export function GuideView({ guide, back, children }: { guide: ExamGuide; back: {
   const groups = [...new Set(guide.stages.map((s) => s.group))];
   return (
     <div className="lesson guide">
-      <p className="crumb"><Link href={back.href}>{back.name}</Link> · Exam guide</p>
+      <p className="crumb"><Link href="/">Learning path</Link> · <Link href={back.href}>{back.name}</Link> · Exam guide</p>
       <h1>{guide.title}</h1>
       <p className="what">{guide.intro}</p>
       {children}

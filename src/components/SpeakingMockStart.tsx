@@ -35,14 +35,14 @@ export function SpeakingMockStart({ test, mode }: { test: SpeakingTest; mode: "m
         examMode={formal}
         formal={formal}
         coach={formal ? undefined : SPEAKING_COACH}
-        backHref="/speaking/guide"
+        backHref="/speaking"
       />
     );
   }
 
   return (
     <div className="lesson">
-      <p className="crumb"><Link href="/speaking/guide">Speaking step by step</Link> · {formal ? "Formal mock" : "Guided walkthrough"}</p>
+      <p className="crumb"><Link href="/">Learning path</Link> · <Link href="/speaking">Speaking</Link> · {formal ? "Formal mock" : "Guided walkthrough"}</p>
       <h1>{title}</h1>
       <p className="what">{test.subtitle}</p>
       {formal ? (

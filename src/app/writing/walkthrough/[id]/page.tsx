@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { WritingWalkthrough } from "@/components/WritingWalkthrough";
 import { getPrompt, WRITING_PROMPTS } from "@/content/writing/prompts";
 
-export const metadata = { title: "Guided writing walkthrough · IELTS Academic Prep" };
+export const metadata = { title: "Writing guided walkthrough · IELTS Academic Prep" };
 
 export function generateStaticParams() {
   return WRITING_PROMPTS.map((p) => ({ id: p.id }));

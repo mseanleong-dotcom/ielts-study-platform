@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { WritingMockStart } from "@/components/WritingMockStart";
 import { getPrompt, getWritingTest, WRITING_TESTS } from "@/content/writing/prompts";
 
-export const metadata = { title: "Formal Writing mock · IELTS Academic Prep" };
+export const metadata = { title: "Writing formal mock · IELTS Academic Prep" };
 
 export function generateStaticParams() {
   return WRITING_TESTS.map((t) => ({ id: t.id }));

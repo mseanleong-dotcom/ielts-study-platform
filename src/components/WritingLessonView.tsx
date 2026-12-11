@@ -34,7 +34,7 @@ export function WritingLessonView({ lesson, next }: { lesson: WritingLesson; nex
 
   return (
     <article className="lesson">
-      <p className="crumb"><Link href="/writing">Writing</Link> · {lesson.task === "both" ? "Task 1 and Task 2" : `Task ${lesson.task}`}</p>
+      <p className="crumb"><Link href="/">Learning path</Link> · <Link href="/writing">Writing</Link> · {lesson.task === "both" ? "Task 1 and Task 2" : `Task ${lesson.task}`}</p>
       <h1>{lesson.name}</h1>
       <p className="what">{lesson.what}</p>
       <p className={`status ${status.practised ? "ok" : ""}`}>{status.label}</p>

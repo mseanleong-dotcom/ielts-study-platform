@@ -256,7 +256,7 @@ function AnswerReview({ answers, feedback }: { answers: Answered[]; feedback?: S
       })}
       <p className="note">Recordings stay in this browser tab and are not saved or uploaded. Only the text of your answers is sent for marking.</p>
       <div className="row start">
-        <Link className="btn" href="/#speaking">Back to Speaking</Link>
+        <Link className="btn" href="/speaking">Back to Speaking</Link>
       </div>
     </section>
   );
