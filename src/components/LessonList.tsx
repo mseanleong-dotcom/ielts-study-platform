@@ -29,8 +29,9 @@ export function LessonList({ skill = "reading" }: { skill?: Skill }) {
   );
 }
 
-export function RecentResults() {
-  const { attempts } = useProgress();
+export function RecentResults({ skill }: { skill?: Skill }) {
+  const all = useProgress().attempts;
+  const attempts = skill ? all.filter((a) => (a.skill ?? "reading") === skill) : all;
   if (!attempts.length) return <p className="muted">No tests yet. Your band estimates will show here.</p>;
   return (
     <table className="results">

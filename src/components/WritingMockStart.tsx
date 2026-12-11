@@ -12,7 +12,7 @@ export function WritingMockStart({ test, prompts }: { test: WritingTest; prompts
   if (started) return <WritingPlayer test={test} prompts={prompts} formal />;
   return (
     <div className="lesson">
-      <p className="crumb"><Link href="/writing">Writing</Link> · <Link href="/writing/guide">Step by step</Link> · Formal mock</p>
+      <p className="crumb"><Link href="/">Learning path</Link> · <Link href="/writing">Writing</Link> · Formal mock</p>
       <h1>Formal mock: {test.title}</h1>
       <p className="what">{test.subtitle}</p>
       <p>

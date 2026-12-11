@@ -32,7 +32,7 @@ export function SpeakingLessonView({ lesson, next }: { lesson: SpeakingLesson; n
 
   return (
     <article className="lesson">
-      <p className="crumb"><Link href="/#speaking">Learning path</Link> · Speaking</p>
+      <p className="crumb"><Link href="/">Learning path</Link> · <Link href="/speaking">Speaking</Link></p>
       <h1>{lesson.name}</h1>
       <p className="what">{lesson.what}</p>
       <p className={`status ${status.practised ? "ok" : ""}`}>{status.label}</p>

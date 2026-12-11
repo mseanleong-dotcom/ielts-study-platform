@@ -492,3 +492,6 @@ mark{background:var(--hl);color:inherit;padding:0 2px;border-radius:3px}
 .walkwork textarea{width:100%;font:16px/1.6 var(--font-serif),Georgia,serif;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);resize:vertical}
 .walkwork ul{margin:0;padding-left:1.2em}
 @media (max-width:860px){.walkbody{grid-template-columns:minmax(0,1fr)}}
+.sechead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.sechead h2{margin:0}
+.home section .sechead + .muted{margin:6px 0 14px}

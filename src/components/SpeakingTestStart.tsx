@@ -27,13 +27,13 @@ export function SpeakingTestStart({ test }: { test: SpeakingTest }) {
         parts={parts}
         voice={test.examiner}
         examMode
-        backHref="/#speaking"
+        backHref="/speaking"
       />
     );
   }
   return (
     <div className="lesson">
-      <p className="crumb"><Link href="/#speaking">Learning path</Link> · Speaking</p>
+      <p className="crumb"><Link href="/">Learning path</Link> · <Link href="/speaking">Speaking</Link></p>
       <h1>{test.title}</h1>
       <p className="what">{test.subtitle}</p>
       <p>

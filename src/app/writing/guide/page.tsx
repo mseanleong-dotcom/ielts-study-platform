@@ -3,7 +3,7 @@ import { GuideView } from "@/components/GuideView";
 import { WRITING_GUIDE } from "@/content/guides";
 import { WRITING_TESTS } from "@/content/writing/prompts";
 
-export const metadata = { title: "Writing step by step · IELTS Academic Prep" };
+export const metadata = { title: "Writing guide · IELTS Academic Prep" };
 
 export default function WritingGuidePage() {
   return (

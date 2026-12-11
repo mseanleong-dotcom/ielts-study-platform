@@ -44,7 +44,7 @@ export function LessonView({ lesson, next }: { lesson: Lesson; next: Lesson }) {
 
   return (
     <article className="lesson">
-      <p className="crumb"><Link href="/">Learning path</Link> · {listening ? "Listening" : "Reading"}</p>
+      <p className="crumb"><Link href="/">Learning path</Link> · <Link href={listening ? "/listening" : "/reading"}>{listening ? "Listening" : "Reading"}</Link></p>
       <h1>{lesson.name}</h1>
       <p className="what">{lesson.what}</p>
       <p className={`status ${status.practised ? "ok" : ""}`}>{status.label}</p>

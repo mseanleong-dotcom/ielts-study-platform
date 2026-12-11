@@ -119,7 +119,7 @@ export default function WritingHome() {
         </ul>
       </section>
       <section>
-        <h2>Your writing</h2>
+        <h2>Your Writing results</h2>
         <WritingResults />
       </section>
     </div>
