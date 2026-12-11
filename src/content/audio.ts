@@ -2,6 +2,7 @@ import type { ScriptLine, VoiceSpec } from "./types";
 import { LISTENING_LESSONS } from "./listening-lessons";
 import { LISTENING_TESTS, PLACEMENT_LISTENING } from "./listening-tests";
 import manifest from "./audio-manifest.json";
+import { EXAMINER, lessonSteps, SPEAKING_LESSONS, SPEAKING_TESTS, speakingSegmentId, testSteps, type SpeakingLesson } from "./speaking";
 
 /**
  * Recorded audio for listening scripts. MP3s are generated from the scripts with the
@@ -53,7 +54,7 @@ export function allAudioSegments(): AudioSegment[] {
   }
   for (const t of [...LISTENING_TESTS, PLACEMENT_LISTENING])
     t.parts.forEach((p, i) => out.push({ id: testSegmentId(t.id, i), speakers: p.speakers, script: p.script }));
-  return out;
+  return [...out, ...speakingAudioSegments()];
 }
 
 const MALE = ["bm_george", "bm_lewis", "bm_daniel", "bm_fable"];
@@ -70,4 +71,33 @@ export function kokoroCast(speakers: Record<string, VoiceSpec>): Record<string, 
     else cast[name] = FEMALE[f++ % FEMALE.length];
   }
   return cast;
+}
+
+/** Default Speaking examiner voice, for lesson practice questions. */
+export const LESSON_EXAMINER: VoiceSpec = { sex: "female" };
+
+/** One recording per thing the Speaking examiner says. */
+export function speakingAudioSegments(): AudioSegment[] {
+  const out: AudioSegment[] = [];
+  for (const t of SPEAKING_TESTS)
+    for (const s of testSteps(t))
+      out.push({ id: speakingSegmentId(t.id, s.key), speakers: { [EXAMINER]: t.examiner }, script: [{ speaker: EXAMINER, text: s.text }] });
+  for (const l of SPEAKING_LESSONS) {
+    out.push(modelAnswerSegment(l));
+    for (const s of lessonSteps(l))
+      out.push({ id: speakingSegmentId(l.slug, s.key), speakers: { [EXAMINER]: LESSON_EXAMINER }, script: [{ speaker: EXAMINER, text: s.text }] });
+  }
+  return out;
+}
+
+/** The lesson's stronger sample answer, read aloud as a model. */
+export function modelAnswerSegment(l: SpeakingLesson): AudioSegment {
+  return {
+    id: speakingSegmentId(l.slug, "model"),
+    speakers: { [EXAMINER]: LESSON_EXAMINER, Candidate: { sex: "male" } },
+    script: [
+      { speaker: EXAMINER, text: l.example.question },
+      { speaker: "Candidate", text: l.example.strong.replace(/\u2026$|…$/, ".") },
+    ],
+  };
 }

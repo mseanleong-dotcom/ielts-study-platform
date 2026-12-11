@@ -51,6 +51,22 @@ The app is ready to import as it is; no `vercel.json` is needed.
 
 To turn on accounts later, add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` under Project settings > Environment Variables, redeploy, and add the Vercel URL (for example `https://your-app.vercel.app/**`) as a redirect URL in Supabase (Authentication > URL configuration).
 
+## Speaking with AI feedback
+
+Speaking has a lesson on how it is marked, a lesson for each of the three parts (sample answers at two levels, a recorded model answer, useful phrases), and three full tests that can also be taken one part at a time. All questions and cue cards are original.
+
+| Area | Where |
+| --- | --- |
+| Lessons, tests and the examiner's script | `src/content/speaking.ts` |
+| Test runner: examiner audio, recording, Part 2 preparation minute, time limits | `src/components/SpeakingSession.tsx`, `src/lib/speech-capture.ts` |
+| Marking route (Claude) and its prompt and schema | `src/app/api/feedback/speaking/route.ts`, `src/lib/speaking-feedback.ts` |
+| Results, improvement plan and timing checks | `src/components/SpeakingResults.tsx`, `src/lib/speaking-advice.ts` |
+| Saved attempts (Supabase) | `supabase/migrations/0006_speaking.sql` |
+
+How it works: the examiner's lines are Kokoro MP3s (regenerated with the Listening audio steps below). The browser's own speech recognition turns each answer into text (Chrome, Edge and Safari; other browsers type the answer instead), while a level meter times the answer and counts pauses of two seconds or more. The recording itself never leaves the browser. At the end, the transcripts and timing figures go to `/api/feedback/speaking`, which asks Claude (`claude-opus-5-5`, through the shared helpers in `src/lib/ai/`) for a whole band on each of the four criteria, priorities, comments on each answer, better vocabulary and grammar corrections. The overall band is the criteria average with IELTS rounding. Pronunciation is estimated from the transcript, and the page says so.
+
+**Turning AI marking on.** Without a key, everything works except the band: students see their transcripts, timings and a self-check. To turn it on, create an API key at console.anthropic.com (API keys), then in Vercel open the project, go to **Settings > Environment Variables**, add `ANTHROPIC_API_KEY` with the key as its value for Production and Preview, and redeploy. Each visitor is limited to 12 markings an hour (best effort, in server memory). A full test costs a few cents to mark.
+
 ## Band scores
 
 IELTS publishes only benchmark points for Academic Reading (15 = band 5, 23 = 6, 30 = 7, 35 = 8 out of 40) and says exact cut-offs vary by test version. The table in `scoring.ts` matches those points, so results are always labelled as an estimate. A single passage is scaled to 40 questions.

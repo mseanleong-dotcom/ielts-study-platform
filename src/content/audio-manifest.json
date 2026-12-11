@@ -1524,5 +1524,956 @@
     90.82
    ]
   ]
+ },
+ "speaking-1-p1-intro": {
+  "src": "/audio/speaking-1-p1-intro.mp3",
+  "hash": "b67b21e3",
+  "duration": 4.57,
+  "lines": [
+   [
+    0.0,
+    4.07
+   ]
+  ]
+ },
+ "speaking-1-p1-t0-q0": {
+  "src": "/audio/speaking-1-p1-t0-q0.mp3",
+  "hash": "2d7cab97",
+  "duration": 2.25,
+  "lines": [
+   [
+    0.0,
+    1.75
+   ]
+  ]
+ },
+ "speaking-1-p1-t0-q1": {
+  "src": "/audio/speaking-1-p1-t0-q1.mp3",
+  "hash": "235e7f5d",
+  "duration": 2.97,
+  "lines": [
+   [
+    0.0,
+    2.47
+   ]
+  ]
+ },
+ "speaking-1-p1-t0-q2": {
+  "src": "/audio/speaking-1-p1-t0-q2.mp3",
+  "hash": "ba1cc092",
+  "duration": 2.97,
+  "lines": [
+   [
+    0.0,
+    2.47
+   ]
+  ]
+ },
+ "speaking-1-p1-t1": {
+  "src": "/audio/speaking-1-p1-t1.mp3",
+  "hash": "a4f2759c",
+  "duration": 2.29,
+  "lines": [
+   [
+    0.0,
+    1.79
+   ]
+  ]
+ },
+ "speaking-1-p1-t1-q0": {
+  "src": "/audio/speaking-1-p1-t1-q0.mp3",
+  "hash": "5707f83b",
+  "duration": 2.01,
+  "lines": [
+   [
+    0.0,
+    1.51
+   ]
+  ]
+ },
+ "speaking-1-p1-t1-q1": {
+  "src": "/audio/speaking-1-p1-t1-q1.mp3",
+  "hash": "f243b809",
+  "duration": 2.85,
+  "lines": [
+   [
+    0.0,
+    2.35
+   ]
+  ]
+ },
+ "speaking-1-p1-t1-q2": {
+  "src": "/audio/speaking-1-p1-t1-q2.mp3",
+  "hash": "b49fb750",
+  "duration": 3.38,
+  "lines": [
+   [
+    0.0,
+    2.88
+   ]
+  ]
+ },
+ "speaking-1-p1-t1-q3": {
+  "src": "/audio/speaking-1-p1-t1-q3.mp3",
+  "hash": "a9b6ab4f",
+  "duration": 2.48,
+  "lines": [
+   [
+    0.0,
+    1.98
+   ]
+  ]
+ },
+ "speaking-1-p1-t2": {
+  "src": "/audio/speaking-1-p1-t2.mp3",
+  "hash": "cecd5481",
+  "duration": 2.48,
+  "lines": [
+   [
+    0.0,
+    1.98
+   ]
+  ]
+ },
+ "speaking-1-p1-t2-q0": {
+  "src": "/audio/speaking-1-p1-t2-q0.mp3",
+  "hash": "e845f9fe",
+  "duration": 2.38,
+  "lines": [
+   [
+    0.0,
+    1.88
+   ]
+  ]
+ },
+ "speaking-1-p1-t2-q1": {
+  "src": "/audio/speaking-1-p1-t2-q1.mp3",
+  "hash": "bba65fa8",
+  "duration": 2.4,
+  "lines": [
+   [
+    0.0,
+    1.9
+   ]
+  ]
+ },
+ "speaking-1-p1-t2-q2": {
+  "src": "/audio/speaking-1-p1-t2-q2.mp3",
+  "hash": "6751c290",
+  "duration": 2.59,
+  "lines": [
+   [
+    0.0,
+    2.09
+   ]
+  ]
+ },
+ "speaking-1-p2-card": {
+  "src": "/audio/speaking-1-p2-card.mp3",
+  "hash": "380789ac",
+  "duration": 10.14,
+  "lines": [
+   [
+    0.0,
+    9.64
+   ]
+  ]
+ },
+ "speaking-1-p2-follow": {
+  "src": "/audio/speaking-1-p2-follow.mp3",
+  "hash": "07c1d819",
+  "duration": 2.38,
+  "lines": [
+   [
+    0.0,
+    1.88
+   ]
+  ]
+ },
+ "speaking-1-p2-intro": {
+  "src": "/audio/speaking-1-p2-intro.mp3",
+  "hash": "faac4472",
+  "duration": 10.76,
+  "lines": [
+   [
+    0.0,
+    10.26
+   ]
+  ]
+ },
+ "speaking-1-p3-end": {
+  "src": "/audio/speaking-1-p3-end.mp3",
+  "hash": "bb16caeb",
+  "duration": 2.95,
+  "lines": [
+   [
+    0.0,
+    2.45
+   ]
+  ]
+ },
+ "speaking-1-p3-intro": {
+  "src": "/audio/speaking-1-p3-intro.mp3",
+  "hash": "323c9ba0",
+  "duration": 11.98,
+  "lines": [
+   [
+    0.0,
+    11.48
+   ]
+  ]
+ },
+ "speaking-1-p3-t0-q0": {
+  "src": "/audio/speaking-1-p3-t0-q0.mp3",
+  "hash": "f4eeeb8d",
+  "duration": 3.64,
+  "lines": [
+   [
+    0.0,
+    3.14
+   ]
+  ]
+ },
+ "speaking-1-p3-t0-q1": {
+  "src": "/audio/speaking-1-p3-t0-q1.mp3",
+  "hash": "d1be3678",
+  "duration": 5.13,
+  "lines": [
+   [
+    0.0,
+    4.63
+   ]
+  ]
+ },
+ "speaking-1-p3-t0-q2": {
+  "src": "/audio/speaking-1-p3-t0-q2.mp3",
+  "hash": "0fe7ce2f",
+  "duration": 3.61,
+  "lines": [
+   [
+    0.0,
+    3.11
+   ]
+  ]
+ },
+ "speaking-1-p3-t1": {
+  "src": "/audio/speaking-1-p3-t1.mp3",
+  "hash": "72428371",
+  "duration": 2.68,
+  "lines": [
+   [
+    0.0,
+    2.18
+   ]
+  ]
+ },
+ "speaking-1-p3-t1-q0": {
+  "src": "/audio/speaking-1-p3-t1-q0.mp3",
+  "hash": "165f954d",
+  "duration": 2.29,
+  "lines": [
+   [
+    0.0,
+    1.79
+   ]
+  ]
+ },
+ "speaking-1-p3-t1-q1": {
+  "src": "/audio/speaking-1-p3-t1-q1.mp3",
+  "hash": "9613be5a",
+  "duration": 5.62,
+  "lines": [
+   [
+    0.0,
+    5.12
+   ]
+  ]
+ },
+ "speaking-2-p1-intro": {
+  "src": "/audio/speaking-2-p1-intro.mp3",
+  "hash": "eda334d4",
+  "duration": 5.26,
+  "lines": [
+   [
+    0.0,
+    4.76
+   ]
+  ]
+ },
+ "speaking-2-p1-t0-q0": {
+  "src": "/audio/speaking-2-p1-t0-q0.mp3",
+  "hash": "f668dbd0",
+  "duration": 2.53,
+  "lines": [
+   [
+    0.0,
+    2.03
+   ]
+  ]
+ },
+ "speaking-2-p1-t0-q1": {
+  "src": "/audio/speaking-2-p1-t0-q1.mp3",
+  "hash": "3ba01499",
+  "duration": 3.02,
+  "lines": [
+   [
+    0.0,
+    2.52
+   ]
+  ]
+ },
+ "speaking-2-p1-t0-q2": {
+  "src": "/audio/speaking-2-p1-t0-q2.mp3",
+  "hash": "3c0f6899",
+  "duration": 2.65,
+  "lines": [
+   [
+    0.0,
+    2.15
+   ]
+  ]
+ },
+ "speaking-2-p1-t1": {
+  "src": "/audio/speaking-2-p1-t1.mp3",
+  "hash": "10f31b68",
+  "duration": 2.25,
+  "lines": [
+   [
+    0.0,
+    1.75
+   ]
+  ]
+ },
+ "speaking-2-p1-t1-q0": {
+  "src": "/audio/speaking-2-p1-t1-q0.mp3",
+  "hash": "11e5dfa0",
+  "duration": 3.12,
+  "lines": [
+   [
+    0.0,
+    2.62
+   ]
+  ]
+ },
+ "speaking-2-p1-t1-q1": {
+  "src": "/audio/speaking-2-p1-t1-q1.mp3",
+  "hash": "4675521f",
+  "duration": 2.78,
+  "lines": [
+   [
+    0.0,
+    2.28
+   ]
+  ]
+ },
+ "speaking-2-p1-t1-q2": {
+  "src": "/audio/speaking-2-p1-t1-q2.mp3",
+  "hash": "cbbbb4c1",
+  "duration": 2.93,
+  "lines": [
+   [
+    0.0,
+    2.43
+   ]
+  ]
+ },
+ "speaking-2-p1-t2": {
+  "src": "/audio/speaking-2-p1-t2.mp3",
+  "hash": "4c98f147",
+  "duration": 2.53,
+  "lines": [
+   [
+    0.0,
+    2.03
+   ]
+  ]
+ },
+ "speaking-2-p1-t2-q0": {
+  "src": "/audio/speaking-2-p1-t2-q0.mp3",
+  "hash": "689e3455",
+  "duration": 2.21,
+  "lines": [
+   [
+    0.0,
+    1.71
+   ]
+  ]
+ },
+ "speaking-2-p1-t2-q1": {
+  "src": "/audio/speaking-2-p1-t2-q1.mp3",
+  "hash": "24047aa9",
+  "duration": 2.61,
+  "lines": [
+   [
+    0.0,
+    2.11
+   ]
+  ]
+ },
+ "speaking-2-p1-t2-q2": {
+  "src": "/audio/speaking-2-p1-t2-q2.mp3",
+  "hash": "ea9d4559",
+  "duration": 3.74,
+  "lines": [
+   [
+    0.0,
+    3.24
+   ]
+  ]
+ },
+ "speaking-2-p1-t2-q3": {
+  "src": "/audio/speaking-2-p1-t2-q3.mp3",
+  "hash": "89d7852a",
+  "duration": 2.65,
+  "lines": [
+   [
+    0.0,
+    2.15
+   ]
+  ]
+ },
+ "speaking-2-p2-card": {
+  "src": "/audio/speaking-2-p2-card.mp3",
+  "hash": "bc28e5ed",
+  "duration": 13.9,
+  "lines": [
+   [
+    0.0,
+    13.4
+   ]
+  ]
+ },
+ "speaking-2-p2-follow": {
+  "src": "/audio/speaking-2-p2-follow.mp3",
+  "hash": "a78868a4",
+  "duration": 2.08,
+  "lines": [
+   [
+    0.0,
+    1.58
+   ]
+  ]
+ },
+ "speaking-2-p2-intro": {
+  "src": "/audio/speaking-2-p2-intro.mp3",
+  "hash": "d3cf3ed1",
+  "duration": 11.61,
+  "lines": [
+   [
+    0.0,
+    11.11
+   ]
+  ]
+ },
+ "speaking-2-p3-end": {
+  "src": "/audio/speaking-2-p3-end.mp3",
+  "hash": "e572b704",
+  "duration": 3.42,
+  "lines": [
+   [
+    0.0,
+    2.92
+   ]
+  ]
+ },
+ "speaking-2-p3-intro": {
+  "src": "/audio/speaking-2-p3-intro.mp3",
+  "hash": "9c448d90",
+  "duration": 14.26,
+  "lines": [
+   [
+    0.0,
+    13.76
+   ]
+  ]
+ },
+ "speaking-2-p3-t0-q0": {
+  "src": "/audio/speaking-2-p3-t0-q0.mp3",
+  "hash": "b43cc6cf",
+  "duration": 4.85,
+  "lines": [
+   [
+    0.0,
+    4.35
+   ]
+  ]
+ },
+ "speaking-2-p3-t0-q1": {
+  "src": "/audio/speaking-2-p3-t0-q1.mp3",
+  "hash": "b918e324",
+  "duration": 3.76,
+  "lines": [
+   [
+    0.0,
+    3.26
+   ]
+  ]
+ },
+ "speaking-2-p3-t0-q2": {
+  "src": "/audio/speaking-2-p3-t0-q2.mp3",
+  "hash": "8c5d9e51",
+  "duration": 4.83,
+  "lines": [
+   [
+    0.0,
+    4.33
+   ]
+  ]
+ },
+ "speaking-2-p3-t1": {
+  "src": "/audio/speaking-2-p3-t1.mp3",
+  "hash": "786a7a8c",
+  "duration": 3.19,
+  "lines": [
+   [
+    0.0,
+    2.69
+   ]
+  ]
+ },
+ "speaking-2-p3-t1-q0": {
+  "src": "/audio/speaking-2-p3-t1-q0.mp3",
+  "hash": "5e6bf668",
+  "duration": 4.32,
+  "lines": [
+   [
+    0.0,
+    3.82
+   ]
+  ]
+ },
+ "speaking-2-p3-t1-q1": {
+  "src": "/audio/speaking-2-p3-t1-q1.mp3",
+  "hash": "f8a00a26",
+  "duration": 4.62,
+  "lines": [
+   [
+    0.0,
+    4.12
+   ]
+  ]
+ },
+ "speaking-3-p1-intro": {
+  "src": "/audio/speaking-3-p1-intro.mp3",
+  "hash": "b67b21e3",
+  "duration": 4.57,
+  "lines": [
+   [
+    0.0,
+    4.07
+   ]
+  ]
+ },
+ "speaking-3-p1-t0-q0": {
+  "src": "/audio/speaking-3-p1-t0-q0.mp3",
+  "hash": "9ebf8884",
+  "duration": 2.59,
+  "lines": [
+   [
+    0.0,
+    2.09
+   ]
+  ]
+ },
+ "speaking-3-p1-t0-q1": {
+  "src": "/audio/speaking-3-p1-t0-q1.mp3",
+  "hash": "733f486a",
+  "duration": 2.44,
+  "lines": [
+   [
+    0.0,
+    1.94
+   ]
+  ]
+ },
+ "speaking-3-p1-t0-q2": {
+  "src": "/audio/speaking-3-p1-t0-q2.mp3",
+  "hash": "4a9cc5e2",
+  "duration": 2.65,
+  "lines": [
+   [
+    0.0,
+    2.15
+   ]
+  ]
+ },
+ "speaking-3-p1-t1": {
+  "src": "/audio/speaking-3-p1-t1.mp3",
+  "hash": "1eb58afe",
+  "duration": 2.29,
+  "lines": [
+   [
+    0.0,
+    1.79
+   ]
+  ]
+ },
+ "speaking-3-p1-t1-q0": {
+  "src": "/audio/speaking-3-p1-t1-q0.mp3",
+  "hash": "495a7b5b",
+  "duration": 2.36,
+  "lines": [
+   [
+    0.0,
+    1.86
+   ]
+  ]
+ },
+ "speaking-3-p1-t1-q1": {
+  "src": "/audio/speaking-3-p1-t1-q1.mp3",
+  "hash": "c37d5bf8",
+  "duration": 3.0,
+  "lines": [
+   [
+    0.0,
+    2.5
+   ]
+  ]
+ },
+ "speaking-3-p1-t1-q2": {
+  "src": "/audio/speaking-3-p1-t1-q2.mp3",
+  "hash": "c7f99f29",
+  "duration": 2.57,
+  "lines": [
+   [
+    0.0,
+    2.07
+   ]
+  ]
+ },
+ "speaking-3-p1-t2": {
+  "src": "/audio/speaking-3-p1-t2.mp3",
+  "hash": "61b7ffcc",
+  "duration": 2.7,
+  "lines": [
+   [
+    0.0,
+    2.2
+   ]
+  ]
+ },
+ "speaking-3-p1-t2-q0": {
+  "src": "/audio/speaking-3-p1-t2-q0.mp3",
+  "hash": "f5ccc87c",
+  "duration": 2.16,
+  "lines": [
+   [
+    0.0,
+    1.66
+   ]
+  ]
+ },
+ "speaking-3-p1-t2-q1": {
+  "src": "/audio/speaking-3-p1-t2-q1.mp3",
+  "hash": "a835b3b4",
+  "duration": 2.72,
+  "lines": [
+   [
+    0.0,
+    2.22
+   ]
+  ]
+ },
+ "speaking-3-p1-t2-q2": {
+  "src": "/audio/speaking-3-p1-t2-q2.mp3",
+  "hash": "f41c71d1",
+  "duration": 2.29,
+  "lines": [
+   [
+    0.0,
+    1.79
+   ]
+  ]
+ },
+ "speaking-3-p1-t2-q3": {
+  "src": "/audio/speaking-3-p1-t2-q3.mp3",
+  "hash": "5a9076c4",
+  "duration": 3.08,
+  "lines": [
+   [
+    0.0,
+    2.58
+   ]
+  ]
+ },
+ "speaking-3-p2-card": {
+  "src": "/audio/speaking-3-p2-card.mp3",
+  "hash": "e6244ff1",
+  "duration": 11.66,
+  "lines": [
+   [
+    0.0,
+    11.16
+   ]
+  ]
+ },
+ "speaking-3-p2-follow": {
+  "src": "/audio/speaking-3-p2-follow.mp3",
+  "hash": "5c69171f",
+  "duration": 2.16,
+  "lines": [
+   [
+    0.0,
+    1.66
+   ]
+  ]
+ },
+ "speaking-3-p2-intro": {
+  "src": "/audio/speaking-3-p2-intro.mp3",
+  "hash": "faac4472",
+  "duration": 10.76,
+  "lines": [
+   [
+    0.0,
+    10.26
+   ]
+  ]
+ },
+ "speaking-3-p3-end": {
+  "src": "/audio/speaking-3-p3-end.mp3",
+  "hash": "bb16caeb",
+  "duration": 2.95,
+  "lines": [
+   [
+    0.0,
+    2.45
+   ]
+  ]
+ },
+ "speaking-3-p3-intro": {
+  "src": "/audio/speaking-3-p3-intro.mp3",
+  "hash": "e29e7e27",
+  "duration": 10.89,
+  "lines": [
+   [
+    0.0,
+    10.39
+   ]
+  ]
+ },
+ "speaking-3-p3-t0-q0": {
+  "src": "/audio/speaking-3-p3-t0-q0.mp3",
+  "hash": "c3209094",
+  "duration": 3.42,
+  "lines": [
+   [
+    0.0,
+    2.92
+   ]
+  ]
+ },
+ "speaking-3-p3-t0-q1": {
+  "src": "/audio/speaking-3-p3-t0-q1.mp3",
+  "hash": "27340350",
+  "duration": 4.64,
+  "lines": [
+   [
+    0.0,
+    4.14
+   ]
+  ]
+ },
+ "speaking-3-p3-t0-q2": {
+  "src": "/audio/speaking-3-p3-t0-q2.mp3",
+  "hash": "beefd5c0",
+  "duration": 4.04,
+  "lines": [
+   [
+    0.0,
+    3.54
+   ]
+  ]
+ },
+ "speaking-3-p3-t1": {
+  "src": "/audio/speaking-3-p3-t1.mp3",
+  "hash": "ffbd6dd2",
+  "duration": 3.15,
+  "lines": [
+   [
+    0.0,
+    2.65
+   ]
+  ]
+ },
+ "speaking-3-p3-t1-q0": {
+  "src": "/audio/speaking-3-p3-t1-q0.mp3",
+  "hash": "a8471b93",
+  "duration": 4.28,
+  "lines": [
+   [
+    0.0,
+    3.78
+   ]
+  ]
+ },
+ "speaking-3-p3-t1-q1": {
+  "src": "/audio/speaking-3-p3-t1-q1.mp3",
+  "hash": "91ba4c8f",
+  "duration": 4.53,
+  "lines": [
+   [
+    0.0,
+    4.03
+   ]
+  ]
+ },
+ "speaking-how-it-is-marked-model": {
+  "src": "/audio/speaking-how-it-is-marked-model.mp3",
+  "hash": "5d10e2c9",
+  "duration": 17.85,
+  "lines": [
+   [
+    0.0,
+    1.39
+   ],
+   [
+    1.84,
+    17.35
+   ]
+  ]
+ },
+ "speaking-how-it-is-marked-q0": {
+  "src": "/audio/speaking-how-it-is-marked-q0.mp3",
+  "hash": "9a1e724f",
+  "duration": 3.59,
+  "lines": [
+   [
+    0.0,
+    3.09
+   ]
+  ]
+ },
+ "speaking-how-it-is-marked-q1": {
+  "src": "/audio/speaking-how-it-is-marked-q1.mp3",
+  "hash": "8b6c6de2",
+  "duration": 3.64,
+  "lines": [
+   [
+    0.0,
+    3.14
+   ]
+  ]
+ },
+ "speaking-part-1-model": {
+  "src": "/audio/speaking-part-1-model.mp3",
+  "hash": "c27aa45e",
+  "duration": 18.61,
+  "lines": [
+   [
+    0.0,
+    1.94
+   ],
+   [
+    2.39,
+    18.11
+   ]
+  ]
+ },
+ "speaking-part-1-q0": {
+  "src": "/audio/speaking-part-1-q0.mp3",
+  "hash": "50e2ec3f",
+  "duration": 2.91,
+  "lines": [
+   [
+    0.0,
+    2.41
+   ]
+  ]
+ },
+ "speaking-part-1-q1": {
+  "src": "/audio/speaking-part-1-q1.mp3",
+  "hash": "6d4db5f4",
+  "duration": 2.21,
+  "lines": [
+   [
+    0.0,
+    1.71
+   ]
+  ]
+ },
+ "speaking-part-1-q2": {
+  "src": "/audio/speaking-part-1-q2.mp3",
+  "hash": "d9cbde8c",
+  "duration": 3.51,
+  "lines": [
+   [
+    0.0,
+    3.01
+   ]
+  ]
+ },
+ "speaking-part-2-card": {
+  "src": "/audio/speaking-part-2-card.mp3",
+  "hash": "ffcf26ca",
+  "duration": 12.49,
+  "lines": [
+   [
+    0.0,
+    11.99
+   ]
+  ]
+ },
+ "speaking-part-2-model": {
+  "src": "/audio/speaking-part-2-model.mp3",
+  "hash": "24ea645e",
+  "duration": 46.79,
+  "lines": [
+   [
+    0.0,
+    6.95
+   ],
+   [
+    7.4,
+    46.29
+   ]
+  ]
+ },
+ "speaking-part-3-model": {
+  "src": "/audio/speaking-part-3-model.mp3",
+  "hash": "d624262b",
+  "duration": 30.22,
+  "lines": [
+   [
+    0.0,
+    2.88
+   ],
+   [
+    3.33,
+    29.72
+   ]
+  ]
+ },
+ "speaking-part-3-q0": {
+  "src": "/audio/speaking-part-3-q0.mp3",
+  "hash": "fe109ce3",
+  "duration": 3.29,
+  "lines": [
+   [
+    0.0,
+    2.79
+   ]
+  ]
+ },
+ "speaking-part-3-q1": {
+  "src": "/audio/speaking-part-3-q1.mp3",
+  "hash": "b5dec33d",
+  "duration": 3.76,
+  "lines": [
+   [
+    0.0,
+    3.26
+   ]
+  ]
+ },
+ "speaking-part-3-q2": {
+  "src": "/audio/speaking-part-3-q2.mp3",
+  "hash": "12651602",
+  "duration": 3.57,
+  "lines": [
+   [
+    0.0,
+    3.07
+   ]
+  ]
  }
 }
