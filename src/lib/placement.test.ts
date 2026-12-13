@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { allQuestions, PLACEMENT_TEST } from "@/content/tests";
 import { scoreTest } from "./scoring";
-import { gapToTarget, needsWork, recommendLessonOrder } from "./placement";
+import { gapToTarget, needsWork, recommendLessonOrder, speakingPlacement, weakestStart, writingPlacement } from "./placement";
+import type { WritingFeedback } from "./writing-score";
 
 const PATH = ["matching_headings", "tfng", "sentence_completion"] as const;
 
@@ -51,5 +52,44 @@ describe("placement test content", () => {
     expect(qs.map((q) => q.number)).toEqual(qs.map((_, i) => i + 1));
     const s = scoreTest(qs, Object.fromEntries(qs.map((q) => [q.number, q.answers[0]])));
     expect(s.band).toBe(9);
+  });
+});
+
+describe("Writing and Speaking placement parts", () => {
+  const wf = (bands: [number, number, number, number]): WritingFeedback => ({
+    promptId: "placement-t2",
+    task: 2,
+    words: 200,
+    band: 6,
+    criteria: (["task", "coherence", "lexical", "grammar"] as const).map((id, i) => ({
+      id, name: id, band: bands[i], summary: "", strengths: [], improvements: [`fix ${id}`, `second ${id}`],
+    })),
+    overview: "", corrections: [], improvedParagraph: { original: "", improved: "", whatChanged: "" }, nextSteps: [],
+  });
+
+  it("gives the first fix of the two weakest Writing criteria, and the lesson for the weakest", () => {
+    const e = writingPlacement(wf([6, 7, 5, 5]), "task2-opinion", "2026-12-13T00:00:00Z");
+    expect(e.points).toEqual(["fix lexical", "fix grammar"]);
+    expect(e.lesson.href).toBe("/writing/learn/writing-language");
+    expect(e.band).toBe(6);
+  });
+
+  it("sends a weak Task Response to the task's own lesson", () => {
+    const e = writingPlacement(wf([5, 6, 6, 6]), "task2-opinion", "2026-12-13T00:00:00Z");
+    expect(e.points[0]).toBe("fix task");
+    expect(e.lesson.href).toBe("/writing/learn/task2-opinion");
+  });
+
+  it("gives two Speaking tips and the lesson for the weakest criterion", () => {
+    const c = (band: number) => ({ band, summary: "", strengths: [], improvements: [] });
+    const f = { overall: 6, criteria: { fluency: c(5), lexical: c(6), grammar: c(6), pronunciation: c(6) }, priorities: ["a", "b", "c"], answers: [], vocabulary: [], corrections: [] };
+    const e = speakingPlacement(f, "2026-12-13T00:00:00Z");
+    expect(e.points).toEqual(["a", "b"]);
+    expect(e.lesson.href).toBe("/speaking/learn/speaking-part-2");
+  });
+
+  it("finds the weakest measured skill", () => {
+    expect(weakestStart([{ skill: "Reading", band: 6.5 }, { skill: "Listening", band: undefined }, { skill: "Writing", band: 5.5 }])).toEqual({ skill: "Writing", band: 5.5 });
+    expect(weakestStart([{ skill: "Reading", band: undefined }])).toBeUndefined();
   });
 });

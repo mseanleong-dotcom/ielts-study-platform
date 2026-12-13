@@ -77,6 +77,7 @@ export function SpeakingSession({
   backHref = "/",
   formal = false,
   coach,
+  onFinished,
 }: {
   /** Test id or lesson slug. */
   owner: string;
@@ -92,6 +93,8 @@ export function SpeakingSession({
   formal?: boolean;
   /** Guided walkthrough: a note shown before the steps it names, by step key. */
   coach?: Record<string, CoachNote>;
+  /** Hand the answers to the caller instead of showing the full results page (the placement test). */
+  onFinished?: (answers: Answered[]) => void;
 }) {
   const [index, setIndex] = useState(0);
   const firstPhase = (i: number): Phase => (coach?.[steps[i].key] ? "coach" : "examiner");
@@ -208,7 +211,14 @@ export function SpeakingSession({
     await beginAnswer();
   }
 
+  useEffect(() => {
+    if (finished && onFinished) onFinished(answers);
+    // Once, when the last answer is in.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [finished]);
+
   if (finished) {
+    if (onFinished) return null;
     return <SpeakingResults kind={kind} owner={owner} parts={parts} answers={answers} title={title} />;
   }
 

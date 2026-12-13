@@ -518,3 +518,4 @@ mark{background:var(--hl);color:inherit;padding:0 2px;border-radius:3px}
 .banner .row{margin-top:0}
 .banner .retake{flex-basis:100%;margin:0}
 .onboard .warn{padding:10px 14px;border-radius:8px;border:1px solid color-mix(in srgb,var(--amber) 45%,var(--line));background:color-mix(in srgb,var(--amber) 9%,var(--bg))}
+button.pathcard{width:100%;text-align:left;font:inherit;cursor:pointer}

@@ -56,3 +56,15 @@ describe("levels", () => {
     expect(up.reason).toContain("cleared Foundation");
   });
 });
+
+describe("placement Writing and Speaking bands", () => {
+  const extra = (band: number) => ({ band, submittedAt: "", points: [], lesson: { name: "", href: "" } });
+  const placement = { ...attempt(6), recommended: [], writing: extra(5.5), speaking: extra(6.5) };
+  it("uses the placement band when there is no other marked work", () => {
+    expect(measuredBand("writing", { attempts: [], placement })).toEqual({ band: 5.5, from: "your placement test" });
+    expect(measuredBand("speaking", { attempts: [], placement })).toEqual({ band: 6.5, from: "your placement test" });
+  });
+  it("prefers later marked practice", () => {
+    expect(measuredBand("writing", { attempts: [], placement }, [7])?.band).toBe(7);
+  });
+});

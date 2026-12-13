@@ -13,6 +13,8 @@ import type { AttemptRecord, Goal, PlacementRecord, SpeakingAttempt } from "./pr
  *    time, the next level is recommended.
  */
 
+const PLACEMENT_SPEAKING_ID = "placement-speaking";
+
 export type SkillName = "reading" | "listening" | "writing" | "speaking";
 
 export type DrillProgress = { ok: Record<number, string>; first: Record<number, boolean> } | undefined;
@@ -66,10 +68,14 @@ export function measuredBand(
     return undefined;
   }
   if (skill === "writing") {
-    return writingBands.length ? { band: writingBands[0], from: "your latest marked Writing task" } : undefined;
+    if (writingBands.length) return { band: writingBands[0], from: "your latest marked Writing task" };
+    return s.placement?.writing ? { band: s.placement.writing.band, from: "your placement test" } : undefined;
   }
   const marked = (s.speaking ?? []).find((a) => a.feedback);
-  return marked?.feedback ? { band: marked.feedback.overall, from: "your latest marked Speaking practice" } : undefined;
+  if (marked?.feedback) {
+    return { band: marked.feedback.overall, from: marked.id === PLACEMENT_SPEAKING_ID ? "your placement test" : "your latest marked Speaking practice" };
+  }
+  return s.placement?.speaking ? { band: s.placement.speaking.band, from: "your placement test" } : undefined;
 }
 
 export type LevelAdvice = { level: Level; reason: string; start: Level };

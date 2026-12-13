@@ -219,11 +219,29 @@ export const WRITING_TESTS: WritingTest[] = [
   { id: "writing-full-2", title: "Full Writing Test 2", subtitle: "Process diagram and an advantages essay", task1: "t1-paper", task2: "t2-apps", minutes: 60 },
 ];
 
-export const getPrompt = (id: string) => WRITING_PROMPTS.find((p) => p.id === id);
+/**
+ * The optional Writing part of the placement test: one Task 2 essay in 20 minutes instead
+ * of 40, so the minimum is 180 words. Kept out of WRITING_PROMPTS so it is not in the practice lists.
+ */
+export const PLACEMENT_WRITING: WritingPrompt = {
+  id: "placement-t2",
+  task: 2,
+  kind: "opinion",
+  title: "Placement test: a year of work before university",
+  question:
+    "Some people believe that every young person should spend a year working or volunteering before they start university.\n\nTo what extent do you agree or disagree?",
+  minWords: 180,
+  minutes: 20,
+  lesson: "task2-opinion",
+  placement: true,
+};
+
+export const getPrompt = (id: string) => (id === PLACEMENT_WRITING.id ? PLACEMENT_WRITING : WRITING_PROMPTS.find((p) => p.id === id));
 export const getWritingTest = (id: string) => WRITING_TESTS.find((t) => t.id === id);
 
 /** The instructions printed under a prompt. */
-export const instructionsFor = (p: WritingPrompt) => (p.task === 1 ? TASK1_INSTRUCTIONS : TASK2_INSTRUCTIONS);
+export const instructionsFor = (p: WritingPrompt) =>
+  p.task === 1 ? TASK1_INSTRUCTIONS : TASK2_INSTRUCTIONS.replace("250", String(p.minWords));
 
 /**
  * The visual written out as text, so the AI marker can check the student's figures
