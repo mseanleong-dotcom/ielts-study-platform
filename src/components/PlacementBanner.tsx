@@ -35,11 +35,19 @@ export function PlacementBanner() {
         {goal && <span><b>{goal.targetBand.toFixed(1)}</b> target{gap ? `, ${gap.toFixed(1)} to go` : ""}</span>}
         {goal?.examDate && <span><b>{new Date(`${goal.examDate}T00:00`).toLocaleDateString()}</b> exam</span>}
       </div>
-      {next ? (
-        <Link className="btn primary" href={`/learn/${next.slug}`}>Next: {next.name}</Link>
-      ) : (
-        <Link className="btn primary" href="/test/green-roofs">Take a practice passage</Link>
-      )}
+      <div className="row start">
+        {!placement.listening && (
+          <Link className="btn" href="/start/listening">Add the Listening part (4 min)</Link>
+        )}
+        {next ? (
+          <Link className="btn primary" href={`/learn/${next.slug}`}>Next: {next.name}</Link>
+        ) : (
+          <Link className="btn primary" href="/test/green-roofs">Take a practice passage</Link>
+        )}
+      </div>
+      <p className="note retake">
+        <Link href="/start">Retake the placement test</Link> to get new starting bands.
+      </p>
     </div>
   );
 }

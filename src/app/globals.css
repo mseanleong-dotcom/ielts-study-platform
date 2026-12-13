@@ -515,3 +515,6 @@ mark{background:var(--hl);color:inherit;padding:0 2px;border-radius:3px}
 .lvl-chip.core{color:var(--blue);border-color:color-mix(in srgb,var(--blue) 40%,var(--line))}
 .lvl-chip.advanced{color:var(--green);border-color:color-mix(in srgb,var(--green) 40%,var(--line))}
 .sayit{padding-left:1.3em;display:grid;gap:6px}
+.banner .row{margin-top:0}
+.banner .retake{flex-basis:100%;margin:0}
+.onboard .warn{padding:10px 14px;border-radius:8px;border:1px solid color-mix(in srgb,var(--amber) 45%,var(--line));background:color-mix(in srgb,var(--amber) 9%,var(--bg))}
