@@ -48,6 +48,26 @@ def spoken(text):
     return re.sub(r"\b(1[1-9])(\d\d)(s?)\b", year, text)
 
 
+SENTENCE = re.compile(r"(?<=[.?!])\s+(?=[A-Z])")
+
+
+def voice_for(kokoro, spec):
+    """A Kokoro voice name, or a weighted blend such as "bf_emma*0.6+bf_isabella*0.4"."""
+    if "+" not in spec and "*" not in spec:
+        return spec
+    style = None
+    for part in spec.split("+"):
+        name, _, weight = part.partition("*")
+        v = kokoro.get_voice_style(name.strip()) * float(weight or 1)
+        style = v if style is None else style + v
+    return style
+
+
+def voice_key(seg):
+    """What the recording depends on besides the text: stored so a voice change re-records it."""
+    return json.dumps([seg["voices"], seg.get("delivery")], sort_keys=True) if seg.get("delivery") else None
+
+
 def main():
     scripts_path, model_dir = sys.argv[1], sys.argv[2]
     regenerate_all = "--all" in sys.argv
@@ -59,7 +79,7 @@ def main():
     manifest = {k: v for k, v in manifest.items() if k in keep}
     for seg in segments:
         old = manifest.get(seg["id"])
-        if not regenerate_all and old and old["hash"] == seg["hash"] and os.path.exists(os.path.join(ROOT, "public", old["src"].lstrip("/"))):
+        if not regenerate_all and old and old["hash"] == seg["hash"] and old.get("voice") == voice_key(seg) and os.path.exists(os.path.join(ROOT, "public", old["src"].lstrip("/"))):
             continue
         parts, lines, t, sr = [], [], 0.0, 24000
         prev = None
@@ -68,8 +88,17 @@ def main():
                 gap = prev.get("pauseAfter") or (0.25 if prev["speaker"] == line["speaker"] else 0.45)
                 parts.append(np.zeros(int(gap * sr), dtype=np.float32))
                 t += gap
-            samples, sr = kokoro.create(spoken(line["text"]), voice=seg["voices"][line["speaker"]], speed=1.0, lang="en-gb")
-            samples = samples.astype(np.float32)
+            d = (seg.get("delivery") or {}).get(line["speaker"]) or {}
+            voice = voice_for(kokoro, seg["voices"][line["speaker"]])
+            # With a sentence pause set, each sentence is spoken on its own and joined with that much silence.
+            sentences = SENTENCE.split(line["text"].strip()) if d.get("sentencePause") else [line["text"]]
+            chunks = []
+            for i, sentence in enumerate(sentences):
+                if i:
+                    chunks.append(np.zeros(int(d["sentencePause"] * sr), dtype=np.float32))
+                audio_part, sr = kokoro.create(spoken(sentence), voice=voice, speed=d.get("speed", 1.0), lang="en-gb")
+                chunks.append(audio_part.astype(np.float32))
+            samples = np.concatenate(chunks)
             parts.append(samples)
             dur = len(samples) / sr
             lines.append([round(t, 2), round(t + dur, 2)])
@@ -84,6 +113,8 @@ def main():
             mp3 = os.path.join(OUT, seg["id"] + ".mp3")
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", wav.name, "-ac", "1", "-c:a", "libmp3lame", "-q:a", "6", mp3], check=True)
         manifest[seg["id"]] = {"src": f"/audio/{seg['id']}.mp3", "hash": seg["hash"], "duration": round(t, 2), "lines": lines}
+        if voice_key(seg):
+            manifest[seg["id"]]["voice"] = voice_key(seg)
         print(f"{seg['id']}: {t:.0f} s, {os.path.getsize(mp3) // 1024} KB", flush=True)
     with open(MANIFEST, "w") as f:
         json.dump(dict(sorted(manifest.items())), f, indent=1)

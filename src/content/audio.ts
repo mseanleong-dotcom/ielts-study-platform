@@ -79,6 +79,21 @@ export function kokoroCast(speakers: Record<string, VoiceSpec>): Record<string, 
   return cast;
 }
 
+/**
+ * The Speaking examiner's Kokoro voice: a blend of two British voices (weights after "*"),
+ * a little slower than normal, with a longer pause between sentences, so it sounds less
+ * synthetic. Chosen by ear in December 2026. Changing these re-records every examiner line.
+ */
+export const EXAMINER_VOICE = { female: "bf_emma*0.6+bf_isabella*0.4", male: "bm_lewis*0.6+bm_george*0.4" } as const;
+export const EXAMINER_DELIVERY = { speed: 0.9, sentencePause: 0.7 };
+
+/** Kokoro voices for a Speaking segment: the examiner gets the blended voice, anyone else the usual cast. */
+export function speakingKokoroCast(speakers: Record<string, VoiceSpec>): Record<string, string> {
+  const cast = kokoroCast(speakers);
+  if (speakers[EXAMINER]) cast[EXAMINER] = EXAMINER_VOICE[speakers[EXAMINER].sex === "male" ? "male" : "female"];
+  return cast;
+}
+
 /** Default Speaking examiner voice, for lesson practice questions. */
 export const LESSON_EXAMINER: VoiceSpec = { sex: "female" };
 
