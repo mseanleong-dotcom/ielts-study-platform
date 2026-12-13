@@ -98,8 +98,8 @@ export function allQuestions(test: ReadingTest) {
  */
 export const PLACEMENT_TEST: ReadingTest = {
   id: "placement-1",
-  title: "Placement test",
-  subtitle: "Reading · 12 questions · all question types",
+  title: "Placement test: Reading",
+  subtitle: "Part 1 of 2 · Reading · 12 questions · a short Listening part comes next",
   mode: "practice",
   durationMin: 15,
   parts: [

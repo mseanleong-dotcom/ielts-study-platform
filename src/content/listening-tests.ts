@@ -99,9 +99,9 @@ export const PLACEMENT_LISTENING: ListeningTest = {
   id: "placement-listening-1",
   skill: "listening",
   title: "Placement test: Listening",
-  subtitle: "Listening · 6 questions · about 4 minutes",
+  subtitle: "Part 2 of 2 · Listening · 6 questions · about 4 minutes",
   mode: "practice",
-  audioMin: 4,
+  audioMin: 2,
   checkSec: 60,
   parts: [
     {
