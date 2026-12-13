@@ -53,8 +53,8 @@ export function Onboarding() {
       <div className="narrow onboard">
         <h1>Reading part done. Now a short Listening part</h1>
         <p>
-          You will hear one phone call and answer 6 questions. It takes about 4 minutes. The recording is read aloud by
-          your browser and plays once, as in the real test, so turn your sound on or use headphones.
+          You will hear one phone call and answer 6 questions. It takes about 4 minutes. The recording plays once, as
+          in the real test, so turn your sound on or use headphones.
         </p>
         <div className="row start">
           <button className="btn primary" type="button" onClick={() => setStep("listening")}>Start the Listening part</button>
@@ -87,8 +87,8 @@ export function Onboarding() {
     <form className="narrow onboard" onSubmit={(e) => onGoal(e, true)}>
       <h1>Set your goal, then find your starting point</h1>
       <p>
-        A 15-minute placement test gives you a starting band and tells you which lessons to do first. It is optional:
-        you can skip it and start learning straight away.
+        A short placement test gives you a starting band for Reading and Listening and tells you which lessons to do
+        first. It is optional: you can skip it and start learning straight away.
       </p>
       <label htmlFor="target">Target band</label>
       <select id="target" value={target} onChange={(e) => setTarget(Number(e.target.value))}>
@@ -100,7 +100,7 @@ export function Onboarding() {
         <button className="btn primary" type="submit">Take the placement test</button>
         <button className="btn" type="button" onClick={(e) => onGoal(e, false)}>Skip for now</button>
       </div>
-      <p className="note">The test has 12 Reading questions, then an optional Listening part with 6 questions (about 4 minutes, sound needed).</p>
+      <p className="note">Part 1 is Reading: 12 questions, about 15 minutes. Part 2 is Listening: one recording and 6 questions, about 4 minutes, so turn your sound on. You can skip the Listening part.</p>
     </form>
   );
 }
