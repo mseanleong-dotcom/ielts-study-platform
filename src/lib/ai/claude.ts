@@ -69,6 +69,10 @@ export async function gradeWithClaude<S extends z.ZodType>({
     if (error instanceof Anthropic.AuthenticationError) {
       throw new FeedbackError("AI feedback is not set up correctly on this site (the API key was rejected).", 503, "not_configured");
     }
+    if (error instanceof Anthropic.APIError && /credit balance/i.test(error.message)) {
+      console.error("Claude API credit has run out");
+      throw new FeedbackError("AI marking is not available right now.", 503, "not_configured");
+    }
     if (error instanceof Anthropic.APIError) {
       console.error("Claude API error", error.status, error.message);
       throw new FeedbackError("The feedback service had a problem. Try again shortly.", 502, "upstream");

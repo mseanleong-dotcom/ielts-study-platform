@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { CRITERIA, CRITERION_NAMES, getSpeakingLesson, getSpeakingTest, SPEAKING_LESSONS, SPEAKING_TESTS } from "@/content/speaking";
+import { CRITERIA, CRITERION_NAMES, getSpeakingLesson, getSpeakingTest, PLACEMENT_SPEAKING, SPEAKING_LESSONS, SPEAKING_TESTS } from "@/content/speaking";
 import { useProgress } from "@/lib/progress";
 import { speakingLessonStatus, weakOrder } from "@/lib/speaking-advice";
 import { LevelChip } from "./LevelPractice";
@@ -55,8 +55,9 @@ export function SpeakingResultsTable() {
       <thead><tr><th>Date</th><th>Practice</th><th className="num">Band</th><th>Weakest criterion</th></tr></thead>
       <tbody>
         {speaking.slice(0, 8).map((a) => {
-          const name = a.kind === "test" ? getSpeakingTest(a.id)?.title : getSpeakingLesson(a.id)?.name;
-          const parts = a.kind === "test" && a.parts.length < 3 ? ` (Part ${a.parts.join(", ")})` : "";
+          const placement = a.id === PLACEMENT_SPEAKING.id;
+          const name = placement ? PLACEMENT_SPEAKING.title : a.kind === "test" ? getSpeakingTest(a.id)?.title : getSpeakingLesson(a.id)?.name;
+          const parts = !placement && a.kind === "test" && a.parts.length < 3 ? ` (Part ${a.parts.join(", ")})` : "";
           return (
             <tr key={a.submittedAt}>
               <td>{new Date(a.submittedAt).toLocaleDateString()}</td>

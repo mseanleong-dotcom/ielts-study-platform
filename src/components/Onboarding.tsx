@@ -6,24 +6,28 @@ import { useState } from "react";
 import { ALL_LESSONS, lessonForType, TYPE_NAMES } from "@/content/lessons";
 import { allQuestions, PLACEMENT_TEST } from "@/content/tests";
 import { listeningQuestions, PLACEMENT_LISTENING } from "@/content/listening-tests";
-import { gapToTarget, recommendLessonOrder } from "@/lib/placement";
+import { gapToTarget, recommendLessonOrder, weakestStart } from "@/lib/placement";
 import { recordPlacement, recordPlacementListening, saveGoal, skipPlacement, useProgress } from "@/lib/progress";
 import { Result, TestPlayer, type Submitted } from "./TestPlayer";
 import { ListeningPlayer, ListeningResult } from "./ListeningPlayer";
+import { PlacementSpeaking, PlacementWriting } from "./PlacementExtras";
 
 const BANDS = [5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9];
 const PATH = ALL_LESSONS.map((l) => l.type);
 
-export function Onboarding({ listeningOnly = false }: { listeningOnly?: boolean }) {
+type Step = "goal" | "test" | "between" | "listening" | "extras" | "writing" | "speaking" | "done";
+
+export function Onboarding({ only }: { only?: "listening" | "writing" | "speaking" }) {
   const router = useRouter();
   const progress = useProgress();
-  const [step, setStep] = useState<"goal" | "test" | "between" | "listening" | "done">("goal");
+  const [step, setStep] = useState<Step>("goal");
   const [reading, setReading] = useState<Submitted | null>(null);
   const [listening, setListening] = useState<Submitted | null>(null);
   const [target, setTarget] = useState<number>(progress.goal?.targetBand ?? 7);
   const [examDate, setExamDate] = useState(progress.goal?.examDate ?? "");
 
-  if (listeningOnly) return <ListeningOnly />;
+  if (only === "listening") return <ListeningOnly />;
+  if (only) return <ExtraOnly skill={only} />;
 
   async function onGoal(e: React.FormEvent, take: boolean) {
     e.preventDefault();
@@ -60,7 +64,7 @@ export function Onboarding({ listeningOnly = false }: { listeningOnly?: boolean 
         </p>
         <div className="row start">
           <button className="btn primary" type="button" onClick={() => setStep("listening")}>Start the Listening part</button>
-          <button className="btn" type="button" onClick={() => setStep("done")}>Skip Listening and see my results</button>
+          <button className="btn" type="button" onClick={() => setStep("extras")}>Skip Listening</button>
         </div>
       </div>
     );
@@ -74,15 +78,22 @@ export function Onboarding({ listeningOnly = false }: { listeningOnly?: boolean 
           const order = recommendLessonOrder([...reading.score.byType, ...r.score.byType], PATH);
           recordPlacementListening(PLACEMENT_LISTENING.id, r.score, r.used, listeningQuestions(PLACEMENT_LISTENING), r.answers, order);
           setListening(r);
-          setStep("done");
+          setStep("extras");
         }}
         renderResult={() => null}
       />
     );
   }
 
+  if (step === "extras" && reading) {
+    return <ExtrasChoice listening={listening} onPick={setStep} />;
+  }
+
+  if (step === "writing" && reading) return <PlacementWriting onDone={() => setStep("extras")} doneLabel="Continue" />;
+  if (step === "speaking" && reading) return <PlacementSpeaking onDone={() => setStep("extras")} doneLabel="Continue" />;
+
   if (step === "done" && reading) {
-    return <PlacementResult r={reading} l={listening} target={target} onListening={() => setStep("listening")} />;
+    return <PlacementResult r={reading} l={listening} target={target} onPick={setStep} />;
   }
 
   return (
@@ -108,17 +119,74 @@ export function Onboarding({ listeningOnly = false }: { listeningOnly?: boolean 
         <button className="btn primary" type="submit">{progress.placement ? "Retake the placement test" : "Take the placement test"}</button>
         <button className="btn" type="button" onClick={(e) => onGoal(e, false)}>Skip for now</button>
       </div>
-      <p className="note">Part 1 is Reading: 12 questions, about 15 minutes. Part 2 is Listening: one recording and 6 questions, about 4 minutes, so turn your sound on. You can skip the Listening part.</p>
+      <p className="note">Part 1 is Reading: 12 questions, about 15 minutes. Part 2 is Listening: one recording and 6 questions, about 4 minutes, so turn your sound on. You can skip the Listening part. After that you can add optional Writing (20 minutes) and Speaking (about 3 minutes) parts, marked by AI.</p>
     </form>
   );
 }
 
-function PlacementResult({ r, l, target, onListening }: { r: Submitted; l: Submitted | null; target: number; onListening: () => void }) {
+/** After Reading and Listening: the optional, AI-marked Writing and Speaking parts. */
+function ExtrasChoice({ listening, onPick }: { listening: Submitted | null; onPick: (s: Step) => void }) {
+  const { placement } = useProgress();
+  const w = placement?.writing;
+  const sp = placement?.speaking;
+  return (
+    <div className="narrow onboard">
+      <h1>{listening ? "Reading and Listening done." : "Reading done."} Add Writing and Speaking?</h1>
+      <p>
+        These two short parts are optional. An AI examiner marks each one and gives you a starting band, the top two
+        things to work on and the lesson to start with. You can skip them now and add them later from your learning path.
+      </p>
+      <ol className="path">
+        <li>
+          <button type="button" className="pathcard" onClick={() => onPick("writing")}>
+            <span className="step">W</span>
+            <span>
+              <span className="nm">Writing{w ? `: band ${w.band.toFixed(1)}` : ""}</span>
+              <span className="st">
+                {w ? "Done. Take it again to replace this band." : "One Task 2 essay, 20 minutes, at least 180 words"}
+              </span>
+            </span>
+          </button>
+        </li>
+        <li>
+          <button type="button" className="pathcard" onClick={() => onPick("speaking")}>
+            <span className="step">S</span>
+            <span>
+              <span className="nm">Speaking{sp ? `: band ${sp.band.toFixed(1)}` : ""}</span>
+              <span className="st">
+                {sp
+                  ? "Done. Take it again to replace this band."
+                  : "One Part 2 topic: 1 minute to prepare, up to 2 minutes to talk. Uses your microphone (in Firefox you type what you said)."}
+              </span>
+            </span>
+          </button>
+        </li>
+      </ol>
+      <div className="row start">
+        <button className="btn primary" type="button" onClick={() => onPick("done")}>
+          {w || sp ? "See my results" : "Skip these and see my results"}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function PlacementResult({ r, l, target, onPick }: { r: Submitted; l: Submitted | null; target: number; onPick: (s: Step) => void }) {
+  const { placement } = useProgress();
+  const w = placement?.writing;
+  const sp = placement?.speaking;
   const byType = [...r.score.byType, ...(l?.score.byType ?? [])];
   const order = recommendLessonOrder(byType, PATH);
   const tested = order.filter((t) => byType.some((b) => b.type === t));
   const untested = order.filter((t) => !tested.includes(t));
-  const weaker = l && l.score.band < r.score.band ? { skill: "Listening", band: l.score.band } : { skill: "Reading", band: r.score.band };
+  const measured = [
+    { skill: "Reading", band: r.score.band },
+    { skill: "Listening", band: l?.score.band },
+    { skill: "Writing", band: w?.band },
+    { skill: "Speaking", band: sp?.band },
+  ];
+  const several = measured.filter((m) => m.band != null).length > 1;
+  const weaker = weakestStart(measured)!;
   const gap = gapToTarget(weaker.band, target);
   const first = lessonForType(order[0])!;
   const perfect = byType.every((b) => b.correct === b.total);
@@ -137,11 +205,23 @@ function PlacementResult({ r, l, target, onListening }: { r: Submitted; l: Submi
                 <div className="cap">Starting Listening band</div>
               </div>
             )}
+            {w && (
+              <div className="band">
+                <div className="big">{w.band.toFixed(1)}</div>
+                <div className="cap">Starting Writing band</div>
+              </div>
+            )}
+            {sp && (
+              <div className="band">
+                <div className="big">{sp.band.toFixed(1)}</div>
+                <div className="cap">Starting Speaking band</div>
+              </div>
+            )}
           </div>
           <div>
             <h1>
               {gap
-                ? `${l ? `Your weaker skill, ${weaker.skill}, is ` : ""}${gap.toFixed(1)} bands ${l ? "below" : "to"} your target of ${target.toFixed(1)}`
+                ? `${several ? `Your weakest skill, ${weaker.skill}, is ` : ""}${gap.toFixed(1)} bands ${several ? "below" : "to"} your target of ${target.toFixed(1)}`
                 : `You are already at your target of ${target.toFixed(1)}`}
             </h1>
             <p>
@@ -173,11 +253,37 @@ function PlacementResult({ r, l, target, onListening }: { r: Submitted; l: Submi
               )}
               <Link className="btn" href="/">Go to my learning path</Link>
             </div>
+            {(w || sp) && (
+              <>
+                <h2 className="sm">Writing and Speaking: what to work on</h2>
+                <ul className="recs">
+                  {w && (
+                    <li>
+                      <b>Writing:</b> {w.points.join(" ")} Start with <Link href={w.lesson.href}>{w.lesson.name}</Link>.
+                    </li>
+                  )}
+                  {sp && (
+                    <li>
+                      <b>Speaking:</b> {sp.points.join(" ")} Start with <Link href={sp.lesson.href}>{sp.lesson.name}</Link>.
+                    </li>
+                  )}
+                </ul>
+              </>
+            )}
             {!l && (
               <p className="note">
                 Skipped Listening?{" "}
-                <button className="linkbtn" type="button" onClick={onListening}>Take the Listening part now</button> (about 4
+                <button className="linkbtn" type="button" onClick={() => onPick("listening")}>Take the Listening part now</button> (about 4
                 minutes) to get a Listening band too. You can also add it later from your learning path.
+              </p>
+            )}
+            {(!w || !sp) && (
+              <p className="note">
+                Want a {!w && !sp ? "Writing and Speaking" : !w ? "Writing" : "Speaking"} band too?{" "}
+                {!w && <button className="linkbtn" type="button" onClick={() => onPick("writing")}>Take the Writing part</button>}
+                {!w && !sp && " or "}
+                {!sp && <button className="linkbtn" type="button" onClick={() => onPick("speaking")}>{w ? "Take" : "take"} the Speaking part</button>}
+                . {!w && !sp ? "They are" : "It is"} optional and marked by AI.
               </p>
             )}
           </div>
@@ -267,4 +373,23 @@ function ListeningOnly() {
       </div>
     </div>
   );
+}
+
+/** The Writing or Speaking part on its own, added to a placement test taken earlier. */
+function ExtraOnly({ skill }: { skill: "writing" | "speaking" }) {
+  const router = useRouter();
+  const { placement } = useProgress();
+  if (!placement) {
+    return (
+      <div className="narrow onboard">
+        <h1>Take the placement test first</h1>
+        <p>The {skill === "writing" ? "Writing" : "Speaking"} part comes after the Reading part of the placement test.</p>
+        <div className="row start">
+          <Link className="btn primary" href="/start">Take the placement test</Link>
+        </div>
+      </div>
+    );
+  }
+  const Part = skill === "writing" ? PlacementWriting : PlacementSpeaking;
+  return <Part onDone={() => router.push("/")} doneLabel="Go to my learning path" />;
 }

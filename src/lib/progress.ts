@@ -30,10 +30,24 @@ export type AttemptRecord = {
 
 export type Goal = { targetBand: number; examDate?: string };
 
+/** An AI-marked placement part (Writing or Speaking): the band, the two things to work on, and where to start. */
+export type PlacementExtra = {
+  band: number;
+  submittedAt: string;
+  /** The top two fixes (Writing) or tips (Speaking). */
+  points: string[];
+  /** The lesson to start with. */
+  lesson: { name: string; href: string };
+};
+
 export type PlacementRecord = AttemptRecord & {
   recommended: QuestionType[];
   /** The Listening part of the placement test, when it was taken. */
   listening?: AttemptRecord;
+  /** The optional AI-marked Writing part (one Task 2 essay in 20 minutes). */
+  writing?: PlacementExtra;
+  /** The optional AI-marked Speaking part (one Part 2 long turn). */
+  speaking?: PlacementExtra;
 };
 
 
@@ -204,6 +218,13 @@ export function recordPlacementListening(
   const s = read();
   if (!s.placement) return;
   write({ ...s, placement: { ...s.placement, recommended, listening: s.attempts[0] } });
+}
+
+/** Add the Writing or Speaking part of the placement test to the saved baseline. */
+export function recordPlacementExtra(skill: "writing" | "speaking", extra: PlacementExtra) {
+  const s = read();
+  if (!s.placement) return;
+  write({ ...s, placement: { ...s.placement, [skill]: extra } });
 }
 
 /** Save a submitted test locally, and to Supabase when signed in. */

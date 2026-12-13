@@ -23,8 +23,10 @@ export type WritingPrompt = {
   /** The task wording the student answers. Original content written for this platform. */
   question: string;
   visual?: Visual;
-  minWords: 150 | 250;
+  minWords: 150 | 180 | 250;
   minutes: 20 | 40;
+  /** The shortened Task 2 of the placement test: 20 minutes, at least 180 words. */
+  placement?: boolean;
   /** Slug of the lesson that teaches this kind of task. */
   lesson: string;
 };

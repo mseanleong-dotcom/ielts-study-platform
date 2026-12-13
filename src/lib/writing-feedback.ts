@@ -58,6 +58,9 @@ Rules:
 function userPrompt(p: WritingPrompt, answer: string, words: number): string {
   return [
     `Task ${p.task} (IELTS Academic). Minimum length: ${p.minWords} words. Recommended time: ${p.minutes} minutes.`,
+    p.placement
+      ? "This is the shortened Task 2 of a placement test: the student had 20 minutes instead of 40, so the minimum is 180 words, not 250. Mark it on the usual Task 2 criteria, and judge length against 180 words only."
+      : "",
     `<task>\n${p.question}\n${instructionsFor(p)}\n</task>`,
     p.visual ? `<data>\n${describeVisual(p.visual)}\n</data>` : "",
     `Word count of the answer: ${words}${words < p.minWords ? ` (under the ${p.minWords}-word minimum)` : ""}.`,

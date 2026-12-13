@@ -3,7 +3,7 @@ import { LISTENING_LESSONS } from "./listening-lessons";
 import { LISTENING_TESTS, PLACEMENT_LISTENING } from "./listening-tests";
 import manifest from "./audio-manifest.json";
 import { isSet, LEVELS, levelSegmentId, LISTENING_LEVELS } from "./levels";
-import { EXAMINER, lessonSteps, mockSteps, SPEAKING_LESSONS, SPEAKING_TESTS, speakingSegmentId, testSteps, type SpeakingLesson } from "./speaking";
+import { EXAMINER, lessonSteps, mockSteps, PLACEMENT_SPEAKING, placementSpeakingSteps, SPEAKING_LESSONS, SPEAKING_TESTS, speakingSegmentId, testSteps, type SpeakingLesson } from "./speaking";
 
 /**
  * Recorded audio for listening scripts. MP3s are generated from the scripts with the
@@ -94,6 +94,8 @@ export function speakingAudioSegments(): AudioSegment[] {
       out.push({ id: speakingSegmentId(t.id, s.key), speakers: { [EXAMINER]: t.examiner }, script: [{ speaker: EXAMINER, text: s.text }] });
     }
   }
+  for (const s of placementSpeakingSteps())
+    out.push({ id: speakingSegmentId(PLACEMENT_SPEAKING.id, s.key), speakers: { [EXAMINER]: PLACEMENT_SPEAKING.examiner }, script: [{ speaker: EXAMINER, text: s.text }] });
   for (const l of SPEAKING_LESSONS) {
     out.push(modelAnswerSegment(l));
     for (const s of lessonSteps(l))

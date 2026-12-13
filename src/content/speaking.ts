@@ -518,3 +518,34 @@ export function lessonSteps(lesson: SpeakingLesson): ExaminerStep[] {
 }
 
 export const speakingSegmentId = (owner: string, key: string) => `${owner}-${key}`;
+
+/* ------------------------------------------------------------ Placement */
+
+/**
+ * The optional Speaking part of the placement test: one Part 2 long turn, with one
+ * minute to prepare and up to two minutes to talk. Original cue card.
+ */
+export const PLACEMENT_SPEAKING = {
+  id: "placement-speaking",
+  title: "Placement test: Speaking",
+  examiner: { sex: "female" } as VoiceSpec,
+  card: {
+    topic: "Describe a useful piece of advice that someone gave you.",
+    points: ["who gave you the advice", "when they gave it to you", "what the advice was"],
+    explain: "and explain why this advice was useful to you.",
+  } satisfies CueCard,
+};
+
+export function placementSpeakingSteps(): ExaminerStep[] {
+  const c = PLACEMENT_SPEAKING.card;
+  return [
+    {
+      key: "p2-intro",
+      part: 2,
+      text: "I'm going to give you a topic, and I'd like you to talk about it for one to two minutes. Before you talk, you'll have one minute to think about what you're going to say. You can make some notes if you wish.",
+      ask: false,
+      maxSec: 0,
+    },
+    { key: "p2-card", part: 2, text: `Here is your topic. ${cardText(c)}`, ask: true, maxSec: MAX_SEC[2], card: c },
+  ];
+}

@@ -2037,6 +2037,28 @@
    ]
   ]
  },
+ "placement-speaking-p2-card": {
+  "src": "/audio/placement-speaking-p2-card.mp3",
+  "hash": "825bf7d1",
+  "duration": 11.49,
+  "lines": [
+   [
+    0.0,
+    10.99
+   ]
+  ]
+ },
+ "placement-speaking-p2-intro": {
+  "src": "/audio/placement-speaking-p2-intro.mp3",
+  "hash": "ce8aa662",
+  "duration": 10.23,
+  "lines": [
+   [
+    0.0,
+    9.73
+   ]
+  ]
+ },
  "speaking-1-id-call": {
   "src": "/audio/speaking-1-id-call.mp3",
   "hash": "b5486056",
