@@ -1,0 +1,58 @@
+import Link from "next/link";
+import { VocabFocus, VocabTopicList } from "@/components/Vocabulary";
+import { PARAPHRASE_METHODS, VOCAB_BAND_INFO, VOCAB_BANDS, VOCAB_TRAPS } from "@/content/vocabulary";
+
+export const metadata = { title: "Vocabulary · IELTS Academic Prep" };
+
+export default function VocabularyHome() {
+  return (
+    <div className="home">
+      <section className="intro">
+        <h1>Vocabulary: words that lift your Lexical Resource band</h1>
+        <p>
+          Lexical Resource is a quarter of your Writing and Speaking band. Each topic below shows the plain word most students use
+          beside its Band 7 and Band 8 upgrades, the collocations examiners expect, and how to paraphrase a task sentence at each band.
+          Band 6 is the baseline target. Finish each topic with a quick quiz.
+        </p>
+        <VocabFocus />
+      </section>
+
+      <section>
+        <h2>What examiners look for</h2>
+        <div className="crit4">
+          {VOCAB_BANDS.map((b) => (
+            <div key={b}><b>{VOCAB_BAND_INFO[b].name}</b><span>{VOCAB_BAND_INFO[b].blurb}</span></div>
+          ))}
+        </div>
+        <p className="note">
+          A summary in our own words. <Link href="/criteria#writing">See the full band criteria</Link>.
+        </p>
+      </section>
+
+      <section>
+        <h2>Topics</h2>
+        <p className="muted">Start with Describing trends and data if you are preparing Writing Task 1. The other topics cover Task 2 and Speaking.</p>
+        <VocabTopicList />
+      </section>
+
+      <section>
+        <h2>Four ways to paraphrase</h2>
+        <div className="crit4 two">
+          {PARAPHRASE_METHODS.map((m) => (
+            <div key={m.name}>
+              <b>{m.name}</b>
+              <span>{m.text}</span>
+              <span><del>{m.from}</del></span>
+              <span><ins>{m.to}</ins></span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section>
+        <h2>Habits that hold your band down</h2>
+        <ul className="tips">{VOCAB_TRAPS.map((t) => <li key={t}>{t}</li>)}</ul>
+      </section>
+    </div>
+  );
+}
