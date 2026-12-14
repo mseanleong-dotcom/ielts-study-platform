@@ -2,6 +2,7 @@ import Link from "next/link";
 import { LessonList, RecentResults } from "@/components/LessonList";
 import { PlacementBanner } from "@/components/PlacementBanner";
 import { WritingLessonList, WritingResults } from "@/components/WritingLists";
+import { VocabTopicList } from "@/components/Vocabulary";
 import { SpeakingCriteriaSummary, SpeakingLessonList, SpeakingResultsTable } from "@/components/SpeakingSection";
 
 /** One section of the learning path: its lessons, and a link to the section page with its tests, guide and mocks. */
@@ -43,6 +44,9 @@ export default function Home() {
       </Section>
       <Section id="speaking" name="Speaking" blurb="11 to 14 minutes with an examiner in three parts, marked on four criteria.">
         <SpeakingLessonList />
+      </Section>
+      <Section id="vocabulary" name="Vocabulary" blurb="Topic word banks for Writing and Speaking: plain words beside their Band 7 and Band 8 upgrades, collocations, paraphrasing and a quiz.">
+        <VocabTopicList />
       </Section>
 
       <section>

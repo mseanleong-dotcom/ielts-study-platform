@@ -55,7 +55,7 @@ export default function WritingHome() {
         <div className="crit4">
           <div><b>Task Achievement / Response</b><span>Does your answer cover every part of the task, with a clear overview (Task 1) or position (Task 2)?</span></div>
           <div><b>Coherence and Cohesion</b><span>Is it well organised in paragraphs, with ideas linked clearly and naturally?</span></div>
-          <div><b>Lexical Resource</b><span>Is your vocabulary wide, precise and correctly spelt?</span></div>
+          <div><b>Lexical Resource</b><span>Is your vocabulary wide, precise and correctly spelt? <Link href="/vocabulary">Build it with the word banks</Link>.</span></div>
           <div><b>Grammatical Range and Accuracy</b><span>Do you use a mix of sentence structures, mostly without errors?</span></div>
         </div>
         <p className="note">

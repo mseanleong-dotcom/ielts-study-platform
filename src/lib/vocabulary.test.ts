@@ -1,0 +1,33 @@
+import { describe, expect, it } from "vitest";
+import { focusReason, lexicalEvidence, vocabFocus } from "./vocabulary";
+
+describe("vocabFocus", () => {
+  it("starts at Band 6, or Band 7 for a target of 7+, with no marked work", () => {
+    expect(vocabFocus(undefined, undefined)).toBe(6);
+    expect(vocabFocus(undefined, 6.5)).toBe(6);
+    expect(vocabFocus(undefined, 7)).toBe(7);
+    expect(vocabFocus(undefined, 8)).toBe(7);
+  });
+  it("aims one band above the measured Lexical Resource band, from 6 to 8", () => {
+    expect(vocabFocus(4.5, 7)).toBe(6);
+    expect(vocabFocus(5.5, undefined)).toBe(6);
+    expect(vocabFocus(6, undefined)).toBe(7);
+    expect(vocabFocus(6.5, 6)).toBe(7);
+    expect(vocabFocus(7, undefined)).toBe(8);
+    expect(vocabFocus(8.5, undefined)).toBe(8);
+  });
+});
+
+describe("lexicalEvidence", () => {
+  it("uses the lower of Writing and Speaking", () => {
+    expect(lexicalEvidence(undefined, undefined)).toBeUndefined();
+    expect(lexicalEvidence(6, undefined)?.band).toBe(6);
+    expect(lexicalEvidence(undefined, 5.5)?.from).toContain("Speaking");
+    expect(lexicalEvidence(7, 6)).toEqual({ band: 6, from: "your latest marked Speaking" });
+    expect(lexicalEvidence(6, 6)?.from).toContain("Writing");
+  });
+  it("explains the focus", () => {
+    expect(focusReason(undefined, undefined, 6)).toContain("baseline");
+    expect(focusReason({ band: 6, from: "your latest marked Writing" }, 7, 7)).toContain("was 6");
+  });
+});

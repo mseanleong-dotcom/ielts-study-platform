@@ -519,3 +519,26 @@ mark{background:var(--hl);color:inherit;padding:0 2px;border-radius:3px}
 .banner .retake{flex-basis:100%;margin:0}
 .onboard .warn{padding:10px 14px;border-radius:8px;border:1px solid color-mix(in srgb,var(--amber) 45%,var(--line));background:color-mix(in srgb,var(--amber) 9%,var(--bg))}
 button.pathcard{width:100%;text-align:left;font:inherit;cursor:pointer}
+
+/* Vocabulary (Lexical Resource) */
+.vocab section{margin-top:28px}
+.vtag{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;border:1px solid var(--line);margin-right:8px;vertical-align:1px;color:var(--soft);white-space:nowrap}
+.vtag.b7{color:var(--blue);border-color:color-mix(in srgb,var(--blue) 40%,var(--line))}
+.vtag.b8{color:var(--green);border-color:color-mix(in srgb,var(--green) 40%,var(--line))}
+.vtable td,.vtable th{vertical-align:top}
+.vtable .focus{background:color-mix(in srgb,var(--blue) 8%,transparent)}
+.vtable th.focus{color:var(--blue)}
+.vnote{display:block;font-size:13px;color:var(--soft);margin-top:4px}
+.vcoll{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.vcoll li{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;padding:10px 14px;border:1px solid var(--line);border-radius:10px}
+.vcoll li .muted{flex-basis:100%;font-size:14px}
+.ladder{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:0 0 12px;display:grid;gap:8px}
+.ladder p{margin:0}
+.ladder .orig{font-weight:600}
+.ladder .focus{background:color-mix(in srgb,var(--blue) 8%,transparent);border-radius:6px;padding:2px 6px;margin:0 -6px}
+.ladder .how{font-size:14px;color:var(--soft);border-top:1px solid var(--line);padding-top:8px}
+.crit4 del{color:var(--red)}
+.crit4 ins{color:var(--green);text-decoration:none}
+.acard .row{margin-top:0}
+.crit4.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,22em),1fr))}
+.intro .lvl-reason{margin-top:12px}

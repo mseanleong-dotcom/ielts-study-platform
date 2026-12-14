@@ -169,7 +169,10 @@ function FeedbackSummary({ feedback, title, answers }: { feedback: SpeakingFeedb
                 <p className="sum">{s.summary}</p>
                 {s.strengths.length > 0 && <ul className="why">{s.strengths.map((t) => <li key={t}><b>Good:</b> {t}</li>)}</ul>}
                 <ol className="tips">{s.improvements.map((t) => <li key={t}>{t}</li>)}</ol>
-                <Link className="btn sm" href={`/speaking/learn/${LESSON_FOR[c].slug}`}>Open the lesson</Link>
+                <div className="row start">
+                  <Link className="btn sm" href={`/speaking/learn/${LESSON_FOR[c].slug}`}>Open the lesson</Link>
+                  {c === "lexical" && <Link className="btn sm" href="/vocabulary">Vocabulary word banks</Link>}
+                </div>
               </article>
             );
           })}

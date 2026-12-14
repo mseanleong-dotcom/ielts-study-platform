@@ -75,6 +75,11 @@ export function WritingFeedbackView({ feedback: f, answer, heading }: { feedback
         {lessons.map((l) => (
           <Link key={l.slug} className="btn sm" href={`/writing/learn/${l.slug}`}>Lesson: {l.name}</Link>
         ))}
+        {weakest.includes("lexical") && (
+          <Link className="btn sm" href={f.task === 1 ? "/vocabulary/describing-data" : "/vocabulary"}>
+            Vocabulary: {f.task === 1 ? "describing trends and data" : "word banks by band"}
+          </Link>
+        )}
       </div>
 
       {answer && (
