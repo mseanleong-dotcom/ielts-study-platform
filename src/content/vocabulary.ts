@@ -3,11 +3,11 @@ import type { DrillItem } from "./types";
 /**
  * Lexical Resource: topic word banks for Academic Writing and Speaking.
  * Static, original content. Every item is tagged with the band it helps a student reach:
- * Band 6 is the baseline target, Band 7 and Band 8 are the upgrades.
+ * Band 6 is the baseline target; Band 7, 8 and 9 are the upgrades.
  */
-export type VocabBand = 6 | 7 | 8;
+export type VocabBand = 6 | 7 | 8 | 9;
 
-export const VOCAB_BANDS: VocabBand[] = [6, 7, 8];
+export const VOCAB_BANDS: VocabBand[] = [6, 7, 8, 9];
 
 export const VOCAB_BAND_INFO: Record<VocabBand, { name: string; blurb: string }> = {
   6: {
@@ -22,13 +22,18 @@ export const VOCAB_BAND_INFO: Record<VocabBand, { name: string; blurb: string }>
     name: "Band 8",
     blurb: "A wide range used fluently and flexibly to give precise meanings. Uncommon words used skilfully, with rare errors.",
   },
+  9: {
+    name: "Band 9",
+    blurb: "Full flexibility and precision. Idiomatic and uncommon language used naturally, with only the rarest slip. Often the exact word is a simple one.",
+  },
 };
 
-/** One idea, said three ways: the plain Band 6 word and its Band 7 and Band 8 upgrades. */
+/** One idea, said four ways: the plain Band 6 word and its Band 7, 8 and 9 upgrades. */
 export type WordUpgrade = {
   band6: string;
   band7: string;
   band8: string;
+  band9: string;
   /** A sentence using the Band 8 choice. */
   example: string;
   /** When the upgrade does not fit, or how to use it. */
@@ -38,7 +43,7 @@ export type WordUpgrade = {
 /** A natural word partnership, tagged with the band it signals. */
 export type Collocation = { phrase: string; band: VocabBand; example: string };
 
-/** A task-style sentence, then the same meaning at Band 6, 7 and 8. */
+/** A task-style sentence, then the same meaning at Band 6, 7, 8 and 9. */
 export type ParaphraseLadder = {
   original: string;
   versions: Record<VocabBand, string>;
@@ -92,6 +97,7 @@ export const PARAPHRASE_METHODS: { name: string; text: string; from: string; to:
 /** Habits that hold the Lexical Resource band down, shown on the hub. */
 export const VOCAB_TRAPS: string[] = [
   "Forcing in rare words you are not sure of. A wrong uncommon word costs more than a correct common one.",
+  "Thinking Band 9 means the longest words. Band 9 answers choose the exact word for the meaning, and often it is a short, natural one.",
   "Memorised idioms in Writing, such as \"a double-edged sword\" or \"every coin has two sides\". Examiners notice them, and they sound informal.",
   "Repeating the task's words. Paraphrase the question in your introduction, then keep varying the key nouns.",
   "Wrong word partners, such as \"do a mistake\" or \"make research\". Learn words in collocations, not alone.",
@@ -109,6 +115,7 @@ const TOPICS: VocabTopic[] = [
         band6: "go up",
         band7: "increase, rise",
         band8: "climb, surge",
+        band9: "soar to a record high",
         example: "Online sales surged in 2020, almost doubling within twelve months.",
         note: "\"Surge\" means a sudden, large rise. Use \"climb\" for a steady one.",
       },
@@ -116,6 +123,7 @@ const TOPICS: VocabTopic[] = [
         band6: "go down",
         band7: "decrease, fall",
         band8: "decline, plummet",
+        band9: "slump to a record low",
         example: "Coal use plummeted after 2015, while wind power climbed steadily.",
         note: "\"Plummet\" is only for a very sharp fall.",
       },
@@ -123,24 +131,28 @@ const TOPICS: VocabTopic[] = [
         band6: "stay the same",
         band7: "remain stable",
         band8: "level off, plateau",
+        band9: "hold steady at",
         example: "After a decade of growth, car ownership levelled off at around 60%.",
       },
       {
         band6: "go up and down",
         band7: "fluctuate",
         band8: "fluctuate erratically",
+        band9: "show considerable volatility",
         example: "Visitor numbers fluctuated erratically between 2005 and 2010 before settling at 3 million.",
       },
       {
         band6: "a lot",
         band7: "significantly",
         band8: "substantially, markedly",
+        band9: "by a considerable margin",
         example: "Spending on healthcare was markedly higher in Country A than in the other three countries.",
       },
       {
         band6: "about 30%",
         band7: "approximately 30%",
         band8: "just under a third",
+        band9: "slightly fewer than one in three",
         example: "Just under a third of commuters travelled by bus, compared with over half by car.",
         note: "Band 8 Task 1 answers vary how they express numbers: fractions, proportions and \"just over\" or \"well below\".",
       },
@@ -161,6 +173,11 @@ const TOPICS: VocabTopic[] = [
       { phrase: "a dramatic surge in", band: 8, example: "There was a dramatic surge in demand in 2021." },
       { phrase: "trail behind", band: 8, example: "Rail use trailed behind car use throughout the period." },
       { phrase: "make up the bulk of", band: 8, example: "Imports made up the bulk of the supply." },
+      { phrase: "bottom out", band: 9, example: "Sales bottomed out in 2009 before recovering." },
+      { phrase: "outstrip", band: 9, example: "Demand outstripped supply from 2015 onwards." },
+      { phrase: "a negligible change", band: 9, example: "Figures for Italy showed a negligible change." },
+      { phrase: "mirror the trend", band: 9, example: "Figures for women mirrored the trend for men." },
+      { phrase: "by a wide margin", band: 9, example: "Coal remained the main source by a wide margin." },
     ],
     paraphrases: [
       {
@@ -169,8 +186,9 @@ const TOPICS: VocabTopic[] = [
           6: "The graph gives information about how many people used public transport in three cities from 2000 to 2020.",
           7: "The line graph illustrates public transport use in three cities over a twenty-year period beginning in 2000.",
           8: "The line graph compares ridership on public transport in three cities over the two decades to 2020.",
+          9: "The line graph charts how public transport ridership evolved in three cities across the first two decades of the century.",
         },
-        how: "Band 7 names the chart type and turns \"the number of people who used\" into a noun phrase. Band 8 uses the precise term \"ridership\" and compresses the time period.",
+        how: "Band 7 names the chart type and turns \"the number of people who used\" into a noun phrase. Band 8 uses the precise term \"ridership\" and compresses the time period. Band 9 uses \"charts\" and \"evolved\" naturally, without straining for rare words.",
       },
       {
         original: "The table shows the percentage of household income spent on food, housing and transport in four countries.",
@@ -178,8 +196,9 @@ const TOPICS: VocabTopic[] = [
           6: "The table shows how much of their income families in four countries spent on food, housing and transport.",
           7: "The table compares the share of household income allocated to food, housing and transport in four nations.",
           8: "The table breaks down household expenditure on three essentials, namely food, housing and transport, across four countries.",
+          9: "The table compares how households in four countries divided their income between food, housing and transport.",
         },
-        how: "Band 7 swaps \"percentage\" for \"share\" and \"spent\" for \"allocated\". Band 8 groups the three items under \"essentials\" and uses \"breaks down\", which fits a table exactly.",
+        how: "Band 7 swaps \"percentage\" for \"share\" and \"spent\" for \"allocated\". Band 8 groups the three items under \"essentials\" and uses \"breaks down\", which fits a table exactly. Band 9 is simpler than Band 8 but more exact: \"divided their income between\" says precisely what the figures show.",
       },
       {
         original: "The pie charts show the main sources of energy used in a country in 1990 and 2020.",
@@ -187,8 +206,9 @@ const TOPICS: VocabTopic[] = [
           6: "The pie charts give information about where a country got its energy from in 1990 and 2020.",
           7: "The two pie charts compare the proportions of a country's energy that came from different sources in 1990 and 2020.",
           8: "The pie charts illustrate how a country's energy mix changed between 1990 and 2020.",
+          9: "The pie charts show how far a country's reliance on each energy source shifted between 1990 and 2020.",
         },
-        how: "Band 7 uses \"proportions\" and \"compare\". Band 8 uses the precise term \"energy mix\" and focuses on the change.",
+        how: "Band 7 uses \"proportions\" and \"compare\". Band 8 uses the precise term \"energy mix\" and focuses on the change. Band 9 uses \"how far ... shifted\" to focus on the degree of change.",
       },
       {
         original: "The number of visitors to the museum went up a lot between 2010 and 2015.",
@@ -196,8 +216,9 @@ const TOPICS: VocabTopic[] = [
           6: "The number of museum visitors increased a lot from 2010 to 2015.",
           7: "Visitor numbers at the museum rose significantly between 2010 and 2015.",
           8: "The museum saw a substantial rise in visitor numbers over the five years to 2015.",
+          9: "Visitor numbers at the museum climbed appreciably over the five years from 2010.",
         },
-        how: "Band 7 uses the collocation \"rose significantly\". Band 8 makes the museum the subject with \"saw a rise\" and shortens the time period.",
+        how: "Band 7 uses the collocation \"rose significantly\". Band 8 makes the museum the subject with \"saw a rise\" and shortens the time period. Band 9 chooses \"climbed appreciably\", a precise and natural verb and adverb pair.",
       },
       {
         original: "The diagram shows how paper is recycled.",
@@ -205,8 +226,9 @@ const TOPICS: VocabTopic[] = [
           6: "The diagram shows the steps in recycling paper.",
           7: "The diagram illustrates the process by which paper is recycled.",
           8: "The diagram outlines the stages involved in turning used paper into new paper products.",
+          9: "The diagram traces the journey of used paper from collection through to its reuse in new paper products.",
         },
-        how: "Band 7 uses \"the process by which\". Band 8 uses \"outlines the stages involved\" and explains the process instead of repeating \"recycled\".",
+        how: "Band 7 uses \"the process by which\". Band 8 uses \"outlines the stages involved\" and explains the process instead of repeating \"recycled\". Band 9 uses \"traces the journey\" and \"through to\", giving a fluent overview.",
       },
     ],
     quiz: [
@@ -269,12 +291,14 @@ const TOPICS: VocabTopic[] = [
         band6: "go to university",
         band7: "enter higher education",
         band8: "pursue a degree",
+        band9: "embark on a degree",
         example: "An increasing number of school leavers choose to pursue a degree abroad.",
       },
       {
         band6: "learn by heart",
         band7: "memorise",
         band8: "learn by rote",
+        band9: "regurgitate memorised facts",
         example: "Learning by rote may help students pass exams, but it rarely develops critical thinking.",
         note: "\"Rote learning\" is the noun form and is equally useful.",
       },
@@ -282,6 +306,7 @@ const TOPICS: VocabTopic[] = [
         band6: "teach (values)",
         band7: "encourage, develop",
         band8: "instil",
+        band9: "inculcate",
         example: "Schools should instil a sense of responsibility in young people, not simply prepare them for tests.",
         note: "Pattern: instil something in someone.",
       },
@@ -289,18 +314,21 @@ const TOPICS: VocabTopic[] = [
         band6: "skills for jobs",
         band7: "practical skills",
         band8: "vocational skills",
+        band9: "hands-on technical training",
         example: "Vocational skills, such as plumbing or nursing, are often undervalued compared with academic ones.",
       },
       {
         band6: "a good school",
         band7: "a well-resourced school",
         band8: "a high-performing school",
+        band9: "a centre of academic excellence",
         example: "Parents often move house to be near a high-performing school.",
       },
       {
         band6: "very important",
         band7: "essential",
         band8: "fundamental",
+        band9: "the cornerstone of",
         example: "Literacy is fundamental to almost every other kind of learning.",
       },
     ],
@@ -320,6 +348,11 @@ const TOPICS: VocabTopic[] = [
       { phrase: "a compulsory subject", band: 7, example: "Maths is a compulsory subject until the age of 16." },
       { phrase: "foster creativity", band: 8, example: "Project work can foster creativity." },
       { phrase: "a rigorous curriculum", band: 8, example: "A rigorous curriculum prepares students for university." },
+      { phrase: "a holistic approach to learning", band: 9, example: "Many primary schools take a holistic approach to learning." },
+      { phrase: "spark intellectual curiosity", band: 9, example: "Good teachers spark intellectual curiosity." },
+      { phrase: "a meritocratic system", band: 9, example: "Entrance exams are meant to create a meritocratic system." },
+      { phrase: "equip students with", band: 9, example: "Schools must equip students with digital skills." },
+      { phrase: "academic rigour", band: 9, example: "Some fear online degrees lack academic rigour." },
     ],
     paraphrases: [
       {
@@ -328,8 +361,9 @@ const TOPICS: VocabTopic[] = [
           6: "Some people believe that nobody should have to pay to study at university.",
           7: "It is sometimes argued that higher education ought to be free of charge for all students.",
           8: "There is a view that tertiary education should be fully state-funded and open to all, regardless of income.",
+          9: "Some contend that university tuition should be paid for out of general taxation, so that access depends on ability rather than the ability to pay.",
         },
-        how: "Band 7 uses \"higher education\" and an impersonal opening. Band 8 adds \"tertiary\" and \"state-funded\", which say precisely who pays.",
+        how: "Band 7 uses \"higher education\" and an impersonal opening. Band 8 adds \"tertiary\" and \"state-funded\", which say precisely who pays. Band 9 contrasts \"ability\" with \"the ability to pay\" and says exactly how it would be funded.",
       },
       {
         original: "Children today spend too much time studying and not enough time playing.",
@@ -337,8 +371,9 @@ const TOPICS: VocabTopic[] = [
           6: "Nowadays children study too much and do not play enough.",
           7: "Children now devote too many hours to schoolwork and too few to play.",
           8: "Today's children arguably have an excessive academic workload, which leaves little room for unstructured play.",
+          9: "Children's lives have arguably become so dominated by schoolwork that free play has been squeezed out.",
         },
-        how: "Band 7 uses the collocation \"devote hours to\". Band 8 turns the idea into noun phrases (\"academic workload\", \"unstructured play\") and hedges with \"arguably\".",
+        how: "Band 7 uses the collocation \"devote hours to\". Band 8 turns the idea into noun phrases (\"academic workload\", \"unstructured play\") and hedges with \"arguably\". Band 9 uses \"dominated by\" and the natural phrasal verb \"squeezed out\".",
       },
       {
         original: "Some people believe that children should start school at a very young age.",
@@ -346,8 +381,9 @@ const TOPICS: VocabTopic[] = [
           6: "Some people think children should go to school when they are very young.",
           7: "It is sometimes argued that children ought to begin formal education at an early age.",
           8: "Some maintain that formal schooling should begin in early childhood.",
+          9: "There is a school of thought that the earlier children enter formal education, the better.",
         },
-        how: "Band 7 uses \"formal education\" and \"at an early age\". Band 8 uses the reporting verb \"maintain\" and the precise term \"early childhood\".",
+        how: "Band 7 uses \"formal education\" and \"at an early age\". Band 8 uses the reporting verb \"maintain\" and the precise term \"early childhood\". Band 9 uses the fixed phrase \"a school of thought\" and a \"the earlier ..., the better\" structure.",
       },
       {
         original: "Online courses are becoming more popular than traditional classes.",
@@ -355,8 +391,9 @@ const TOPICS: VocabTopic[] = [
           6: "More people now study online instead of going to normal classes.",
           7: "Online courses are increasingly replacing traditional classroom teaching.",
           8: "Distance learning is steadily gaining ground on conventional face-to-face instruction.",
+          9: "Online learning is fast eroding the dominance of the traditional classroom.",
         },
-        how: "Band 7 uses \"increasingly replacing\". Band 8 uses \"distance learning\", \"gaining ground on\" and \"face-to-face instruction\".",
+        how: "Band 7 uses \"increasingly replacing\". Band 8 uses \"distance learning\", \"gaining ground on\" and \"face-to-face instruction\". Band 9 uses \"eroding the dominance of\", which captures the change precisely.",
       },
       {
         original: "Teachers should be paid more because their job is important.",
@@ -364,8 +401,9 @@ const TOPICS: VocabTopic[] = [
           6: "Teachers should earn more money because their work is very important.",
           7: "Teachers deserve higher salaries given the importance of their role.",
           8: "Given the vital role teachers play in society, their pay should reflect the value of their work.",
+          9: "Teachers' pay is hardly commensurate with the influence they have on young people's futures.",
         },
-        how: "Band 7 uses \"deserve higher salaries\" and \"given\". Band 8 puts the reason first and uses \"reflect the value of\".",
+        how: "Band 7 uses \"deserve higher salaries\" and \"given\". Band 8 puts the reason first and uses \"reflect the value of\". Band 9 uses \"commensurate with\" and makes the argument through \"hardly\".",
       },
     ],
     quiz: [
@@ -428,12 +466,14 @@ const TOPICS: VocabTopic[] = [
         band6: "pollution from cars",
         band7: "vehicle emissions",
         band8: "exhaust emissions",
+        band9: "tailpipe emissions",
         example: "Exhaust emissions are the main cause of poor air quality in city centres.",
       },
       {
         band6: "use up",
         band7: "consume",
         band8: "deplete",
+        band9: "overexploit",
         example: "Intensive farming is depleting groundwater faster than rain can replace it.",
         note: "\"Deplete\" means reduce a supply until little is left.",
       },
@@ -441,24 +481,28 @@ const TOPICS: VocabTopic[] = [
         band6: "harm (nature)",
         band7: "damage",
         band8: "degrade",
+        band9: "irreparably damage",
         example: "Unregulated mining has severely degraded the surrounding forests.",
       },
       {
         band6: "clean energy",
         band7: "renewable energy",
         band8: "low-carbon energy sources",
+        band9: "decarbonise the energy supply",
         example: "Switching to low-carbon energy sources would cut emissions without halting growth.",
       },
       {
         band6: "rubbish",
         band7: "waste",
         band8: "landfill waste",
+        band9: "non-biodegradable waste",
         example: "Food packaging makes up a large share of landfill waste.",
       },
       {
         band6: "stop (a problem)",
         band7: "tackle",
         band8: "curb, mitigate",
+        band9: "rein in, offset",
         example: "Planting trees in cities can help mitigate the effects of rising temperatures.",
         note: "\"Mitigate\" means make less severe, not remove completely.",
       },
@@ -479,6 +523,11 @@ const TOPICS: VocabTopic[] = [
       { phrase: "destroy natural habitats", band: 7, example: "New roads destroy natural habitats." },
       { phrase: "biodiversity loss", band: 8, example: "Biodiversity loss threatens food security." },
       { phrase: "achieve carbon neutrality", band: 8, example: "The city aims to achieve carbon neutrality by 2040." },
+      { phrase: "reach a tipping point", band: 9, example: "Some ecosystems may soon reach a tipping point." },
+      { phrase: "offset carbon emissions", band: 9, example: "Airlines plant trees to offset carbon emissions." },
+      { phrase: "a circular economy", band: 9, example: "A circular economy keeps materials in use for longer." },
+      { phrase: "engage in greenwashing", band: 9, example: "Some brands engage in greenwashing to look eco-friendly." },
+      { phrase: "the long-term viability of", band: 9, example: "Overfishing threatens the long-term viability of the industry." },
     ],
     paraphrases: [
       {
@@ -487,8 +536,9 @@ const TOPICS: VocabTopic[] = [
           6: "Many cities around the world have serious pollution problems.",
           7: "Poor air quality is a pressing issue in urban areas worldwide.",
           8: "Air pollution has become one of the most acute challenges facing cities across the globe.",
+          9: "Air quality in many of the world's cities has deteriorated to the point where it poses a serious threat to public health.",
         },
-        how: "Band 7 replaces \"big problem\" with \"pressing issue\" and \"cities\" with \"urban areas\". Band 8 adds the precise adjective \"acute\" and a fuller noun phrase.",
+        how: "Band 7 replaces \"big problem\" with \"pressing issue\" and \"cities\" with \"urban areas\". Band 8 adds the precise adjective \"acute\" and a fuller noun phrase. Band 9 uses \"deteriorated to the point where\" to show both the trend and its consequence.",
       },
       {
         original: "Governments should make people use less plastic.",
@@ -496,8 +546,9 @@ const TOPICS: VocabTopic[] = [
           6: "Governments should encourage people to use less plastic.",
           7: "Governments ought to introduce measures to reduce plastic consumption.",
           8: "The state should curb plastic consumption through measures such as levies on single-use packaging.",
+          9: "Governments should take steps to wean consumers off single-use plastic, for example through levies and outright bans.",
         },
-        how: "Band 7 turns \"use less\" into \"reduce consumption\". Band 8 uses \"curb\" and names a specific measure.",
+        how: "Band 7 turns \"use less\" into \"reduce consumption\". Band 8 uses \"curb\" and names a specific measure. Band 9 uses the natural phrase \"wean consumers off\" and gives a range of measures.",
       },
       {
         original: "Many animals are in danger of disappearing.",
@@ -505,8 +556,9 @@ const TOPICS: VocabTopic[] = [
           6: "Many kinds of animals may disappear soon.",
           7: "A growing number of species are at risk of extinction.",
           8: "Habitat loss is pushing an increasing number of species towards extinction.",
+          9: "Countless species face extinction as their habitats are steadily eroded.",
         },
-        how: "Band 7 uses \"species\" and \"at risk of extinction\". Band 8 makes the cause the subject and uses \"pushing towards\".",
+        how: "Band 7 uses \"species\" and \"at risk of extinction\". Band 8 makes the cause the subject and uses \"pushing towards\". Band 9 is concise and uses \"steadily eroded\" for a gradual process.",
       },
       {
         original: "People should use public transport instead of driving cars.",
@@ -514,8 +566,9 @@ const TOPICS: VocabTopic[] = [
           6: "People should take buses and trains instead of using their cars.",
           7: "Commuters ought to switch from private cars to public transport.",
           8: "Encouraging a shift from car use to public transport would significantly reduce emissions.",
+          9: "Persuading commuters to leave their cars at home in favour of public transport would make a real dent in emissions.",
         },
-        how: "Band 7 uses \"switch from ... to\". Band 8 turns the idea into a noun phrase (\"a shift from car use\") and adds the benefit.",
+        how: "Band 7 uses \"switch from ... to\". Band 8 turns the idea into a noun phrase (\"a shift from car use\") and adds the benefit. Band 9 uses \"in favour of\" and the natural expression \"make a dent in\".",
       },
       {
         original: "Climate change is caused by human activity.",
@@ -523,8 +576,9 @@ const TOPICS: VocabTopic[] = [
           6: "Climate change happens because of the things people do.",
           7: "Climate change is largely the result of human activity.",
           8: "Rising global temperatures are primarily attributable to human activity, particularly the burning of fossil fuels.",
+          9: "The overwhelming scientific consensus is that global warming is driven by human activity.",
         },
-        how: "Band 7 adds \"largely the result of\". Band 8 uses \"attributable to\", a careful \"primarily\" and a specific example.",
+        how: "Band 7 adds \"largely the result of\". Band 8 uses \"attributable to\", a careful \"primarily\" and a specific example. Band 9 uses \"overwhelming scientific consensus\" and \"driven by\", which state the claim with precision and authority.",
       },
     ],
     quiz: [
@@ -582,36 +636,42 @@ const TOPICS: VocabTopic[] = [
         band6: "new technology",
         band7: "technological advances",
         band8: "cutting-edge innovation",
+        band9: "disruptive innovation",
         example: "Cutting-edge innovation in medical imaging has made early diagnosis far more common.",
       },
       {
         band6: "use a lot",
         band7: "rely heavily on",
         band8: "become dependent on",
+        band9: "be tethered to",
         example: "Many teenagers have become dependent on their phones for directions, news and company.",
       },
       {
         band6: "machines doing jobs",
         band7: "automation",
         band8: "the automation of routine tasks",
+        band9: "the displacement of workers by automation",
         example: "The automation of routine tasks has reduced demand for clerical staff.",
       },
       {
         band6: "get information",
         band7: "access information",
         band8: "retrieve information",
+        band9: "sift through vast amounts of information",
         example: "Search engines let users retrieve information in seconds.",
       },
       {
         band6: "bad effects",
         band7: "drawbacks",
         band8: "detrimental effects",
+        band9: "deleterious effects",
         example: "Excessive screen time can have detrimental effects on children's sleep.",
       },
       {
         band6: "change a lot",
         band7: "transform",
         band8: "revolutionise",
+        band9: "transform beyond recognition",
         example: "Mobile banking has revolutionised how small businesses in rural areas operate.",
       },
     ],
@@ -631,6 +691,11 @@ const TOPICS: VocabTopic[] = [
       { phrase: "a data breach", band: 7, example: "A data breach exposed millions of passwords." },
       { phrase: "harness technology", band: 8, example: "Schools should harness technology to personalise learning." },
       { phrase: "at an unprecedented pace", band: 8, example: "Technology is changing at an unprecedented pace." },
+      { phrase: "an echo chamber", band: 9, example: "Social media can become an echo chamber for one-sided views." },
+      { phrase: "algorithmic bias", band: 9, example: "Algorithmic bias can affect who gets a loan." },
+      { phrase: "blur the line between", band: 9, example: "Smartphones blur the line between work and home." },
+      { phrase: "digital literacy", band: 9, example: "Digital literacy is now as important as reading." },
+      { phrase: "erode privacy", band: 9, example: "Constant tracking gradually erodes privacy." },
     ],
     paraphrases: [
       {
@@ -639,8 +704,9 @@ const TOPICS: VocabTopic[] = [
           6: "These days people spend too much time on their smartphones.",
           7: "Many people now rely excessively on their smartphones.",
           8: "Smartphone overuse has become widespread, with many people unable to go more than a few minutes without checking their devices.",
+          9: "Many people now find it hard to put their phones down for more than a few minutes at a time.",
         },
-        how: "Band 7 uses \"rely excessively on\". Band 8 makes \"overuse\" the subject and adds a precise example of what overuse looks like.",
+        how: "Band 7 uses \"rely excessively on\". Band 8 makes \"overuse\" the subject and adds a precise example of what overuse looks like. Band 9 describes the behaviour precisely and naturally instead of labelling it.",
       },
       {
         original: "Robots will take many people's jobs in the future.",
@@ -648,8 +714,9 @@ const TOPICS: VocabTopic[] = [
           6: "In the future, robots will do many jobs that people do now.",
           7: "Automation is likely to replace a large number of workers in the coming decades.",
           8: "The automation of routine tasks could render many current occupations obsolete within a generation.",
+          9: "Automation threatens to displace large numbers of workers, particularly in roles built around repetitive tasks.",
         },
-        how: "Band 7 hedges with \"is likely to\". Band 8 uses the collocation \"render obsolete\" and narrows the claim to routine tasks.",
+        how: "Band 7 hedges with \"is likely to\". Band 8 uses the collocation \"render obsolete\" and narrows the claim to routine tasks. Band 9 uses \"threatens to displace\" and says which roles are at risk.",
       },
       {
         original: "Children spend too much time playing computer games.",
@@ -657,8 +724,9 @@ const TOPICS: VocabTopic[] = [
           6: "Children play computer games for too many hours.",
           7: "Young people devote an excessive amount of time to video games.",
           8: "Excessive gaming among children is a growing concern for parents and educators.",
+          9: "Many parents worry that gaming is crowding out other activities in their children's lives.",
         },
-        how: "Band 7 uses \"devote time to\" and \"excessive\". Band 8 makes \"excessive gaming\" the subject and says who is concerned.",
+        how: "Band 7 uses \"devote time to\" and \"excessive\". Band 8 makes \"excessive gaming\" the subject and says who is concerned. Band 9 uses \"crowding out\" to show what excessive gaming actually costs.",
       },
       {
         original: "The internet has made it easier for people to find information.",
@@ -666,8 +734,9 @@ const TOPICS: VocabTopic[] = [
           6: "Because of the internet, it is easier to find information.",
           7: "The internet has made information far more accessible.",
           8: "The internet has given people unprecedented access to information.",
+          9: "The internet has put a wealth of information at people's fingertips.",
         },
-        how: "Band 7 uses \"accessible\". Band 8 uses the noun \"access\" with the strong adjective \"unprecedented\".",
+        how: "Band 7 uses \"accessible\". Band 8 uses the noun \"access\" with the strong adjective \"unprecedented\". Band 9 uses the natural expressions \"a wealth of\" and \"at people's fingertips\".",
       },
       {
         original: "Some people think social media has a bad effect on young people.",
@@ -675,8 +744,9 @@ const TOPICS: VocabTopic[] = [
           6: "Some people believe social media is bad for teenagers.",
           7: "It is often claimed that social media has a negative impact on young people.",
           8: "There are concerns that social media may be detrimental to the well-being of adolescents.",
+          9: "Concerns are mounting over the toll social media may be taking on adolescents' mental health.",
         },
-        how: "Band 7 uses \"negative impact\". Band 8 hedges with \"may be\", uses \"detrimental to\" and names what is affected.",
+        how: "Band 7 uses \"negative impact\". Band 8 hedges with \"may be\", uses \"detrimental to\" and names what is affected. Band 9 uses \"concerns are mounting\" and \"take a toll on\", hedged with \"may\".",
       },
     ],
     quiz: [
@@ -734,30 +804,35 @@ const TOPICS: VocabTopic[] = [
         band6: "unhealthy food",
         band7: "processed food",
         band8: "food high in sugar and saturated fat",
+        band9: "energy-dense, nutrient-poor food",
         example: "Food high in sugar and saturated fat is often cheaper than fresh produce.",
       },
       {
         band6: "not doing exercise",
         band7: "inactivity",
         band8: "a sedentary lifestyle",
+        band9: "prolonged physical inactivity",
         example: "Office work has led many adults into a sedentary lifestyle.",
       },
       {
         band6: "get ill",
         band7: "develop an illness",
         band8: "be prone to (a condition)",
+        band9: "be predisposed to (a condition)",
         example: "People who sleep less than six hours are more prone to heart disease.",
       },
       {
         band6: "stop illness",
         band7: "prevent disease",
         band8: "preventive healthcare",
+        band9: "early intervention",
         example: "Investment in preventive healthcare reduces long-term hospital costs.",
       },
       {
         band6: "being too fat",
         band7: "obesity",
         band8: "rising obesity rates",
+        band9: "the obesity epidemic",
         example: "Rising obesity rates among children have prompted some countries to tax sugary drinks.",
         note: "Avoid \"fat\" about people in an essay. \"Obesity\" and \"overweight\" are neutral.",
       },
@@ -765,6 +840,7 @@ const TOPICS: VocabTopic[] = [
         band6: "doctors and hospitals",
         band7: "healthcare services",
         band8: "the healthcare system",
+        band9: "an overstretched health service",
         example: "An ageing population is placing a growing strain on the healthcare system.",
       },
     ],
@@ -784,6 +860,11 @@ const TOPICS: VocabTopic[] = [
       { phrase: "receive medical treatment", band: 7, example: "Everyone should be able to receive medical treatment." },
       { phrase: "early diagnosis", band: 8, example: "Early diagnosis greatly improves survival rates." },
       { phrase: "health inequalities", band: 8, example: "Health inequalities between rich and poor areas are widening." },
+      { phrase: "lifestyle-related diseases", band: 9, example: "Type 2 diabetes is one of many lifestyle-related diseases." },
+      { phrase: "a public health crisis", band: 9, example: "Loneliness is increasingly seen as a public health crisis." },
+      { phrase: "improve health outcomes", band: 9, example: "Early screening improves health outcomes." },
+      { phrase: "curb the spread of", band: 9, example: "Vaccination helps curb the spread of disease." },
+      { phrase: "a holistic view of health", band: 9, example: "A holistic view of health includes mental well-being." },
     ],
     paraphrases: [
       {
@@ -792,8 +873,9 @@ const TOPICS: VocabTopic[] = [
           6: "The number of people who are overweight is increasing.",
           7: "Obesity is becoming increasingly common.",
           8: "Obesity rates have risen steadily, particularly among children and young adults.",
+          9: "Obesity has reached epidemic proportions in many countries, and children are among the worst affected.",
         },
-        how: "Band 7 uses the noun \"obesity\". Band 8 adds \"rates\", a precise trend verb and a specific group.",
+        how: "Band 7 uses the noun \"obesity\". Band 8 adds \"rates\", a precise trend verb and a specific group. Band 9 uses \"reached epidemic proportions\" and \"the worst affected\".",
       },
       {
         original: "The government should spend more money on hospitals.",
@@ -801,8 +883,9 @@ const TOPICS: VocabTopic[] = [
           6: "The government should give more money to hospitals.",
           7: "Governments ought to increase funding for healthcare services.",
           8: "Greater public investment in the healthcare system is needed, particularly in preventive care.",
+          9: "Healthcare is chronically underfunded, and greater investment, particularly in prevention, is long overdue.",
         },
-        how: "Band 7 uses \"increase funding for\". Band 8 changes the structure so the noun phrase \"public investment\" is the subject.",
+        how: "Band 7 uses \"increase funding for\". Band 8 changes the structure so the noun phrase \"public investment\" is the subject. Band 9 names the problem (\"chronically underfunded\") and uses \"long overdue\".",
       },
       {
         original: "People today do not do enough exercise.",
@@ -810,8 +893,9 @@ const TOPICS: VocabTopic[] = [
           6: "Nowadays people do not exercise enough.",
           7: "Many people today lead inactive lives.",
           8: "Sedentary lifestyles have become the norm for a large proportion of the population.",
+          9: "Physical activity has been engineered out of many people's daily routines.",
         },
-        how: "Band 7 uses \"lead inactive lives\". Band 8 uses \"sedentary lifestyles\" and \"the norm\".",
+        how: "Band 7 uses \"lead inactive lives\". Band 8 uses \"sedentary lifestyles\" and \"the norm\". Band 9 uses the precise \"engineered out of\" to show that modern life itself removes activity.",
       },
       {
         original: "Fast food should be more expensive so people eat less of it.",
@@ -819,8 +903,9 @@ const TOPICS: VocabTopic[] = [
           6: "Fast food should cost more so that people buy less of it.",
           7: "Raising the price of fast food could discourage people from eating it.",
           8: "Taxing unhealthy food could act as a deterrent and steer consumers towards healthier choices.",
+          9: "Pricing unhealthy food more steeply could nudge consumers towards better choices.",
         },
-        how: "Band 7 uses \"discourage someone from\". Band 8 uses \"act as a deterrent\" and \"steer towards\".",
+        how: "Band 7 uses \"discourage someone from\". Band 8 uses \"act as a deterrent\" and \"steer towards\". Band 9 uses \"nudge towards\", a precise verb for gentle influence.",
       },
       {
         original: "People are living longer than before.",
@@ -828,8 +913,9 @@ const TOPICS: VocabTopic[] = [
           6: "People live longer now than in the past.",
           7: "Life expectancy has increased considerably.",
           8: "Life expectancy has risen steadily, largely owing to advances in medicine and sanitation.",
+          9: "Longevity has increased markedly, thanks largely to medical advances and better sanitation.",
         },
-        how: "Band 7 uses \"life expectancy\". Band 8 adds a trend verb and the reasons, introduced by \"owing to\".",
+        how: "Band 7 uses \"life expectancy\". Band 8 adds a trend verb and the reasons, introduced by \"owing to\". Band 9 uses \"longevity\" and \"thanks largely to\".",
       },
     ],
     quiz: [
@@ -887,6 +973,7 @@ const TOPICS: VocabTopic[] = [
         band6: "job",
         band7: "occupation, career",
         band8: "profession",
+        band9: "vocation",
         example: "Teaching is a demanding profession that is often poorly rewarded.",
         note: "A \"profession\" usually needs advanced training, such as law, medicine or teaching.",
       },
@@ -894,6 +981,7 @@ const TOPICS: VocabTopic[] = [
         band6: "pay",
         band7: "salary, wages",
         band8: "remuneration",
+        band9: "take-home pay",
         example: "Remuneration in the public sector has not kept pace with inflation.",
         note: "\"Remuneration\" is formal. In Speaking, \"salary\" or \"pay\" sounds more natural.",
       },
@@ -901,24 +989,28 @@ const TOPICS: VocabTopic[] = [
         band6: "lose your job",
         band7: "be made redundant",
         band8: "be laid off",
+        band9: "lose your livelihood",
         example: "Thousands of factory workers were laid off when production moved overseas.",
       },
       {
         band6: "people without jobs",
         band7: "unemployment",
         band8: "long-term unemployment",
+        band9: "structural unemployment",
         example: "Retraining schemes are one way to reduce long-term unemployment.",
       },
       {
         band6: "work too much",
         band7: "work long hours",
         band8: "suffer from burnout",
+        band9: "be stretched to breaking point",
         example: "Junior doctors who work back-to-back shifts often suffer from burnout.",
       },
       {
         band6: "the economy grows",
         band7: "economic growth",
         band8: "sustained economic growth",
+        band9: "robust and sustainable growth",
         example: "Sustained economic growth depends on a well-educated workforce.",
         note: "\"Economic\" is about the economy. \"Economical\" means cheap to run.",
       },
@@ -939,6 +1031,11 @@ const TOPICS: VocabTopic[] = [
       { phrase: "flexible working hours", band: 7, example: "Flexible working hours suit parents." },
       { phrase: "a lucrative career", band: 8, example: "Finance offers a lucrative career to top graduates." },
       { phrase: "the gig economy", band: 8, example: "The gig economy offers freedom but little security." },
+      { phrase: "job insecurity", band: 9, example: "Short contracts create job insecurity." },
+      { phrase: "upskill the workforce", band: 9, example: "Firms must upskill the workforce as technology changes." },
+      { phrase: "a dead-end job", band: 9, example: "He felt trapped in a dead-end job." },
+      { phrase: "career trajectory", band: 9, example: "An early promotion can shape a whole career trajectory." },
+      { phrase: "precarious employment", band: 9, example: "Delivery riders often face precarious employment." },
     ],
     paraphrases: [
       {
@@ -947,8 +1044,9 @@ const TOPICS: VocabTopic[] = [
           6: "Some people believe that earning a lot of money is more important than liking your job.",
           7: "Some argue that a high salary matters more than job satisfaction.",
           8: "One view is that financial reward should take priority over job satisfaction when choosing a career.",
+          9: "Some would argue that pay should outweigh fulfilment when weighing up career options.",
         },
-        how: "Band 7 uses the collocation \"job satisfaction\". Band 8 uses \"financial reward\" and \"take priority over\", and adds context.",
+        how: "Band 7 uses the collocation \"job satisfaction\". Band 8 uses \"financial reward\" and \"take priority over\", and adds context. Band 9 uses \"outweigh\", \"fulfilment\" and \"weighing up\" in one concise sentence.",
       },
       {
         original: "Many people now work from home.",
@@ -956,8 +1054,9 @@ const TOPICS: VocabTopic[] = [
           6: "A lot of people now do their jobs at home.",
           7: "Remote working has become increasingly common.",
           8: "Remote working has become the norm in many sectors, particularly since 2020.",
+          9: "Remote working, once a perk, is now standard practice in many fields.",
         },
-        how: "Band 7 turns the clause into the noun phrase \"remote working\". Band 8 adds \"the norm\" and limits the claim to certain sectors.",
+        how: "Band 7 turns the clause into the noun phrase \"remote working\". Band 8 adds \"the norm\" and limits the claim to certain sectors. Band 9 adds a contrast (\"once a perk\") that shows how far the change has gone.",
       },
       {
         original: "Some people change their job many times during their life.",
@@ -965,8 +1064,9 @@ const TOPICS: VocabTopic[] = [
           6: "Some people have many different jobs during their life.",
           7: "Some people switch careers several times over their working lives.",
           8: "Career changes are becoming increasingly common over the course of a working life.",
+          9: "The notion of a job for life has given way to careers marked by several changes of direction.",
         },
-        how: "Band 7 uses \"switch careers\" and \"working lives\". Band 8 turns the action into the noun phrase \"career changes\".",
+        how: "Band 7 uses \"switch careers\" and \"working lives\". Band 8 turns the action into the noun phrase \"career changes\". Band 9 uses \"a job for life\", \"given way to\" and \"changes of direction\".",
       },
       {
         original: "Young people find it hard to get a job after university.",
@@ -974,8 +1074,9 @@ const TOPICS: VocabTopic[] = [
           6: "It is difficult for young people to find a job when they finish university.",
           7: "Many graduates struggle to find employment.",
           8: "Graduates increasingly face a competitive labour market with few entry-level positions.",
+          9: "Graduates often find themselves in a catch-22: employers want experience that only a first job can provide.",
         },
-        how: "Band 7 uses \"graduates\" and \"struggle to find employment\". Band 8 uses \"competitive labour market\" and \"entry-level positions\".",
+        how: "Band 7 uses \"graduates\" and \"struggle to find employment\". Band 8 uses \"competitive labour market\" and \"entry-level positions\". Band 9 explains why it is hard, using the natural expression \"catch-22\".",
       },
       {
         original: "Women should get the same pay as men for the same job.",
@@ -983,8 +1084,9 @@ const TOPICS: VocabTopic[] = [
           6: "Women should be paid the same as men when they do the same work.",
           7: "Men and women should receive equal pay for equal work.",
           8: "Closing the gender pay gap should be a priority for employers and governments alike.",
+          9: "Pay should be determined by the work done, not by the gender of the person doing it.",
         },
-        how: "Band 7 uses the fixed phrase \"equal pay for equal work\". Band 8 uses \"the gender pay gap\" and \"alike\".",
+        how: "Band 7 uses the fixed phrase \"equal pay for equal work\". Band 8 uses \"the gender pay gap\" and \"alike\". Band 9 uses a balanced \"not by\" contrast that makes the principle clear without labels.",
       },
     ],
     quiz: [
@@ -1042,36 +1144,42 @@ const TOPICS: VocabTopic[] = [
         band6: "cities getting bigger",
         band7: "urban growth",
         band8: "rapid urbanisation",
+        band9: "unchecked urban expansion",
         example: "Rapid urbanisation has left many cities short of affordable housing.",
       },
       {
         band6: "too many cars",
         band7: "traffic congestion",
         band8: "gridlock",
+        band9: "chronic congestion",
         example: "Rush-hour gridlock costs commuters hours every week.",
       },
       {
         band6: "buses and trains",
         band7: "public transport",
         band8: "the public transport network",
+        band9: "an integrated transport system",
         example: "Extending the public transport network to the suburbs would reduce car use.",
       },
       {
         band6: "cheap houses",
         band7: "affordable housing",
         band8: "low-cost housing",
+        band9: "social housing",
         example: "The council has pledged to build 5,000 units of low-cost housing.",
       },
       {
         band6: "crowded",
         band7: "overcrowded",
         band8: "densely populated",
+        band9: "teeming with people",
         example: "Densely populated districts need more green space, not less.",
       },
       {
         band6: "roads and bridges",
         band7: "infrastructure",
         band8: "transport infrastructure",
+        band9: "critical infrastructure",
         example: "Investment in transport infrastructure lags far behind population growth.",
       },
     ],
@@ -1091,6 +1199,11 @@ const TOPICS: VocabTopic[] = [
       { phrase: "high-rise buildings", band: 7, example: "High-rise buildings save land but block light." },
       { phrase: "urban regeneration", band: 8, example: "Urban regeneration has transformed the old docks." },
       { phrase: "a congestion charge", band: 8, example: "A congestion charge reduced traffic in the centre." },
+      { phrase: "urban blight", band: 9, example: "Empty factories contribute to urban blight." },
+      { phrase: "gentrification", band: 9, example: "Gentrification has pushed long-term residents out." },
+      { phrase: "car-dependent suburbs", band: 9, example: "Car-dependent suburbs make walking almost impossible." },
+      { phrase: "mixed-use development", band: 9, example: "Mixed-use development puts homes above shops and offices." },
+      { phrase: "the urban-rural divide", band: 9, example: "The urban-rural divide in income is widening." },
     ],
     paraphrases: [
       {
@@ -1099,8 +1212,9 @@ const TOPICS: VocabTopic[] = [
           6: "There is more and more traffic in big cities.",
           7: "Traffic congestion in major cities is worsening.",
           8: "Congestion in large urban centres has reached levels that seriously disrupt daily life.",
+          9: "Congestion in major cities has become so severe that it now dictates how and when people travel.",
         },
-        how: "Band 7 uses \"traffic congestion\" and the verb \"worsen\". Band 8 replaces \"big cities\" with \"urban centres\" and explains the impact.",
+        how: "Band 7 uses \"traffic congestion\" and the verb \"worsen\". Band 8 replaces \"big cities\" with \"urban centres\" and explains the impact. Band 9 shows the consequence with \"so severe that\" and the precise verb \"dictates\".",
       },
       {
         original: "Many young people cannot afford to buy a house in the city.",
@@ -1108,8 +1222,9 @@ const TOPICS: VocabTopic[] = [
           6: "Houses in cities are too expensive for many young people.",
           7: "Many young adults are unable to afford property in urban areas.",
           8: "Soaring property prices have priced many young adults out of the urban housing market.",
+          9: "Spiralling property prices have put home ownership in cities beyond the reach of many young adults.",
         },
-        how: "Band 7 uses \"unable to afford property\". Band 8 makes the cause the subject and uses the phrase \"price someone out of\".",
+        how: "Band 7 uses \"unable to afford property\". Band 8 makes the cause the subject and uses the phrase \"price someone out of\". Band 9 uses \"spiralling\" and \"beyond the reach of\".",
       },
       {
         original: "More and more people are moving from the countryside to cities.",
@@ -1117,8 +1232,9 @@ const TOPICS: VocabTopic[] = [
           6: "Many people are leaving the countryside to live in cities.",
           7: "There is a growing trend of migration from rural to urban areas.",
           8: "Rapid urbanisation is drawing people away from rural communities.",
+          9: "The pull of the cities continues to draw people away from the countryside in ever greater numbers.",
         },
-        how: "Band 7 uses \"rural to urban areas\". Band 8 uses \"urbanisation\" and \"drawing people away from\".",
+        how: "Band 7 uses \"rural to urban areas\". Band 8 uses \"urbanisation\" and \"drawing people away from\". Band 9 uses \"the pull of\" and \"in ever greater numbers\".",
       },
       {
         original: "Cities should have more parks.",
@@ -1126,8 +1242,9 @@ const TOPICS: VocabTopic[] = [
           6: "There should be more parks in cities.",
           7: "Urban planners should create more green spaces.",
           8: "Expanding green spaces in densely populated areas should be a priority for city planners.",
+          9: "City planners should make green space a priority, especially in the most densely built-up districts.",
         },
-        how: "Band 7 uses \"green spaces\" and \"urban planners\". Band 8 adds \"densely populated\" and makes the action the subject.",
+        how: "Band 7 uses \"green spaces\" and \"urban planners\". Band 8 adds \"densely populated\" and makes the action the subject. Band 9 uses \"densely built-up\" and keeps the sentence simple and direct.",
       },
       {
         original: "Public transport in many cities is not good enough.",
@@ -1135,8 +1252,9 @@ const TOPICS: VocabTopic[] = [
           6: "In many cities, buses and trains are not very good.",
           7: "Public transport in many cities is inadequate.",
           8: "Many cities suffer from underfunded and unreliable public transport networks.",
+          9: "Public transport in many cities falls well short of what residents need.",
         },
-        how: "Band 7 uses \"inadequate\". Band 8 says exactly what is wrong (\"underfunded\", \"unreliable\") with \"suffer from\".",
+        how: "Band 7 uses \"inadequate\". Band 8 says exactly what is wrong (\"underfunded\", \"unreliable\") with \"suffer from\". Band 9 uses \"falls well short of\", a precise and natural comparison.",
       },
     ],
     quiz: [
@@ -1194,6 +1312,7 @@ const TOPICS: VocabTopic[] = [
         band6: "old people",
         band7: "elderly people",
         band8: "older adults, senior citizens",
+        band9: "people in later life",
         example: "Older adults who stay socially active tend to remain independent for longer.",
         note: "\"Old people\" can sound blunt in an essay.",
       },
@@ -1201,30 +1320,35 @@ const TOPICS: VocabTopic[] = [
         band6: "more old people",
         band7: "an ageing population",
         band8: "a demographic shift",
+        band9: "a greying population",
         example: "This demographic shift will increase demand for care workers.",
       },
       {
         band6: "bring up children",
         band7: "raise children",
         band8: "nurture",
+        band9: "provide a nurturing environment",
         example: "Grandparents often play a key role in nurturing young children.",
       },
       {
         band6: "lonely",
         band7: "isolated",
         band8: "socially isolated",
+        band9: "cut off from social contact",
         example: "Elderly people who live alone are at greater risk of becoming socially isolated.",
       },
       {
         band6: "different ages not understanding each other",
         band7: "a generation gap",
         band8: "intergenerational tension",
+        band9: "intergenerational inequity",
         example: "Disagreements about housing and pensions can fuel intergenerational tension.",
       },
       {
         band6: "help each other",
         band7: "support one another",
         band8: "foster a sense of community",
+        band9: "strengthen the social fabric",
         example: "Local festivals foster a sense of community among neighbours.",
       },
     ],
@@ -1244,6 +1368,11 @@ const TOPICS: VocabTopic[] = [
       { phrase: "the younger generation", band: 7, example: "The younger generation communicates mainly online." },
       { phrase: "a sense of belonging", band: 8, example: "Clubs give newcomers a sense of belonging." },
       { phrase: "the erosion of traditional values", band: 8, example: "Some blame the media for the erosion of traditional values." },
+      { phrase: "social mobility", band: 9, example: "Free education promotes social mobility." },
+      { phrase: "a social safety net", band: 9, example: "Pensions form part of a social safety net." },
+      { phrase: "a culture of individualism", band: 9, example: "A culture of individualism can weaken family ties." },
+      { phrase: "marginalised groups", band: 9, example: "Libraries offer support to marginalised groups." },
+      { phrase: "filial duty", band: 9, example: "In many cultures, caring for parents is seen as a filial duty." },
     ],
     paraphrases: [
       {
@@ -1252,8 +1381,9 @@ const TOPICS: VocabTopic[] = [
           6: "In many countries, there are more and more old people.",
           7: "Many countries have an ageing population.",
           8: "Many nations are undergoing a demographic shift, with a growing proportion of citizens over 65.",
+          9: "Populations in many countries are ageing rapidly, as birth rates fall and people live longer.",
         },
-        how: "Band 7 uses the fixed phrase \"ageing population\". Band 8 names the change (\"demographic shift\") and adds a precise figure.",
+        how: "Band 7 uses the fixed phrase \"ageing population\". Band 8 names the change (\"demographic shift\") and adds a precise figure. Band 9 explains why, with two short causes linked by \"as\".",
       },
       {
         original: "Families are less close than they were in the past.",
@@ -1261,8 +1391,9 @@ const TOPICS: VocabTopic[] = [
           6: "Families do not spend as much time together as before.",
           7: "Family relationships have become weaker than in previous generations.",
           8: "Family ties have arguably loosened compared with earlier generations, partly because relatives often live far apart.",
+          9: "The bonds between relatives appear to have slackened, not least because families are increasingly scattered.",
         },
-        how: "Band 7 uses \"previous generations\". Band 8 uses the collocation \"family ties\", hedges with \"arguably\" and adds a cause.",
+        how: "Band 7 uses \"previous generations\". Band 8 uses the collocation \"family ties\", hedges with \"arguably\" and adds a cause. Band 9 uses \"slackened\", \"not least because\" and \"scattered\".",
       },
       {
         original: "Many elderly people live alone.",
@@ -1270,8 +1401,9 @@ const TOPICS: VocabTopic[] = [
           6: "A lot of old people live by themselves.",
           7: "Many elderly people live on their own.",
           8: "A growing number of older adults live alone and risk becoming socially isolated.",
+          9: "Growing numbers of older people live alone, leaving them vulnerable to loneliness.",
         },
-        how: "Band 7 uses \"elderly people\". Band 8 uses \"older adults\" and adds the consequence.",
+        how: "Band 7 uses \"elderly people\". Band 8 uses \"older adults\" and adds the consequence. Band 9 uses \"leaving them vulnerable to\" to link the fact and its consequence.",
       },
       {
         original: "Children copy the behaviour of their parents.",
@@ -1279,8 +1411,9 @@ const TOPICS: VocabTopic[] = [
           6: "Children do the same things that their parents do.",
           7: "Children tend to imitate their parents' behaviour.",
           8: "Parents act as role models, and children often mirror their attitudes and behaviour.",
+          9: "Children absorb their parents' attitudes and habits, often without either side realising it.",
         },
-        how: "Band 7 uses \"imitate\". Band 8 uses \"role models\" and the precise verb \"mirror\".",
+        how: "Band 7 uses \"imitate\". Band 8 uses \"role models\" and the precise verb \"mirror\". Band 9 uses \"absorb\" and adds a subtle point about how it happens.",
       },
       {
         original: "Nowadays people do not know their neighbours.",
@@ -1288,8 +1421,9 @@ const TOPICS: VocabTopic[] = [
           6: "Today many people do not know the people who live next to them.",
           7: "Many people today have little contact with their neighbours.",
           8: "Ties between neighbours have weakened, particularly in large cities, eroding the sense of community.",
+          9: "In many cities, neighbours are now little more than strangers who happen to share a street.",
         },
-        how: "Band 7 uses \"have little contact with\". Band 8 uses \"ties have weakened\" and \"eroding the sense of community\".",
+        how: "Band 7 uses \"have little contact with\". Band 8 uses \"ties have weakened\" and \"eroding the sense of community\". Band 9 makes the point vividly with \"little more than strangers who happen to\".",
       },
     ],
     quiz: [
@@ -1347,18 +1481,21 @@ const TOPICS: VocabTopic[] = [
         band6: "people who commit crimes",
         band7: "criminals",
         band8: "offenders",
+        band9: "perpetrators",
         example: "Young offenders are more likely to reoffend after a prison sentence than after community service.",
       },
       {
         band6: "commit a crime again",
         band7: "return to crime",
         band8: "reoffend",
+        band9: "recidivism (noun)",
         example: "Education in prison lowers the chance that inmates will reoffend.",
       },
       {
         band6: "punishment",
         band7: "a sentence",
         band8: "a custodial sentence",
+        band9: "incarceration",
         example: "A custodial sentence is not always the most effective response to minor crime.",
         note: "\"Custodial\" means in prison.",
       },
@@ -1366,6 +1503,7 @@ const TOPICS: VocabTopic[] = [
         band6: "stop crime",
         band7: "prevent crime",
         band8: "deter crime",
+        band9: "have a deterrent effect on would-be offenders",
         example: "Visible policing deters crime more effectively than harsher penalties.",
         note: "\"Deter\" means discourage by making people afraid of the result.",
       },
@@ -1373,12 +1511,14 @@ const TOPICS: VocabTopic[] = [
         band6: "help prisoners change",
         band7: "reform prisoners",
         band8: "rehabilitate offenders",
+        band9: "reintegrate ex-offenders into society",
         example: "Prisons should rehabilitate offenders, not only punish them.",
       },
       {
         band6: "minor crime",
         band7: "petty crime",
         band8: "low-level offending",
+        band9: "antisocial behaviour",
         example: "Low-level offending in town centres often rises when youth services are cut.",
       },
     ],
@@ -1398,6 +1538,11 @@ const TOPICS: VocabTopic[] = [
       { phrase: "juvenile crime", band: 7, example: "Youth clubs can reduce juvenile crime." },
       { phrase: "law-abiding citizens", band: 8, example: "Most people are law-abiding citizens." },
       { phrase: "a repeat offender", band: 8, example: "A repeat offender may receive a longer sentence." },
+      { phrase: "a miscarriage of justice", band: 9, example: "DNA evidence revealed a miscarriage of justice." },
+      { phrase: "a revolving door", band: 9, example: "For many young offenders, prison is a revolving door." },
+      { phrase: "white-collar crime", band: 9, example: "Fraud is a common form of white-collar crime." },
+      { phrase: "restorative justice", band: 9, example: "Restorative justice brings offenders and victims together." },
+      { phrase: "the criminal justice system", band: 9, example: "The criminal justice system must treat everyone equally." },
     ],
     paraphrases: [
       {
@@ -1406,8 +1551,9 @@ const TOPICS: VocabTopic[] = [
           6: "Some people believe that sending criminals to prison is the best way to stop crime.",
           7: "It is often argued that imprisonment is the most effective way to cut crime rates.",
           8: "Some maintain that custodial sentences are the most effective deterrent to offending.",
+          9: "Some contend that locking offenders up is the surest way to bring crime rates down.",
         },
-        how: "Band 7 uses the noun \"imprisonment\" and \"crime rates\". Band 8 uses \"custodial sentences\", \"deterrent\" and the reporting verb \"maintain\".",
+        how: "Band 7 uses the noun \"imprisonment\" and \"crime rates\". Band 8 uses \"custodial sentences\", \"deterrent\" and the reporting verb \"maintain\". Band 9 uses \"contend\", \"the surest way\" and the natural phrasal verbs \"lock up\" and \"bring down\".",
       },
       {
         original: "Many prisoners commit more crimes after they leave prison.",
@@ -1415,8 +1561,9 @@ const TOPICS: VocabTopic[] = [
           6: "Many people commit crimes again after they come out of prison.",
           7: "Many former prisoners return to crime after their release.",
           8: "Reoffending rates among released prisoners remain stubbornly high.",
+          9: "A large proportion of former prisoners end up back behind bars within a few years of release.",
         },
-        how: "Band 7 uses \"return to crime\" and the noun \"release\". Band 8 condenses the idea into \"reoffending rates\" and adds the precise adverb \"stubbornly\".",
+        how: "Band 7 uses \"return to crime\" and the noun \"release\". Band 8 condenses the idea into \"reoffending rates\" and adds the precise adverb \"stubbornly\". Band 9 uses \"end up\" and \"back behind bars\" to describe reoffending naturally.",
       },
       {
         original: "Young people commit more crimes than older people.",
@@ -1424,8 +1571,9 @@ const TOPICS: VocabTopic[] = [
           6: "Young people break the law more often than older people.",
           7: "Crime rates are higher among young people than among older age groups.",
           8: "Offending is disproportionately concentrated among young people.",
+          9: "Offending peaks in late adolescence and tends to tail off with age.",
         },
-        how: "Band 7 uses \"crime rates\" and \"age groups\". Band 8 uses \"offending\" and \"disproportionately concentrated\".",
+        how: "Band 7 uses \"crime rates\" and \"age groups\". Band 8 uses \"offending\" and \"disproportionately concentrated\". Band 9 uses \"peaks\" and \"tail off\" to describe the pattern precisely.",
       },
       {
         original: "The police should be stricter.",
@@ -1433,8 +1581,9 @@ const TOPICS: VocabTopic[] = [
           6: "The police should be tougher on criminals.",
           7: "The police should enforce the law more strictly.",
           8: "Stricter law enforcement may help, but only if it is applied fairly.",
+          9: "Tougher policing may curb crime, but only if it commands public trust.",
         },
-        how: "Band 7 uses \"enforce the law\". Band 8 uses the noun phrase \"law enforcement\" and adds a condition.",
+        how: "Band 7 uses \"enforce the law\". Band 8 uses the noun phrase \"law enforcement\" and adds a condition. Band 9 uses \"curb\" and \"commands public trust\".",
       },
       {
         original: "Showing violence on television makes people more violent.",
@@ -1442,8 +1591,9 @@ const TOPICS: VocabTopic[] = [
           6: "Violent TV programmes make people behave more violently.",
           7: "Exposure to violence on television may encourage aggressive behaviour.",
           8: "Prolonged exposure to violent media content has been linked to increased aggression, particularly in children.",
+          9: "A steady diet of on-screen violence may desensitise viewers, particularly the young.",
         },
-        how: "Band 7 uses \"exposure to\" and hedges with \"may\". Band 8 adds \"prolonged\", the careful \"has been linked to\" and a specific group.",
+        how: "Band 7 uses \"exposure to\" and hedges with \"may\". Band 8 adds \"prolonged\", the careful \"has been linked to\" and a specific group. Band 9 uses \"a steady diet of\" and \"desensitise\", which describe the effect precisely.",
       },
     ],
     quiz: [
