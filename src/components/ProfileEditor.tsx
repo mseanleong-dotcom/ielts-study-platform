@@ -8,6 +8,12 @@ import { saveGoal, useProgress } from "@/lib/progress";
 import { supabaseConfigured } from "@/lib/supabase";
 import { FramedPhoto } from "./FramedPhoto";
 
+/** Supabase database errors are plain objects, not Error instances, so read their message too. */
+function photoErrorMessage(err: unknown): string {
+  const msg = err && typeof err === "object" && "message" in err ? String((err as { message: unknown }).message) : "";
+  return msg ? `Could not save that photo: ${msg}` : "Could not save that photo.";
+}
+
 const BANDS = [5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9];
 
 /** Edit the profile: photo and frame, name, about me, target band and exam date. */
@@ -35,7 +41,7 @@ export function ProfileEditor({ signedIn, onDone }: { signedIn: boolean; onDone:
       await setPhoto(file);
       setPhotoState({ busy: false, msg: signedIn ? "Photo saved to your account." : "Photo saved in this browser." });
     } catch (err) {
-      setPhotoState({ busy: false, msg: err instanceof Error ? err.message : "Could not save that photo.", error: true });
+      setPhotoState({ busy: false, msg: photoErrorMessage(err), error: true });
     }
   }
 
