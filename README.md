@@ -21,6 +21,9 @@ This is stage 1 (foundations) of the [product plan](https://claude.ai/artifact/D
 | Task 1 charts, tables, process diagram and maps (drawn from the prompt data) | `src/components/WritingVisual.tsx` |
 | Writing player, AI feedback view and writing progress | `src/components/Writing*.tsx`, `src/lib/writing-progress.ts` |
 | AI feedback: shared Claude client and band rounding; Writing marking route | `src/lib/ai`, `src/lib/writing-feedback.ts`, `src/app/api/feedback/writing` |
+| Student profile: name, about me, target band, exam date, a photo shown in a site-chosen frame | `src/app/profile`, `src/components/Profile*.tsx`, `src/lib/profile.ts`, `supabase/migrations/0008_student_profiles.sql` |
+| Photo frames (swap in your own designs here) | `src/content/frames.ts`, `public/frames/` |
+| Personal progress dashboard: band history per skill, lessons completed, vocabulary | `src/components/ProgressDashboard.tsx`, `src/lib/dashboard.ts` |
 | Database schema with row-level security | `supabase/migrations/0001_init.sql` |
 
 All passages, questions and lessons are original. Do not add Cambridge or official IELTS material.
@@ -44,6 +47,14 @@ Without Supabase settings the app runs in **guest mode**: everything works and p
 4. In Authentication > URL configuration, add your site URL (for example `http://localhost:3000`) as a redirect URL.
 
 Students then sign in with an emailed link (which lands on the learning path). Progress still lives in the browser first; when signed in, the whole of it (lessons, tests, placement, Writing and Speaking) is copied to the `user_state` table a moment after each change and merged back in on sign-in and whenever the tab is reopened, so it follows the student to any device. Work done as a guest before signing in is merged into the account. Signing out clears the browser's copy, so a shared computer does not show the last student's progress. Each submitted test is also saved to `attempts` and `answers`.
+
+## Student profiles and photo frames
+
+Each student has a profile page (`/profile`, linked from their photo in the header) with their name, a short "about me", target band, exam date with a countdown, and their progress: a band history chart per skill, lessons completed and vocabulary quizzes.
+
+The profile photo is always shown inside one of the frames listed in `src/content/frames.ts`; students cannot upload a frame of their own. To use your own frame designs, put each square image (SVG, or PNG with a transparent window) in `public/frames/`, then edit the list: `window` is where the photo sits, in percent of the frame. The first frame is the default.
+
+Photos must be JPG, PNG or WebP, up to 5 MB. The browser crops each one to a square and redraws it as a JPEG (which drops location data). Guests keep a small copy in the browser. Signed-in students' photos go to the private `avatars` storage bucket (JPEG only, 1 MB cap, each student can only read and change their own folder), created by migration 0008.
 
 ## Deploy to Vercel
 

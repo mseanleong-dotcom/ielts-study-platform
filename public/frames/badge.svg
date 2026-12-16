@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect x="10" y="10" width="180" height="180" rx="36" fill="none" stroke="#18794a" stroke-width="12"/>
+  <path fill="#18794a" d="M40 158h120l-10 14 10 14H40l10-14z"/>
+  <text x="100" y="178" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="14" letter-spacing="2" fill="#ffffff">IELTS</text>
+</svg>
