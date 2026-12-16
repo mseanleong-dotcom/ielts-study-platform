@@ -15,11 +15,11 @@ describe("vocabulary topics", () => {
         }
       });
       it("has collocations at every band", () => {
-        expect(t.collocations.length).toBeGreaterThanOrEqual(6);
-        for (const b of VOCAB_BANDS) expect(t.collocations.some((c) => c.band === b), `band ${b}`).toBe(true);
+        for (const b of VOCAB_BANDS) expect(t.collocations.filter((c) => c.band === b).length, `band ${b}`).toBeGreaterThanOrEqual(5);
+        expect(new Set(t.collocations.map((c) => c.phrase)).size).toBe(t.collocations.length);
       });
       it("has paraphrase ladders with all three bands", () => {
-        expect(t.paraphrases.length).toBeGreaterThanOrEqual(2);
+        expect(t.paraphrases.length).toBeGreaterThanOrEqual(5);
         for (const p of t.paraphrases) for (const b of VOCAB_BANDS) expect(p.versions[b], p.original).toBeTruthy();
       });
       it("has a quiz whose answers are among the options", () => {

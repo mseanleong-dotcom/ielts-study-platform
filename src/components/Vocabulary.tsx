@@ -115,7 +115,7 @@ export function VocabTopicView({ topic, next }: { topic: VocabTopic; next: Vocab
         <h2>Collocations</h2>
         <p className="ins">Words that naturally go together. Examiners reward natural word partners as much as rare words.</p>
         <ul className="vcoll">
-          {topic.collocations.filter((c) => shows(c.band)).map((c) => (
+          {[...topic.collocations].sort((a, b) => a.band - b.band).filter((c) => shows(c.band)).map((c) => (
             <li key={c.phrase}>
               <BandTag band={c.band} />
               <b>{c.phrase}</b>

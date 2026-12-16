@@ -154,6 +154,13 @@ const TOPICS: VocabTopic[] = [
       { phrase: "a sharp rise", band: 7, example: "A sharp rise in energy prices followed in 2022." },
       { phrase: "hit a low of", band: 8, example: "Unemployment hit a low of 3.5% in the final year." },
       { phrase: "stand in marked contrast to", band: 8, example: "Rural figures stand in marked contrast to urban ones." },
+      { phrase: "remain unchanged", band: 6, example: "The price remained unchanged at $5 for three years." },
+      { phrase: "the highest figure", band: 6, example: "Japan had the highest figure, at 42%." },
+      { phrase: "a downward trend", band: 7, example: "Car sales showed a downward trend after 2010." },
+      { phrase: "more than double", band: 7, example: "Exports more than doubled between 2000 and 2010." },
+      { phrase: "a dramatic surge in", band: 8, example: "There was a dramatic surge in demand in 2021." },
+      { phrase: "trail behind", band: 8, example: "Rail use trailed behind car use throughout the period." },
+      { phrase: "make up the bulk of", band: 8, example: "Imports made up the bulk of the supply." },
     ],
     paraphrases: [
       {
@@ -173,6 +180,33 @@ const TOPICS: VocabTopic[] = [
           8: "The table breaks down household expenditure on three essentials, namely food, housing and transport, across four countries.",
         },
         how: "Band 7 swaps \"percentage\" for \"share\" and \"spent\" for \"allocated\". Band 8 groups the three items under \"essentials\" and uses \"breaks down\", which fits a table exactly.",
+      },
+      {
+        original: "The pie charts show the main sources of energy used in a country in 1990 and 2020.",
+        versions: {
+          6: "The pie charts give information about where a country got its energy from in 1990 and 2020.",
+          7: "The two pie charts compare the proportions of a country's energy that came from different sources in 1990 and 2020.",
+          8: "The pie charts illustrate how a country's energy mix changed between 1990 and 2020.",
+        },
+        how: "Band 7 uses \"proportions\" and \"compare\". Band 8 uses the precise term \"energy mix\" and focuses on the change.",
+      },
+      {
+        original: "The number of visitors to the museum went up a lot between 2010 and 2015.",
+        versions: {
+          6: "The number of museum visitors increased a lot from 2010 to 2015.",
+          7: "Visitor numbers at the museum rose significantly between 2010 and 2015.",
+          8: "The museum saw a substantial rise in visitor numbers over the five years to 2015.",
+        },
+        how: "Band 7 uses the collocation \"rose significantly\". Band 8 makes the museum the subject with \"saw a rise\" and shortens the time period.",
+      },
+      {
+        original: "The diagram shows how paper is recycled.",
+        versions: {
+          6: "The diagram shows the steps in recycling paper.",
+          7: "The diagram illustrates the process by which paper is recycled.",
+          8: "The diagram outlines the stages involved in turning used paper into new paper products.",
+        },
+        how: "Band 7 uses \"the process by which\". Band 8 uses \"outlines the stages involved\" and explains the process instead of repeating \"recycled\".",
       },
     ],
     quiz: [
@@ -279,6 +313,13 @@ const TOPICS: VocabTopic[] = [
       { phrase: "a well-rounded education", band: 8, example: "Sport and art are part of a well-rounded education." },
       { phrase: "lifelong learning", band: 8, example: "Rapid technological change makes lifelong learning a necessity." },
       { phrase: "bridge the gap between theory and practice", band: 8, example: "Internships bridge the gap between theory and practice." },
+      { phrase: "pass an exam", band: 6, example: "He studied every evening to pass the exam." },
+      { phrase: "do homework", band: 6, example: "Most children do homework after dinner." },
+      { phrase: "take a course", band: 6, example: "She took a course in web design." },
+      { phrase: "tuition fees", band: 7, example: "Rising tuition fees discourage some students." },
+      { phrase: "a compulsory subject", band: 7, example: "Maths is a compulsory subject until the age of 16." },
+      { phrase: "foster creativity", band: 8, example: "Project work can foster creativity." },
+      { phrase: "a rigorous curriculum", band: 8, example: "A rigorous curriculum prepares students for university." },
     ],
     paraphrases: [
       {
@@ -298,6 +339,33 @@ const TOPICS: VocabTopic[] = [
           8: "Today's children arguably have an excessive academic workload, which leaves little room for unstructured play.",
         },
         how: "Band 7 uses the collocation \"devote hours to\". Band 8 turns the idea into noun phrases (\"academic workload\", \"unstructured play\") and hedges with \"arguably\".",
+      },
+      {
+        original: "Some people believe that children should start school at a very young age.",
+        versions: {
+          6: "Some people think children should go to school when they are very young.",
+          7: "It is sometimes argued that children ought to begin formal education at an early age.",
+          8: "Some maintain that formal schooling should begin in early childhood.",
+        },
+        how: "Band 7 uses \"formal education\" and \"at an early age\". Band 8 uses the reporting verb \"maintain\" and the precise term \"early childhood\".",
+      },
+      {
+        original: "Online courses are becoming more popular than traditional classes.",
+        versions: {
+          6: "More people now study online instead of going to normal classes.",
+          7: "Online courses are increasingly replacing traditional classroom teaching.",
+          8: "Distance learning is steadily gaining ground on conventional face-to-face instruction.",
+        },
+        how: "Band 7 uses \"increasingly replacing\". Band 8 uses \"distance learning\", \"gaining ground on\" and \"face-to-face instruction\".",
+      },
+      {
+        original: "Teachers should be paid more because their job is important.",
+        versions: {
+          6: "Teachers should earn more money because their work is very important.",
+          7: "Teachers deserve higher salaries given the importance of their role.",
+          8: "Given the vital role teachers play in society, their pay should reflect the value of their work.",
+        },
+        how: "Band 7 uses \"deserve higher salaries\" and \"given\". Band 8 puts the reason first and uses \"reflect the value of\".",
       },
     ],
     quiz: [
@@ -404,6 +472,13 @@ const TOPICS: VocabTopic[] = [
       { phrase: "irreversible damage", band: 8, example: "Rising seas could cause irreversible damage to coastal towns." },
       { phrase: "a sustainable alternative", band: 8, example: "Rail is a sustainable alternative to short-haul flights." },
       { phrase: "impose a levy on", band: 8, example: "Some countries impose a levy on plastic bags." },
+      { phrase: "save energy", band: 6, example: "Turning off lights helps save energy." },
+      { phrase: "cut down trees", band: 6, example: "Farmers cut down trees to make space for cattle." },
+      { phrase: "global warming", band: 6, example: "Global warming is melting the polar ice." },
+      { phrase: "climate change", band: 7, example: "Climate change affects rainfall patterns." },
+      { phrase: "destroy natural habitats", band: 7, example: "New roads destroy natural habitats." },
+      { phrase: "biodiversity loss", band: 8, example: "Biodiversity loss threatens food security." },
+      { phrase: "achieve carbon neutrality", band: 8, example: "The city aims to achieve carbon neutrality by 2040." },
     ],
     paraphrases: [
       {
@@ -423,6 +498,33 @@ const TOPICS: VocabTopic[] = [
           8: "The state should curb plastic consumption through measures such as levies on single-use packaging.",
         },
         how: "Band 7 turns \"use less\" into \"reduce consumption\". Band 8 uses \"curb\" and names a specific measure.",
+      },
+      {
+        original: "Many animals are in danger of disappearing.",
+        versions: {
+          6: "Many kinds of animals may disappear soon.",
+          7: "A growing number of species are at risk of extinction.",
+          8: "Habitat loss is pushing an increasing number of species towards extinction.",
+        },
+        how: "Band 7 uses \"species\" and \"at risk of extinction\". Band 8 makes the cause the subject and uses \"pushing towards\".",
+      },
+      {
+        original: "People should use public transport instead of driving cars.",
+        versions: {
+          6: "People should take buses and trains instead of using their cars.",
+          7: "Commuters ought to switch from private cars to public transport.",
+          8: "Encouraging a shift from car use to public transport would significantly reduce emissions.",
+        },
+        how: "Band 7 uses \"switch from ... to\". Band 8 turns the idea into a noun phrase (\"a shift from car use\") and adds the benefit.",
+      },
+      {
+        original: "Climate change is caused by human activity.",
+        versions: {
+          6: "Climate change happens because of the things people do.",
+          7: "Climate change is largely the result of human activity.",
+          8: "Rising global temperatures are primarily attributable to human activity, particularly the burning of fossil fuels.",
+        },
+        how: "Band 7 adds \"largely the result of\". Band 8 uses \"attributable to\", a careful \"primarily\" and a specific example.",
       },
     ],
     quiz: [
@@ -522,6 +624,13 @@ const TOPICS: VocabTopic[] = [
       { phrase: "be susceptible to misinformation", band: 8, example: "Users who rely on one source are more susceptible to misinformation." },
       { phrase: "render something obsolete", band: 8, example: "Streaming has rendered DVDs almost obsolete." },
       { phrase: "safeguard personal data", band: 8, example: "Companies have a legal duty to safeguard personal data." },
+      { phrase: "use social media", band: 6, example: "Most teenagers use social media every day." },
+      { phrase: "search for information", band: 6, example: "Students search for information online." },
+      { phrase: "download an app", band: 6, example: "You can download an app to learn languages." },
+      { phrase: "a user-friendly design", band: 7, example: "A user-friendly design helps older users." },
+      { phrase: "a data breach", band: 7, example: "A data breach exposed millions of passwords." },
+      { phrase: "harness technology", band: 8, example: "Schools should harness technology to personalise learning." },
+      { phrase: "at an unprecedented pace", band: 8, example: "Technology is changing at an unprecedented pace." },
     ],
     paraphrases: [
       {
@@ -541,6 +650,33 @@ const TOPICS: VocabTopic[] = [
           8: "The automation of routine tasks could render many current occupations obsolete within a generation.",
         },
         how: "Band 7 hedges with \"is likely to\". Band 8 uses the collocation \"render obsolete\" and narrows the claim to routine tasks.",
+      },
+      {
+        original: "Children spend too much time playing computer games.",
+        versions: {
+          6: "Children play computer games for too many hours.",
+          7: "Young people devote an excessive amount of time to video games.",
+          8: "Excessive gaming among children is a growing concern for parents and educators.",
+        },
+        how: "Band 7 uses \"devote time to\" and \"excessive\". Band 8 makes \"excessive gaming\" the subject and says who is concerned.",
+      },
+      {
+        original: "The internet has made it easier for people to find information.",
+        versions: {
+          6: "Because of the internet, it is easier to find information.",
+          7: "The internet has made information far more accessible.",
+          8: "The internet has given people unprecedented access to information.",
+        },
+        how: "Band 7 uses \"accessible\". Band 8 uses the noun \"access\" with the strong adjective \"unprecedented\".",
+      },
+      {
+        original: "Some people think social media has a bad effect on young people.",
+        versions: {
+          6: "Some people believe social media is bad for teenagers.",
+          7: "It is often claimed that social media has a negative impact on young people.",
+          8: "There are concerns that social media may be detrimental to the well-being of adolescents.",
+        },
+        how: "Band 7 uses \"negative impact\". Band 8 hedges with \"may be\", uses \"detrimental to\" and names what is affected.",
       },
     ],
     quiz: [
@@ -641,6 +777,13 @@ const TOPICS: VocabTopic[] = [
       { phrase: "place a strain on", band: 8, example: "Long waiting lists place a strain on patients and staff." },
       { phrase: "chronic conditions", band: 8, example: "Diabetes is one of the most common chronic conditions." },
       { phrase: "a deterrent to unhealthy habits", band: 8, example: "Higher taxes on cigarettes act as a deterrent to unhealthy habits." },
+      { phrase: "get enough sleep", band: 6, example: "Teenagers often do not get enough sleep." },
+      { phrase: "junk food", band: 6, example: "Junk food is cheap and easy to find." },
+      { phrase: "see a doctor", band: 6, example: "You should see a doctor if the pain continues." },
+      { phrase: "a sugar tax", band: 7, example: "A sugar tax has reduced soft drink sales." },
+      { phrase: "receive medical treatment", band: 7, example: "Everyone should be able to receive medical treatment." },
+      { phrase: "early diagnosis", band: 8, example: "Early diagnosis greatly improves survival rates." },
+      { phrase: "health inequalities", band: 8, example: "Health inequalities between rich and poor areas are widening." },
     ],
     paraphrases: [
       {
@@ -660,6 +803,33 @@ const TOPICS: VocabTopic[] = [
           8: "Greater public investment in the healthcare system is needed, particularly in preventive care.",
         },
         how: "Band 7 uses \"increase funding for\". Band 8 changes the structure so the noun phrase \"public investment\" is the subject.",
+      },
+      {
+        original: "People today do not do enough exercise.",
+        versions: {
+          6: "Nowadays people do not exercise enough.",
+          7: "Many people today lead inactive lives.",
+          8: "Sedentary lifestyles have become the norm for a large proportion of the population.",
+        },
+        how: "Band 7 uses \"lead inactive lives\". Band 8 uses \"sedentary lifestyles\" and \"the norm\".",
+      },
+      {
+        original: "Fast food should be more expensive so people eat less of it.",
+        versions: {
+          6: "Fast food should cost more so that people buy less of it.",
+          7: "Raising the price of fast food could discourage people from eating it.",
+          8: "Taxing unhealthy food could act as a deterrent and steer consumers towards healthier choices.",
+        },
+        how: "Band 7 uses \"discourage someone from\". Band 8 uses \"act as a deterrent\" and \"steer towards\".",
+      },
+      {
+        original: "People are living longer than before.",
+        versions: {
+          6: "People live longer now than in the past.",
+          7: "Life expectancy has increased considerably.",
+          8: "Life expectancy has risen steadily, largely owing to advances in medicine and sanitation.",
+        },
+        how: "Band 7 uses \"life expectancy\". Band 8 adds a trend verb and the reasons, introduced by \"owing to\".",
       },
     ],
     quiz: [
@@ -762,6 +932,13 @@ const TOPICS: VocabTopic[] = [
       { phrase: "a skilled workforce", band: 8, example: "Investors look for a skilled workforce." },
       { phrase: "job security", band: 8, example: "Short-term contracts offer little job security." },
       { phrase: "a competitive labour market", band: 8, example: "Graduates face a competitive labour market." },
+      { phrase: "work part-time", band: 6, example: "Many students work part-time in cafes." },
+      { phrase: "get promoted", band: 6, example: "She got promoted after two years." },
+      { phrase: "a good salary", band: 6, example: "Engineers usually earn a good salary." },
+      { phrase: "career prospects", band: 7, example: "Learning English improves your career prospects." },
+      { phrase: "flexible working hours", band: 7, example: "Flexible working hours suit parents." },
+      { phrase: "a lucrative career", band: 8, example: "Finance offers a lucrative career to top graduates." },
+      { phrase: "the gig economy", band: 8, example: "The gig economy offers freedom but little security." },
     ],
     paraphrases: [
       {
@@ -781,6 +958,33 @@ const TOPICS: VocabTopic[] = [
           8: "Remote working has become the norm in many sectors, particularly since 2020.",
         },
         how: "Band 7 turns the clause into the noun phrase \"remote working\". Band 8 adds \"the norm\" and limits the claim to certain sectors.",
+      },
+      {
+        original: "Some people change their job many times during their life.",
+        versions: {
+          6: "Some people have many different jobs during their life.",
+          7: "Some people switch careers several times over their working lives.",
+          8: "Career changes are becoming increasingly common over the course of a working life.",
+        },
+        how: "Band 7 uses \"switch careers\" and \"working lives\". Band 8 turns the action into the noun phrase \"career changes\".",
+      },
+      {
+        original: "Young people find it hard to get a job after university.",
+        versions: {
+          6: "It is difficult for young people to find a job when they finish university.",
+          7: "Many graduates struggle to find employment.",
+          8: "Graduates increasingly face a competitive labour market with few entry-level positions.",
+        },
+        how: "Band 7 uses \"graduates\" and \"struggle to find employment\". Band 8 uses \"competitive labour market\" and \"entry-level positions\".",
+      },
+      {
+        original: "Women should get the same pay as men for the same job.",
+        versions: {
+          6: "Women should be paid the same as men when they do the same work.",
+          7: "Men and women should receive equal pay for equal work.",
+          8: "Closing the gender pay gap should be a priority for employers and governments alike.",
+        },
+        how: "Band 7 uses the fixed phrase \"equal pay for equal work\". Band 8 uses \"the gender pay gap\" and \"alike\".",
       },
     ],
     quiz: [
@@ -880,6 +1084,13 @@ const TOPICS: VocabTopic[] = [
       { phrase: "ease congestion", band: 8, example: "A congestion charge helped ease congestion in the centre." },
       { phrase: "a pedestrian-friendly city", band: 8, example: "Wide pavements make a pedestrian-friendly city." },
       { phrase: "a soaring cost of living", band: 8, example: "Young workers are priced out by a soaring cost of living." },
+      { phrase: "a traffic jam", band: 6, example: "We were stuck in a traffic jam for an hour." },
+      { phrase: "live in the suburbs", band: 6, example: "Many families live in the suburbs." },
+      { phrase: "a busy street", band: 6, example: "The shop is on a busy street." },
+      { phrase: "cycle lanes", band: 7, example: "New cycle lanes have made cycling safer." },
+      { phrase: "high-rise buildings", band: 7, example: "High-rise buildings save land but block light." },
+      { phrase: "urban regeneration", band: 8, example: "Urban regeneration has transformed the old docks." },
+      { phrase: "a congestion charge", band: 8, example: "A congestion charge reduced traffic in the centre." },
     ],
     paraphrases: [
       {
@@ -899,6 +1110,33 @@ const TOPICS: VocabTopic[] = [
           8: "Soaring property prices have priced many young adults out of the urban housing market.",
         },
         how: "Band 7 uses \"unable to afford property\". Band 8 makes the cause the subject and uses the phrase \"price someone out of\".",
+      },
+      {
+        original: "More and more people are moving from the countryside to cities.",
+        versions: {
+          6: "Many people are leaving the countryside to live in cities.",
+          7: "There is a growing trend of migration from rural to urban areas.",
+          8: "Rapid urbanisation is drawing people away from rural communities.",
+        },
+        how: "Band 7 uses \"rural to urban areas\". Band 8 uses \"urbanisation\" and \"drawing people away from\".",
+      },
+      {
+        original: "Cities should have more parks.",
+        versions: {
+          6: "There should be more parks in cities.",
+          7: "Urban planners should create more green spaces.",
+          8: "Expanding green spaces in densely populated areas should be a priority for city planners.",
+        },
+        how: "Band 7 uses \"green spaces\" and \"urban planners\". Band 8 adds \"densely populated\" and makes the action the subject.",
+      },
+      {
+        original: "Public transport in many cities is not good enough.",
+        versions: {
+          6: "In many cities, buses and trains are not very good.",
+          7: "Public transport in many cities is inadequate.",
+          8: "Many cities suffer from underfunded and unreliable public transport networks.",
+        },
+        how: "Band 7 uses \"inadequate\". Band 8 says exactly what is wrong (\"underfunded\", \"unreliable\") with \"suffer from\".",
       },
     ],
     quiz: [
@@ -999,6 +1237,13 @@ const TOPICS: VocabTopic[] = [
       { phrase: "family ties", band: 8, example: "Family ties have weakened as people move for work." },
       { phrase: "a nuclear family", band: 8, example: "The nuclear family is now the most common household in cities." },
       { phrase: "social cohesion", band: 8, example: "Shared public spaces strengthen social cohesion." },
+      { phrase: "look after parents", band: 6, example: "Many adults look after their parents in old age." },
+      { phrase: "get married", band: 6, example: "People are getting married later than before." },
+      { phrase: "live alone", band: 6, example: "More young adults now live alone." },
+      { phrase: "a single-parent family", band: 7, example: "She grew up in a single-parent family." },
+      { phrase: "the younger generation", band: 7, example: "The younger generation communicates mainly online." },
+      { phrase: "a sense of belonging", band: 8, example: "Clubs give newcomers a sense of belonging." },
+      { phrase: "the erosion of traditional values", band: 8, example: "Some blame the media for the erosion of traditional values." },
     ],
     paraphrases: [
       {
@@ -1018,6 +1263,33 @@ const TOPICS: VocabTopic[] = [
           8: "Family ties have arguably loosened compared with earlier generations, partly because relatives often live far apart.",
         },
         how: "Band 7 uses \"previous generations\". Band 8 uses the collocation \"family ties\", hedges with \"arguably\" and adds a cause.",
+      },
+      {
+        original: "Many elderly people live alone.",
+        versions: {
+          6: "A lot of old people live by themselves.",
+          7: "Many elderly people live on their own.",
+          8: "A growing number of older adults live alone and risk becoming socially isolated.",
+        },
+        how: "Band 7 uses \"elderly people\". Band 8 uses \"older adults\" and adds the consequence.",
+      },
+      {
+        original: "Children copy the behaviour of their parents.",
+        versions: {
+          6: "Children do the same things that their parents do.",
+          7: "Children tend to imitate their parents' behaviour.",
+          8: "Parents act as role models, and children often mirror their attitudes and behaviour.",
+        },
+        how: "Band 7 uses \"imitate\". Band 8 uses \"role models\" and the precise verb \"mirror\".",
+      },
+      {
+        original: "Nowadays people do not know their neighbours.",
+        versions: {
+          6: "Today many people do not know the people who live next to them.",
+          7: "Many people today have little contact with their neighbours.",
+          8: "Ties between neighbours have weakened, particularly in large cities, eroding the sense of community.",
+        },
+        how: "Band 7 uses \"have little contact with\". Band 8 uses \"ties have weakened\" and \"eroding the sense of community\".",
       },
     ],
     quiz: [
@@ -1119,6 +1391,13 @@ const TOPICS: VocabTopic[] = [
       { phrase: "act as a deterrent", band: 8, example: "Heavy fines act as a deterrent to speeding." },
       { phrase: "the root causes of crime", band: 8, example: "Poverty is one of the root causes of crime." },
       { phrase: "a rehabilitation programme", band: 8, example: "A rehabilitation programme helped him find work." },
+      { phrase: "commit a crime", band: 6, example: "Most people never commit a crime." },
+      { phrase: "a serious crime", band: 6, example: "Robbery is a serious crime." },
+      { phrase: "call the police", band: 6, example: "A neighbour called the police." },
+      { phrase: "a harsh punishment", band: 7, example: "A harsh punishment does not always stop crime." },
+      { phrase: "juvenile crime", band: 7, example: "Youth clubs can reduce juvenile crime." },
+      { phrase: "law-abiding citizens", band: 8, example: "Most people are law-abiding citizens." },
+      { phrase: "a repeat offender", band: 8, example: "A repeat offender may receive a longer sentence." },
     ],
     paraphrases: [
       {
@@ -1138,6 +1417,33 @@ const TOPICS: VocabTopic[] = [
           8: "Reoffending rates among released prisoners remain stubbornly high.",
         },
         how: "Band 7 uses \"return to crime\" and the noun \"release\". Band 8 condenses the idea into \"reoffending rates\" and adds the precise adverb \"stubbornly\".",
+      },
+      {
+        original: "Young people commit more crimes than older people.",
+        versions: {
+          6: "Young people break the law more often than older people.",
+          7: "Crime rates are higher among young people than among older age groups.",
+          8: "Offending is disproportionately concentrated among young people.",
+        },
+        how: "Band 7 uses \"crime rates\" and \"age groups\". Band 8 uses \"offending\" and \"disproportionately concentrated\".",
+      },
+      {
+        original: "The police should be stricter.",
+        versions: {
+          6: "The police should be tougher on criminals.",
+          7: "The police should enforce the law more strictly.",
+          8: "Stricter law enforcement may help, but only if it is applied fairly.",
+        },
+        how: "Band 7 uses \"enforce the law\". Band 8 uses the noun phrase \"law enforcement\" and adds a condition.",
+      },
+      {
+        original: "Showing violence on television makes people more violent.",
+        versions: {
+          6: "Violent TV programmes make people behave more violently.",
+          7: "Exposure to violence on television may encourage aggressive behaviour.",
+          8: "Prolonged exposure to violent media content has been linked to increased aggression, particularly in children.",
+        },
+        how: "Band 7 uses \"exposure to\" and hedges with \"may\". Band 8 adds \"prolonged\", the careful \"has been linked to\" and a specific group.",
       },
     ],
     quiz: [
