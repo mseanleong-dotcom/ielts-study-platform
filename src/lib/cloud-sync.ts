@@ -2,6 +2,7 @@
 
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { mergeProgress, mergeWriting } from "./merge-progress";
+import { clearProfile, pullProfile } from "./profile";
 import { clearProgress, getProgress, replaceProgress, subscribeProgress, type ProgressState } from "./progress";
 import { getSupabase } from "./supabase";
 import { clearWriting, getWriting, KEEP_FULL, replaceWriting, subscribeWriting, type WritingState } from "./writing-progress";
@@ -14,6 +15,7 @@ import { clearWriting, getWriting, KEEP_FULL, replaceWriting, subscribeWriting, 
  * - On sign-in: the account copy and this browser's copy (including guest progress) are merged.
  * - While signed in: each change is copied to the account a moment later.
  * - On returning to the tab: the account copy is merged in again, to pick up other devices.
+ * - The profile (name, about me, photo) is merged the same way: see profile.ts.
  * - On sign-out: this browser's copy is cleared, so the next person starts fresh.
  */
 
@@ -48,6 +50,8 @@ async function pull(sb: SupabaseClient, uid: string) {
     replaceProgress(mergeProgress((data?.progress as Partial<ProgressState>) ?? null, getProgress()));
     replaceWriting(mergeWriting((data?.writing as Partial<WritingState>) ?? null, getWriting(), KEEP_FULL));
     await push(sb, uid);
+    // The profile (name, about, photo) has its own table; a problem there does not stop progress syncing.
+    await pullProfile(sb, uid).catch(() => undefined);
   } catch {
     setStatus("error");
   } finally {
@@ -90,6 +94,7 @@ export function startCloudSync() {
       if (timer) clearTimeout(timer);
       clearProgress();
       clearWriting();
+      clearProfile();
       setStatus("off");
       return;
     }

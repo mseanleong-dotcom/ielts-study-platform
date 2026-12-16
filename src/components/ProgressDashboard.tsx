@@ -1,0 +1,96 @@
+"use client";
+
+import Link from "next/link";
+import { bandHistory, latestBands, lessonsCompleted, SKILLS, vocabularySummary } from "@/lib/dashboard";
+import { useProgress } from "@/lib/progress";
+import { useWriting } from "@/lib/writing-progress";
+import { BandChart } from "./BandChart";
+
+const pct = (done: number, total: number) => (total ? Math.round((done / total) * 100) : 0);
+
+/** The student's own progress: bands per skill over time, lessons completed and vocabulary. */
+export function ProgressDashboard() {
+  const progress = useProgress();
+  const writing = useWriting();
+  const history = bandHistory(progress, writing);
+  const { latest, overall } = latestBands(history);
+  const lessons = lessonsCompleted(progress, writing);
+  const vocab = vocabularySummary(progress);
+  const target = progress.goal?.targetBand;
+  const lessonTotal = SKILLS.reduce((n, s) => n + lessons[s.id].total, 0);
+  const lessonDone = SKILLS.reduce((n, s) => n + lessons[s.id].done, 0);
+  const tests = SKILLS.reduce((n, s) => n + history[s.id].length, 0);
+
+  return (
+    <div className="dash">
+      <div className="tiles">
+        <div className="tile">
+          <span className="cap">Estimated overall band</span>
+          <b>{overall != null ? overall.toFixed(1) : "–"}</b>
+          <span className="note">{overall != null ? "From your latest band in each skill" : "Shows once you have a band in all four skills"}</span>
+        </div>
+        <div className="tile">
+          <span className="cap">Lessons completed</span>
+          <b>{lessonDone}<small> of {lessonTotal}</small></b>
+          <span className="note">{pct(lessonDone, lessonTotal)}% of all lessons</span>
+        </div>
+        <div className="tile">
+          <span className="cap">Bands earned</span>
+          <b>{tests}</b>
+          <span className="note">Tests and marked answers</span>
+        </div>
+        <div className="tile">
+          <span className="cap">Vocabulary quizzes</span>
+          <b>{vocab.topics.done}<small> of {vocab.topics.total}</small></b>
+          <span className="note">{vocab.questions.done} of {vocab.questions.total} questions right</span>
+        </div>
+      </div>
+
+      <h2>Band history</h2>
+      <p className="muted">Each dot is one estimated band, oldest on the left.{target != null ? ` The dashed line is your target of ${target.toFixed(1)}.` : ""}</p>
+      <div className="bcharts">
+        {SKILLS.map((s) => <BandChart key={s.id} name={s.name} points={history[s.id]} target={target} />)}
+      </div>
+      <details className="btable">
+        <summary>Show every band as a table</summary>
+        <table className="results">
+          <thead><tr><th>Date</th><th>Skill</th><th>What</th><th className="num">Band</th></tr></thead>
+          <tbody>
+            {SKILLS.flatMap((s) => history[s.id].map((p) => ({ ...p, skill: s.name })))
+              .sort((a, b) => b.at.localeCompare(a.at))
+              .map((p, i) => (
+                <tr key={p.at + i}>
+                  <td>{new Date(p.at).toLocaleDateString()}</td>
+                  <td>{p.skill}</td>
+                  <td>{p.label}</td>
+                  <td className="num">{p.band.toFixed(1)}</td>
+                </tr>
+              ))}
+          </tbody>
+        </table>
+      </details>
+
+      <h2>Lessons completed</h2>
+      <div className="types">
+        {SKILLS.map((s) => {
+          const c = lessons[s.id];
+          return (
+            <div className="type" key={s.id}>
+              <Link href={`/${s.id}`}>{s.name}</Link>
+              <span className="meter" role="img" aria-label={`${c.done} of ${c.total}`}><i style={{ width: `${pct(c.done, c.total)}%` }} /></span>
+              <span className="num">{c.done} of {c.total}</span>
+            </div>
+          );
+        })}
+        <div className="type">
+          <Link href="/vocabulary">Vocabulary</Link>
+          <span className="meter" role="img" aria-label={`${vocab.topics.done} of ${vocab.topics.total} topics`}><i style={{ width: `${pct(vocab.topics.done, vocab.topics.total)}%` }} /></span>
+          <span className="num">{vocab.topics.done} of {vocab.topics.total}</span>
+        </div>
+      </div>
+      {latest.reading == null && latest.listening == null && (
+        <p className="note">New here? <Link href="/start">Take the placement test</Link> to set your starting band.</p>
+      )}
+    </div>
+  );
+}

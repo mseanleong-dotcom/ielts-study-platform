@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { onSyncStatus, signOutWithSync, startCloudSync, type SyncStatus } from "@/lib/cloud-sync";
+import { useProfile } from "@/lib/profile";
 import { getSupabase, supabaseConfigured } from "@/lib/supabase";
+import { FramedPhoto } from "./FramedPhoto";
 
 const SYNC_LABEL: Record<SyncStatus, string> = {
   off: "",
@@ -11,6 +13,17 @@ const SYNC_LABEL: Record<SyncStatus, string> = {
   saved: "Progress saved to your account",
   error: "Could not reach your account; progress is kept in this browser and will be saved later",
 };
+
+/** The student's framed photo and name, linking to their profile and progress. */
+function ProfileLink() {
+  const profile = useProfile();
+  return (
+    <Link href="/profile" className="mepill" title="Your profile and progress">
+      <FramedPhoto photo={profile.photo} frameId={profile.frameId} name={profile.displayName} size={34} />
+      <span>{profile.displayName || "My profile"}</span>
+    </Link>
+  );
+}
 
 export function AuthStatus() {
   const [email, setEmail] = useState<string | null>(null);
@@ -29,10 +42,23 @@ export function AuthStatus() {
     };
   }, []);
 
-  if (!supabaseConfigured) return <span className="guest" title="Progress is saved in this browser only">Guest mode</span>;
-  if (!email) return <Link className="btn sm" href="/login" title="Sign in to keep your progress on any device">Sign in</Link>;
+  if (!supabaseConfigured)
+    return (
+      <span className="who">
+        <ProfileLink />
+        <span className="guest" title="Progress is saved in this browser only">Guest mode</span>
+      </span>
+    );
+  if (!email)
+    return (
+      <span className="who">
+        <ProfileLink />
+        <Link className="btn sm" href="/login" title="Sign in to keep your progress on any device">Sign in</Link>
+      </span>
+    );
   return (
     <span className="who">
+      <ProfileLink />
       <span className={`sync ${sync}`} title={SYNC_LABEL[sync]} aria-label={SYNC_LABEL[sync]} />
       <span className="email">{email}</span>
       <button type="button" className="btn sm" onClick={() => void signOutWithSync()}>Sign out</button>
