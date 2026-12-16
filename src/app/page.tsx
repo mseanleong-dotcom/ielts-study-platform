@@ -45,7 +45,7 @@ export default function Home() {
       <Section id="speaking" name="Speaking" blurb="11 to 14 minutes with an examiner in three parts, marked on four criteria.">
         <SpeakingLessonList />
       </Section>
-      <Section id="vocabulary" name="Vocabulary" blurb="Topic word banks for Writing and Speaking: plain words beside their Band 7 and Band 8 upgrades, collocations, paraphrasing and a quiz.">
+      <Section id="vocabulary" name="Vocabulary" blurb="Topic word banks for Writing and Speaking: plain words beside their Band 7, 8 and 9 upgrades, collocations, paraphrasing and a quiz.">
         <VocabTopicList />
       </Section>
 

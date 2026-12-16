@@ -542,3 +542,5 @@ button.pathcard{width:100%;text-align:left;font:inherit;cursor:pointer}
 .acard .row{margin-top:0}
 .crit4.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,22em),1fr))}
 .intro .lvl-reason{margin-top:12px}
+.vtag.b9{color:var(--amber);border-color:color-mix(in srgb,var(--amber) 45%,var(--line))}
+.lesson.vocab{max-width:980px}

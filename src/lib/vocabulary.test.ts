@@ -6,15 +6,19 @@ describe("vocabFocus", () => {
     expect(vocabFocus(undefined, undefined)).toBe(6);
     expect(vocabFocus(undefined, 6.5)).toBe(6);
     expect(vocabFocus(undefined, 7)).toBe(7);
-    expect(vocabFocus(undefined, 8)).toBe(7);
+    expect(vocabFocus(undefined, 7.5)).toBe(7);
+    expect(vocabFocus(undefined, 8)).toBe(8);
+    expect(vocabFocus(undefined, 9)).toBe(8);
   });
-  it("aims one band above the measured Lexical Resource band, from 6 to 8", () => {
+  it("aims one band above the measured Lexical Resource band, from 6 to 9", () => {
     expect(vocabFocus(4.5, 7)).toBe(6);
     expect(vocabFocus(5.5, undefined)).toBe(6);
     expect(vocabFocus(6, undefined)).toBe(7);
     expect(vocabFocus(6.5, 6)).toBe(7);
     expect(vocabFocus(7, undefined)).toBe(8);
-    expect(vocabFocus(8.5, undefined)).toBe(8);
+    expect(vocabFocus(7.5, 9)).toBe(8);
+    expect(vocabFocus(8, undefined)).toBe(9);
+    expect(vocabFocus(9, 9)).toBe(9);
   });
 });
 

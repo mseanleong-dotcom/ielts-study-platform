@@ -11,7 +11,7 @@ describe("vocabulary topics", () => {
       it("has a full word bank", () => {
         expect(t.upgrades.length).toBeGreaterThanOrEqual(6);
         for (const u of t.upgrades) {
-          expect(u.band6 && u.band7 && u.band8 && u.example, u.band6).toBeTruthy();
+          expect(u.band6 && u.band7 && u.band8 && u.band9 && u.example, u.band6).toBeTruthy();
         }
       });
       it("has collocations at every band", () => {
