@@ -523,6 +523,7 @@ button.pathcard{width:100%;text-align:left;font:inherit;cursor:pointer}
 /* Vocabulary (Lexical Resource) */
 .vocab section{margin-top:28px}
 .vtag{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;border:1px solid var(--line);margin-right:8px;vertical-align:1px;color:var(--soft);white-space:nowrap}
+.vtag.b5{border-style:dashed}
 .vtag.b7{color:var(--blue);border-color:color-mix(in srgb,var(--blue) 40%,var(--line))}
 .vtag.b8{color:var(--green);border-color:color-mix(in srgb,var(--green) 40%,var(--line))}
 .vtable td,.vtable th{vertical-align:top}

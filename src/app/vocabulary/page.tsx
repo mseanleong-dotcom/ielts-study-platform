@@ -10,8 +10,8 @@ export default function VocabularyHome() {
       <section className="intro">
         <h1>Vocabulary: words that lift your Lexical Resource band</h1>
         <p>
-          Lexical Resource is a quarter of your Writing and Speaking band. Each topic below shows the plain word most students use
-          beside its Band 7, 8 and 9 upgrades, the collocations examiners expect, and how to paraphrase a task sentence at each band.
+          Lexical Resource is a quarter of your Writing and Speaking band. Each topic below shows the everyday Band 5 and plain Band 6
+          words most students use beside their Band 7, 8 and 9 upgrades, the collocations examiners expect, and how to paraphrase a task sentence at each band.
           Band 6 is the baseline target. Finish each topic with a quick quiz.
         </p>
         <VocabFocus />
