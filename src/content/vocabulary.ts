@@ -3,13 +3,17 @@ import type { DrillItem } from "./types";
 /**
  * Lexical Resource: topic word banks for Academic Writing and Speaking.
  * Static, original content. Every item is tagged with the band it helps a student reach:
- * Band 6 is the baseline target; Band 7, 8 and 9 are the upgrades.
+ * Band 5 is the everyday starting point, Band 6 the baseline target; Band 7, 8 and 9 are the upgrades.
  */
-export type VocabBand = 6 | 7 | 8 | 9;
+export type VocabBand = 5 | 6 | 7 | 8 | 9;
 
-export const VOCAB_BANDS: VocabBand[] = [6, 7, 8, 9];
+export const VOCAB_BANDS: VocabBand[] = [5, 6, 7, 8, 9];
 
 export const VOCAB_BAND_INFO: Record<VocabBand, { name: string; blurb: string }> = {
+  5: {
+    name: "Band 5",
+    blurb: "Basic, everyday words for familiar topics. Little paraphrasing, so the task's words get repeated, and slips in word choice or spelling can make the meaning unclear.",
+  },
   6: {
     name: "Band 6",
     blurb: "Enough words to discuss the topic clearly. Some attempts at less common words, with a few mistakes that do not block meaning.",
@@ -28,8 +32,9 @@ export const VOCAB_BAND_INFO: Record<VocabBand, { name: string; blurb: string }>
   },
 };
 
-/** One idea, said four ways: the plain Band 6 word and its Band 7, 8 and 9 upgrades. */
+/** One idea, said five ways: the everyday Band 5 word, the plain Band 6 word and its Band 7, 8 and 9 upgrades. */
 export type WordUpgrade = {
+  band5: string;
   band6: string;
   band7: string;
   band8: string;
@@ -43,7 +48,7 @@ export type WordUpgrade = {
 /** A natural word partnership, tagged with the band it signals. */
 export type Collocation = { phrase: string; band: VocabBand; example: string };
 
-/** A task-style sentence, then the same meaning at Band 6, 7, 8 and 9. */
+/** A task-style sentence, then the same meaning at Band 5, 6, 7, 8 and 9. */
 export type ParaphraseLadder = {
   original: string;
   versions: Record<VocabBand, string>;
@@ -112,6 +117,7 @@ const TOPICS: VocabTopic[] = [
     blurb: "Verbs, nouns and adverbs for charts, tables and graphs, so you never write \"went up\" five times.",
     upgrades: [
       {
+        band5: "get more",
         band6: "go up",
         band7: "increase, rise",
         band8: "climb, surge",
@@ -120,6 +126,7 @@ const TOPICS: VocabTopic[] = [
         note: "\"Surge\" means a sudden, large rise. Use \"climb\" for a steady one.",
       },
       {
+        band5: "get less",
         band6: "go down",
         band7: "decrease, fall",
         band8: "decline, plummet",
@@ -128,6 +135,7 @@ const TOPICS: VocabTopic[] = [
         note: "\"Plummet\" is only for a very sharp fall.",
       },
       {
+        band5: "not change",
         band6: "stay the same",
         band7: "remain stable",
         band8: "level off, plateau",
@@ -135,6 +143,7 @@ const TOPICS: VocabTopic[] = [
         example: "After a decade of growth, car ownership levelled off at around 60%.",
       },
       {
+        band5: "change many times",
         band6: "go up and down",
         band7: "fluctuate",
         band8: "fluctuate erratically",
@@ -142,6 +151,7 @@ const TOPICS: VocabTopic[] = [
         example: "Visitor numbers fluctuated erratically between 2005 and 2010 before settling at 3 million.",
       },
       {
+        band5: "very much",
         band6: "a lot",
         band7: "significantly",
         band8: "substantially, markedly",
@@ -149,6 +159,7 @@ const TOPICS: VocabTopic[] = [
         example: "Spending on healthcare was markedly higher in Country A than in the other three countries.",
       },
       {
+        band5: "30 percent",
         band6: "about 30%",
         band7: "approximately 30%",
         band8: "just under a third",
@@ -158,6 +169,11 @@ const TOPICS: VocabTopic[] = [
       },
     ],
     collocations: [
+      { phrase: "go up", band: 5, example: "The price went up in 2010." },
+      { phrase: "go down", band: 5, example: "The number of cars went down after 2015." },
+      { phrase: "a big change", band: 5, example: "There was a big change in 2005." },
+      { phrase: "at the start", band: 5, example: "At the start, sales were low." },
+      { phrase: "at the end", band: 5, example: "At the end of the period, prices were high." },
       { phrase: "a steady increase in", band: 6, example: "There was a steady increase in the number of students." },
       { phrase: "a slight fall", band: 6, example: "Prices saw a slight fall in March." },
       { phrase: "the proportion of", band: 6, example: "The proportion of older workers grew." },
@@ -183,6 +199,7 @@ const TOPICS: VocabTopic[] = [
       {
         original: "The graph shows the number of people who used public transport in three cities between 2000 and 2020.",
         versions: {
+          5: "The graph shows how many people used public transport in three cities between 2000 and 2020.",
           6: "The graph gives information about how many people used public transport in three cities from 2000 to 2020.",
           7: "The line graph illustrates public transport use in three cities over a twenty-year period beginning in 2000.",
           8: "The line graph compares ridership on public transport in three cities over the two decades to 2020.",
@@ -193,6 +210,7 @@ const TOPICS: VocabTopic[] = [
       {
         original: "The table shows the percentage of household income spent on food, housing and transport in four countries.",
         versions: {
+          5: "The table shows the percent of money families spent on food, houses and transport in four countries.",
           6: "The table shows how much of their income families in four countries spent on food, housing and transport.",
           7: "The table compares the share of household income allocated to food, housing and transport in four nations.",
           8: "The table breaks down household expenditure on three essentials, namely food, housing and transport, across four countries.",
@@ -203,6 +221,7 @@ const TOPICS: VocabTopic[] = [
       {
         original: "The pie charts show the main sources of energy used in a country in 1990 and 2020.",
         versions: {
+          5: "The pie charts show the main energy sources in a country in 1990 and 2020.",
           6: "The pie charts give information about where a country got its energy from in 1990 and 2020.",
           7: "The two pie charts compare the proportions of a country's energy that came from different sources in 1990 and 2020.",
           8: "The pie charts illustrate how a country's energy mix changed between 1990 and 2020.",
@@ -213,6 +232,7 @@ const TOPICS: VocabTopic[] = [
       {
         original: "The number of visitors to the museum went up a lot between 2010 and 2015.",
         versions: {
+          5: "The number of visitors to the museum went up very much from 2010 to 2015.",
           6: "The number of museum visitors increased a lot from 2010 to 2015.",
           7: "Visitor numbers at the museum rose significantly between 2010 and 2015.",
           8: "The museum saw a substantial rise in visitor numbers over the five years to 2015.",
@@ -223,6 +243,7 @@ const TOPICS: VocabTopic[] = [
       {
         original: "The diagram shows how paper is recycled.",
         versions: {
+          5: "The diagram shows how to recycle paper.",
           6: "The diagram shows the steps in recycling paper.",
           7: "The diagram illustrates the process by which paper is recycled.",
           8: "The diagram outlines the stages involved in turning used paper into new paper products.",
@@ -288,6 +309,7 @@ const TOPICS: VocabTopic[] = [
     blurb: "Schools, universities, skills and learning: one of the most common essay and Part 3 topics.",
     upgrades: [
       {
+        band5: "study after school",
         band6: "go to university",
         band7: "enter higher education",
         band8: "pursue a degree",
@@ -295,6 +317,7 @@ const TOPICS: VocabTopic[] = [
         example: "An increasing number of school leavers choose to pursue a degree abroad.",
       },
       {
+        band5: "remember",
         band6: "learn by heart",
         band7: "memorise",
         band8: "learn by rote",
@@ -303,6 +326,7 @@ const TOPICS: VocabTopic[] = [
         note: "\"Rote learning\" is the noun form and is equally useful.",
       },
       {
+        band5: "tell (children what is right)",
         band6: "teach (values)",
         band7: "encourage, develop",
         band8: "instil",
@@ -311,6 +335,7 @@ const TOPICS: VocabTopic[] = [
         note: "Pattern: instil something in someone.",
       },
       {
+        band5: "things for work",
         band6: "skills for jobs",
         band7: "practical skills",
         band8: "vocational skills",
@@ -318,6 +343,7 @@ const TOPICS: VocabTopic[] = [
         example: "Vocational skills, such as plumbing or nursing, are often undervalued compared with academic ones.",
       },
       {
+        band5: "a nice school",
         band6: "a good school",
         band7: "a well-resourced school",
         band8: "a high-performing school",
@@ -325,6 +351,7 @@ const TOPICS: VocabTopic[] = [
         example: "Parents often move house to be near a high-performing school.",
       },
       {
+        band5: "really important",
         band6: "very important",
         band7: "essential",
         band8: "fundamental",
@@ -333,6 +360,11 @@ const TOPICS: VocabTopic[] = [
       },
     ],
     collocations: [
+      { phrase: "go to school", band: 5, example: "Most children go to school at age six." },
+      { phrase: "learn English", band: 5, example: "Many students learn English at school." },
+      { phrase: "study hard", band: 5, example: "She studied hard for the test." },
+      { phrase: "a good teacher", band: 5, example: "A good teacher makes lessons fun." },
+      { phrase: "school subjects", band: 5, example: "Maths and science are important school subjects." },
       { phrase: "get a qualification", band: 6, example: "She left school to get a qualification in accounting." },
       { phrase: "attend classes", band: 6, example: "Students must attend classes regularly." },
       { phrase: "academic performance", band: 7, example: "Sleep has a clear effect on academic performance." },
@@ -358,6 +390,7 @@ const TOPICS: VocabTopic[] = [
       {
         original: "Some people think university education should be free for everyone.",
         versions: {
+          5: "Some people think university should be free for all people.",
           6: "Some people believe that nobody should have to pay to study at university.",
           7: "It is sometimes argued that higher education ought to be free of charge for all students.",
           8: "There is a view that tertiary education should be fully state-funded and open to all, regardless of income.",
@@ -368,6 +401,7 @@ const TOPICS: VocabTopic[] = [
       {
         original: "Children today spend too much time studying and not enough time playing.",
         versions: {
+          5: "Children now study too much and do not have enough time to play.",
           6: "Nowadays children study too much and do not play enough.",
           7: "Children now devote too many hours to schoolwork and too few to play.",
           8: "Today's children arguably have an excessive academic workload, which leaves little room for unstructured play.",
@@ -378,6 +412,7 @@ const TOPICS: VocabTopic[] = [
       {
         original: "Some people believe that children should start school at a very young age.",
         versions: {
+          5: "Some people think children should start school when they are very young.",
           6: "Some people think children should go to school when they are very young.",
           7: "It is sometimes argued that children ought to begin formal education at an early age.",
           8: "Some maintain that formal schooling should begin in early childhood.",
@@ -388,6 +423,7 @@ const TOPICS: VocabTopic[] = [
       {
         original: "Online courses are becoming more popular than traditional classes.",
         versions: {
+          5: "Online classes are more popular than normal classes now.",
           6: "More people now study online instead of going to normal classes.",
           7: "Online courses are increasingly replacing traditional classroom teaching.",
           8: "Distance learning is steadily gaining ground on conventional face-to-face instruction.",
@@ -398,6 +434,7 @@ const TOPICS: VocabTopic[] = [
       {
         original: "Teachers should be paid more because their job is important.",
         versions: {
+          5: "Teachers should get more money because their job is important.",
           6: "Teachers should earn more money because their work is very important.",
           7: "Teachers deserve higher salaries given the importance of their role.",
           8: "Given the vital role teachers play in society, their pay should reflect the value of their work.",
@@ -463,6 +500,7 @@ const TOPICS: VocabTopic[] = [
     blurb: "Climate, pollution, energy and waste: the language to explain causes, effects and solutions.",
     upgrades: [
       {
+        band5: "dirty air from cars",
         band6: "pollution from cars",
         band7: "vehicle emissions",
         band8: "exhaust emissions",
@@ -470,6 +508,7 @@ const TOPICS: VocabTopic[] = [
         example: "Exhaust emissions are the main cause of poor air quality in city centres.",
       },
       {
+        band5: "use too much",
         band6: "use up",
         band7: "consume",
         band8: "deplete",
@@ -478,6 +517,7 @@ const TOPICS: VocabTopic[] = [
         note: "\"Deplete\" means reduce a supply until little is left.",
       },
       {
+        band5: "be bad for (nature)",
         band6: "harm (nature)",
         band7: "damage",
         band8: "degrade",
@@ -485,6 +525,7 @@ const TOPICS: VocabTopic[] = [
         example: "Unregulated mining has severely degraded the surrounding forests.",
       },
       {
+        band5: "good energy",
         band6: "clean energy",
         band7: "renewable energy",
         band8: "low-carbon energy sources",
@@ -492,6 +533,7 @@ const TOPICS: VocabTopic[] = [
         example: "Switching to low-carbon energy sources would cut emissions without halting growth.",
       },
       {
+        band5: "things people throw away",
         band6: "rubbish",
         band7: "waste",
         band8: "landfill waste",
@@ -499,6 +541,7 @@ const TOPICS: VocabTopic[] = [
         example: "Food packaging makes up a large share of landfill waste.",
       },
       {
+        band5: "make (a problem) go away",
         band6: "stop (a problem)",
         band7: "tackle",
         band8: "curb, mitigate",
@@ -508,6 +551,11 @@ const TOPICS: VocabTopic[] = [
       },
     ],
     collocations: [
+      { phrase: "dirty air", band: 5, example: "Dirty air is bad for our health." },
+      { phrase: "throw away", band: 5, example: "People throw away a lot of plastic." },
+      { phrase: "turn off the lights", band: 5, example: "Turn off the lights when you leave a room." },
+      { phrase: "plant trees", band: 5, example: "Schools can plant trees to help nature." },
+      { phrase: "hot weather", band: 5, example: "Hot weather is more common now." },
       { phrase: "protect the environment", band: 6, example: "Everyone has a duty to protect the environment." },
       { phrase: "recycle waste", band: 6, example: "Many towns now recycle most household waste." },
       { phrase: "reduce our carbon footprint", band: 7, example: "Flying less is the fastest way to reduce our carbon footprint." },
@@ -533,6 +581,7 @@ const TOPICS: VocabTopic[] = [
       {
         original: "Pollution is a big problem in many cities around the world.",
         versions: {
+          5: "Pollution is a big problem in a lot of cities in the world.",
           6: "Many cities around the world have serious pollution problems.",
           7: "Poor air quality is a pressing issue in urban areas worldwide.",
           8: "Air pollution has become one of the most acute challenges facing cities across the globe.",
@@ -543,6 +592,7 @@ const TOPICS: VocabTopic[] = [
       {
         original: "Governments should make people use less plastic.",
         versions: {
+          5: "The government should make people use less plastic.",
           6: "Governments should encourage people to use less plastic.",
           7: "Governments ought to introduce measures to reduce plastic consumption.",
           8: "The state should curb plastic consumption through measures such as levies on single-use packaging.",
@@ -553,6 +603,7 @@ const TOPICS: VocabTopic[] = [
       {
         original: "Many animals are in danger of disappearing.",
         versions: {
+          5: "Many animals can disappear.",
           6: "Many kinds of animals may disappear soon.",
           7: "A growing number of species are at risk of extinction.",
           8: "Habitat loss is pushing an increasing number of species towards extinction.",
@@ -563,6 +614,7 @@ const TOPICS: VocabTopic[] = [
       {
         original: "People should use public transport instead of driving cars.",
         versions: {
+          5: "People should use the bus and the train and not drive cars.",
           6: "People should take buses and trains instead of using their cars.",
           7: "Commuters ought to switch from private cars to public transport.",
           8: "Encouraging a shift from car use to public transport would significantly reduce emissions.",
@@ -573,6 +625,7 @@ const TOPICS: VocabTopic[] = [
       {
         original: "Climate change is caused by human activity.",
         versions: {
+          5: "Climate change is because of what people do.",
           6: "Climate change happens because of the things people do.",
           7: "Climate change is largely the result of human activity.",
           8: "Rising global temperatures are primarily attributable to human activity, particularly the burning of fossil fuels.",
@@ -633,6 +686,7 @@ const TOPICS: VocabTopic[] = [
     blurb: "The internet, social media, automation and AI: words to discuss benefits and risks precisely.",
     upgrades: [
       {
+        band5: "new things like phones",
         band6: "new technology",
         band7: "technological advances",
         band8: "cutting-edge innovation",
@@ -640,6 +694,7 @@ const TOPICS: VocabTopic[] = [
         example: "Cutting-edge innovation in medical imaging has made early diagnosis far more common.",
       },
       {
+        band5: "use very much",
         band6: "use a lot",
         band7: "rely heavily on",
         band8: "become dependent on",
@@ -647,6 +702,7 @@ const TOPICS: VocabTopic[] = [
         example: "Many teenagers have become dependent on their phones for directions, news and company.",
       },
       {
+        band5: "machines work for people",
         band6: "machines doing jobs",
         band7: "automation",
         band8: "the automation of routine tasks",
@@ -654,6 +710,7 @@ const TOPICS: VocabTopic[] = [
         example: "The automation of routine tasks has reduced demand for clerical staff.",
       },
       {
+        band5: "find things",
         band6: "get information",
         band7: "access information",
         band8: "retrieve information",
@@ -661,6 +718,7 @@ const TOPICS: VocabTopic[] = [
         example: "Search engines let users retrieve information in seconds.",
       },
       {
+        band5: "bad things",
         band6: "bad effects",
         band7: "drawbacks",
         band8: "detrimental effects",
@@ -668,6 +726,7 @@ const TOPICS: VocabTopic[] = [
         example: "Excessive screen time can have detrimental effects on children's sleep.",
       },
       {
+        band5: "change very much",
         band6: "change a lot",
         band7: "transform",
         band8: "revolutionise",
@@ -676,6 +735,11 @@ const TOPICS: VocabTopic[] = [
       },
     ],
     collocations: [
+      { phrase: "use a computer", band: 5, example: "Most office workers use a computer all day." },
+      { phrase: "watch videos", band: 5, example: "Children watch videos on their phones." },
+      { phrase: "send a message", band: 5, example: "I send a message to my mother every day." },
+      { phrase: "play games", band: 5, example: "Many teenagers play games online." },
+      { phrase: "a mobile phone", band: 5, example: "Almost everyone has a mobile phone." },
       { phrase: "go online", band: 6, example: "Most people go online every day." },
       { phrase: "keep in touch", band: 6, example: "Video calls help families keep in touch." },
       { phrase: "a digital divide", band: 7, example: "There is still a digital divide between rich and poor areas." },
@@ -701,6 +765,7 @@ const TOPICS: VocabTopic[] = [
       {
         original: "People use smartphones too much nowadays.",
         versions: {
+          5: "People use their phones too much now.",
           6: "These days people spend too much time on their smartphones.",
           7: "Many people now rely excessively on their smartphones.",
           8: "Smartphone overuse has become widespread, with many people unable to go more than a few minutes without checking their devices.",
@@ -711,6 +776,7 @@ const TOPICS: VocabTopic[] = [
       {
         original: "Robots will take many people's jobs in the future.",
         versions: {
+          5: "Robots will take a lot of jobs in the future.",
           6: "In the future, robots will do many jobs that people do now.",
           7: "Automation is likely to replace a large number of workers in the coming decades.",
           8: "The automation of routine tasks could render many current occupations obsolete within a generation.",
@@ -721,6 +787,7 @@ const TOPICS: VocabTopic[] = [
       {
         original: "Children spend too much time playing computer games.",
         versions: {
+          5: "Children play computer games too much.",
           6: "Children play computer games for too many hours.",
           7: "Young people devote an excessive amount of time to video games.",
           8: "Excessive gaming among children is a growing concern for parents and educators.",
@@ -731,6 +798,7 @@ const TOPICS: VocabTopic[] = [
       {
         original: "The internet has made it easier for people to find information.",
         versions: {
+          5: "The internet makes it easy to find information.",
           6: "Because of the internet, it is easier to find information.",
           7: "The internet has made information far more accessible.",
           8: "The internet has given people unprecedented access to information.",
@@ -741,6 +809,7 @@ const TOPICS: VocabTopic[] = [
       {
         original: "Some people think social media has a bad effect on young people.",
         versions: {
+          5: "Some people think social media is bad for young people.",
           6: "Some people believe social media is bad for teenagers.",
           7: "It is often claimed that social media has a negative impact on young people.",
           8: "There are concerns that social media may be detrimental to the well-being of adolescents.",
@@ -801,6 +870,7 @@ const TOPICS: VocabTopic[] = [
     blurb: "Diet, exercise, healthcare and ageing: language for causes, prevention and public health policy.",
     upgrades: [
       {
+        band5: "bad food",
         band6: "unhealthy food",
         band7: "processed food",
         band8: "food high in sugar and saturated fat",
@@ -808,6 +878,7 @@ const TOPICS: VocabTopic[] = [
         example: "Food high in sugar and saturated fat is often cheaper than fresh produce.",
       },
       {
+        band5: "sitting all day",
         band6: "not doing exercise",
         band7: "inactivity",
         band8: "a sedentary lifestyle",
@@ -815,6 +886,7 @@ const TOPICS: VocabTopic[] = [
         example: "Office work has led many adults into a sedentary lifestyle.",
       },
       {
+        band5: "get sick",
         band6: "get ill",
         band7: "develop an illness",
         band8: "be prone to (a condition)",
@@ -822,6 +894,7 @@ const TOPICS: VocabTopic[] = [
         example: "People who sleep less than six hours are more prone to heart disease.",
       },
       {
+        band5: "not get sick",
         band6: "stop illness",
         band7: "prevent disease",
         band8: "preventive healthcare",
@@ -829,6 +902,7 @@ const TOPICS: VocabTopic[] = [
         example: "Investment in preventive healthcare reduces long-term hospital costs.",
       },
       {
+        band5: "very fat",
         band6: "being too fat",
         band7: "obesity",
         band8: "rising obesity rates",
@@ -837,6 +911,7 @@ const TOPICS: VocabTopic[] = [
         note: "Avoid \"fat\" about people in an essay. \"Obesity\" and \"overweight\" are neutral.",
       },
       {
+        band5: "the hospital",
         band6: "doctors and hospitals",
         band7: "healthcare services",
         band8: "the healthcare system",
@@ -845,6 +920,11 @@ const TOPICS: VocabTopic[] = [
       },
     ],
     collocations: [
+      { phrase: "eat fruit", band: 5, example: "Doctors say we should eat fruit every day." },
+      { phrase: "do sport", band: 5, example: "Children should do sport at school." },
+      { phrase: "feel sick", band: 5, example: "I felt sick after the meal." },
+      { phrase: "go to hospital", band: 5, example: "He went to hospital after the accident." },
+      { phrase: "drink water", band: 5, example: "It is important to drink water when it is hot." },
       { phrase: "keep fit", band: 6, example: "Cycling to work is an easy way to keep fit." },
       { phrase: "a balanced diet", band: 6, example: "A balanced diet includes fruit and vegetables." },
       { phrase: "life expectancy", band: 7, example: "Life expectancy has risen in most countries." },
@@ -870,6 +950,7 @@ const TOPICS: VocabTopic[] = [
       {
         original: "More and more people are becoming overweight.",
         versions: {
+          5: "Many people are getting fat.",
           6: "The number of people who are overweight is increasing.",
           7: "Obesity is becoming increasingly common.",
           8: "Obesity rates have risen steadily, particularly among children and young adults.",
@@ -880,6 +961,7 @@ const TOPICS: VocabTopic[] = [
       {
         original: "The government should spend more money on hospitals.",
         versions: {
+          5: "The government should give hospitals more money.",
           6: "The government should give more money to hospitals.",
           7: "Governments ought to increase funding for healthcare services.",
           8: "Greater public investment in the healthcare system is needed, particularly in preventive care.",
@@ -890,6 +972,7 @@ const TOPICS: VocabTopic[] = [
       {
         original: "People today do not do enough exercise.",
         versions: {
+          5: "People now do not do much exercise.",
           6: "Nowadays people do not exercise enough.",
           7: "Many people today lead inactive lives.",
           8: "Sedentary lifestyles have become the norm for a large proportion of the population.",
@@ -900,6 +983,7 @@ const TOPICS: VocabTopic[] = [
       {
         original: "Fast food should be more expensive so people eat less of it.",
         versions: {
+          5: "Fast food should be more expensive so people eat less.",
           6: "Fast food should cost more so that people buy less of it.",
           7: "Raising the price of fast food could discourage people from eating it.",
           8: "Taxing unhealthy food could act as a deterrent and steer consumers towards healthier choices.",
@@ -910,6 +994,7 @@ const TOPICS: VocabTopic[] = [
       {
         original: "People are living longer than before.",
         versions: {
+          5: "People live longer than before.",
           6: "People live longer now than in the past.",
           7: "Life expectancy has increased considerably.",
           8: "Life expectancy has risen steadily, largely owing to advances in medicine and sanitation.",
@@ -970,6 +1055,7 @@ const TOPICS: VocabTopic[] = [
     blurb: "Jobs, careers, salaries and business: language for employment, the workplace and economic change.",
     upgrades: [
       {
+        band5: "work",
         band6: "job",
         band7: "occupation, career",
         band8: "profession",
@@ -978,6 +1064,7 @@ const TOPICS: VocabTopic[] = [
         note: "A \"profession\" usually needs advanced training, such as law, medicine or teaching.",
       },
       {
+        band5: "money",
         band6: "pay",
         band7: "salary, wages",
         band8: "remuneration",
@@ -986,6 +1073,7 @@ const TOPICS: VocabTopic[] = [
         note: "\"Remuneration\" is formal. In Speaking, \"salary\" or \"pay\" sounds more natural.",
       },
       {
+        band5: "have no work",
         band6: "lose your job",
         band7: "be made redundant",
         band8: "be laid off",
@@ -993,6 +1081,7 @@ const TOPICS: VocabTopic[] = [
         example: "Thousands of factory workers were laid off when production moved overseas.",
       },
       {
+        band5: "people with no work",
         band6: "people without jobs",
         band7: "unemployment",
         band8: "long-term unemployment",
@@ -1000,6 +1089,7 @@ const TOPICS: VocabTopic[] = [
         example: "Retraining schemes are one way to reduce long-term unemployment.",
       },
       {
+        band5: "work very long",
         band6: "work too much",
         band7: "work long hours",
         band8: "suffer from burnout",
@@ -1007,6 +1097,7 @@ const TOPICS: VocabTopic[] = [
         example: "Junior doctors who work back-to-back shifts often suffer from burnout.",
       },
       {
+        band5: "the country gets richer",
         band6: "the economy grows",
         band7: "economic growth",
         band8: "sustained economic growth",
@@ -1016,6 +1107,11 @@ const TOPICS: VocabTopic[] = [
       },
     ],
     collocations: [
+      { phrase: "go to work", band: 5, example: "Most people go to work by bus." },
+      { phrase: "find a job", band: 5, example: "It is hard to find a job in a small town." },
+      { phrase: "work hard", band: 5, example: "My father works hard every day." },
+      { phrase: "a lot of money", band: 5, example: "Doctors earn a lot of money." },
+      { phrase: "a good boss", band: 5, example: "A good boss listens to workers." },
       { phrase: "apply for a job", band: 6, example: "He applied for a job at a local bank." },
       { phrase: "earn a living", band: 6, example: "Many artists struggle to earn a living." },
       { phrase: "job satisfaction", band: 7, example: "Job satisfaction matters more to some people than salary." },
@@ -1041,6 +1137,7 @@ const TOPICS: VocabTopic[] = [
       {
         original: "Some people think a high salary is more important than enjoying your job.",
         versions: {
+          5: "Some people think a lot of money is more important than enjoying the job.",
           6: "Some people believe that earning a lot of money is more important than liking your job.",
           7: "Some argue that a high salary matters more than job satisfaction.",
           8: "One view is that financial reward should take priority over job satisfaction when choosing a career.",
@@ -1051,6 +1148,7 @@ const TOPICS: VocabTopic[] = [
       {
         original: "Many people now work from home.",
         versions: {
+          5: "A lot of people work at home now.",
           6: "A lot of people now do their jobs at home.",
           7: "Remote working has become increasingly common.",
           8: "Remote working has become the norm in many sectors, particularly since 2020.",
@@ -1061,6 +1159,7 @@ const TOPICS: VocabTopic[] = [
       {
         original: "Some people change their job many times during their life.",
         versions: {
+          5: "Some people change their job many times in their life.",
           6: "Some people have many different jobs during their life.",
           7: "Some people switch careers several times over their working lives.",
           8: "Career changes are becoming increasingly common over the course of a working life.",
@@ -1071,6 +1170,7 @@ const TOPICS: VocabTopic[] = [
       {
         original: "Young people find it hard to get a job after university.",
         versions: {
+          5: "It is hard for young people to get a job after university.",
           6: "It is difficult for young people to find a job when they finish university.",
           7: "Many graduates struggle to find employment.",
           8: "Graduates increasingly face a competitive labour market with few entry-level positions.",
@@ -1081,6 +1181,7 @@ const TOPICS: VocabTopic[] = [
       {
         original: "Women should get the same pay as men for the same job.",
         versions: {
+          5: "Women should get the same money as men for the same job.",
           6: "Women should be paid the same as men when they do the same work.",
           7: "Men and women should receive equal pay for equal work.",
           8: "Closing the gender pay gap should be a priority for employers and governments alike.",
@@ -1141,6 +1242,7 @@ const TOPICS: VocabTopic[] = [
     blurb: "Housing, traffic, public transport and urban growth: common in Task 2 and in Part 1 questions about your hometown.",
     upgrades: [
       {
+        band5: "more people in cities",
         band6: "cities getting bigger",
         band7: "urban growth",
         band8: "rapid urbanisation",
@@ -1148,6 +1250,7 @@ const TOPICS: VocabTopic[] = [
         example: "Rapid urbanisation has left many cities short of affordable housing.",
       },
       {
+        band5: "a lot of cars",
         band6: "too many cars",
         band7: "traffic congestion",
         band8: "gridlock",
@@ -1155,6 +1258,7 @@ const TOPICS: VocabTopic[] = [
         example: "Rush-hour gridlock costs commuters hours every week.",
       },
       {
+        band5: "the bus",
         band6: "buses and trains",
         band7: "public transport",
         band8: "the public transport network",
@@ -1162,6 +1266,7 @@ const TOPICS: VocabTopic[] = [
         example: "Extending the public transport network to the suburbs would reduce car use.",
       },
       {
+        band5: "houses that are not expensive",
         band6: "cheap houses",
         band7: "affordable housing",
         band8: "low-cost housing",
@@ -1169,6 +1274,7 @@ const TOPICS: VocabTopic[] = [
         example: "The council has pledged to build 5,000 units of low-cost housing.",
       },
       {
+        band5: "full of people",
         band6: "crowded",
         band7: "overcrowded",
         band8: "densely populated",
@@ -1176,6 +1282,7 @@ const TOPICS: VocabTopic[] = [
         example: "Densely populated districts need more green space, not less.",
       },
       {
+        band5: "roads",
         band6: "roads and bridges",
         band7: "infrastructure",
         band8: "transport infrastructure",
@@ -1184,6 +1291,11 @@ const TOPICS: VocabTopic[] = [
       },
     ],
     collocations: [
+      { phrase: "a big city", band: 5, example: "London is a big city." },
+      { phrase: "take the bus", band: 5, example: "I take the bus to work." },
+      { phrase: "a lot of traffic", band: 5, example: "There is a lot of traffic in the morning." },
+      { phrase: "a small flat", band: 5, example: "Many young people live in a small flat." },
+      { phrase: "go shopping", band: 5, example: "People go shopping in the city centre." },
       { phrase: "rush hour", band: 6, example: "Trains are packed during rush hour." },
       { phrase: "city centre", band: 6, example: "Parking in the city centre is expensive." },
       { phrase: "urban sprawl", band: 7, example: "Urban sprawl swallows farmland." },
@@ -1209,6 +1321,7 @@ const TOPICS: VocabTopic[] = [
       {
         original: "Traffic in big cities is getting worse.",
         versions: {
+          5: "Traffic in big cities is very bad now.",
           6: "There is more and more traffic in big cities.",
           7: "Traffic congestion in major cities is worsening.",
           8: "Congestion in large urban centres has reached levels that seriously disrupt daily life.",
@@ -1219,6 +1332,7 @@ const TOPICS: VocabTopic[] = [
       {
         original: "Many young people cannot afford to buy a house in the city.",
         versions: {
+          5: "Many young people do not have money to buy a house in the city.",
           6: "Houses in cities are too expensive for many young people.",
           7: "Many young adults are unable to afford property in urban areas.",
           8: "Soaring property prices have priced many young adults out of the urban housing market.",
@@ -1229,6 +1343,7 @@ const TOPICS: VocabTopic[] = [
       {
         original: "More and more people are moving from the countryside to cities.",
         versions: {
+          5: "Many people move from the countryside to the city.",
           6: "Many people are leaving the countryside to live in cities.",
           7: "There is a growing trend of migration from rural to urban areas.",
           8: "Rapid urbanisation is drawing people away from rural communities.",
@@ -1239,6 +1354,7 @@ const TOPICS: VocabTopic[] = [
       {
         original: "Cities should have more parks.",
         versions: {
+          5: "Cities need more parks.",
           6: "There should be more parks in cities.",
           7: "Urban planners should create more green spaces.",
           8: "Expanding green spaces in densely populated areas should be a priority for city planners.",
@@ -1249,6 +1365,7 @@ const TOPICS: VocabTopic[] = [
       {
         original: "Public transport in many cities is not good enough.",
         versions: {
+          5: "Public transport in many cities is bad.",
           6: "In many cities, buses and trains are not very good.",
           7: "Public transport in many cities is inadequate.",
           8: "Many cities suffer from underfunded and unreliable public transport networks.",
@@ -1309,6 +1426,7 @@ const TOPICS: VocabTopic[] = [
     blurb: "Families, ageing, generations and community life: frequent in Task 2 and Speaking Part 3.",
     upgrades: [
       {
+        band5: "old men and women",
         band6: "old people",
         band7: "elderly people",
         band8: "older adults, senior citizens",
@@ -1317,6 +1435,7 @@ const TOPICS: VocabTopic[] = [
         note: "\"Old people\" can sound blunt in an essay.",
       },
       {
+        band5: "many old people",
         band6: "more old people",
         band7: "an ageing population",
         band8: "a demographic shift",
@@ -1324,6 +1443,7 @@ const TOPICS: VocabTopic[] = [
         example: "This demographic shift will increase demand for care workers.",
       },
       {
+        band5: "take care of children",
         band6: "bring up children",
         band7: "raise children",
         band8: "nurture",
@@ -1331,6 +1451,7 @@ const TOPICS: VocabTopic[] = [
         example: "Grandparents often play a key role in nurturing young children.",
       },
       {
+        band5: "sad and alone",
         band6: "lonely",
         band7: "isolated",
         band8: "socially isolated",
@@ -1338,6 +1459,7 @@ const TOPICS: VocabTopic[] = [
         example: "Elderly people who live alone are at greater risk of becoming socially isolated.",
       },
       {
+        band5: "young and old are different",
         band6: "different ages not understanding each other",
         band7: "a generation gap",
         band8: "intergenerational tension",
@@ -1345,6 +1467,7 @@ const TOPICS: VocabTopic[] = [
         example: "Disagreements about housing and pensions can fuel intergenerational tension.",
       },
       {
+        band5: "help",
         band6: "help each other",
         band7: "support one another",
         band8: "foster a sense of community",
@@ -1353,6 +1476,11 @@ const TOPICS: VocabTopic[] = [
       },
     ],
     collocations: [
+      { phrase: "young people", band: 5, example: "Young people use the internet a lot." },
+      { phrase: "my family", band: 5, example: "My family eats dinner together." },
+      { phrase: "make friends", band: 5, example: "Children make friends at school." },
+      { phrase: "help others", band: 5, example: "We should help others when they have problems." },
+      { phrase: "live together", band: 5, example: "In the past, big families lived together." },
       { phrase: "spend time with", band: 6, example: "Children should spend time with their grandparents." },
       { phrase: "close family", band: 6, example: "I live near my close family." },
       { phrase: "extended family", band: 7, example: "In many cultures, the extended family lives together." },
@@ -1378,6 +1506,7 @@ const TOPICS: VocabTopic[] = [
       {
         original: "In many countries, the number of old people is increasing.",
         versions: {
+          5: "In many countries, there are many old people now.",
           6: "In many countries, there are more and more old people.",
           7: "Many countries have an ageing population.",
           8: "Many nations are undergoing a demographic shift, with a growing proportion of citizens over 65.",
@@ -1388,6 +1517,7 @@ const TOPICS: VocabTopic[] = [
       {
         original: "Families are less close than they were in the past.",
         versions: {
+          5: "Families are not close like in the past.",
           6: "Families do not spend as much time together as before.",
           7: "Family relationships have become weaker than in previous generations.",
           8: "Family ties have arguably loosened compared with earlier generations, partly because relatives often live far apart.",
@@ -1398,6 +1528,7 @@ const TOPICS: VocabTopic[] = [
       {
         original: "Many elderly people live alone.",
         versions: {
+          5: "Many old people live alone.",
           6: "A lot of old people live by themselves.",
           7: "Many elderly people live on their own.",
           8: "A growing number of older adults live alone and risk becoming socially isolated.",
@@ -1408,6 +1539,7 @@ const TOPICS: VocabTopic[] = [
       {
         original: "Children copy the behaviour of their parents.",
         versions: {
+          5: "Children copy what their parents do.",
           6: "Children do the same things that their parents do.",
           7: "Children tend to imitate their parents' behaviour.",
           8: "Parents act as role models, and children often mirror their attitudes and behaviour.",
@@ -1418,6 +1550,7 @@ const TOPICS: VocabTopic[] = [
       {
         original: "Nowadays people do not know their neighbours.",
         versions: {
+          5: "People do not know their neighbours now.",
           6: "Today many people do not know the people who live next to them.",
           7: "Many people today have little contact with their neighbours.",
           8: "Ties between neighbours have weakened, particularly in large cities, eroding the sense of community.",
@@ -1478,6 +1611,7 @@ const TOPICS: VocabTopic[] = [
     blurb: "Crime, punishment, policing and prevention: a classic Task 2 topic with very precise vocabulary.",
     upgrades: [
       {
+        band5: "bad people",
         band6: "people who commit crimes",
         band7: "criminals",
         band8: "offenders",
@@ -1485,6 +1619,7 @@ const TOPICS: VocabTopic[] = [
         example: "Young offenders are more likely to reoffend after a prison sentence than after community service.",
       },
       {
+        band5: "do bad things again",
         band6: "commit a crime again",
         band7: "return to crime",
         band8: "reoffend",
@@ -1492,6 +1627,7 @@ const TOPICS: VocabTopic[] = [
         example: "Education in prison lowers the chance that inmates will reoffend.",
       },
       {
+        band5: "pay for it",
         band6: "punishment",
         band7: "a sentence",
         band8: "a custodial sentence",
@@ -1500,6 +1636,7 @@ const TOPICS: VocabTopic[] = [
         note: "\"Custodial\" means in prison.",
       },
       {
+        band5: "make less crime",
         band6: "stop crime",
         band7: "prevent crime",
         band8: "deter crime",
@@ -1508,6 +1645,7 @@ const TOPICS: VocabTopic[] = [
         note: "\"Deter\" means discourage by making people afraid of the result.",
       },
       {
+        band5: "help prisoners be good",
         band6: "help prisoners change",
         band7: "reform prisoners",
         band8: "rehabilitate offenders",
@@ -1515,6 +1653,7 @@ const TOPICS: VocabTopic[] = [
         example: "Prisons should rehabilitate offenders, not only punish them.",
       },
       {
+        band5: "small crime",
         band6: "minor crime",
         band7: "petty crime",
         band8: "low-level offending",
@@ -1523,6 +1662,11 @@ const TOPICS: VocabTopic[] = [
       },
     ],
     collocations: [
+      { phrase: "a bad person", band: 5, example: "He is not a bad person, he made a mistake." },
+      { phrase: "steal money", band: 5, example: "The man stole money from a shop." },
+      { phrase: "the police station", band: 5, example: "She went to the police station to report it." },
+      { phrase: "a big problem", band: 5, example: "Crime is a big problem in some cities." },
+      { phrase: "feel safe", band: 5, example: "People want to feel safe at night." },
       { phrase: "break the law", band: 6, example: "Anyone who breaks the law should face the consequences." },
       { phrase: "go to prison", band: 6, example: "He went to prison for five years." },
       { phrase: "serve a sentence", band: 7, example: "She served a two-year sentence." },
@@ -1548,6 +1692,7 @@ const TOPICS: VocabTopic[] = [
       {
         original: "Some people think prison is the best way to reduce crime.",
         versions: {
+          5: "Some people think prison is the best way to stop crime.",
           6: "Some people believe that sending criminals to prison is the best way to stop crime.",
           7: "It is often argued that imprisonment is the most effective way to cut crime rates.",
           8: "Some maintain that custodial sentences are the most effective deterrent to offending.",
@@ -1558,6 +1703,7 @@ const TOPICS: VocabTopic[] = [
       {
         original: "Many prisoners commit more crimes after they leave prison.",
         versions: {
+          5: "Many prisoners do bad things again when they leave prison.",
           6: "Many people commit crimes again after they come out of prison.",
           7: "Many former prisoners return to crime after their release.",
           8: "Reoffending rates among released prisoners remain stubbornly high.",
@@ -1568,6 +1714,7 @@ const TOPICS: VocabTopic[] = [
       {
         original: "Young people commit more crimes than older people.",
         versions: {
+          5: "There is more crime from young people than old people.",
           6: "Young people break the law more often than older people.",
           7: "Crime rates are higher among young people than among older age groups.",
           8: "Offending is disproportionately concentrated among young people.",
@@ -1578,6 +1725,7 @@ const TOPICS: VocabTopic[] = [
       {
         original: "The police should be stricter.",
         versions: {
+          5: "The police should be more strict.",
           6: "The police should be tougher on criminals.",
           7: "The police should enforce the law more strictly.",
           8: "Stricter law enforcement may help, but only if it is applied fairly.",
@@ -1588,6 +1736,7 @@ const TOPICS: VocabTopic[] = [
       {
         original: "Showing violence on television makes people more violent.",
         versions: {
+          5: "Violence on TV makes people more violent.",
           6: "Violent TV programmes make people behave more violently.",
           7: "Exposure to violence on television may encourage aggressive behaviour.",
           8: "Prolonged exposure to violent media content has been linked to increased aggression, particularly in children.",

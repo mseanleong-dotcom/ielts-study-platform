@@ -52,7 +52,7 @@ export function VocabTopicList() {
   );
 }
 
-const BAND_CLASS: Record<VocabBand, string> = { 6: "b6", 7: "b7", 8: "b8", 9: "b9" };
+const BAND_CLASS: Record<VocabBand, string> = { 5: "b5", 6: "b6", 7: "b7", 8: "b8", 9: "b9" };
 
 function BandTag({ band }: { band: VocabBand }) {
   return <span className={`vtag ${BAND_CLASS[band]}`}>Band {band}</span>;
@@ -88,7 +88,7 @@ export function VocabTopicView({ topic, next }: { topic: VocabTopic; next: Vocab
 
       <section>
         <h2>Word upgrades</h2>
-        <p className="ins">The same idea at four bands. Move one column to the right of the words you use now. The example uses the Band 8 choice.</p>
+        <p className="ins">The same idea at five bands. Move one column to the right of the words you use now. The example uses the Band 8 choice.</p>
         <div className="tablewrap">
           <table className="results vtable">
             <thead>
@@ -100,6 +100,7 @@ export function VocabTopicView({ topic, next }: { topic: VocabTopic; next: Vocab
             <tbody>
               {topic.upgrades.map((u) => (
                 <tr key={u.band6}>
+                  {shows(5) && <td className={focus === 5 ? "focus" : ""}>{u.band5}</td>}
                   {shows(6) && <td className={focus === 6 ? "focus" : ""}>{u.band6}</td>}
                   {shows(7) && <td className={focus === 7 ? "focus" : ""}><b>{u.band7}</b></td>}
                   {shows(8) && <td className={focus === 8 ? "focus" : ""}><b>{u.band8}</b></td>}

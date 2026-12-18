@@ -2,16 +2,21 @@ import { describe, expect, it } from "vitest";
 import { focusReason, lexicalEvidence, vocabFocus } from "./vocabulary";
 
 describe("vocabFocus", () => {
-  it("starts at Band 6, or Band 7 for a target of 7+, with no marked work", () => {
+  it("starts from the target band with no marked work", () => {
     expect(vocabFocus(undefined, undefined)).toBe(6);
+    expect(vocabFocus(undefined, 5)).toBe(5);
+    expect(vocabFocus(undefined, 5.5)).toBe(5);
+    expect(vocabFocus(undefined, 6)).toBe(6);
     expect(vocabFocus(undefined, 6.5)).toBe(6);
     expect(vocabFocus(undefined, 7)).toBe(7);
     expect(vocabFocus(undefined, 7.5)).toBe(7);
     expect(vocabFocus(undefined, 8)).toBe(8);
     expect(vocabFocus(undefined, 9)).toBe(8);
   });
-  it("aims one band above the measured Lexical Resource band, from 6 to 9", () => {
-    expect(vocabFocus(4.5, 7)).toBe(6);
+  it("aims one band above the measured Lexical Resource band, from 5 to 9", () => {
+    expect(vocabFocus(4, 7)).toBe(5);
+    expect(vocabFocus(4.5, 7)).toBe(5);
+    expect(vocabFocus(5, undefined)).toBe(6);
     expect(vocabFocus(5.5, undefined)).toBe(6);
     expect(vocabFocus(6, undefined)).toBe(7);
     expect(vocabFocus(6.5, 6)).toBe(7);
