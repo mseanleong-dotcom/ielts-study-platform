@@ -145,6 +145,16 @@ export function JaeUnitView({ unit, next }: { unit: JaeUnit; next?: JaeUnit }) {
         </section>
       )}
 
+      {unit.levels && (
+        <section>
+          <h2>What each level of essay looks like</h2>
+          <p className="ins">JAE essays are placed at a level from A1 to C1. This is a summary in our own words, to show what moves an essay up. There is no essay marking on this site.</p>
+          <div className="crit4">
+            {unit.levels.map((l) => <div key={l.level}><b>{l.level} · {l.marks} marks</b><span>{l.looks}</span></div>)}
+          </div>
+        </section>
+      )}
+
       {unit.exercises.map((ex) => <ExerciseBlock key={ex.id} unit={unit} ex={ex} />)}
 
       {unit.open && (
@@ -158,7 +168,9 @@ export function JaeUnitView({ unit, next }: { unit: JaeUnit; next?: JaeUnit }) {
       {unit.checklist && (
         <section>
           <h2>Check your own essay</h2>
-          <p className="ins">Write an essay on one of the topics above in 40 minutes, then check it against this list.</p>
+          <p className="ins">Choose one of these practice topics, write your essay in 40 minutes, then check it against the list below.</p>
+          {unit.topics && <ul className="tips">{unit.topics.map((t) => <li key={t.topic}><b>{t.type}:</b> {t.topic}</li>)}</ul>}
+          <h3 className="sub3">Checklist</h3>
           <ul className="tips">{unit.checklist.map((c) => <li key={c}>{c}</li>)}</ul>
         </section>
       )}

@@ -22,18 +22,26 @@ export const JAE_SECTIONS: Record<JaeSection, { name: string; marks: number }> =
 export type JaePaperPart = { section: JaeSection; part: string; what: string; marks: string; level: string; unit: string };
 
 export const JAE_PAPER: JaePaperPart[] = [
-  { section: "language", part: "Vocabulary and grammar in context", what: "Short texts (chats, notices, emails) with 2 or 3 gaps each. Choose A to D.", marks: "About 15", level: "A2 to B1", unit: "vocabulary-grammar" },
-  { section: "language", part: "Cloze passage", what: "One text of 150 to 250 words with 10 gaps. Choose A to D.", marks: "Varies by year", level: "A2 to B2", unit: "cloze" },
-  { section: "language", part: "Spotting errors in context", what: "A passage with 10 underlined parts. Keep it (NO CHANGE) or choose the best fix.", marks: "About 15", level: "A2 to B2", unit: "spotting-errors" },
-  { section: "language", part: "Joining sentences", what: "5 pairs of sentences. Choose the version that joins each pair correctly and logically.", marks: "About 10", level: "B1 to B2", unit: "joining-sentences" },
-  { section: "reading", part: "Everyday English", what: "Signs, notices and short messages. Choose A to D.", marks: "About 5", level: "A2 to B1", unit: "everyday-english" },
-  { section: "reading", part: "Short and long passages", what: "A 300 to 400 word passage with multiple choice, then a harder passage with multiple choice, a summary to complete with words from the text, and open questions.", marks: "About 25", level: "B1 to C1", unit: "reading-passages" },
-  { section: "writing", part: "Essay", what: "Choose one of three topics and write an essay of at least 200 words. Essay format, not a letter.", marks: "30", level: "B2 to C1", unit: "essay-writing" },
+  { section: "language", part: "Part A: Vocabulary and grammar in context", what: "15 gaps in 4 to 7 short texts (chats, notices, emails, adverts). Choose A to D.", marks: "15", level: "A2 to B1", unit: "vocabulary-grammar" },
+  { section: "language", part: "Part B: Cloze passage or Spotting errors", what: "One or the other each year, 10 items. Cloze: a 150 to 250 word text with 10 gaps. Spotting errors: 10 underlined parts to keep (NO CHANGE) or fix.", marks: "15", level: "A2 to B2", unit: "cloze" },
+  { section: "language", part: "Part C: Joining sentences", what: "5 pairs of sentences from one paragraph. Choose the version that joins each pair correctly and logically.", marks: "10", level: "B1 to B2", unit: "joining-sentences" },
+  { section: "reading", part: "Part A: Everyday English", what: "5 questions on signs, notices and short messages. Choose A to D.", marks: "5", level: "A2 to B1", unit: "everyday-english" },
+  { section: "reading", part: "Part B: Short passage", what: "5 multiple-choice questions on a 300 to 400 word passage.", marks: "7.5", level: "B1 to B2", unit: "reading-passages" },
+  { section: "reading", part: "Part C: Long passage", what: "3 multiple-choice questions, a summary with 5 one-word gaps copied from the passage, and 2 open questions in your own words (4 marks each).", marks: "17.5", level: "B2 to C1", unit: "reading-passages" },
+  { section: "writing", part: "Essay", what: "Choose one of three topics and write at least 200 words. Essay format, not a letter.", marks: "30", level: "B2 to C1", unit: "essay-writing" },
+];
+
+/** How Part B has alternated in recent papers (from the past papers, 2017 to 2025; 2019 not checked). */
+export const JAE_PART_B_HISTORY = [
+  { year: 2017, part: "Cloze" }, { year: 2018, part: "Spotting errors" }, { year: 2020, part: "Cloze" },
+  { year: 2021, part: "Spotting errors" }, { year: 2022, part: "Spotting errors" }, { year: 2023, part: "Cloze" },
+  { year: 2024, part: "Spotting errors" }, { year: 2025, part: "Spotting errors" },
 ];
 
 export const JAE_FACTS = [
   "One paper, 2 hours, 100 marks.",
   "Multiple choice answers go on an answer sheet in pencil. The summary, open questions and essay are written in pen.",
+  "Section 1 Part B is a cloze passage in some years and spotting errors in others, so practise both.",
   "The paper is usually in March. Check the date and rules on the official JAE site every year.",
 ];
 
@@ -83,6 +91,10 @@ export type JaeUnit = {
   language: { point: string; example: string }[];
   example: { text: string; question: string; answer: string; why: string };
   trap: string;
+  /** Essay unit: what each level of essay looks like, in our words. */
+  levels?: { level: string; marks: string; looks: string }[];
+  /** Essay unit: original practice topics in the style of the paper. */
+  topics?: { type: string; topic: string }[];
   /** Extra reading for the essay unit: a model essay and the checklist. */
   model?: { title: string; essay: string; notes: string[] };
   checklist?: string[];
@@ -100,7 +112,7 @@ export const JAE_UNITS: JaeUnit[] = [
     slug: "vocabulary-grammar",
     name: "Vocabulary and grammar in context",
     section: "language",
-    inExam: "Section 1 · Short texts with gaps · multiple choice",
+    inExam: "Section 1, Part A · 15 gaps in short texts · 15 marks",
     what:
       "You read short everyday texts, such as a chat, a notice or an email, and choose the word or phrase that fits each gap. Each gap tests one grammar point or one word choice.",
     steps: [
@@ -156,7 +168,7 @@ export const JAE_UNITS: JaeUnit[] = [
     slug: "cloze",
     name: "Cloze passage",
     section: "language",
-    inExam: "Section 1 · One passage with 10 gaps · multiple choice",
+    inExam: "Section 1, Part B in some years (2017, 2020, 2023) · 10 gaps · 15 marks",
     what:
       "One longer text has ten gaps. Some gaps test grammar, such as relative pronouns and comparatives. Others test linkers and fixed phrases, so you need to follow the meaning of the whole passage.",
     steps: [
@@ -214,7 +226,7 @@ export const JAE_UNITS: JaeUnit[] = [
     slug: "spotting-errors",
     name: "Spotting errors in context",
     section: "language",
-    inExam: "Section 1 · 10 underlined parts · keep or fix",
+    inExam: "Section 1, Part B in most recent years (2021, 2022, 2024, 2025) · 10 underlined parts · 15 marks",
     what:
       "A passage has ten underlined parts. Some are already correct, so you choose NO CHANGE. Others have one mistake, and you choose the option that fixes it. The passage must stay consistent in tense and meaning.",
     steps: [
@@ -269,7 +281,7 @@ export const JAE_UNITS: JaeUnit[] = [
     slug: "joining-sentences",
     name: "Joining sentences",
     section: "language",
-    inExam: "Section 1 · 5 pairs of sentences · choose the best join",
+    inExam: "Section 1, Part C · 5 pairs of sentences · 10 marks",
     what:
       "You see two sentences and four ways to join them. The right answer is correct in grammar and keeps the logical link between the ideas: cause, contrast, purpose, time or extra information.",
     steps: [
@@ -369,7 +381,7 @@ export const JAE_UNITS: JaeUnit[] = [
     slug: "everyday-english",
     name: "Everyday English: notices and messages",
     section: "reading",
-    inExam: "Section 2 · Signs, notices and short messages · multiple choice",
+    inExam: "Section 2, Part A · 5 questions on signs and notices · 5 marks",
     what:
       "You read short real-life texts, such as signs, notices, text messages and adverts, and choose what they mean. The questions test whether you understand the main message, not every word.",
     steps: [
@@ -441,7 +453,7 @@ export const JAE_UNITS: JaeUnit[] = [
     slug: "reading-passages",
     name: "Reading passages",
     section: "reading",
-    inExam: "Section 2 · Short and long passages · multiple choice, summary and open questions",
+    inExam: "Section 2, Parts B and C · a short passage (7.5 marks) and a long passage (17.5 marks)",
     what:
       "You read a medium-length passage and a harder one. Questions include multiple choice (main idea, detail, a word's meaning in context, the writer's attitude), a summary where you copy one word from the passage into each gap, and open questions you answer in your own words.",
     steps: [
@@ -508,9 +520,9 @@ export const JAE_UNITS: JaeUnit[] = [
         check: ["You mention the body clock or the sleep hormone coming later.", "You give the time they start to feel tired (about eleven).", "You used your own words and did not copy whole sentences."],
       },
       {
-        prompt: "Using information from the passage, give one argument for and one argument against starting school later.",
-        model: "For: in the trial, more students came to school and they felt less sleepy in lessons. Against: it can be hard for parents who work early to take their children to school, and a later finish can get in the way of sport and part-time work.",
-        check: ["You give one clear point for and one clear point against.", "Both points come from paragraph 5.", "You paraphrased: for example, attendance rose became more students came to school."],
+        prompt: "The passage gives several ways to help tired teenagers. Which one do you think would work best for students in your school, and why?",
+        model: "I think keeping a regular bedtime and avoiding screens before sleep would work best. Changing the school timetable would affect parents' work and after-school activities, so it is hard to agree on. But students can change their own habits tonight, at no cost, and the passage says these habits help the body get ready for sleep.",
+        check: ["You chose one idea that is in the passage (later start times, regular bedtimes, no screens, morning daylight).", "You gave at least one clear reason, linked to real life.", "You used your own words. Questions like this ask for your view, so there is no single right answer."],
       },
     ],
     tip: "Answer the questions in order. In this part they usually follow the order of the passage, so each answer helps you find the next.",
@@ -520,11 +532,11 @@ export const JAE_UNITS: JaeUnit[] = [
     slug: "essay-writing",
     name: "Essay writing",
     section: "writing",
-    inExam: "Section 3 · One essay from three topics · at least 200 words",
+    inExam: "Section 3 · One essay from three topics · at least 200 words · 30 marks",
     what:
       "You choose one of three topics and write an essay of at least 200 words. Essays are marked on ideas, organisation, clarity, vocabulary, sentence structure and grammar. It must be an essay, not a letter, and it must answer the topic you chose. Memorised or off-topic essays get no marks.",
     steps: [
-      "Spend two minutes choosing the topic you have the most ideas and words for, not the one that looks easiest.",
+      "Spend two minutes choosing the topic you have the most ideas and words for. Most papers give one opinion topic, one suggestions topic, and one compare-and-contrast or describe topic, usually about school, teenage life, technology or Macao.",
       "Decide the essay type: arguing for or against, describing a process or event, comparing, or suggesting improvements.",
       "Plan for five minutes: your main opinion in one sentence, two or three main points, and one example for each.",
       "Write four or five paragraphs: an introduction with your opinion, a body paragraph for each main point, and a short conclusion.",
@@ -561,6 +573,21 @@ export const JAE_UNITS: JaeUnit[] = [
         "A mix of simple and complex sentences, with linkers that show how ideas connect.",
       ],
     },
+    levels: [
+      { level: "A1", marks: "up to 6", looks: "Some attempt at paragraphs, but ideas are not developed. Spelling, punctuation and grammar errors often make the meaning hard to follow." },
+      { level: "A2", marks: "up to 12", looks: "A basic introduction, body and conclusion. Simple sentences, repeated words and frequent errors. Ideas are listed rather than explained." },
+      { level: "B1", marks: "up to 18", looks: "Clear paragraphs with a main idea each. Some reasons and examples. Errors are noticeable but the meaning is usually clear." },
+      { level: "B2", marks: "up to 24", looks: "Well organised, with developed points and relevant examples. A good range of vocabulary and sentence types, with fewer errors. Avoids memorised phrases." },
+      { level: "C1", marks: "up to 30", looks: "Ideas are developed in depth and connected smoothly. Precise, natural vocabulary and varied, accurate sentences. Reads as the writer's own voice." },
+    ],
+    topics: [
+      { type: "Opinion", topic: "Some people think secondary students should be allowed to use AI tools for homework. Do you agree or disagree? Explain your opinion." },
+      { type: "Compare and contrast", topic: "Compare and contrast studying in a library with studying at home." },
+      { type: "Suggestions", topic: "What suggestions can you give to help secondary students spend less time on their phones?" },
+      { type: "Describe", topic: "Describe a teacher, coach or older relative who has influenced you, and explain how." },
+      { type: "Opinion", topic: "Should secondary schools make sport compulsory for every student? Explain your opinion." },
+      { type: "Advantages and disadvantages", topic: "What are the advantages and disadvantages of living in a small, busy city?" },
+    ],
     checklist: [
       "I answered the topic I chose, not a memorised essay.",
       "My opinion is clear in the introduction and the conclusion.",

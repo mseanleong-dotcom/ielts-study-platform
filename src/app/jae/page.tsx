@@ -1,5 +1,5 @@
 import { JaeUnitList } from "@/components/Jae";
-import { JAE_FACTS, JAE_OFFICIAL, JAE_PAPER, JAE_SECTIONS, JAE_TIMING, JAE_UNITS } from "@/content/jae";
+import { JAE_FACTS, JAE_OFFICIAL, JAE_PART_B_HISTORY, JAE_PAPER, JAE_SECTIONS, JAE_TIMING, JAE_UNITS } from "@/content/jae";
 import Link from "next/link";
 
 export const metadata = { title: "JAE English · IELTS Academic Prep" };
@@ -45,9 +45,17 @@ export default function JaeHome() {
           </table>
         </div>
         <p className="note">
-          Marks for each part change a little from year to year. From the <a href={JAE_OFFICIAL.syllabus}>official JE01 syllabus</a> and{" "}
+          Marks are from the 2023 to 2025 papers and can change a little. From the <a href={JAE_OFFICIAL.syllabus}>official JE01 syllabus</a> and{" "}
           <a href={JAE_OFFICIAL.timetable}>exam timetable</a>; check them for the current year. All practice here is our own, not taken from past papers.
         </p>
+      </section>
+
+      <section>
+        <h2>Cloze or spotting errors?</h2>
+        <p className="muted">Section 1 Part B changes from year to year. Recent papers have used spotting errors more often, but practise both.</p>
+        <div className="crit4">
+          {JAE_PART_B_HISTORY.map((h) => <div key={h.year}><b>{h.year}</b><span>{h.part}</span></div>)}
+        </div>
       </section>
 
       <section>
