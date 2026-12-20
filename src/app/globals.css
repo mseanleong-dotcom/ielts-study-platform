@@ -612,3 +612,15 @@ button.pathcard{width:100%;text-align:left;font:inherit;cursor:pointer}
 .profile .types{max-width:620px}
 .profile .type .num{text-align:right;font-variant-numeric:tabular-nums;color:var(--soft)}
 @media (max-width:640px){.pedit{grid-template-columns:1fr}.pedit-photo{justify-self:center}.mepill span:last-child{display:none}}
+
+/* JAE English */
+.jae .q .t{white-space:pre-line}
+.jq{white-space:pre-wrap}
+.jae .jtitle{display:block;font-family:var(--font-sans),sans-serif;margin-bottom:6px}
+.jae .jerr{text-decoration-thickness:2px;text-underline-offset:3px}
+.jae .jgap{white-space:nowrap}
+.jans summary{cursor:pointer;font-weight:600}
+.jopen{display:grid;gap:8px;margin:0 0 18px}
+.jopen p{margin:0}
+.jopen textarea{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:inherit}
+.jopen .btn{justify-self:start}

@@ -30,6 +30,7 @@ export default function Home() {
           ready, take a test or a formal mock and get an estimated band.
         </p>
         <PlacementBanner />
+        <p className="note">Studying in Macau? <Link href="/jae">JAE English</Link> has a learning path for the Joint Admission Examination English paper.</p>
         <p className="note"><Link href="/criteria">What does each band look like?</Link> See the band criteria for all four sections.</p>
       </section>
 
