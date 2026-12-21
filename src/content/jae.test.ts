@@ -55,6 +55,13 @@ describe("JAE content", () => {
     }
   });
 
+  it("alternates Part B between cloze and spotting errors across the papers", () => {
+    const partB = JAE_PAPERS.map((p) => p.sections.flatMap((s) => s.parts).find((x) => x.id === "s1b")!);
+    expect(new Set(partB.map((p) => p.unit))).toEqual(new Set(["cloze", "spotting-errors"]));
+    for (const p of partB) if (p.unit === "spotting-errors") expect(p.exercise.items.every((i) => i.options![0].label === "NO CHANGE")).toBe(true);
+    expect(new Set(JAE_PAPERS.map((p) => p.slug)).size).toBe(JAE_PAPERS.length);
+  });
+
   it("keeps unit and paper slugs apart, so progress keys never clash", () => {
     const units = new Set(JAE_UNITS.map((u) => u.slug));
     for (const p of JAE_PAPERS) expect(units.has(p.slug)).toBe(false);
