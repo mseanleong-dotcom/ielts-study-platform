@@ -162,11 +162,14 @@ mark{background:var(--hl);color:inherit;padding:0 2px;border-radius:3px}
 @media (max-width:760px){:root{--head:64px}}
 
 /* Placement and onboarding */
-.banner{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:24px;padding:18px 22px;border:2px solid var(--ink);background:var(--panel);border-radius:14px;box-shadow:4px 4px 0 var(--yellow)}
-.banner>div>b{display:block;font-family:var(--font-display),var(--font-sans),sans-serif;font-weight:400;font-size:clamp(20px,2.2vw,24px);line-height:1.2;color:var(--orange-deep)}
-.banner>.btn.primary{min-height:54px;padding:0 28px;font-size:18px;font-weight:700;background:var(--orange);border-color:var(--ink);color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
-.banner>.btn.primary:hover{background:#ff7f3a;border-color:var(--ink);transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.banner{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:24px;padding:16px 20px;border:2px solid var(--line);background:var(--panel);border-radius:14px}
+.banner.cta{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px 28px;padding:22px 26px;border-color:var(--ink);background:var(--ink);color:#fff;border-radius:16px;box-shadow:5px 5px 0 var(--yellow)}
+.banner.cta>div>b{display:block;font-family:var(--font-display),var(--font-sans),sans-serif;font-weight:400;font-size:clamp(21px,2.3vw,26px);line-height:1.2;color:var(--yellow)}
+.banner.cta>.btn.primary{min-height:56px;padding:0 30px;font-size:18px;font-weight:700;white-space:nowrap;background:var(--orange);border-color:var(--orange);color:var(--ink);box-shadow:3px 3px 0 var(--yellow)}
+.banner.cta>.btn.primary:hover{background:#ff7f3a;border-color:#ff7f3a;transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--yellow)}
+@media (max-width:640px){.banner{grid-template-columns:minmax(0,1fr)}.banner.cta>.btn.primary{justify-self:start;white-space:normal}}
 .banner p{margin:2px 0 0;color:var(--soft);font-size:15px}
+.banner.cta>div>p{color:#fff;font-size:16px;opacity:.92}
 .figs{display:flex;gap:24px;flex-wrap:wrap;font-size:15px;color:var(--soft)}
 .figs b{font-size:24px;color:var(--ink);font-variant-numeric:tabular-nums;margin-right:4px}
 .onboard label{font-weight:600;margin-top:6px}
@@ -735,9 +738,12 @@ details.ladder{scroll-margin-top:calc(var(--head) + 12px)}
 @media (prefers-reduced-motion:reduce){.choice{transition:none}.choice:hover{transform:none}}
 .ielts-facts{margin-top:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,11em),1fr))}
 
-/* Page sub-headings: big, with an orange wind line above and a yellow marker underline, so each sub-section is easy to spot. */
-:is(.home,.lesson,.narrow,.review,.improve,.profile) h2:not(.sm){position:relative;display:table;font-size:clamp(26px,3vw,32px);line-height:1.15;margin-top:48px;padding:0 6px;margin-left:-6px;background:linear-gradient(transparent 60%,var(--yellow) 60%,var(--yellow) 92%,transparent 92%)}
-:is(.home,.lesson,.narrow,.review,.improve,.profile) h2:not(.sm)::before{content:"";position:absolute;left:6px;top:-14px;width:40px;height:6px;border-radius:6px;background:var(--orange)}
+/* Page sub-headings, so each sub-section is easy to spot. Default: navy text on a solid banana-yellow block.
+   Options b and c (html[data-h2]) are kept only while Seanliang chooses. */
+:is(.home,.lesson,.narrow,.review,.improve,.profile) h2:not(.sm){display:table;font-size:clamp(24px,2.8vw,30px);line-height:1.2;margin-top:48px;padding:6px 16px 4px;border-radius:10px;background:var(--yellow);color:var(--ink)}
 .home section>h2:not(.sm),.home section>.sechead>h2{margin-top:8px}
 .home section:has(>h2:not(.sm)),.home section:has(>.sechead){margin-top:56px}
-:is(.card,.dialog,.wfb-head,.acard) h2,:is(.card,.dialog,.wfb-head,.acard) h2::before{background:none!important;display:revert!important;content:none;margin-left:0;padding:0}
+html[data-h2=b] :is(.home,.lesson,.narrow,.review,.improve,.profile) h2:not(.sm){background:var(--ink);color:var(--yellow);box-shadow:4px 4px 0 var(--orange)}
+html[data-h2=c] :is(.home,.lesson,.narrow,.review,.improve,.profile) h2:not(.sm){position:relative;background:var(--panel);border:3px solid var(--ink);border-radius:14px;padding:4px 16px 2px;margin-bottom:22px}
+html[data-h2=c] :is(.home,.lesson,.narrow,.review,.improve,.profile) h2:not(.sm)::after{content:"";position:absolute;left:18px;bottom:-12px;width:16px;height:16px;background:var(--panel);border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:skewY(30deg) rotate(45deg)}
+:is(.card,.dialog,.wfb-head,.acard) h2{background:none!important;display:revert!important;padding:0!important;border:0!important;box-shadow:none!important;color:inherit!important}
