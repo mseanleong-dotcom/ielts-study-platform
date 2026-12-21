@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { bandHistory, latestBands, lessonsCompleted, SKILLS, vocabularySummary } from "@/lib/dashboard";
+import { jaeSummary } from "@/lib/jae";
 import { useProgress } from "@/lib/progress";
 import { useWriting } from "@/lib/writing-progress";
 import { BandChart } from "./BandChart";
@@ -16,6 +17,7 @@ export function ProgressDashboard() {
   const { latest, overall } = latestBands(history);
   const lessons = lessonsCompleted(progress, writing);
   const vocab = vocabularySummary(progress);
+  const jae = jaeSummary(progress);
   const target = progress.goal?.targetBand;
   const lessonTotal = SKILLS.reduce((n, s) => n + lessons[s.id].total, 0);
   const lessonDone = SKILLS.reduce((n, s) => n + lessons[s.id].done, 0);
@@ -86,6 +88,20 @@ export function ProgressDashboard() {
           <Link href="/vocabulary">Vocabulary</Link>
           <span className="meter" role="img" aria-label={`${vocab.topics.done} of ${vocab.topics.total} topics`}><i style={{ width: `${pct(vocab.topics.done, vocab.topics.total)}%` }} /></span>
           <span className="num">{vocab.topics.done} of {vocab.topics.total}</span>
+        </div>
+      </div>
+      <h2>JAE English</h2>
+      <p className="muted">Units practised on the JAE learning path. JAE practice has no score and does not change your IELTS bands.</p>
+      <div className="types">
+        <div className="type">
+          <Link href="/jae">JAE units</Link>
+          <span className="meter" role="img" aria-label={`${jae.units.done} of ${jae.units.total} units`}><i style={{ width: `${pct(jae.units.done, jae.units.total)}%` }} /></span>
+          <span className="num">{jae.units.done} of {jae.units.total}</span>
+        </div>
+        <div className="type">
+          <Link href="/jae">JAE questions answered</Link>
+          <span className="meter" role="img" aria-label={`${jae.questions.done} of ${jae.questions.total} questions`}><i style={{ width: `${pct(jae.questions.done, jae.questions.total)}%` }} /></span>
+          <span className="num">{jae.questions.done} of {jae.questions.total}</span>
         </div>
       </div>
       {latest.reading == null && latest.listening == null && (
