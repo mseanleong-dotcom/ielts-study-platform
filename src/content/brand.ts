@@ -10,7 +10,7 @@ export const BRAND = {
   icon: "/brand/windmill.webp",
   bust: "/brand/mascot-bust.webp",
   slogan: "Get it. Speak it.",
-  sloganZh: "學得明，講得出。",
+  sloganZh: "學得識，講得出。",
   welcome: "Welcome! English exam prep for Macau students",
   tagline: "Learn each part of the exam step by step, then practise until you feel ready. Choose your exam to begin.",
 };

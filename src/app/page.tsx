@@ -32,7 +32,7 @@ export default function Welcome() {
           </div>
         </div>
         <div className="welcome-mascot" aria-hidden="true">
-          <span className="bubble">Hi!</span>
+          <span className="bubble">What&apos;s up?</span>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={BRAND.mascot} alt="" width={280} height={394} />
         </div>
