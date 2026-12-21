@@ -33,6 +33,7 @@ export const FRAMES: PhotoFrame[] = [
   { id: "badge", name: "Green badge", group: "Classic", image: "/frames/badge.svg", shape: "rounded", window: { x: 8, y: 8, w: 84, h: 84 } },
   { id: "lightning", name: "Lightning", group: "Bold", image: "/frames/lightning.svg", shape: "circle", window: { x: 6, y: 6, w: 88, h: 88 } },
   { id: "pixel", name: "Pixel", group: "Bold", image: "/frames/pixel.svg", shape: "square", window: { x: 10, y: 10, w: 80, h: 80 } },
+  { id: "rocket", name: "Rocket", group: "Bold", image: "/frames/rocket.svg", shape: "circle", window: { x: 7, y: 7, w: 86, h: 86 } },
   { id: "levelup", name: "Level up", group: "Bold", image: "/frames/levelup.svg", shape: "rounded", window: { x: 8, y: 8, w: 84, h: 84 } },
   { id: "flowers", name: "Flowers", group: "Sweet", image: "/frames/flowers.svg", shape: "circle", window: { x: 7, y: 7, w: 86, h: 86 } },
   { id: "hearts", name: "Hearts", group: "Sweet", image: "/frames/hearts.svg", shape: "rounded", window: { x: 11, y: 11, w: 78, h: 78 } },
