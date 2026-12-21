@@ -25,13 +25,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             {/* Brand guide: the full logo needs at least 160px; phones show the windmill icon (48px) instead. */}
             <picture>
               <source media="(max-width: 760px)" srcSet={BRAND.icon} />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={BRAND.logo} alt={BRAND.siteName} width={162} height={80} />
             </picture>
           </Link>
           <SiteNav />
           <div className="grow" />
           <AuthStatus />
+          {/* Mr Seanie himself, peeking over the bottom edge of the top bar: decoration only. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={BRAND.bust} alt="" className="site-mascot" width={90} height={90} />
         </header>
         <main className="main">{children}</main>
       </body>

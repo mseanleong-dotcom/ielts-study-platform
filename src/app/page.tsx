@@ -1,9 +1,14 @@
 import Link from "next/link";
+import { AuthStatus } from "@/components/AuthStatus";
 import { BRAND } from "@/content/brand";
 
 export default function Welcome() {
   return (
     <section className="welcome">
+      {/* The top bar is hidden on this page, so sign-in and My profile sit in the corner instead. */}
+      <div className="welcome-auth">
+        <AuthStatus />
+      </div>
       <div className="welcome-inner">
         <div className="welcome-text">
           {/* Plain img tags: the brand files can be swapped in public/brand/ without code changes. */}

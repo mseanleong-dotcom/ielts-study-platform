@@ -8,6 +8,7 @@ export const BRAND = {
   logo: "/brand/logo.webp",
   mascot: "/brand/mascot.webp",
   icon: "/brand/windmill.webp",
+  bust: "/brand/mascot-bust.webp",
   slogan: "Get it. Speak it.",
   sloganZh: "學得明，講得出。",
   welcome: "Welcome! English exam prep for Macau students",
