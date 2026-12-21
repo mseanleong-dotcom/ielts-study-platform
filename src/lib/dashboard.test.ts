@@ -88,3 +88,15 @@ describe("frames", () => {
     expect(getFrame("gone")).toBe(DEFAULT_FRAME);
   });
 });
+
+describe("grammarSummary", () => {
+  it("counts finished bands and right answers", async () => {
+    const { GRAMMAR_LEVELS, grammarQuizKey } = await import("@/content/grammar");
+    const { grammarSummary } = await import("./dashboard");
+    const l = GRAMMAR_LEVELS[0];
+    const ok = Object.fromEntries(l.quiz.map((_, i) => [i, "A"]));
+    const g = grammarSummary({ lessons: {}, attempts: [], levels: { [grammarQuizKey(l.slug)]: { ok, first: {}, tries: {} } } });
+    expect(g.bands).toEqual({ done: 1, total: GRAMMAR_LEVELS.length });
+    expect(g.questions.done).toBe(l.quiz.length);
+  });
+});

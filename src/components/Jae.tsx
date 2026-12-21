@@ -7,6 +7,7 @@ import { EMPTY_LESSON, recordLevelCheck, useProgress, type ProgressState } from 
 import { jaePaperProgress, jaeUnitProgress } from "@/lib/jae";
 import { JAE_PAPERS, type JaeMock } from "@/content/jae-paper";
 import { DrillSet } from "./LevelPractice";
+import { JaeGrammarLinks } from "./Grammar";
 
 function unitLabel(progress: ProgressState, unit: JaeUnit) {
   const p = jaeUnitProgress(progress, unit);
@@ -126,6 +127,7 @@ export function JaeUnitView({ unit, next }: { unit: JaeUnit; next?: JaeUnit }) {
         <div className="crit4 two">
           {unit.language.map((l) => <div key={l.point}><b>{l.point}</b><span>{l.example}</span></div>)}
         </div>
+        <JaeGrammarLinks unit={unit.slug} />
       </section>
 
       <section>

@@ -3,6 +3,7 @@ import { LessonList, RecentResults } from "@/components/LessonList";
 import { PlacementBanner } from "@/components/PlacementBanner";
 import { WritingLessonList, WritingResults } from "@/components/WritingLists";
 import { VocabTopicList } from "@/components/Vocabulary";
+import { GrammarBandList } from "@/components/Grammar";
 import { SpeakingCriteriaSummary, SpeakingLessonList, SpeakingResultsTable } from "@/components/SpeakingSection";
 
 /** One section of the learning path: its lessons, and a link to the section page with its tests, guide and mocks. */
@@ -48,6 +49,9 @@ export default function Home() {
       </Section>
       <Section id="vocabulary" name="Vocabulary" blurb="Topic word banks for Writing and Speaking: plain words beside their Band 7, 8 and 9 upgrades, collocations, paraphrasing and a quiz.">
         <VocabTopicList />
+      </Section>
+      <Section id="grammar" name="Grammar" blurb="Grammar structures for Writing and Speaking, grouped by the band they help you reach, with examples, common mistakes and a quiz for each band.">
+        <GrammarBandList />
       </Section>
 
       <section>

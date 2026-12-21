@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { bandHistory, latestBands, lessonsCompleted, SKILLS, vocabularySummary } from "@/lib/dashboard";
+import { bandHistory, latestBands, grammarSummary, lessonsCompleted, SKILLS, vocabularySummary } from "@/lib/dashboard";
 import { jaeSummary } from "@/lib/jae";
 import { useProgress } from "@/lib/progress";
 import { useWriting } from "@/lib/writing-progress";
@@ -17,6 +17,7 @@ export function ProgressDashboard() {
   const { latest, overall } = latestBands(history);
   const lessons = lessonsCompleted(progress, writing);
   const vocab = vocabularySummary(progress);
+  const grammar = grammarSummary(progress);
   const jae = jaeSummary(progress);
   const target = progress.goal?.targetBand;
   const lessonTotal = SKILLS.reduce((n, s) => n + lessons[s.id].total, 0);
@@ -88,6 +89,11 @@ export function ProgressDashboard() {
           <Link href="/vocabulary">Vocabulary</Link>
           <span className="meter" role="img" aria-label={`${vocab.topics.done} of ${vocab.topics.total} topics`}><i style={{ width: `${pct(vocab.topics.done, vocab.topics.total)}%` }} /></span>
           <span className="num">{vocab.topics.done} of {vocab.topics.total}</span>
+        </div>
+        <div className="type">
+          <Link href="/grammar">Grammar</Link>
+          <span className="meter" role="img" aria-label={`${grammar.bands.done} of ${grammar.bands.total} bands`}><i style={{ width: `${pct(grammar.bands.done, grammar.bands.total)}%` }} /></span>
+          <span className="num">{grammar.bands.done} of {grammar.bands.total}</span>
         </div>
       </div>
       <h2>JAE English</h2>

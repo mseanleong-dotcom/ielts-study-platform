@@ -172,6 +172,7 @@ function FeedbackSummary({ feedback, title, answers }: { feedback: SpeakingFeedb
                 <div className="row start">
                   <Link className="btn sm" href={`/speaking/learn/${LESSON_FOR[c].slug}`}>Open the lesson</Link>
                   {c === "lexical" && <Link className="btn sm" href="/vocabulary">Vocabulary word banks</Link>}
+                  {c === "grammar" && <Link className="btn sm" href="/grammar">Grammar by band</Link>}
                 </div>
               </article>
             );

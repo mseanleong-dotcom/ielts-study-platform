@@ -80,6 +80,7 @@ export function WritingFeedbackView({ feedback: f, answer, heading }: { feedback
             Vocabulary: {f.task === 1 ? "describing trends and data" : "word banks by band"}
           </Link>
         )}
+        {weakest.includes("grammar") && <Link className="btn sm" href="/grammar">Grammar structures by band</Link>}
       </div>
 
       {answer && (
