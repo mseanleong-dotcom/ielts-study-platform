@@ -704,4 +704,4 @@ details.ladder{scroll-margin-top:calc(var(--head) + 12px)}
 .choice span{font-size:14px;color:#5b6270}
 @media (max-width:520px){.welcome-choices{grid-template-columns:minmax(0,1fr);width:100%}}
 @media (prefers-reduced-motion:reduce){.choice{transition:none}.choice:hover{transform:none}}
-.ielts-facts{margin-top:18px}
+.ielts-facts{margin-top:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,11em),1fr))}

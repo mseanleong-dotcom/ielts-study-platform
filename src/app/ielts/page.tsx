@@ -1,24 +1,6 @@
 import Link from "next/link";
-import { LessonList, RecentResults } from "@/components/LessonList";
+import { IeltsTiles } from "@/components/IeltsTiles";
 import { PlacementBanner } from "@/components/PlacementBanner";
-import { WritingLessonList, WritingResults } from "@/components/WritingLists";
-import { VocabTopicList } from "@/components/Vocabulary";
-import { GrammarBandList } from "@/components/Grammar";
-import { SpeakingCriteriaSummary, SpeakingLessonList, SpeakingResultsTable } from "@/components/SpeakingSection";
-
-/** One section of the learning path: its lessons, and a link to the section page with its tests, guide and mocks. */
-function Section({ id, name, blurb, children }: { id: string; name: string; blurb: string; children: React.ReactNode }) {
-  return (
-    <section id={id}>
-      <div className="sechead">
-        <h2>{name}</h2>
-        <Link className="btn sm" href={`/${id}`}>Go to {name}</Link>
-      </div>
-      <p className="muted">{blurb}</p>
-      {children}
-    </section>
-  );
-}
 
 export const metadata = { title: "IELTS · IELTS Academic Prep" };
 
@@ -45,41 +27,13 @@ export default function IeltsHome() {
       <section>
         <h2>Your learning path</h2>
         <p className="muted">
-          Each section starts with short lessons. Reading and Listening lessons cover every question type, with a guided drill.
-          Writing and Speaking lessons cover every task and part, with model answers and AI feedback. When you are ready, take a
-          test or a formal mock and get an estimated band.
+          Work through the four skills, then build your Vocabulary and Grammar. Each section starts with short lessons; when
+          you are ready, take a test or a formal mock there and get an estimated band. Open a card to see its lessons.
         </p>
       </section>
 
-      <Section id="reading" name="Reading" blurb="60 minutes, three passages, 40 questions. Start with the lessons, in order.">
-        <LessonList />
-      </Section>
-      <Section id="listening" name="Listening" blurb="Four recordings, 40 questions, each recording played once. Turn your sound on.">
-        <LessonList skill="listening" />
-      </Section>
-      <Section id="writing" name="Writing" blurb="60 minutes for Task 1 (a chart, table, process or map) and Task 2 (an essay), marked on four criteria.">
-        <WritingLessonList />
-      </Section>
-      <Section id="speaking" name="Speaking" blurb="11 to 14 minutes with an examiner in three parts, marked on four criteria.">
-        <SpeakingLessonList />
-      </Section>
-      <Section id="vocabulary" name="Vocabulary" blurb="Topic word banks for Writing and Speaking: plain words beside their Band 7, 8 and 9 upgrades, collocations, paraphrasing and a quiz.">
-        <VocabTopicList />
-      </Section>
-      <Section id="grammar" name="Grammar" blurb="Grammar structures for Writing and Speaking, grouped by the band they help you reach, with examples, common mistakes and a quiz for each band.">
-        <GrammarBandList />
-      </Section>
-
-      <section>
-        <h2>Your results</h2>
-        <h3>Reading and Listening</h3>
-        <RecentResults />
-        <h3>Writing</h3>
-        <WritingResults limit={5} />
-        <h3>Speaking</h3>
-        <SpeakingCriteriaSummary />
-        <SpeakingResultsTable />
-      </section>
+      <IeltsTiles />
+      <p className="note">Your test results and band history are on <Link href="/profile">My progress</Link>.</p>
     </div>
   );
 }
