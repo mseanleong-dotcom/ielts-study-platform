@@ -738,12 +738,8 @@ details.ladder{scroll-margin-top:calc(var(--head) + 12px)}
 @media (prefers-reduced-motion:reduce){.choice{transition:none}.choice:hover{transform:none}}
 .ielts-facts{margin-top:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,11em),1fr))}
 
-/* Page sub-headings, so each sub-section is easy to spot. Default: navy text on a solid banana-yellow block.
-   Options b and c (html[data-h2]) are kept only while Seanliang chooses. */
+/* Page sub-headings: navy text on a solid banana-yellow block, so each sub-section is easy to spot (Seanliang chose this style). */
 :is(.home,.lesson,.narrow,.review,.improve,.profile) h2:not(.sm){display:table;font-size:clamp(24px,2.8vw,30px);line-height:1.2;margin-top:48px;padding:6px 16px 4px;border-radius:10px;background:var(--yellow);color:var(--ink)}
 .home section>h2:not(.sm),.home section>.sechead>h2{margin-top:8px}
 .home section:has(>h2:not(.sm)),.home section:has(>.sechead){margin-top:56px}
-html[data-h2=b] :is(.home,.lesson,.narrow,.review,.improve,.profile) h2:not(.sm){background:var(--ink);color:var(--yellow);box-shadow:4px 4px 0 var(--orange)}
-html[data-h2=c] :is(.home,.lesson,.narrow,.review,.improve,.profile) h2:not(.sm){position:relative;background:var(--panel);border:3px solid var(--ink);border-radius:14px;padding:4px 16px 2px;margin-bottom:22px}
-html[data-h2=c] :is(.home,.lesson,.narrow,.review,.improve,.profile) h2:not(.sm)::after{content:"";position:absolute;left:18px;bottom:-12px;width:16px;height:16px;background:var(--panel);border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:skewY(30deg) rotate(45deg)}
 :is(.card,.dialog,.wfb-head,.acard) h2{background:none!important;display:revert!important;padding:0!important;border:0!important;box-shadow:none!important;color:inherit!important}
