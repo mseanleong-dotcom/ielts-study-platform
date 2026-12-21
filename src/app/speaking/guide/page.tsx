@@ -3,7 +3,7 @@ import { GuideView } from "@/components/GuideView";
 import { SPEAKING_GUIDE } from "@/content/guides";
 import { SPEAKING_TESTS } from "@/content/speaking";
 
-export const metadata = { title: "Speaking guide · IELTS Academic Prep" };
+export const metadata = { title: "Speaking guide · Mr Seanie" };
 
 export default function SpeakingGuidePage() {
   return (

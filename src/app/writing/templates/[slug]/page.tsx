@@ -9,7 +9,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/writing/templates/[slug]">) {
   const { slug } = await params;
   const level = getTemplateLevel(slug);
-  return { title: `${level ? `Band ${level.band}` : "Paragraph templates"} · Paragraph templates · IELTS Academic Prep` };
+  return { title: `${level ? `Band ${level.band}` : "Paragraph templates"} · Paragraph templates · Mr Seanie` };
 }
 
 export default async function TemplateLevelPage({ params }: PageProps<"/writing/templates/[slug]">) {

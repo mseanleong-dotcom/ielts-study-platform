@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { SpeakingMockStart } from "@/components/SpeakingMockStart";
 import { getSpeakingTest, SPEAKING_TESTS } from "@/content/speaking";
 
-export const metadata = { title: "Speaking guided walkthrough · IELTS Academic Prep" };
+export const metadata = { title: "Speaking guided walkthrough · Mr Seanie" };
 
 export function generateStaticParams() {
   return SPEAKING_TESTS.map((t) => ({ id: t.id }));

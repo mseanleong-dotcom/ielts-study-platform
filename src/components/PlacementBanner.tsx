@@ -10,7 +10,7 @@ export function PlacementBanner() {
 
   if (!placement) {
     return (
-      <div className="banner">
+      <div className="banner cta">
         <div>
           <b>{placementSkipped ? "Want a starting band?" : "New here? Find your starting point."}</b>
           <p>A 15-minute placement test gives you a starting band and the lessons to do first.</p>

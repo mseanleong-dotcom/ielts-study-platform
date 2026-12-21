@@ -2,7 +2,7 @@ import Link from "next/link";
 import { IeltsTiles } from "@/components/IeltsTiles";
 import { PlacementBanner } from "@/components/PlacementBanner";
 
-export const metadata = { title: "IELTS · IELTS Academic Prep" };
+export const metadata = { title: "IELTS · Mr Seanie" };
 
 export default function IeltsHome() {
   return (

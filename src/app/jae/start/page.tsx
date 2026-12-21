@@ -1,7 +1,7 @@
 import { JAE_FACTS, JAE_OFFICIAL, JAE_PART_B_HISTORY, JAE_PAPER, JAE_SECTIONS, JAE_TIMING, JAE_UNITS } from "@/content/jae";
 import Link from "next/link";
 
-export const metadata = { title: "Start here · JAE English · IELTS Academic Prep" };
+export const metadata = { title: "Start here · JAE English · Mr Seanie" };
 
 export default function JaeStart() {
   return (

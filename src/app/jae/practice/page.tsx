@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { JaePaperList } from "@/components/Jae";
 
-export const metadata = { title: "Practice papers · JAE English · IELTS Academic Prep" };
+export const metadata = { title: "Practice papers · JAE English · Mr Seanie" };
 
 export default function JaePracticeHome() {
   return (

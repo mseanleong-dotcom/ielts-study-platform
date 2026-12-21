@@ -9,7 +9,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/vocabulary/[slug]">) {
   const { slug } = await params;
   const topic = getVocabTopic(slug);
-  return { title: `${topic?.name ?? "Vocabulary"} · Vocabulary · IELTS Academic Prep` };
+  return { title: `${topic?.name ?? "Vocabulary"} · Vocabulary · Mr Seanie` };
 }
 
 export default async function VocabTopicPage({ params }: PageProps<"/vocabulary/[slug]">) {
