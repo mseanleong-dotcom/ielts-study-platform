@@ -20,7 +20,7 @@ export default function SpeakingHome() {
         <div className="crit4">
           <div><b>Fluency and Coherence</b><span>Can you keep talking at a natural pace, with ideas that connect?</span></div>
           <div><b>Lexical Resource</b><span>Do you have the words for the topic, and can you paraphrase? <Link href="/vocabulary">Build it with the word banks</Link>.</span></div>
-          <div><b>Grammatical Range and Accuracy</b><span>Do you mix simple and complex sentences, mostly without errors?</span></div>
+          <div><b>Grammatical Range and Accuracy</b><span>Do you mix simple and complex sentences, mostly without errors? <Link href="/grammar">Build it with grammar by band</Link>.</span></div>
           <div><b>Pronunciation</b><span>Are you easy to understand? An accent is fine.</span></div>
         </div>
         <p className="note">
