@@ -69,6 +69,10 @@ export type JaePassage = { title?: string; text: string };
 export type JaeExercise = {
   /** Unique inside its unit. Progress is saved under jaeKey(unit, id). */
   id: string;
+  /** Exercises with the same step are shown together on one step page. Defaults to the id. */
+  step?: string;
+  /** The step's name in the step bar, set on its first exercise. Defaults to Practice 1, 2 ... */
+  stepName?: string;
   title: string;
   instructions: string;
   passage?: JaePassage;
@@ -79,12 +83,22 @@ export type JaeExercise = {
 };
 
 /** An open question: no checking, the student compares with a model answer. */
-export type JaeOpenQuestion = { prompt: string; model: string; check: string[] };
+export type JaeOpenQuestion = {
+  prompt: string;
+  model: string;
+  check: string[];
+  /** The step (passage) it belongs to. Defaults to the unit's last practice step. */
+  step?: string;
+};
 
 export type JaeUnit = {
   slug: string;
   name: string;
   section: JaeSection;
+  /** CEFR range, from the syllabus. */
+  level: string;
+  /** One line for the unit's card. */
+  summary: string;
   /** Where it sits in the paper. */
   inExam: string;
   what: string;
@@ -112,6 +126,8 @@ const abcd = (...labels: string[]): Option[] => labels.map((label, i) => ({ valu
 const BASE_UNITS: JaeUnit[] = [
   {
     slug: "vocabulary-grammar",
+    level: "A2 to B1",
+    summary: "Choose the right word or form for gaps in short everyday texts.",
     name: "Vocabulary and grammar in context",
     section: "language",
     inExam: "Section 1, Part A · 15 gaps in short texts · 15 marks",
@@ -168,6 +184,8 @@ const BASE_UNITS: JaeUnit[] = [
   },
   {
     slug: "cloze",
+    level: "A2 to B2",
+    summary: "Fill ten gaps in one passage, using grammar and meaning.",
     name: "Cloze passage",
     section: "language",
     inExam: "Section 1, Part B in some years (2017, 2020, 2023) · 10 gaps · 15 marks",
@@ -226,6 +244,8 @@ const BASE_UNITS: JaeUnit[] = [
   },
   {
     slug: "spotting-errors",
+    level: "A2 to B2",
+    summary: "Keep or fix ten underlined parts of a passage.",
     name: "Spotting errors in context",
     section: "language",
     inExam: "Section 1, Part B in most recent years (2021, 2022, 2024, 2025) · 10 underlined parts · 15 marks",
@@ -281,6 +301,8 @@ const BASE_UNITS: JaeUnit[] = [
   },
   {
     slug: "joining-sentences",
+    level: "B1 to B2",
+    summary: "Pick the correct, logical way to join two sentences.",
     name: "Joining sentences",
     section: "language",
     inExam: "Section 1, Part C · 5 pairs of sentences · 10 marks",
@@ -381,6 +403,8 @@ const BASE_UNITS: JaeUnit[] = [
   },
   {
     slug: "everyday-english",
+    level: "A2 to B1",
+    summary: "Understand signs, notices and short messages.",
     name: "Everyday English: notices and messages",
     section: "reading",
     inExam: "Section 2, Part A · 5 questions on signs and notices · 5 marks",
@@ -453,6 +477,8 @@ const BASE_UNITS: JaeUnit[] = [
   },
   {
     slug: "reading-passages",
+    level: "B1 to C1",
+    summary: "Multiple choice, summary gaps and open questions on a short and a long passage.",
     name: "Reading passages",
     section: "reading",
     inExam: "Section 2, Parts B and C · a short passage (7.5 marks) and a long passage (17.5 marks)",
@@ -480,6 +506,8 @@ const BASE_UNITS: JaeUnit[] = [
     exercises: [
       {
         id: "mc",
+        step: "short-passage",
+        stepName: "Short passage",
         title: "Short passage and multiple choice",
         instructions: "Read the passage, then choose the best answer to each question.",
         passage: {
@@ -502,6 +530,7 @@ const BASE_UNITS: JaeUnit[] = [
       },
       {
         id: "summary",
+        step: "short-passage",
         title: "Summary of the short passage",
         instructions: "Complete the summary of paragraphs 5 and 6. Write ONE WORD from the passage in each gap.",
         type: "sentence_completion",
@@ -517,12 +546,14 @@ const BASE_UNITS: JaeUnit[] = [
     ],
     open: [
       {
-        prompt: "Why teenagers are always tired: in your own words, explain why a sixteen-year-old who goes to bed at nine may still lie awake.",
+        step: "short-passage",
+        prompt: "In your own words, explain why a sixteen-year-old who goes to bed at nine may still lie awake.",
         model: "Their body produces the hormone that makes people sleepy about two hours later than a child's body does, so they do not start to feel tired until about eleven, whatever time they go to bed.",
         check: ["You mention the body clock or the sleep hormone coming later.", "You give the time they start to feel tired (about eleven).", "You used your own words and did not copy whole sentences."],
       },
       {
-        prompt: "Why teenagers are always tired: the passage gives several ways to help tired teenagers. Which one do you think would work best for students in your school, and why?",
+        step: "short-passage",
+        prompt: "The passage gives several ways to help tired teenagers. Which one do you think would work best for students in your school, and why?",
         model: "I think keeping a regular bedtime and avoiding screens before sleep would work best. Changing the school timetable would affect parents' work and after-school activities, so it is hard to agree on. But students can change their own habits tonight, at no cost, and the passage says these habits help the body get ready for sleep.",
         check: ["You chose one idea that is in the passage (later start times, regular bedtimes, no screens, morning daylight).", "You gave at least one clear reason, linked to real life.", "You used your own words. Questions like this ask for your view, so there is no single right answer."],
       },
@@ -532,6 +563,8 @@ const BASE_UNITS: JaeUnit[] = [
   },
   {
     slug: "essay-writing",
+    level: "B2 to C1",
+    summary: "Plan and write a 200-word essay in the JAE style.",
     name: "Essay writing",
     section: "writing",
     inExam: "Section 3 · One essay from three topics · at least 200 words · 30 marks",

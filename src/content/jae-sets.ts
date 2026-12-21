@@ -202,6 +202,8 @@ export const JAE_EXTRA_SETS: Record<string, JaeExercise[]> = {
   "reading-passages": [
     {
       id: "long-mc",
+      step: "long-passage",
+      stepName: "Long passage",
       title: "Long passage and multiple choice",
       instructions: "This passage is harder, like Part C of the paper. Read it, then choose the best answer to each question.",
       passage: {
@@ -222,6 +224,7 @@ export const JAE_EXTRA_SETS: Record<string, JaeExercise[]> = {
     },
     {
       id: "long-summary",
+      step: "long-passage",
       title: "Summary of the long passage",
       instructions: "Complete the summary of paragraphs 3 and 4 of The return of the repair shop. Write ONE WORD from the passage in each gap.",
       type: "sentence_completion",
@@ -241,12 +244,14 @@ export const JAE_EXTRA_SETS: Record<string, JaeExercise[]> = {
 export const JAE_EXTRA_OPEN: Record<string, JaeOpenQuestion[]> = {
   "reading-passages": [
     {
-      prompt: "The return of the repair shop: according to the passage, what are TWO reasons why throwing away broken products is a problem?",
+      step: "long-passage",
+      prompt: "According to the passage, what are TWO reasons why throwing away broken products is a problem?",
       model: "First, electronic waste is growing very quickly and contains useful metals that are hard to get back. Second, when a product is thrown away, all the energy and materials used to make it are wasted too.",
       check: ["You give two separate reasons, both from paragraph 2.", "You use your own words (for example, hard to get back for difficult to recover)."],
     },
     {
-      prompt: "The return of the repair shop: would you take a broken item to a repair café? Explain why or why not, using ideas from the passage.",
+      step: "long-passage",
+      prompt: "Would you take a broken item to a repair café? Explain why or why not, using ideas from the passage.",
       model: "Yes. I would rather fix my headphones than buy new ones, because it saves money and creates less waste. I would also like to learn how to repair things myself, which is what repair cafés encourage, so next time I might not need help.",
       check: ["You give a clear yes or no.", "You support it with at least one idea from the passage and one from your own life.", "There is no single right answer: your reasons matter."],
     },
