@@ -81,6 +81,9 @@ export function WritingFeedbackView({ feedback: f, answer, heading }: { feedback
           </Link>
         )}
         {weakest.includes("grammar") && <Link className="btn sm" href="/grammar">Grammar structures by band</Link>}
+        {(weakest.includes("coherence") || weakest.includes("task")) && (
+          <Link className="btn sm" href="/writing/templates">Paragraph templates by band</Link>
+        )}
       </div>
 
       {answer && (

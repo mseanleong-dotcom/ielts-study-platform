@@ -100,3 +100,15 @@ describe("grammarSummary", () => {
     expect(g.questions.done).toBe(l.quiz.length);
   });
 });
+
+describe("templatesSummary", () => {
+  it("counts finished bands and right answers", async () => {
+    const { TEMPLATE_LEVELS, templateQuizKey } = await import("@/content/templates");
+    const { templatesSummary } = await import("./dashboard");
+    const l = TEMPLATE_LEVELS[1];
+    const ok = Object.fromEntries(l.quiz.map((_, i) => [i, "A"]));
+    const t = templatesSummary({ lessons: {}, attempts: [], levels: { [templateQuizKey(l.slug)]: { ok, first: {}, tries: {} } } });
+    expect(t.bands).toEqual({ done: 1, total: TEMPLATE_LEVELS.length });
+    expect(t.questions.done).toBe(l.quiz.length);
+  });
+});

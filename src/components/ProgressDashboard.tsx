@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { bandHistory, latestBands, grammarSummary, lessonsCompleted, SKILLS, vocabularySummary } from "@/lib/dashboard";
+import { bandHistory, latestBands, grammarSummary, lessonsCompleted, SKILLS, templatesSummary, vocabularySummary } from "@/lib/dashboard";
 import { jaeSummary } from "@/lib/jae";
 import { useProgress } from "@/lib/progress";
 import { useWriting } from "@/lib/writing-progress";
@@ -18,6 +18,7 @@ export function ProgressDashboard() {
   const lessons = lessonsCompleted(progress, writing);
   const vocab = vocabularySummary(progress);
   const grammar = grammarSummary(progress);
+  const templates = templatesSummary(progress);
   const jae = jaeSummary(progress);
   const target = progress.goal?.targetBand;
   const lessonTotal = SKILLS.reduce((n, s) => n + lessons[s.id].total, 0);
@@ -94,6 +95,11 @@ export function ProgressDashboard() {
           <Link href="/grammar">Grammar</Link>
           <span className="meter" role="img" aria-label={`${grammar.bands.done} of ${grammar.bands.total} bands`}><i style={{ width: `${pct(grammar.bands.done, grammar.bands.total)}%` }} /></span>
           <span className="num">{grammar.bands.done} of {grammar.bands.total}</span>
+        </div>
+        <div className="type">
+          <Link href="/writing/templates">Paragraph templates</Link>
+          <span className="meter" role="img" aria-label={`${templates.bands.done} of ${templates.bands.total} bands`}><i style={{ width: `${pct(templates.bands.done, templates.bands.total)}%` }} /></span>
+          <span className="num">{templates.bands.done} of {templates.bands.total}</span>
         </div>
       </div>
       <h2>JAE English</h2>

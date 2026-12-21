@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { WritingLessonList, WritingResults } from "@/components/WritingLists";
+import { TemplateBandList } from "@/components/Templates";
 import { WRITING_PROMPTS, WRITING_TESTS } from "@/content/writing/prompts";
 import type { WritingPrompt } from "@/content/writing/types";
 
@@ -53,8 +54,8 @@ export default function WritingHome() {
       <section>
         <h2>How Writing is marked</h2>
         <div className="crit4">
-          <div><b>Task Achievement / Response</b><span>Does your answer cover every part of the task, with a clear overview (Task 1) or position (Task 2)?</span></div>
-          <div><b>Coherence and Cohesion</b><span>Is it well organised in paragraphs, with ideas linked clearly and naturally?</span></div>
+          <div><b>Task Achievement / Response</b><span>Does your answer cover every part of the task, with a clear overview (Task 1) or position (Task 2)? <Link href="/writing/templates">Plan it with paragraph templates</Link>.</span></div>
+          <div><b>Coherence and Cohesion</b><span>Is it well organised in paragraphs, with ideas linked clearly and naturally? <Link href="/writing/templates">Build it with paragraph templates by band</Link>.</span></div>
           <div><b>Lexical Resource</b><span>Is your vocabulary wide, precise and correctly spelt? <Link href="/vocabulary">Build it with the word banks</Link>.</span></div>
           <div><b>Grammatical Range and Accuracy</b><span>Do you use a mix of sentence structures, mostly without errors? <Link href="/grammar">Build it with grammar by band</Link>.</span></div>
         </div>
@@ -86,6 +87,18 @@ export default function WritingHome() {
             </Link>
           </li>
         </ol>
+      </section>
+
+      <section>
+        <div className="sechead">
+          <h2>Paragraph templates by band</h2>
+          <Link className="btn sm" href="/writing/templates">All templates</Link>
+        </div>
+        <p className="muted">
+          A template for every paragraph of Task 1 and Task 2, from Band 5 to Band 9, with a model paragraph, a common mistake and a quiz
+          for each band. Learn the moves, then write in your own words.
+        </p>
+        <TemplateBandList />
       </section>
 
       <section>
