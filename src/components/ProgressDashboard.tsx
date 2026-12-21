@@ -99,9 +99,14 @@ export function ProgressDashboard() {
           <span className="num">{jae.units.done} of {jae.units.total}</span>
         </div>
         <div className="type">
-          <Link href="/jae">JAE questions answered</Link>
+          <Link href="/jae">JAE unit questions answered</Link>
           <span className="meter" role="img" aria-label={`${jae.questions.done} of ${jae.questions.total} questions`}><i style={{ width: `${pct(jae.questions.done, jae.questions.total)}%` }} /></span>
           <span className="num">{jae.questions.done} of {jae.questions.total}</span>
+        </div>
+        <div className="type">
+          <Link href="/jae#papers">JAE practice papers</Link>
+          <span className="meter" role="img" aria-label={`${jae.papers.done} of ${jae.papers.total} papers`}><i style={{ width: `${pct(jae.papers.done, jae.papers.total)}%` }} /></span>
+          <span className="num">{jae.papers.done} of {jae.papers.total}</span>
         </div>
       </div>
       {latest.reading == null && latest.listening == null && (

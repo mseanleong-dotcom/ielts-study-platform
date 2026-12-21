@@ -1,4 +1,6 @@
 import type { DrillItem, Option } from "./types";
+import { JAE_EXTRA_OPEN, JAE_EXTRA_SETS } from "./jae-sets";
+import { spreadAnswers } from "./jae-spread";
 
 /**
  * JAE English (Macau Four-Universities Joint Admission Examination, paper JE01).
@@ -107,7 +109,7 @@ export type JaeUnit = {
 
 const abcd = (...labels: string[]): Option[] => labels.map((label, i) => ({ value: "ABCD"[i], label }));
 
-export const JAE_UNITS: JaeUnit[] = [
+const BASE_UNITS: JaeUnit[] = [
   {
     slug: "vocabulary-grammar",
     name: "Vocabulary and grammar in context",
@@ -140,7 +142,7 @@ export const JAE_UNITS: JaeUnit[] = [
     exercises: [
       {
         id: "set1",
-        title: "Practice set: three short texts",
+        title: "Practice set 1: three short texts",
         instructions: "Read each text, then choose the best option for each gap.",
         passage: {
           text:
@@ -195,7 +197,7 @@ export const JAE_UNITS: JaeUnit[] = [
     exercises: [
       {
         id: "set1",
-        title: "Practice passage: Night markets",
+        title: "Practice passage 1: Night markets",
         instructions: "Read the passage, then choose the best option for each gap.",
         passage: {
           title: "Night markets",
@@ -253,7 +255,7 @@ export const JAE_UNITS: JaeUnit[] = [
     exercises: [
       {
         id: "set1",
-        title: "Practice passage: Why I started cycling to school",
+        title: "Practice passage 1: Why I started cycling to school",
         instructions: "Each underlined part is numbered. Choose A (NO CHANGE) if it is correct, or the option that fixes it.",
         passage: {
           title: "Why I started cycling to school",
@@ -308,7 +310,7 @@ export const JAE_UNITS: JaeUnit[] = [
     exercises: [
       {
         id: "set1",
-        title: "Practice set: The coding club",
+        title: "Practice set 1: The coding club",
         instructions: "Choose the option that joins each pair of sentences correctly and logically.",
         type: "multiple_choice",
         items: [
@@ -405,7 +407,7 @@ export const JAE_UNITS: JaeUnit[] = [
     exercises: [
       {
         id: "set1",
-        title: "Practice set: five short texts",
+        title: "Practice set 1: five short texts",
         instructions: "Read each text and choose the best answer.",
         type: "multiple_choice",
         items: [
@@ -478,7 +480,7 @@ export const JAE_UNITS: JaeUnit[] = [
     exercises: [
       {
         id: "mc",
-        title: "Passage and multiple choice",
+        title: "Short passage and multiple choice",
         instructions: "Read the passage, then choose the best answer to each question.",
         passage: {
           title: "Why teenagers are always tired",
@@ -500,7 +502,7 @@ export const JAE_UNITS: JaeUnit[] = [
       },
       {
         id: "summary",
-        title: "Summary",
+        title: "Summary of the short passage",
         instructions: "Complete the summary of paragraphs 5 and 6. Write ONE WORD from the passage in each gap.",
         type: "sentence_completion",
         wordLimit: 1,
@@ -515,12 +517,12 @@ export const JAE_UNITS: JaeUnit[] = [
     ],
     open: [
       {
-        prompt: "In your own words, explain why a sixteen-year-old who goes to bed at nine may still lie awake.",
+        prompt: "Why teenagers are always tired: in your own words, explain why a sixteen-year-old who goes to bed at nine may still lie awake.",
         model: "Their body produces the hormone that makes people sleepy about two hours later than a child's body does, so they do not start to feel tired until about eleven, whatever time they go to bed.",
         check: ["You mention the body clock or the sleep hormone coming later.", "You give the time they start to feel tired (about eleven).", "You used your own words and did not copy whole sentences."],
       },
       {
-        prompt: "The passage gives several ways to help tired teenagers. Which one do you think would work best for students in your school, and why?",
+        prompt: "Why teenagers are always tired: the passage gives several ways to help tired teenagers. Which one do you think would work best for students in your school, and why?",
         model: "I think keeping a regular bedtime and avoiding screens before sleep would work best. Changing the school timetable would affect parents' work and after-school activities, so it is hard to agree on. But students can change their own habits tonight, at no cost, and the passage says these habits help the body get ready for sleep.",
         check: ["You chose one idea that is in the passage (later start times, regular bedtimes, no screens, morning daylight).", "You gave at least one clear reason, linked to real life.", "You used your own words. Questions like this ask for your view, so there is no single right answer."],
       },
@@ -665,6 +667,16 @@ export const JAE_UNITS: JaeUnit[] = [
     bridge: { href: "/writing/learn/task2-opinion", label: "IELTS Writing Task 2 lesson: opinion essays" },
   },
 ];
+
+/** Gap-fill units whose answers are spread across A to D (true: keep A as NO CHANGE). */
+const SPREAD: Record<string, boolean> = { "vocabulary-grammar": false, cloze: false, "spotting-errors": true };
+
+/** Every unit, with its extra practice sets from jae-sets.ts. */
+export const JAE_UNITS: JaeUnit[] = BASE_UNITS.map((u) => {
+  const open = [...(u.open ?? []), ...(JAE_EXTRA_OPEN[u.slug] ?? [])];
+  const exercises = [...u.exercises, ...(JAE_EXTRA_SETS[u.slug] ?? [])].map((ex) => (SPREAD[u.slug] == null ? ex : spreadAnswers(ex, SPREAD[u.slug], u.slug)));
+  return { ...u, exercises, open: open.length ? open : undefined };
+});
 
 export const getJaeUnit = (slug: string) => JAE_UNITS.find((u) => u.slug === slug);
 
