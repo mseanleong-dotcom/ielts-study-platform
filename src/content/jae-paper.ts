@@ -1,5 +1,6 @@
 import type { Option } from "./types";
 import type { JaeExercise, JaeOpenQuestion, JaeSection } from "./jae";
+import { MORE_PAPERS } from "./jae-papers-more";
 import { spreadAnswers } from "./jae-spread";
 
 /**
@@ -333,7 +334,9 @@ const PAPER_1: JaeMock = {
 
 /** Spread the gap-fill answers in Part A and Part B across A to D. */
 function spread(paper: JaeMock): JaeMock {
-  const keep: Record<string, boolean> = { s1a: false, s1b: true };
+  // Part B keeps A as NO CHANGE when it is spotting errors.
+  const partB = paper.sections.flatMap((s) => s.parts).find((p) => p.id === "s1b");
+  const keep: Record<string, boolean> = { s1a: false, s1b: partB?.unit === "spotting-errors" };
   return {
     ...paper,
     sections: paper.sections.map((s) => ({
@@ -343,7 +346,7 @@ function spread(paper: JaeMock): JaeMock {
   };
 }
 
-export const JAE_PAPERS: JaeMock[] = [spread(PAPER_1)];
+export const JAE_PAPERS: JaeMock[] = [PAPER_1, ...MORE_PAPERS].map(spread);
 
 export const getJaePaper = (slug: string) => JAE_PAPERS.find((p) => p.slug === slug);
 

@@ -119,7 +119,7 @@ export function JaeHomeTiles() {
         ok: c.done === c.total,
       };
     }),
-    { href: "/jae/practice", step: "5", name: "Practice papers", blurb: "A full paper in the real layout, section by section, with a review at the end.", status: `${JAE_PAPERS.length} ${JAE_PAPERS.length === 1 ? "paper" : "papers"} · ${papersDone} done`, ok: papersDone === JAE_PAPERS.length },
+    { href: "/jae/practice", step: "5", name: "Practice papers", blurb: "Full papers in the real layout, section by section, with a review at the end.", status: `${JAE_PAPERS.length} ${JAE_PAPERS.length === 1 ? "paper" : "papers"} · ${papersDone} done`, ok: papersDone === JAE_PAPERS.length },
   ];
   return (
     <div className="jtiles">
@@ -324,6 +324,10 @@ export function JaeUnitStepView({ unit, stepId }: { unit: JaeUnit; stepId: strin
 }
 
 /** The practice papers, with how many questions have been answered. */
+/** Which Part B a paper uses: the real exam alternates between a cloze passage and spotting errors. */
+const partBName = (paper: JaeMock) =>
+  paper.sections.flatMap((s) => s.parts).find((p) => p.id === "s1b")?.unit === "cloze" ? "Part B: cloze" : "Part B: spotting errors";
+
 export function JaePaperList() {
   const progress = useProgress();
   return (
@@ -335,7 +339,7 @@ export function JaePaperList() {
             <Link href={`/jae/practice/${paper.slug}`} className="pathcard">
               <span className="step">{p.done >= p.total ? "✓" : i + 1}</span>
               <span>
-                <span className="nm">{paper.title}<span className="lvl-chip">Full paper</span></span>
+                <span className="nm">{paper.title}<span className="lvl-chip">{partBName(paper)}</span></span>
                 <span className={`st ${p.done >= p.total ? "ok" : ""}`}>
                   {p.done >= p.total ? `Done · ${p.first} of ${p.total} right first time` : p.done ? `In progress · ${p.done} of ${p.total} questions` : `${p.total} questions and an essay · not started`}
                 </span>
