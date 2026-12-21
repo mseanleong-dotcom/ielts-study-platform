@@ -2,7 +2,7 @@ import Link from "next/link";
 import { GrammarBandList, GrammarFocus, JaeGrammarMap } from "@/components/Grammar";
 import { GRAMMAR_BANDS, GRAMMAR_LADDERS, GRAMMAR_LEVELS, GRAMMAR_TRAPS } from "@/content/grammar";
 
-export const metadata = { title: "Grammar · IELTS Academic Prep" };
+export const metadata = { title: "Grammar · Mr Seanie" };
 
 const BAND_CLASS = { 5: "b5", 6: "b6", 7: "b7", 8: "b8", 9: "b9" } as const;
 

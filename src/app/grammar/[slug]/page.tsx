@@ -9,7 +9,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/grammar/[slug]">) {
   const { slug } = await params;
   const level = getGrammarLevel(slug);
-  return { title: `${level ? `Band ${level.band}` : "Grammar"} · Grammar · IELTS Academic Prep` };
+  return { title: `${level ? `Band ${level.band}` : "Grammar"} · Grammar · Mr Seanie` };
 }
 
 export default async function GrammarLevelPage({ params }: PageProps<"/grammar/[slug]">) {

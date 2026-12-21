@@ -2,7 +2,7 @@ import Link from "next/link";
 import { VocabFocus, VocabTopicList } from "@/components/Vocabulary";
 import { PARAPHRASE_METHODS, VOCAB_BAND_INFO, VOCAB_BANDS, VOCAB_TRAPS } from "@/content/vocabulary";
 
-export const metadata = { title: "Vocabulary · IELTS Academic Prep" };
+export const metadata = { title: "Vocabulary · Mr Seanie" };
 
 export default function VocabularyHome() {
   return (

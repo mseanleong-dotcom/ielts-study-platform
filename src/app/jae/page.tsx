@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { JaeHomeTiles } from "@/components/Jae";
 
-export const metadata = { title: "JAE English · IELTS Academic Prep" };
+export const metadata = { title: "JAE English · Mr Seanie" };
 
 export default function JaeHome() {
   return (

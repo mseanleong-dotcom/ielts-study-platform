@@ -2,7 +2,7 @@ import Link from "next/link";
 import { CriteriaTable, ScoreBandTable } from "@/components/CriteriaTable";
 import { OFFICIAL_DESCRIPTORS, SCORE_BANDS, SPEAKING_COLUMNS, SPEAKING_ROWS, WRITING_COLUMNS, WRITING_ROWS } from "@/content/criteria";
 
-export const metadata = { title: "Band criteria · IELTS Academic Prep" };
+export const metadata = { title: "Band criteria · Mr Seanie" };
 
 export default function CriteriaPage() {
   return (

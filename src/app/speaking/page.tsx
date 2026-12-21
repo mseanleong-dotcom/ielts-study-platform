@@ -2,7 +2,7 @@ import Link from "next/link";
 import { SpeakingCriteriaSummary, SpeakingLessonList, SpeakingResultsTable, SpeakingTestList } from "@/components/SpeakingSection";
 import { SPEAKING_TESTS } from "@/content/speaking";
 
-export const metadata = { title: "Speaking · IELTS Academic Prep" };
+export const metadata = { title: "Speaking · Mr Seanie" };
 
 export default function SpeakingHome() {
   return (

@@ -4,7 +4,7 @@ import { TemplateBandList } from "@/components/Templates";
 import { WRITING_PROMPTS, WRITING_TESTS } from "@/content/writing/prompts";
 import type { WritingPrompt } from "@/content/writing/types";
 
-export const metadata = { title: "Writing · IELTS Academic Prep" };
+export const metadata = { title: "Writing · Mr Seanie" };
 
 function PromptList({ prompts }: { prompts: WritingPrompt[] }) {
   return (

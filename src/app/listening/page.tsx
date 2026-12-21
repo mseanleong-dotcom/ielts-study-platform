@@ -2,7 +2,7 @@ import Link from "next/link";
 import { LessonList, RecentResults } from "@/components/LessonList";
 import { ListeningTestList } from "@/components/TestLists";
 
-export const metadata = { title: "Listening · IELTS Academic Prep" };
+export const metadata = { title: "Listening · Mr Seanie" };
 
 export default function ListeningHome() {
   return (

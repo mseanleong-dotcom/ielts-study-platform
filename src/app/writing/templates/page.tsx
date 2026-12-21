@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ParagraphLadders, SampleTask, TemplateBandList, TemplateFocus } from "@/components/Templates";
 import { PARAGRAPH_PLANS, TEMPLATE_LEVELS, TEMPLATE_TRAPS } from "@/content/templates";
 
-export const metadata = { title: "Paragraph templates · Writing · IELTS Academic Prep" };
+export const metadata = { title: "Paragraph templates · Writing · Mr Seanie" };
 
 export default function TemplatesHome() {
   return (

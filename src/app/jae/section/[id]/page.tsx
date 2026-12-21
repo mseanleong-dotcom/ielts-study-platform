@@ -18,7 +18,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/jae/section/[id]">) {
   const { id } = await params;
-  return { title: `${isSection(id) ? JAE_SECTIONS[id].name : "Section"} · JAE English · IELTS Academic Prep` };
+  return { title: `${isSection(id) ? JAE_SECTIONS[id].name : "Section"} · JAE English · Mr Seanie` };
 }
 
 export default async function JaeSectionPage({ params }: PageProps<"/jae/section/[id]">) {

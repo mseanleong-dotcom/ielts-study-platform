@@ -11,7 +11,7 @@ export async function generateMetadata({ params }: PageProps<"/jae/[slug]/[step]
   const { slug, step } = await params;
   const unit = getJaeUnit(slug);
   const name = unit && unitSteps(unit).find((s) => s.id === step)?.name;
-  return { title: `${name ?? "Practice"} · ${unit?.name ?? "JAE English"} · JAE English · IELTS Academic Prep` };
+  return { title: `${name ?? "Practice"} · ${unit?.name ?? "JAE English"} · JAE English · Mr Seanie` };
 }
 
 export default async function JaeUnitStepPage({ params }: PageProps<"/jae/[slug]/[step]">) {

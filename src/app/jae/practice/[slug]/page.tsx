@@ -8,7 +8,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/jae/practice/[slug]">) {
   const { slug } = await params;
-  return { title: `${getJaePaper(slug)?.title ?? "Practice paper"} · JAE English · IELTS Academic Prep` };
+  return { title: `${getJaePaper(slug)?.title ?? "Practice paper"} · JAE English · Mr Seanie` };
 }
 
 export default async function JaePaperPage({ params }: PageProps<"/jae/practice/[slug]">) {

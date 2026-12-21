@@ -11,7 +11,7 @@ export async function generateMetadata({ params }: PageProps<"/jae/practice/[slu
   const { slug, step } = await params;
   const paper = getJaePaper(slug);
   const name = paper && paperSteps(paper).find((s) => s.id === step)?.name;
-  return { title: `${name ?? "Section"} · ${paper?.title ?? "Practice paper"} · JAE English · IELTS Academic Prep` };
+  return { title: `${name ?? "Section"} · ${paper?.title ?? "Practice paper"} · JAE English · Mr Seanie` };
 }
 
 export default async function JaePaperStepPage({ params }: PageProps<"/jae/practice/[slug]/[step]">) {
