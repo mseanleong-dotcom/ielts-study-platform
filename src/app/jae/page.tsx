@@ -1,4 +1,4 @@
-import { JaeUnitList } from "@/components/Jae";
+import { JaePaperList, JaeUnitList } from "@/components/Jae";
 import { JAE_FACTS, JAE_OFFICIAL, JAE_PART_B_HISTORY, JAE_PAPER, JAE_SECTIONS, JAE_TIMING, JAE_UNITS } from "@/content/jae";
 import Link from "next/link";
 
@@ -21,6 +21,12 @@ export default function JaeHome() {
         <h2>JAE learning path</h2>
         <p className="muted">Work through the units in order, or start with the part you find hardest.</p>
         <JaeUnitList />
+      </section>
+
+      <section id="papers">
+        <h2>Practice papers</h2>
+        <p className="muted">A full paper in the real layout, all written by us. Try one after the units, in 2 hours if you want exam conditions.</p>
+        <JaePaperList />
       </section>
 
       <section>

@@ -4,7 +4,8 @@ import Link from "next/link";
 import { Fragment, useState, type ReactNode } from "react";
 import { JAE_SECTIONS, JAE_UNITS, jaeKey, type JaeExercise, type JaeOpenQuestion, type JaePassage, type JaeUnit } from "@/content/jae";
 import { EMPTY_LESSON, recordLevelCheck, useProgress, type ProgressState } from "@/lib/progress";
-import { jaeUnitProgress } from "@/lib/jae";
+import { jaePaperProgress, jaeUnitProgress } from "@/lib/jae";
+import { JAE_PAPERS, type JaeMock } from "@/content/jae-paper";
 import { DrillSet } from "./LevelPractice";
 
 function unitLabel(progress: ProgressState, unit: JaeUnit) {
@@ -57,14 +58,15 @@ export function JaePassageView({ passage }: { passage: JaePassage }) {
   );
 }
 
-function ExerciseBlock({ unit, ex }: { unit: JaeUnit; ex: JaeExercise }) {
-  const key = jaeKey(unit.slug, ex.id);
+function ExerciseBlock({ base, ex, heading }: { base: string; ex: JaeExercise; heading?: ReactNode }) {
+  const key = jaeKey(base, ex.id);
   const progress = useProgress().levels?.[key] ?? EMPTY_LESSON;
   const done = Object.keys(progress.ok).length;
   const first = Object.values(progress.first).filter(Boolean).length;
   return (
     <section className="levels">
       <h2>{ex.title}</h2>
+      {heading}
       {ex.passage && <JaePassageView passage={ex.passage} />}
       <DrillSet
         key={key}
@@ -155,7 +157,7 @@ export function JaeUnitView({ unit, next }: { unit: JaeUnit; next?: JaeUnit }) {
         </section>
       )}
 
-      {unit.exercises.map((ex) => <ExerciseBlock key={ex.id} unit={unit} ex={ex} />)}
+      {unit.exercises.map((ex) => <ExerciseBlock key={ex.id} base={unit.slug} ex={ex} />)}
 
       {unit.open && (
         <section>
@@ -179,6 +181,73 @@ export function JaeUnitView({ unit, next }: { unit: JaeUnit; next?: JaeUnit }) {
         <p><b>Tip:</b> {unit.tip}{unit.bridge && <> Also preparing for IELTS? See <Link href={unit.bridge.href}>{unit.bridge.label}</Link>.</>}</p>
         <Link className="btn" href="/jae">All JAE units</Link>
         {next && <Link className="btn primary" href={`/jae/${next.slug}`}>Next: {next.name}</Link>}
+      </div>
+    </article>
+  );
+}
+
+/** The practice papers, with how many questions have been answered. */
+export function JaePaperList() {
+  const progress = useProgress();
+  return (
+    <ol className="path">
+      {JAE_PAPERS.map((paper, i) => {
+        const p = jaePaperProgress(progress, paper);
+        return (
+          <li key={paper.slug}>
+            <Link href={`/jae/practice/${paper.slug}`} className="pathcard">
+              <span className="step">{i + 1}</span>
+              <span>
+                <span className="nm">{paper.title}<span className="lvl-chip">Full paper</span></span>
+                <span className={`st ${p.done >= p.total ? "ok" : ""}`}>
+                  {p.done >= p.total ? `Done · ${p.first} of ${p.total} right first time` : p.done ? `In progress · ${p.done} of ${p.total} questions` : `${p.total} questions and an essay · not started`}
+                </span>
+              </span>
+            </Link>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
+/** A full practice paper in the real layout: every part checked, open questions and essay compared with models. */
+export function JaePaperView({ paper }: { paper: JaeMock }) {
+  const p = jaePaperProgress(useProgress(), paper);
+  return (
+    <article className="lesson jae">
+      <p className="crumb"><Link href="/jae">JAE English</Link> · Practice papers</p>
+      <h1>JAE English: {paper.title}</h1>
+      <p className="what">{paper.intro}</p>
+      <p className={`status ${p.done >= p.total ? "ok" : ""}`}>{p.done ? `${p.done} of ${p.total} questions answered · ${p.first} right first time` : `${p.total} questions · not started`}</p>
+
+      {paper.sections.map((s) => (
+        <Fragment key={s.section}>
+          <h2 className="jsec">{JAE_SECTIONS[s.section].name} ({JAE_SECTIONS[s.section].marks} marks)</h2>
+          {s.parts.map((part) => (
+            <Fragment key={part.id}>
+              <ExerciseBlock base={paper.slug} ex={part.exercise} heading={<p className="note">{part.marks}</p>} />
+              {part.open && (
+                <section>
+                  <h2>Part C · Part 3: Open-ended questions</h2>
+                  <p className="ins">Answer in complete sentences, in your own words. These are not checked: compare your answer with the model and the checklist.</p>
+                  {part.open.map((q, i) => <OpenQuestion key={q.prompt} q={q} n={i + 1} />)}
+                </section>
+              )}
+            </Fragment>
+          ))}
+        </Fragment>
+      ))}
+
+      <h2 className="jsec">{JAE_SECTIONS.writing.name} ({JAE_SECTIONS.writing.marks} marks)</h2>
+      <section>
+        <p className="ins">Choose ONE topic and write an essay of at least 200 words, in essay format (not a letter). Allow about 40 minutes. Essays are not marked here: check yours with the list in the <Link href="/jae/essay-writing">essay writing unit</Link>.</p>
+        <ol className="tips">{paper.topics.map((t) => <li key={t}>{t}</li>)}</ol>
+      </section>
+
+      <div className="next">
+        <p><b>Finished?</b> Go back to the unit for any part where you got fewer than three quarters right first time.</p>
+        <Link className="btn" href="/jae">All JAE units</Link>
       </div>
     </article>
   );

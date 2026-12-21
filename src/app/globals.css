@@ -624,3 +624,4 @@ button.pathcard{width:100%;text-align:left;font:inherit;cursor:pointer}
 .jopen p{margin:0}
 .jopen textarea{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:inherit}
 .jopen .btn{justify-self:start}
+.jae h2.jsec{margin-top:36px;padding-top:12px;border-top:2px solid var(--line)}
