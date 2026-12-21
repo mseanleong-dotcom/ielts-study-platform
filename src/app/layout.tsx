@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Fredoka, Lilita_One, Source_Serif_4 } from "next/font/google";
 import { AuthStatus } from "@/components/AuthStatus";
+import { SiteHeader } from "@/components/SiteHeader";
 import { SiteNav } from "@/components/SiteNav";
 import { BRAND } from "@/content/brand";
 import "./globals.css";
@@ -20,7 +21,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${sans.variable} ${display.variable} ${serif.variable}`}>
       <body>
-        <header className="site">
+        <SiteHeader>
           <Link href="/" className="brand" aria-label={`${BRAND.siteName} home`}>
             {/* Brand guide: the full logo needs at least 160px; phones show the windmill icon (48px) instead. */}
             <picture>
@@ -31,10 +32,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <SiteNav />
           <div className="grow" />
           <AuthStatus />
-          {/* Mr Seanie himself, peeking over the bottom edge of the top bar: decoration only. */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={BRAND.bust} alt="" className="site-mascot" width={90} height={90} />
-        </header>
+        </SiteHeader>
         <main className="main">{children}</main>
       </body>
     </html>

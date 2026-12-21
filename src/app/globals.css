@@ -17,9 +17,7 @@ button{cursor:pointer}
 .site{display:flex;align-items:center;gap:20px;flex-wrap:wrap;min-height:var(--head);padding:8px max(16px,2vw);background:var(--yellow);border-bottom:3px solid var(--ink)}
 .brand{display:flex;align-items:center;text-decoration:none}
 .brand img{height:80px;width:auto;display:block}
-.site-mascot{align-self:flex-end;height:88px;width:auto;margin:0 0 -8px -4px;pointer-events:none}
 /* The welcome page already shows the logo, so it has no top bar. */
-body:has(.welcome) .site{display:none}
 .welcome-auth{position:absolute;top:14px;right:max(16px,2vw);z-index:2;display:flex;align-items:center;gap:10px}
 .guest{font-size:15px;color:var(--ink);border:1px solid var(--ink);border-radius:999px;padding:4px 10px;background:var(--yellow-soft)}
 .who{display:flex;align-items:center;gap:10px;font-size:16px}
@@ -565,6 +563,7 @@ button.pathcard{width:100%;text-align:left;font:inherit;cursor:pointer}
 .mepill{display:inline-flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none;font-weight:600;font-size:16px;min-height:44px}
 .mepill:hover>span:last-child{text-decoration:underline}
 .mepill .initial{font-size:15px!important}
+.me-mascot{height:40px;width:auto;flex:none}
 .profile h2{margin-top:36px}
 .pcard{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:clamp(18px,3vw,28px)}
 .pcard h1{font-size:clamp(28px,4vw,40px);line-height:1.1;letter-spacing:-.02em;margin:0 0 8px}
@@ -737,8 +736,8 @@ details.ladder{scroll-margin-top:calc(var(--head) + 12px)}
 .welcome-logo{width:min(72%,300px);justify-self:start;margin-right:auto}
 .welcome::before{right:-60%;top:-20%}
 }
-@media (max-width:760px){.site{gap:10px;flex-wrap:nowrap}.brand img{height:48px}.site-mascot{height:52px}}
-@media (max-width:420px){.site-mascot{height:44px}.site .guest{display:none}}
+@media (max-width:760px){.site{gap:10px;flex-wrap:nowrap}.brand img{height:48px}}
+@media (max-width:420px){.site .guest{display:none}}
 @media (max-width:520px){.welcome-choices{grid-template-columns:minmax(0,1fr);width:100%}}
 @media (prefers-reduced-motion:reduce){.choice{transition:none}.choice:hover{transform:none}}
 .ielts-facts{margin-top:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,11em),1fr))}

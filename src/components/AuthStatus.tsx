@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { onSyncStatus, signOutWithSync, startCloudSync, type SyncStatus } from "@/lib/cloud-sync";
 import { useProfile } from "@/lib/profile";
 import { getSupabase, supabaseConfigured } from "@/lib/supabase";
+import { BRAND } from "@/content/brand";
 import { FramedPhoto } from "./FramedPhoto";
 
 const SYNC_LABEL: Record<SyncStatus, string> = {
@@ -19,7 +20,13 @@ function ProfileLink() {
   const profile = useProfile();
   return (
     <Link href="/profile" className="mepill" title="Your profile and progress">
-      <FramedPhoto photo={profile.photo} frameId={profile.frameId} name={profile.displayName} size={34} />
+      {profile.photo ? (
+        <FramedPhoto photo={profile.photo} frameId={profile.frameId} name={profile.displayName} size={40} />
+      ) : (
+        // Until the student adds their own photo, Mr Seanie stands in (decoration only).
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={BRAND.bust} alt="" className="me-mascot" width={40} height={40} />
+      )}
       <span>{profile.displayName || "My profile"}</span>
     </Link>
   );
