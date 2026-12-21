@@ -12,6 +12,8 @@ export type JaeMockPart = {
   id: string;
   label: string;
   marks: string;
+  /** The JAE unit to revise for this part. */
+  unit: string;
   exercise: JaeExercise;
   open?: JaeOpenQuestion[];
 };
@@ -37,6 +39,7 @@ const PAPER_1: JaeMock = {
       parts: [
         {
           id: "s1a",
+          unit: "vocabulary-grammar",
           label: "Part A: Vocabulary and grammar in context",
           marks: "15 marks, 1 mark each",
           exercise: {
@@ -73,6 +76,7 @@ const PAPER_1: JaeMock = {
         },
         {
           id: "s1b",
+          unit: "spotting-errors",
           label: "Part B: Spotting errors in context",
           marks: "15 marks, 1.5 marks each",
           exercise: {
@@ -104,6 +108,7 @@ const PAPER_1: JaeMock = {
         },
         {
           id: "s1c",
+          unit: "joining-sentences",
           label: "Part C: Joining sentences",
           marks: "10 marks, 2 marks each",
           exercise: {
@@ -182,6 +187,7 @@ const PAPER_1: JaeMock = {
       parts: [
         {
           id: "s2a",
+          unit: "everyday-english",
           label: "Part A: Everyday English",
           marks: "5 marks, 1 mark each",
           exercise: {
@@ -230,6 +236,7 @@ const PAPER_1: JaeMock = {
         },
         {
           id: "s2b",
+          unit: "reading-passages",
           label: "Part B: Short passage",
           marks: "7.5 marks, 1.5 marks each",
           exercise: {
@@ -257,6 +264,7 @@ const PAPER_1: JaeMock = {
         },
         {
           id: "s2c1",
+          unit: "reading-passages",
           label: "Part C: Long passage · Part 1: Multiple choice",
           marks: "4.5 marks, 1.5 marks each",
           exercise: {
@@ -283,6 +291,7 @@ const PAPER_1: JaeMock = {
         },
         {
           id: "s2c2",
+          unit: "reading-passages",
           label: "Part C · Part 2: Summary",
           marks: "5 marks, 1 mark each",
           exercise: {

@@ -42,7 +42,7 @@ export function SpeakingMockStart({ test, mode }: { test: SpeakingTest; mode: "m
 
   return (
     <div className="lesson">
-      <p className="crumb"><Link href="/">Learning path</Link> · <Link href="/speaking">Speaking</Link> · {formal ? "Formal mock" : "Guided walkthrough"}</p>
+      <p className="crumb"><Link href="/ielts">IELTS</Link> · <Link href="/speaking">Speaking</Link> · {formal ? "Formal mock" : "Guided walkthrough"}</p>
       <h1>{title}</h1>
       <p className="what">{test.subtitle}</p>
       {formal ? (

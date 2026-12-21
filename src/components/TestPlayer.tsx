@@ -299,7 +299,7 @@ export function Result({
           Band estimate uses the common Academic Reading conversion table, which matches the published IELTS benchmarks (15 = band 5, 23 = 6, 30 = 7, 35 = 8). Real tests vary slightly by version.
         </p>
         <div className="row">
-          <Link className="btn" href="/">Back to learning path</Link>
+          <Link className="btn" href="/ielts">Back to learning path</Link>
         </div>
       </div>
     </div>

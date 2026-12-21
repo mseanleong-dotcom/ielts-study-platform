@@ -104,7 +104,7 @@ export function GrammarLevelView({ level }: { level: GrammarLevel }) {
 
   return (
     <article className="lesson vocab grammar">
-      <p className="crumb"><Link href="/">Learning path</Link> · <Link href="/grammar">Grammar</Link> · Band {level.band}</p>
+      <p className="crumb"><Link href="/ielts">IELTS</Link> · <Link href="/grammar">Grammar</Link> · Band {level.band}</p>
       <h1>Band {level.band} grammar: {level.title}</h1>
       <p className="lvl-reason"><b>Your focus: Band {focus} grammar.</b> {reason}</p>
 

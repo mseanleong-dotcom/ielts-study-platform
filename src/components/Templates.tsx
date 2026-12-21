@@ -148,7 +148,7 @@ export function TemplateLevelView({ level }: { level: TemplateLevel }) {
   return (
     <article className="lesson vocab grammar templates">
       <p className="crumb">
-        <Link href="/">Learning path</Link> · <Link href="/writing">Writing</Link> · <Link href="/writing/templates">Paragraph templates</Link> · Band {level.band}
+        <Link href="/ielts">IELTS</Link> · <Link href="/writing">Writing</Link> · <Link href="/writing/templates">Paragraph templates</Link> · Band {level.band}
       </p>
       <h1>Band {level.band} paragraph templates: {level.title}</h1>
       <p className="lvl-reason"><b>Your focus: Band {focus} templates.</b> {reason}</p>

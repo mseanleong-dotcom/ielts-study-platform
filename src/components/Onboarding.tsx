@@ -35,7 +35,7 @@ export function Onboarding({ only }: { only?: "listening" | "writing" | "speakin
     if (take) setStep("test");
     else {
       skipPlacement();
-      router.push("/");
+      router.push("/ielts");
     }
   }
 
@@ -251,7 +251,7 @@ function PlacementResult({ r, l, target, onPick }: { r: Submitted; l: Submitted 
               ) : (
                 <Link className="btn primary" href={`/learn/${first.slug}`}>Start with {first.name}</Link>
               )}
-              <Link className="btn" href="/">Go to my learning path</Link>
+              <Link className="btn" href="/ielts">Go to my learning path</Link>
             </div>
             {(w || sp) && (
               <>
@@ -336,7 +336,7 @@ function ListeningOnly() {
                 test. Your recommended lesson order now includes the Listening question types.
               </p>
               <div className="row start">
-                <Link className="btn primary" href="/">Go to my learning path</Link>
+                <Link className="btn primary" href="/ielts">Go to my learning path</Link>
               </div>
             </div>
           </div>
@@ -369,7 +369,7 @@ function ListeningOnly() {
       </p>
       <div className="row start">
         <button className="btn primary" type="button" onClick={() => setStarted(true)}>Start the Listening part</button>
-        <Link className="btn" href="/">Not now</Link>
+        <Link className="btn" href="/ielts">Not now</Link>
       </div>
     </div>
   );
@@ -391,5 +391,5 @@ function ExtraOnly({ skill }: { skill: "writing" | "speaking" }) {
     );
   }
   const Part = skill === "writing" ? PlacementWriting : PlacementSpeaking;
-  return <Part onDone={() => router.push("/")} doneLabel="Go to my learning path" />;
+  return <Part onDone={() => router.push("/ielts")} doneLabel="Go to my learning path" />;
 }

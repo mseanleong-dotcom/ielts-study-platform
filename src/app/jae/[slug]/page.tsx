@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { JaeUnitView } from "@/components/Jae";
+import { JaeUnitStepView } from "@/components/Jae";
 import { getJaeUnit, JAE_UNITS } from "@/content/jae";
 
 export function generateStaticParams() {
@@ -15,6 +15,5 @@ export default async function JaeUnitPage({ params }: PageProps<"/jae/[slug]">) 
   const { slug } = await params;
   const unit = getJaeUnit(slug);
   if (!unit) notFound();
-  const next = JAE_UNITS[JAE_UNITS.indexOf(unit) + 1];
-  return <JaeUnitView key={unit.slug} unit={unit} next={next} />;
+  return <JaeUnitStepView key={unit.slug} unit={unit} stepId="learn" />;
 }
