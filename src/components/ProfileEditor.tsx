@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRef, useState } from "react";
-import { FRAMES } from "@/content/frames";
+import { FRAME_GROUPS, FRAMES } from "@/content/frames";
 import { ABOUT_MAX, checkPhotoFile, NAME_MAX, PHOTO_TYPES, removePhoto, saveProfileDetails, setPhoto, useProfile } from "@/lib/profile";
 import { saveGoal, useProgress } from "@/lib/progress";
 import { supabaseConfigured } from "@/lib/supabase";
@@ -84,15 +84,20 @@ export function ProfileEditor({ signedIn, onDone }: { signedIn: boolean; onDone:
       <div className="pedit-fields">
         <fieldset className="frames">
           <legend>Photo frame</legend>
-          <div className="framepick">
-            {FRAMES.map((f) => (
-              <label key={f.id} className={f.id === frameId ? "on" : ""}>
-                <input type="radio" name="frame" value={f.id} checked={f.id === frameId} onChange={() => setFrameId(f.id)} />
-                <FramedPhoto photo={profile.photo} frameId={f.id} name={name} size={72} />
-                <span>{f.name}</span>
-              </label>
-            ))}
-          </div>
+          {FRAME_GROUPS.map((g) => (
+            <div key={g} className="framegroup">
+              <p className="framegroup-name">{g}</p>
+              <div className="framepick">
+                {FRAMES.filter((f) => f.group === g).map((f) => (
+                  <label key={f.id} className={f.id === frameId ? "on" : ""}>
+                    <input type="radio" name="frame" value={f.id} checked={f.id === frameId} onChange={() => setFrameId(f.id)} />
+                    <FramedPhoto photo={profile.photo} frameId={f.id} name={name} size={72} />
+                    <span>{f.name}</span>
+                  </label>
+                ))}
+              </div>
+            </div>
+          ))}
         </fieldset>
 
         <label htmlFor="pname">Your name</label>

@@ -87,6 +87,12 @@ describe("frames", () => {
     }
     expect(getFrame("gone")).toBe(DEFAULT_FRAME);
   });
+
+  it("all sit in a known group, and every group has at least three", async () => {
+    const { FRAME_GROUPS } = await import("@/content/frames");
+    for (const f of FRAMES) expect(FRAME_GROUPS).toContain(f.group);
+    for (const g of FRAME_GROUPS) expect(FRAMES.filter((f) => f.group === g).length).toBeGreaterThanOrEqual(3);
+  });
 });
 
 describe("grammarSummary", () => {

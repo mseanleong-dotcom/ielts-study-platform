@@ -586,6 +586,8 @@ button.pathcard{width:100%;text-align:left;font:inherit;cursor:pointer}
 .frames{border:0;padding:0;margin:0}
 .frames legend{font-weight:600;padding:0;margin-bottom:6px}
 .framepick{display:flex;gap:10px;flex-wrap:wrap}
+.framegroup+.framegroup{margin-top:12px}
+.framegroup-name{margin:0 0 6px;font-size:15px;font-weight:600;color:var(--soft);text-transform:uppercase;letter-spacing:.06em}
 .framepick label{display:grid;justify-items:center;gap:4px;padding:8px;border:2px solid var(--line);border-radius:10px;background:var(--bg);cursor:pointer;font-size:15px;font-weight:600;margin:0}
 .framepick label.on{border-color:var(--blue);color:var(--blue)}
 .framepick label:has(input:focus-visible){outline:2px solid var(--blue);outline-offset:2px}

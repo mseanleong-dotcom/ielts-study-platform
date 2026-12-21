@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <path fill="#DCEBFF" fill-rule="evenodd" stroke="#14295E" stroke-width="2" d="M18 4h164v192H18z M30 16v136h140V16z"/>
+  <g fill="#FF6B1A"><path d="M44 166l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/><path d="M156 166l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></g>
+  <text x="100" y="181" text-anchor="middle" font-family="Comic Sans MS, Chalkboard SE, sans-serif" font-weight="700" font-size="17" fill="#14295E">Speak it!</text>
+</svg>

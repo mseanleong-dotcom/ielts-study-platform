@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <path fill="#ffffff" fill-rule="evenodd" stroke="#C9D3EA" stroke-width="2" d="M18 4h164v192H18z M30 16v136h140V16z"/>
+  <rect x="2" y="6" width="52" height="18" fill="#FFD23F" opacity=".85" transform="rotate(-28 28 15)"/>
+  <rect x="146" y="6" width="52" height="18" fill="#FFD23F" opacity=".85" transform="rotate(28 172 15)"/>
+  <text x="100" y="181" text-anchor="middle" font-family="Comic Sans MS, Chalkboard SE, sans-serif" font-weight="700" font-size="17" fill="#14295E">Get it!</text>
+</svg>
