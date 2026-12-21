@@ -33,7 +33,7 @@ export function SpeakingTestStart({ test }: { test: SpeakingTest }) {
   }
   return (
     <div className="lesson">
-      <p className="crumb"><Link href="/">Learning path</Link> · <Link href="/speaking">Speaking</Link></p>
+      <p className="crumb"><Link href="/ielts">IELTS</Link> · <Link href="/speaking">Speaking</Link></p>
       <h1>{test.title}</h1>
       <p className="what">{test.subtitle}</p>
       <p>

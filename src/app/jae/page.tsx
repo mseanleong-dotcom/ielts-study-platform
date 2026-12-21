@@ -9,8 +9,19 @@ export default function JaeHome() {
       <section className="intro">
         <h1>JAE English</h1>
         <p>
-          A step-by-step path for the English paper of the Macau Four-Universities Joint Admission Examination. Learn each part of
-          the paper, practise it with checked questions and explanations, then try a full practice paper. There is no score: this path is for learning.
+          The JAE (Joint Admission Examination for Macao Four Higher Education Institutions) is the entrance exam used by the
+          University of Macau, Macao Polytechnic University, Macau University of Science and Technology and Kiang Wu Nursing College.
+          Most Macau secondary school graduates take it in their final year. English is one of the language papers.
+        </p>
+        <div className="crit4 ielts-facts">
+          <div><b>Section 1: Language Use</b><span>40 marks · grammar and vocabulary in context</span></div>
+          <div><b>Section 2: Reading</b><span>30 marks · notices, a short and a long passage</span></div>
+          <div><b>Section 3: Writing</b><span>30 marks · one essay of at least 200 words</span></div>
+          <div><b>The paper</b><span>2 hours · 100 marks · usually in March</span></div>
+        </div>
+        <p className="note">
+          This path takes you through each part, step by step, with checked practice and explanations, then full practice papers.
+          There is no score here: it is for learning.
         </p>
         <div className="row start">
           <Link className="btn primary" href="/jae/start">Start here</Link>

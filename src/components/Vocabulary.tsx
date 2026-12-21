@@ -72,7 +72,7 @@ export function VocabTopicView({ topic, next }: { topic: VocabTopic; next: Vocab
 
   return (
     <article className="lesson vocab">
-      <p className="crumb"><Link href="/">Learning path</Link> · <Link href="/vocabulary">Vocabulary</Link> · {topic.use}</p>
+      <p className="crumb"><Link href="/ielts">IELTS</Link> · <Link href="/vocabulary">Vocabulary</Link> · {topic.use}</p>
       <h1>{topic.name}</h1>
       <p className="muted">{topic.blurb}</p>
       <p className="lvl-reason"><b>Your focus: {VOCAB_BAND_INFO[focus].name}.</b> {reason}</p>

@@ -73,7 +73,7 @@ export default function JaeStart() {
         <h2>Preparing for IELTS too?</h2>
         <p>
           The grammar, reading and essay skills overlap a lot. JAE practice does not change your IELTS bands or lesson recommendations.
-          When you are ready, try the <Link href="/">IELTS learning path</Link>.
+          When you are ready, try the <Link href="/ielts">IELTS learning path</Link>.
         </p>
       </section>
     </div>

@@ -690,3 +690,18 @@ details.ladder{scroll-margin-top:calc(var(--head) + 12px)}
 .jsteps a.on{border-color:var(--blue);color:var(--ink)}
 .jsteps a.on .num{background:var(--blue);color:var(--blue-ink)}
 .jsteps a.done .num{background:var(--green);color:#fff}
+
+/* Welcome homepage: brand logo, background image, two exam choices */
+.welcome{min-height:calc(100dvh - var(--head));display:grid;place-items:center;padding:48px max(16px,5vw);background-color:#16328f;background-size:cover;background-position:center;color:#fff;text-align:center}
+.welcome-inner{display:grid;justify-items:center;gap:14px;max-width:760px}
+.welcome-logo{width:clamp(96px,14vw,140px);height:auto;border-radius:50%}
+.welcome h1{font-size:clamp(30px,5vw,52px);line-height:1.08;letter-spacing:-.02em;margin:8px 0 0;text-wrap:balance}
+.welcome p{font-size:clamp(16px,2vw,20px);margin:0;max-width:52ch;opacity:.92}
+.welcome-choices{display:grid;grid-template-columns:repeat(2,minmax(0,240px));gap:16px;margin-top:18px}
+.choice{display:grid;gap:4px;padding:22px 20px;border-radius:14px;background:#fff;color:#15181d;text-decoration:none;box-shadow:0 10px 30px rgb(0 0 0/.25);transition:transform .15s}
+.choice:hover{transform:translateY(-3px)}
+.choice b{font-size:30px;letter-spacing:.02em;color:#1f4fd8}
+.choice span{font-size:14px;color:#5b6270}
+@media (max-width:520px){.welcome-choices{grid-template-columns:minmax(0,1fr);width:100%}}
+@media (prefers-reduced-motion:reduce){.choice{transition:none}.choice:hover{transform:none}}
+.ielts-facts{margin-top:18px}

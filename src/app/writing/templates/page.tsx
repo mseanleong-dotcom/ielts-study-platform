@@ -8,7 +8,7 @@ export default function TemplatesHome() {
   return (
     <div className="home templates">
       <section className="intro">
-        <p className="crumb"><Link href="/">Learning path</Link> · <Link href="/writing">Writing</Link> · Paragraph templates</p>
+        <p className="crumb"><Link href="/ielts">IELTS</Link> · <Link href="/writing">Writing</Link> · Paragraph templates</p>
         <h1>Writing paragraph templates: Task 1 and Task 2, by band</h1>
         <p>
           A clear plan for every paragraph lifts your Coherence and Cohesion band and keeps your answer on task. Each band below has a

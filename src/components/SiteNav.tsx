@@ -11,7 +11,7 @@ const IELTS: Menu = {
   id: "ielts",
   label: "IELTS",
   items: [
-    { href: "/", label: "Learning path" },
+    { href: "/ielts", label: "IELTS home" },
     { href: "/reading", label: "Reading" },
     { href: "/listening", label: "Listening" },
     { href: "/writing", label: "Writing" },
