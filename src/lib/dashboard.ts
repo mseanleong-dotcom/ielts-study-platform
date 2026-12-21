@@ -2,6 +2,7 @@ import { LESSONS, LISTENING_LESSONS } from "@/content/lessons";
 import { SPEAKING_LESSONS } from "@/content/speaking";
 import { VOCAB_TOPICS, vocabQuizKey } from "@/content/vocabulary";
 import { GRAMMAR_LEVELS, grammarQuizKey } from "@/content/grammar";
+import { TEMPLATE_LEVELS, templateQuizKey } from "@/content/templates";
 import { WRITING_LESSONS } from "@/content/writing/lessons";
 import { overallFromCriteria } from "./ai/bands";
 import type { SkillName } from "./levels";
@@ -98,6 +99,21 @@ export function grammarSummary(progress: ProgressState): { bands: Count; questio
     total += l.quiz.length;
   }
   return { bands: { done: bandsDone, total: GRAMMAR_LEVELS.length }, questions: { done: right, total } };
+}
+
+/** Paragraph template bands whose quiz is fully answered, and questions right across every band. */
+export function templatesSummary(progress: ProgressState): { bands: Count; questions: Count } {
+  let bandsDone = 0;
+  let right = 0;
+  let total = 0;
+  for (const l of TEMPLATE_LEVELS) {
+    const p = progress.levels?.[templateQuizKey(l.slug)];
+    const ok = p ? Object.keys(p.ok).length : 0;
+    if (ok >= l.quiz.length) bandsDone++;
+    right += Math.min(ok, l.quiz.length);
+    total += l.quiz.length;
+  }
+  return { bands: { done: bandsDone, total: TEMPLATE_LEVELS.length }, questions: { done: right, total } };
 }
 
 /** Whole days from today to the exam date, or null when there is none or it has passed. */

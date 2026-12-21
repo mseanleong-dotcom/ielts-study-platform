@@ -641,3 +641,15 @@ button.pathcard{width:100%;text-align:left;font:inherit;cursor:pointer}
 .gfix{display:grid;gap:4px;margin-top:12px;padding:10px 14px;border-radius:8px;background:var(--panel);font-size:15px}
 .gfix del{color:var(--red)}
 .gfix ins{color:var(--green);text-decoration:none}
+/* Writing paragraph templates */
+.slot{padding:0 5px;border-radius:4px;background:color-mix(in srgb,var(--blue) 12%,transparent);color:var(--blue);font-style:italic}
+.tframe li{line-height:1.6}
+.tmodel{font-family:var(--font-serif),Georgia,serif;font-size:16px;line-height:1.65;padding:10px 14px;border-left:3px solid var(--blue);background:var(--panel);border-radius:0 8px 8px 0}
+.ttable{border-collapse:collapse;margin:8px 0;font-family:var(--font-sans,inherit);font-size:15px}
+.ttable caption{text-align:left;font-weight:600;padding-bottom:4px}
+.ttable th,.ttable td{border:1px solid var(--line);padding:4px 10px;text-align:right}
+.ttable th[scope=row],.ttable thead th:first-child{text-align:left}
+.tplan{margin:4px 0 0;padding-left:1.2em;display:grid;gap:3px;color:var(--soft)}
+details.ladder summary{cursor:pointer}
+details.ladder[open] summary{margin-bottom:4px}
+details.ladder{scroll-margin-top:calc(var(--head) + 12px)}
