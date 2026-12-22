@@ -160,7 +160,7 @@ export function JaeSectionUnits({ section }: { section: JaeSection }) {
 }
 
 /** Numbered steps across the top of a unit or paper, linking to each. */
-function StepBar({ items }: { items: { id: string; name: string; href: string; done: boolean; current: boolean }[] }) {
+export function StepBar({ items }: { items: { id: string; name: string; href: string; done: boolean; current: boolean }[] }) {
   return (
     <nav className="jsteps" aria-label="Steps">
       <ol>

@@ -1,5 +1,6 @@
 "use client";
 
+import { Picture } from "@/content/pictures";
 import { SELECT_TYPES, type Option, type QuestionType } from "@/content/types";
 
 const CHOICES: Partial<Record<QuestionType, string[]>> = {
@@ -47,7 +48,7 @@ export function AnswerInput({
   }
   if (type === "multiple_choice" || type === "l_multiple_choice") {
     return (
-      <div className="mc" role="radiogroup" aria-label={label}>
+      <div className={options?.some((o) => o.picture) ? "mc pics" : "mc"} role="radiogroup" aria-label={label}>
         {options?.map((o) => (
           <label key={o.value}>
             <input
@@ -60,7 +61,7 @@ export function AnswerInput({
               onChange={() => onChange(o.value)}
             />
             <b>{o.value}</b>
-            <span>{o.label}</span>
+            {o.picture ? <Picture id={o.picture} label={o.label} /> : <span>{o.label}</span>}
           </label>
         ))}
       </div>

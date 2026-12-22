@@ -20,7 +20,7 @@ const IELTS: Menu = {
     { href: "/grammar", label: "Grammar" },
     { href: "/criteria", label: "Band criteria" },
   ],
-  match: (p) => p !== "/" && !p.startsWith("/jae") && !p.startsWith("/profile") && !p.startsWith("/login"),
+  match: (p) => p !== "/" && !p.startsWith("/jae") && !p.startsWith("/pre-ielts") && !p.startsWith("/profile") && !p.startsWith("/login"),
 };
 
 const JAE: Menu = {
@@ -37,7 +37,7 @@ const JAE: Menu = {
   match: (p) => p.startsWith("/jae"),
 };
 
-/** The top bar: Home, two dropdown menus and My progress. On small screens it folds into one Menu button. */
+/** The top bar: Home, Pre-IELTS, two dropdown menus and My progress. On small screens it folds into one Menu button. */
 export function SiteNav() {
   const path = usePathname() ?? "/";
   const [open, setOpen] = useState<string | null>(null);
@@ -74,6 +74,7 @@ export function SiteNav() {
       </button>
       <ul id="topnav-list">
         <li><Link href="/" className={path === "/" ? "on" : ""} aria-current={path === "/" ? "page" : undefined} onClick={close}>Home</Link></li>
+        <li><Link href="/pre-ielts" className={path.startsWith("/pre-ielts") ? "on" : ""} aria-current={path === "/pre-ielts" ? "page" : undefined} onClick={close}>Pre-IELTS</Link></li>
         {[IELTS, JAE].map((m) => (
           <li key={m.id} className={`dd ${open === m.id ? "open" : ""}`}>
             <button type="button" className={m.match(path) ? "on" : ""} aria-expanded={open === m.id} aria-controls={`menu-${m.id}`} onClick={() => setOpen((o) => (o === m.id ? null : m.id))}>

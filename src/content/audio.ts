@@ -1,6 +1,7 @@
 import type { ScriptLine, VoiceSpec } from "./types";
 import { LISTENING_LESSONS } from "./listening-lessons";
 import { LISTENING_TESTS, PLACEMENT_LISTENING } from "./listening-tests";
+import { preAudioSegments } from "./pre-ielts";
 import manifest from "./audio-manifest.json";
 import { isSet, LEVELS, levelSegmentId, LISTENING_LEVELS } from "./levels";
 import { EXAMINER, lessonSteps, mockSteps, PLACEMENT_SPEAKING, placementSpeakingSteps, SPEAKING_LESSONS, SPEAKING_TESTS, speakingSegmentId, testSteps, type SpeakingLesson } from "./speaking";
@@ -60,7 +61,7 @@ export function allAudioSegments(): AudioSegment[] {
     }
   for (const t of [...LISTENING_TESTS, PLACEMENT_LISTENING])
     t.parts.forEach((p, i) => out.push({ id: testSegmentId(t.id, i), speakers: p.speakers, script: p.script }));
-  return [...out, ...speakingAudioSegments()];
+  return [...out, ...preAudioSegments(), ...speakingAudioSegments()];
 }
 
 const MALE = ["bm_george", "bm_lewis", "bm_daniel", "bm_fable"];
@@ -86,6 +87,9 @@ export function kokoroCast(speakers: Record<string, VoiceSpec>): Record<string, 
  */
 export const EXAMINER_VOICE = { female: "bf_emma*0.6+bf_isabella*0.4", male: "bm_lewis*0.6+bm_george*0.4" } as const;
 export const EXAMINER_DELIVERY = { speed: 0.9, sentencePause: 0.7 };
+
+/** Pre-IELTS recordings are a little slower than the IELTS ones, for A2 and B1 students. */
+export const PRE_DELIVERY = { speed: 0.88 };
 
 /** Kokoro voices for a Speaking segment: the examiner gets the blended voice, anyone else the usual cast. */
 export function speakingKokoroCast(speakers: Record<string, VoiceSpec>): Record<string, string> {

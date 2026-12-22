@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { bandHistory, latestBands, grammarSummary, lessonsCompleted, SKILLS, templatesSummary, vocabularySummary } from "@/lib/dashboard";
 import { jaeSummary } from "@/lib/jae";
+import { preSummary } from "@/lib/pre-ielts";
 import { useProgress } from "@/lib/progress";
 import { useWriting } from "@/lib/writing-progress";
 import { BandChart } from "./BandChart";
@@ -20,6 +21,7 @@ export function ProgressDashboard() {
   const grammar = grammarSummary(progress);
   const templates = templatesSummary(progress);
   const jae = jaeSummary(progress);
+  const pre = preSummary(progress);
   const target = progress.goal?.targetBand;
   const lessonTotal = SKILLS.reduce((n, s) => n + lessons[s.id].total, 0);
   const lessonDone = SKILLS.reduce((n, s) => n + lessons[s.id].done, 0);
@@ -100,6 +102,20 @@ export function ProgressDashboard() {
           <Link href="/writing/templates">Paragraph templates</Link>
           <span className="meter" role="img" aria-label={`${templates.bands.done} of ${templates.bands.total} bands`}><i style={{ width: `${pct(templates.bands.done, templates.bands.total)}%` }} /></span>
           <span className="num">{templates.bands.done} of {templates.bands.total}</span>
+        </div>
+      </div>
+      <h2>Pre-IELTS</h2>
+      <p className="muted">Units finished on the Pre-IELTS path. They have no score and do not change your IELTS bands.</p>
+      <div className="types">
+        <div className="type">
+          <Link href="/pre-ielts">Pre-IELTS units</Link>
+          <span className="meter" role="img" aria-label={`${pre.units.done} of ${pre.units.total} units`}><i style={{ width: `${pct(pre.units.done, pre.units.total)}%` }} /></span>
+          <span className="num">{pre.units.done} of {pre.units.total}</span>
+        </div>
+        <div className="type">
+          <Link href="/pre-ielts">Pre-IELTS questions answered</Link>
+          <span className="meter" role="img" aria-label={`${pre.questions.done} of ${pre.questions.total} questions`}><i style={{ width: `${pct(pre.questions.done, pre.questions.total)}%` }} /></span>
+          <span className="num">{pre.questions.done} of {pre.questions.total}</span>
         </div>
       </div>
       <h2>JAE English</h2>
