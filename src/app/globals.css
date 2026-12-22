@@ -1,6 +1,7 @@
 :root{color-scheme:light;--bg:#FFF9EC;--ink:#14295E;--soft:#3D5A99;--line:#C9D3EA;--panel:#FFFFFF;--blue:#14295E;--blue-ink:#ffffff;--red:#c8283a;--green:#18794a;--amber:#9a6300;--hl:#FFF1B8;--head:100px;--navy-deep:#0B1A3F;--yellow:#FFD23F;--yellow-deep:#E6B800;--yellow-soft:#FFF1B8;--orange:#FF6B1A;--orange-deep:#C2410C;--orange-soft:#FFE3D1;--info:#EEF2FA;--note:#6B5B3A}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{background:var(--bg);color:var(--ink);font:18px/1.6 var(--font-sans),system-ui,sans-serif;overflow-x:clip}
 a{color:var(--orange-deep)}
 h1,h2{font-family:var(--font-display),var(--font-sans),system-ui,sans-serif;font-weight:400;letter-spacing:.005em}
@@ -161,7 +162,7 @@ mark{background:var(--hl);color:inherit;padding:0 2px;border-radius:3px}
 .type{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 4em}
 .results th:nth-child(5),.results td:nth-child(5){display:none}
 }
-@media (max-width:760px){:root{--head:64px}}
+@media (max-width:760px){:root{--head:68px}}
 
 /* Placement and onboarding */
 .banner{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:24px;padding:16px 20px;border:2px solid var(--line);background:var(--panel);border-radius:14px}
@@ -169,7 +170,7 @@ mark{background:var(--hl);color:inherit;padding:0 2px;border-radius:3px}
 .banner.cta>div>b{display:block;font-family:var(--font-display),var(--font-sans),sans-serif;font-weight:400;font-size:clamp(21px,2.3vw,26px);line-height:1.2;color:var(--yellow)}
 .banner.cta>.btn.primary{min-height:56px;padding:0 30px;font-size:20px;font-weight:700;white-space:nowrap;background:var(--orange);border-color:var(--orange);color:var(--ink);box-shadow:3px 3px 0 var(--yellow)}
 .banner.cta>.btn.primary:hover{background:#ff7f3a;border-color:#ff7f3a;transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--yellow)}
-@media (max-width:640px){.banner{grid-template-columns:minmax(0,1fr)}.banner.cta>.btn.primary{justify-self:start;white-space:normal}}
+@media (max-width:640px){.banner.cta{grid-template-columns:minmax(0,1fr);padding:20px}.banner.cta>.btn.primary{justify-self:stretch;padding:0 16px;white-space:normal}}
 .banner p{margin:2px 0 0;color:var(--soft);font-size:17px}
 .banner.cta>div>p{color:#fff;font-size:18px;opacity:.92}
 .figs{display:flex;gap:24px;flex-wrap:wrap;font-size:17px;color:var(--soft)}
@@ -657,9 +658,11 @@ button.pathcard{width:100%;text-align:left;font:inherit;cursor:pointer}
 .tframe li{line-height:1.6}
 .tmodel{font-family:var(--font-serif),Georgia,serif;font-size:18px;line-height:1.65;padding:10px 14px;border-left:3px solid var(--blue);background:var(--panel);border-radius:0 8px 8px 0}
 .ttable{border-collapse:collapse;margin:8px 0;font-family:var(--font-sans,inherit);font-size:17px}
+.extract:has(>.ttable){overflow-x:auto}
 .ttable caption{text-align:left;font-weight:600;padding-bottom:4px}
 .ttable th,.ttable td{border:1px solid var(--line);padding:4px 10px;text-align:right}
 .ttable th[scope=row],.ttable thead th:first-child{text-align:left}
+@media (max-width:600px){.ttable{font-size:15px}.ttable th,.ttable td{padding:4px 6px}}
 .tplan{margin:4px 0 0;padding-left:1.2em;display:grid;gap:3px;color:var(--soft)}
 details.ladder summary{cursor:pointer}
 details.ladder[open] summary{margin-bottom:4px}
@@ -732,15 +735,18 @@ details.ladder{scroll-margin-top:calc(var(--head) + 12px)}
 .choice.jae{background:var(--orange);color:var(--ink)}
 @media (max-width:760px){
 .welcome{place-items:start center;padding-top:72px}
-.welcome-inner{grid-template-columns:minmax(0,1fr) auto;gap:8px}
-.welcome-text{grid-column:1/-1;gap:10px}
-.welcome-mascot{position:absolute;right:-4px;top:-8px}
-.welcome-mascot img{width:84px}
-.bubble{font-size:17px;padding:2px 10px;border-width:2px}
-.welcome-logo{width:min(72%,300px);justify-self:start;margin-right:auto}
+.welcome-inner{grid-template-columns:minmax(0,1fr);gap:28px}
+.welcome-text{gap:10px}
+.welcome-logo{width:min(78%,300px)}
+.welcome-mascot{display:flex;align-items:center;justify-content:center;gap:16px}
+.welcome-mascot img{width:104px}
+.bubble{margin:0 0 40px;font-size:20px}
+.bubble::after{left:auto;right:-9px;bottom:8px;width:14px;height:14px;border-left:0;transform:rotate(-45deg)}
+.choice.ielts{box-shadow:5px 5px 0 var(--orange)}
 .welcome::before{right:-60%;top:-20%}
 }
 @media (max-width:760px){.site{gap:10px;flex-wrap:nowrap}.brand img{height:48px}}
+@media (max-width:760px){.site .who .email{display:none}}
 @media (max-width:420px){.site .guest{display:none}}
 @media (max-width:520px){.welcome-choices{grid-template-columns:minmax(0,1fr);width:100%}}
 @media (prefers-reduced-motion:reduce){.choice{transition:none}.choice:hover{transform:none}}
@@ -751,3 +757,19 @@ details.ladder{scroll-margin-top:calc(var(--head) + 12px)}
 .home section>h2:not(.sm),.home section>.sechead>h2{margin-top:8px}
 .home section:has(>h2:not(.sm)),.home section:has(>.sechead){margin-top:56px}
 :is(.card,.dialog,.wfb-head,.acard) h2{background:none!important;display:revert!important;padding:0!important;border:0!important;box-shadow:none!important;color:inherit!important}
+/* The first block on a page sits close to the top bar; the page's own padding is enough. */
+.home>section:first-child{margin-top:0!important}
+/* Wordy tables: on phones each row becomes a stacked block, so no column is squeezed or hidden. */
+@media (max-width:600px){
+.results.stack,.results.stack tbody{display:block}
+.results.stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.results.stack tr{display:flex;flex-wrap:wrap;gap:2px 16px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.results.stack tbody tr:last-child{border-bottom:0}
+.results.stack tbody td{display:block;padding:0;border:0}
+.results.stack td:nth-child(-n+3){flex:1 0 100%}
+.results.stack td:first-child{font-size:15px;color:var(--soft)}
+.results.stack td:nth-child(2){font-weight:600}
+.results.stack td:nth-child(n+4){font-size:15px;color:var(--soft)}
+.results.stack td:nth-child(4)::before{content:"Level: "}
+.results.stack td:nth-child(5)::before{content:"Marks: "}
+}

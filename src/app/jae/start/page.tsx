@@ -19,7 +19,7 @@ export default function JaeStart() {
       <section>
         <h2>The paper at a glance</h2>
         <div className="tablewrap">
-          <table className="results">
+          <table className="results stack">
             <thead><tr><th>Section</th><th>Part</th><th>What you do</th><th>Level</th><th className="num">Marks</th></tr></thead>
             <tbody>
               {JAE_PAPER.map((p) => {
