@@ -3,6 +3,7 @@
 import { allAudioSegments, EXAMINER_DELIVERY, kokoroCast, PRE_DELIVERY, scriptHash, speakingAudioSegments, speakingKokoroCast } from "../src/content/audio";
 import { EXAMINER } from "../src/content/speaking";
 import { preAudioSegments } from "../src/content/pre-ielts";
+import { WORD_ID } from "../src/content/sounds";
 
 const preIelts = new Set(preAudioSegments().map((s) => s.id));
 const speaking = new Set(speakingAudioSegments().map((s) => s.id));
@@ -13,10 +14,12 @@ const segments = allAudioSegments().map((s) => {
     id: s.id,
     hash: scriptHash(s),
     voices: isSpeaking ? speakingKokoroCast(s.speakers) : kokoroCast(s.speakers),
+    // Single words are recorded by scripts/word_audio.py, which checks each one.
+    word: s.id.startsWith(WORD_ID) ? s.script[0].text.replace(/\.$/, "") : undefined,
     // Speed and sentence pause by speaker, where they differ from the default.
     delivery: isSpeaking
       ? { [EXAMINER]: EXAMINER_DELIVERY }
-      : preIelts.has(s.id)
+      : preIelts.has(s.id) && !s.id.startsWith(WORD_ID)
         ? Object.fromEntries(Object.keys(s.speakers).map((name) => [name, PRE_DELIVERY]))
         : undefined,
     script: s.script,

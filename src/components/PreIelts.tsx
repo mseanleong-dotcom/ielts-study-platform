@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { recordingFor } from "@/content/audio";
-import { modelSegmentId, PRE_UNITS, preKey, preSet, setSegmentId, soundsSegment, wordsSegment, type PreProduce, type PreSetId, type PreUnit } from "@/content/pre-ielts";
-import { CONSONANTS, plainWord, soundSegment, VOWELS, wordParts, type Sound, type WordSegment } from "@/content/sounds";
+import { itemSegment, modelSegmentId, PRE_UNITS, preKey, preSet, setSegmentId, type PreProduce, type PreSetId, type PreUnit, type Timeline } from "@/content/pre-ielts";
+import { Scene } from "@/content/scenes";
+import { CONSONANTS, plainWord, VOWELS, wordParts, wordSegment, type Sound } from "@/content/sounds";
 import { nextPreUnit, PRE_SKILLS, PRE_STEPS, preSetProgress, preStepHref, preUnitProgress, skillTitle } from "@/lib/pre-ielts";
 import { EMPTY_LESSON, recordLevelCheck, useProgress, type ProgressState } from "@/lib/progress";
 import { AudioClip } from "./Audio";
@@ -67,39 +68,31 @@ export function PreSkillUnits({ skill }: { skill: (typeof PRE_SKILLS)[number]["i
   );
 }
 
-/** Plays one line of a recording at a time. */
-function useLinePlayer(segment: WordSegment) {
-  const rec = recordingFor(segment);
+const hasRecording = (word: string) => Boolean(recordingFor(wordSegment(word)));
+
+/** Plays one word at a time. */
+function useWordPlayer() {
   const audio = useRef<HTMLAudioElement | null>(null);
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const [playing, setPlaying] = useState<number | null>(null);
+  const [playing, setPlaying] = useState<string | null>(null);
+  useEffect(() => () => audio.current?.pause(), []);
 
-  const stop = () => {
-    if (timer.current) clearTimeout(timer.current);
-    timer.current = null;
-    audio.current?.pause();
-  };
-  useEffect(() => stop, []);
-
-  async function play(i: number) {
+  async function play(word: string) {
+    const rec = recordingFor(wordSegment(word));
     if (!rec) return;
-    stop();
-    audio.current ??= new Audio(rec.src);
-    const a = audio.current;
-    const [start, end] = rec.lines[i];
-    setPlaying(i);
+    audio.current?.pause();
+    const a = new Audio(rec.src);
+    audio.current = a;
+    // A newer word may have started by the time this one ends.
+    const done = () => audio.current === a && setPlaying(null);
+    a.onended = done;
+    setPlaying(word);
     try {
-      a.currentTime = start;
       await a.play();
-      timer.current = setTimeout(() => {
-        a.pause();
-        setPlaying(null);
-      }, (end - start + 0.25) * 1000);
     } catch {
-      setPlaying(null);
+      done();
     }
   }
-  return { ready: Boolean(rec), playing, play };
+  return { playing, play };
 }
 
 /** A word with the letters that make the sound picked out. */
@@ -107,13 +100,13 @@ function MarkedWord({ word }: { word: string }) {
   return <>{wordParts(word).map((p, i) => (p.on ? <mark key={i}>{p.text}</mark> : <span key={i}>{p.text}</span>))}</>;
 }
 
-/** Words to tap and hear. `offset` is where they start in the recording. */
-function WordChips({ words, player, offset = 0 }: { words: string[]; player: ReturnType<typeof useLinePlayer>; offset?: number }) {
+/** Words to tap and hear. */
+function WordChips({ words, player }: { words: string[]; player: ReturnType<typeof useWordPlayer> }) {
   return (
     <ul className="sndwords">
-      {words.map((w, i) => (
+      {words.map((w) => (
         <li key={w}>
-          <button type="button" className={player.playing === offset + i ? "on" : ""} aria-label={`Listen to ${plainWord(w)}`} disabled={!player.ready} onClick={() => void player.play(offset + i)}>
+          <button type="button" className={player.playing === w ? "on" : ""} aria-label={`Listen to ${plainWord(w)}`} disabled={!hasRecording(w)} onClick={() => void player.play(w)}>
             <MarkedWord word={w} />
           </button>
         </li>
@@ -124,10 +117,7 @@ function WordChips({ words, player, offset = 0 }: { words: string[]; player: Ret
 
 function SoundsIntro({ unit }: { unit: PreUnit }) {
   const s = unit.sounds;
-  const segment = useMemo(() => soundsSegment(unit), [unit]);
-  const player = useLinePlayer(segment);
-  const groups = [...s.spellings, ...s.extra.groups];
-  const offset = (n: number) => groups.slice(0, n).reduce((sum, g) => sum + g.words.length, 0);
+  const player = useWordPlayer();
   return (
     <>
       <section>
@@ -138,8 +128,8 @@ function SoundsIntro({ unit }: { unit: PreUnit }) {
         </div>
         <p className="ins">Tap each word. Listen, say it, and look at the yellow letters: they all make the same sound.</p>
         <div className="sndrows">
-          {s.spellings.map((g, i) => (
-            <div key={g.letters}><b>{g.letters}</b><WordChips words={g.words} player={player} offset={offset(i)} /></div>
+          {s.spellings.map((g) => (
+            <div key={g.letters}><b>{g.letters}</b><WordChips words={g.words} player={player} /></div>
           ))}
         </div>
         <p className="trap"><b>Watch out:</b> {s.watchOut}</p>
@@ -149,8 +139,8 @@ function SoundsIntro({ unit }: { unit: PreUnit }) {
         <h2>{s.extra.title}</h2>
         <p>{s.extra.rule}</p>
         <div className="sndrows wide">
-          {s.extra.groups.map((g, i) => (
-            <div key={g.name}><b>{g.name}</b><WordChips words={g.words} player={player} offset={offset(s.spellings.length + i)} /></div>
+          {s.extra.groups.map((g) => (
+            <div key={g.name}><b>{g.name}</b><WordChips words={g.words} player={player} /></div>
           ))}
         </div>
       </section>
@@ -159,8 +149,7 @@ function SoundsIntro({ unit }: { unit: PreUnit }) {
 }
 
 function SoundCard({ sound }: { sound: Sound }) {
-  const segment = useMemo(() => soundSegment(sound), [sound]);
-  const player = useLinePlayer(segment);
+  const player = useWordPlayer();
   return (
     <li>
       <span className="ipa">/{sound.ipa}/</span>
@@ -184,8 +173,7 @@ export function SoundChart() {
 }
 
 function WordsStep({ unit }: { unit: PreUnit }) {
-  const segment = useMemo(() => wordsSegment(unit), [unit]);
-  const player = useLinePlayer(segment);
+  const player = useWordPlayer();
   return (
     <>
       <section>
@@ -202,10 +190,10 @@ function WordsStep({ unit }: { unit: PreUnit }) {
         <h2>Words</h2>
         <p className="ins">Listen to each word and say it. Then read the example.</p>
         <ul className="prewords">
-          {unit.words.map((w, i) => (
+          {unit.words.map((w) => (
             <li key={w.word}>
-              {player.ready && (
-                <button type="button" className={`say ${player.playing === i ? "on" : ""}`} aria-label={`Listen to ${w.word}`} onClick={() => void player.play(i)}>
+              {hasRecording(w.word) && (
+                <button type="button" className={`say ${player.playing === w.word ? "on" : ""}`} aria-label={`Listen to ${w.word}`} onClick={() => void player.play(w.word)}>
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" /><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
                 </button>
               )}
@@ -226,6 +214,36 @@ function WordsStep({ unit }: { unit: PreUnit }) {
   );
 }
 
+/** A tense on a line from past to future. */
+function TimelineFigure({ t }: { t: Timeline }) {
+  const x = (at: number) => 14 + at * 3.32;
+  return (
+    <figure className="tline">
+      <b>{t.sentence}</b>
+      <svg viewBox="0 0 360 104" aria-hidden="true">
+        <path d="M8 58h340M340 51l9 7-9 7" className="axis" />
+        <path d="M180 34v48" className="nowline" />
+        <text x={180} y={98} className="now">Now</text>
+        <text x={8} y={98} className="end">Past</text>
+        <text x={350} y={98} className="end last">Future</text>
+        {t.bar && (
+          <>
+            <rect x={x(t.bar.from)} y={50} width={x(t.bar.to) - x(t.bar.from)} height={16} rx={8} className="bar" />
+            <text x={(x(t.bar.from) + x(t.bar.to)) / 2} y={24} className="lab">{t.bar.label}</text>
+          </>
+        )}
+        {t.dots?.map((d) => (
+          <g key={d.at} className={d.other ? "other" : ""}>
+            <circle cx={x(d.at)} cy={58} r={d.other ? 11 : 9} className="dot" />
+            {d.label && <text x={x(d.at)} y={d.other ? 24 : 40} className="lab">{d.label}</text>}
+          </g>
+        ))}
+      </svg>
+      <figcaption>{t.note}</figcaption>
+    </figure>
+  );
+}
+
 function GrammarIntro({ unit }: { unit: PreUnit }) {
   const g = unit.grammar;
   return (
@@ -237,6 +255,7 @@ function GrammarIntro({ unit }: { unit: PreUnit }) {
             <div key={p.name}>
               <b>{p.name}</b>
               <span>{p.rule}</span>
+              {p.timelines?.map((t) => <TimelineFigure key={t.sentence} t={t} />)}
               <ul className="egs">{p.examples.map((e) => <li key={e}>{e}</li>)}</ul>
             </div>
           ))}
@@ -275,9 +294,9 @@ function CheckedSet({ unit, id }: { unit: PreUnit; id: PreSetId }) {
     <section className="levels">
       <h2>{SET_TITLES[id](unit)}</h2>
       {set.texts?.map((t) => (
-        <div className="extract" key={t.title}>
-          <b className="jtitle">{t.title}</b>
-          {t.text}
+        <div className={`extract ${t.scene ? "scened" : ""}`} key={t.title}>
+          {t.scene && <Scene id={t.scene} />}
+          <span><b className="jtitle">{t.title}</b>{t.text}</span>
         </div>
       ))}
       <DrillSet
@@ -289,10 +308,11 @@ function CheckedSet({ unit, id }: { unit: PreUnit; id: PreSetId }) {
         options={set.options}
         showOptions={set.showOptions}
         audio={set.recording && { id: setSegmentId(unit.slug, id), ...set.recording }}
-        itemAudio={(i) => {
-          const recording = set.items[i].recording;
-          return recording && { id: setSegmentId(unit.slug, id, i), ...recording };
+        itemScene={(i) => {
+          const { scene } = set.items[i];
+          return scene && <Scene id={scene} />;
         }}
+        itemAudio={(i) => itemSegment(unit.slug, id, set.items[i], i)}
         progress={all.levels?.[key] ?? EMPTY_LESSON}
         record={(i, v, ok) => recordLevelCheck(key, i, v, ok)}
       />

@@ -23,7 +23,7 @@ export const CONSONANTS: Sound[] = [
   { id: "th-this", ipa: "ð", words: ["[th]is", "bro[th]er"] },
   { id: "s", ipa: "s", words: ["[s]even", "cla[ss]", "[c]ity", "[sc]ience"] },
   { id: "z", ipa: "z", words: ["[z]oo", "mu[s]ic"] },
-  { id: "sh", ipa: "ʃ", words: ["[sh]op", "[s]ugar", "sta[ti]on", "ma[ch]ine"] },
+  { id: "sh", ipa: "ʃ", words: ["[sh]oe", "[s]ugar", "sta[ti]on", "ma[ch]ine"] },
   { id: "zh", ipa: "ʒ", words: ["televi[si]on", "u[s]ually"] },
   { id: "h", ipa: "h", words: ["[h]at", "[wh]o"] },
   { id: "ch", ipa: "tʃ", words: ["[ch]eese", "ki[tch]en", "pic[t]ure"] },
@@ -46,7 +46,7 @@ export const VOWELS: Sound[] = [
   { id: "o", ipa: "ɒ", words: ["h[o]t", "w[a]nt"] },
   { id: "or", ipa: "ɔː", words: ["f[or]k", "w[al]k", "d[augh]ter", "dr[aw]"] },
   { id: "oo-foot", ipa: "ʊ", words: ["f[oo]t", "p[u]t", "c[oul]d"] },
-  { id: "oo-food", ipa: "uː", words: ["f[oo]d", "bl[ue]", "gr[ou]p", "fr[ui]t"] },
+  { id: "oo-food", ipa: "uː", words: ["f[oo]d", "bl[ue]", "s[ou]p", "fr[ui]t"] },
   { id: "u", ipa: "ʌ", words: ["[u]ncle", "m[o]ther", "c[ou]sin"] },
   { id: "er", ipa: "ɜː", words: ["g[ir]l", "n[ur]se", "w[or]k", "[ear]ly"] },
   { id: "schwa", ipa: "ə", words: ["teach[er]", "doct[or]", "[a]bout"] },
@@ -56,7 +56,7 @@ export const VOWELS: Sound[] = [
   { id: "ow", ipa: "aʊ", words: ["m[ou]th", "t[ow]n"] },
   { id: "oh", ipa: "əʊ", words: ["h[o]m[e]", "b[oa]t", "sn[ow]"] },
   { id: "ear", ipa: "ɪə", words: ["n[ear]", "h[ere]"] },
-  { id: "air", ipa: "eə", words: ["ch[air]", "wh[ere]", "b[ear]"] },
+  { id: "air", ipa: "eə", words: ["ch[air]", "wh[ere]", "p[ear]"] },
   { id: "ure", ipa: "ʊə", words: ["t[our]"] },
 ];
 
@@ -75,11 +75,14 @@ export function wordParts(marked: string): { text: string; on: boolean }[] {
 
 export type WordSegment = { id: string; speakers: Record<string, VoiceSpec>; script: ScriptLine[] };
 
-/** A recording of a list of words, one per line, so that each can be played on its own. */
-export const wordListSegment = (id: string, words: string[]): WordSegment => ({
-  id,
-  speakers: { Speaker: { sex: "female" } },
-  script: words.map((w) => ({ speaker: "Speaker", text: `${plainWord(w)}.`, pauseAfter: 1.5 })),
-});
+export const WORD_ID = "word-";
 
-export const soundSegment = (s: Sound) => wordListSegment(`sound-${s.id}`, s.words);
+/** The recording of one word. Every place that plays the word shares it. */
+export function wordSegment(marked: string): WordSegment {
+  const word = plainWord(marked);
+  return {
+    id: `${WORD_ID}${word.toLowerCase().replace(/[^a-z]+/g, "-")}`,
+    speakers: { Speaker: { sex: "female" } },
+    script: [{ speaker: "Speaker", text: `${word}.` }],
+  };
+}

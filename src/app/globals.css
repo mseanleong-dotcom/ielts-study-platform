@@ -812,3 +812,21 @@ details.ladder{scroll-margin-top:calc(var(--head) + 12px)}
 .sndchart{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17em),1fr));gap:12px}
 .sndchart>li{display:grid;gap:10px;align-content:start;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
 .jtiles.short .jtile{min-height:0;align-content:start}
+
+.scened{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,15em);gap:18px;align-items:center}
+.scened .scene{order:2}
+.scened.qtext{grid-template-columns:minmax(0,1fr) minmax(0,11em)}
+.scene{display:block;width:100%;height:auto;border-radius:12px;border:2px solid var(--ink)}
+@media (max-width:600px){.scened,.scened.qtext{grid-template-columns:minmax(0,1fr);gap:12px}.scened .scene{order:0;max-width:18em}}
+.tline{margin:8px 0 2px;padding:12px 14px;border-radius:10px;background:var(--bg);max-width:32em}
+.tline svg{display:block;width:100%;height:auto;margin:4px 0}
+.tline svg text{font-family:var(--font-sans),sans-serif;font-size:15px;font-weight:600;fill:var(--ink);text-anchor:middle}
+.tline svg text.end{text-anchor:start;font-weight:500}
+.tline svg text.last{text-anchor:end}
+.tline svg text.now{fill:var(--orange-deep);font-weight:700}
+.tline .axis{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.tline .nowline{stroke:var(--orange-deep);stroke-width:3;stroke-dasharray:5 4}
+.tline .bar{fill:var(--yellow);stroke:var(--ink);stroke-width:2.5}
+.tline .dot{fill:var(--ink)}
+.tline .other .dot{fill:var(--orange);stroke:var(--ink);stroke-width:2.5}
+.tline figcaption{font-size:16px;color:var(--soft)}
