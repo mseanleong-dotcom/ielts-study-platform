@@ -7,6 +7,22 @@ import { useEffect, useRef, useState } from "react";
 type Item = { href: string; label: string };
 type Menu = { id: string; label: string; items: Item[]; match: (path: string) => boolean };
 
+const PRE_IELTS: Menu = {
+  id: "pre-ielts",
+  label: "Pre-IELTS",
+  items: [
+    { href: "/pre-ielts", label: "Pre-IELTS home" },
+    { href: "/pre-ielts/practise/listening", label: "Listening" },
+    { href: "/pre-ielts/practise/reading", label: "Reading" },
+    { href: "/pre-ielts/practise/speaking", label: "Speaking" },
+    { href: "/pre-ielts/practise/writing", label: "Writing" },
+    { href: "/pre-ielts/practise/grammar", label: "Grammar" },
+    { href: "/pre-ielts/practise/sounds", label: "Sounds" },
+    { href: "/pre-ielts/sound-chart", label: "Sound chart" },
+  ],
+  match: (p) => p.startsWith("/pre-ielts"),
+};
+
 const IELTS: Menu = {
   id: "ielts",
   label: "IELTS",
@@ -20,7 +36,7 @@ const IELTS: Menu = {
     { href: "/grammar", label: "Grammar" },
     { href: "/criteria", label: "Band criteria" },
   ],
-  match: (p) => p !== "/" && !p.startsWith("/jae") && !p.startsWith("/profile") && !p.startsWith("/login"),
+  match: (p) => p !== "/" && !p.startsWith("/jae") && !p.startsWith("/pre-ielts") && !p.startsWith("/profile") && !p.startsWith("/login"),
 };
 
 const JAE: Menu = {
@@ -37,7 +53,7 @@ const JAE: Menu = {
   match: (p) => p.startsWith("/jae"),
 };
 
-/** The top bar: Home, two dropdown menus and My progress. On small screens it folds into one Menu button. */
+/** The top bar: Home, three dropdown menus and My progress. On small screens it folds into one Menu button. */
 export function SiteNav() {
   const path = usePathname() ?? "/";
   const [open, setOpen] = useState<string | null>(null);
@@ -74,7 +90,7 @@ export function SiteNav() {
       </button>
       <ul id="topnav-list">
         <li><Link href="/" className={path === "/" ? "on" : ""} aria-current={path === "/" ? "page" : undefined} onClick={close}>Home</Link></li>
-        {[IELTS, JAE].map((m) => (
+        {[PRE_IELTS, IELTS, JAE].map((m) => (
           <li key={m.id} className={`dd ${open === m.id ? "open" : ""}`}>
             <button type="button" className={m.match(path) ? "on" : ""} aria-expanded={open === m.id} aria-controls={`menu-${m.id}`} onClick={() => setOpen((o) => (o === m.id ? null : m.id))}>
               {m.label}<span className="caret" aria-hidden>▾</span>

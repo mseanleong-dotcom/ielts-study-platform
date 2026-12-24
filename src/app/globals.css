@@ -773,3 +773,42 @@ details.ladder{scroll-margin-top:calc(var(--head) + 12px)}
 .results.stack td:nth-child(4)::before{content:"Level: "}
 .results.stack td:nth-child(5)::before{content:"Marks: "}
 }
+
+/* Pre-IELTS units */
+.crit4.two>div:has(.egs){align-content:start}
+.prewords{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,21em),1fr));gap:12px}
+.prewords li{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.prewords li>div{display:grid;gap:2px}
+.prewords b{font-size:20px;line-height:1.3}
+.prewords span{color:var(--soft)}
+.prewords i{font-family:var(--font-serif),Georgia,serif}
+.say{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:var(--yellow);color:var(--ink);display:grid;place-items:center;padding:0}
+.say svg{width:24px;height:24px}
+.say.on{background:var(--ink);color:#fff}
+.egs{margin:6px 0 0;padding-left:1.1em;display:grid;gap:3px;font-family:var(--font-serif),Georgia,serif}
+.prephrases{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.prephrases li{padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--panel)}
+.prechecks{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.prechecks label{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer}
+.prechecks input{flex:none;width:22px;height:22px;accent-color:var(--blue)}
+.premodel{margin-top:16px}
+.qtext{display:block;margin:0 0 10px}
+.mc.pics{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:560px}
+.mc.pics label{grid-template-columns:20px 1fr;padding:10px}
+.mc.pics .pic{grid-column:1/-1;width:100%;height:auto;max-height:150px}
+.ipa{flex:none;font-family:system-ui,"Segoe UI",Roboto,"Noto Sans",sans-serif;font-size:34px;font-weight:700;line-height:1.1;white-space:nowrap}
+.sndhead{display:flex;align-items:center;gap:18px;margin:0 0 14px}
+.sndhead .ipa{padding:12px 18px;border:2px solid var(--ink);border-radius:14px;background:var(--panel)}
+.sndhead p{margin:0}
+.sndwords{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.sndwords button{min-height:44px;padding:4px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-size:20px;font-weight:600;white-space:nowrap}
+.sndwords button:hover{border-color:var(--ink)}
+.sndwords button.on{border-color:var(--ink);box-shadow:3px 3px 0 var(--yellow)}
+.sndwords mark{background:var(--yellow);padding:0 1px}
+.sndrows{display:grid;gap:10px}
+.sndrows>div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;align-items:center}
+.sndrows.wide>div{grid-template-columns:11em minmax(0,1fr)}
+@media (max-width:600px){.sndrows>div,.sndrows.wide>div{grid-template-columns:minmax(0,1fr);gap:4px}}
+.sndchart{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17em),1fr));gap:12px}
+.sndchart>li{display:grid;gap:10px;align-content:start;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.jtiles.short .jtile{min-height:0;align-content:start}

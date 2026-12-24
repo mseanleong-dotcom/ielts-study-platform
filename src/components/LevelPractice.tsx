@@ -28,6 +28,8 @@ export type DrillSetProps = {
   showOptions?: boolean;
   diagram?: string;
   audio?: { id: string; script: ScriptLine[]; speakers: Record<string, VoiceSpec> };
+  /** A recording for one question only. */
+  itemAudio?: (index: number) => { id: string; script: ScriptLine[]; speakers: Record<string, VoiceSpec> } | undefined;
   wordLimit?: number;
   progress: LessonProgress;
   record: (index: number, value: string, correct: boolean) => LessonProgress;
@@ -69,6 +71,7 @@ export function DrillSet(props: DrillSetProps) {
         </div>
       )}
       {items.map((item, i) => {
+        const clip = props.itemAudio?.(i);
         const fb = feedback[i] ?? (progress.ok[i] ? { kind: "ok" as const, text: `Correct. ${item.why}` } : undefined);
         return (
           <div className="q" key={i}>
@@ -77,10 +80,12 @@ export function DrillSet(props: DrillSetProps) {
               <div className="extract tight">{item.prompt}</div>
             ) : (
               <span className="t">
+                {item.extract && <span className="extract qtext">{item.extract}</span>}
                 {item.prompt}
                 {gapText(type, item.tail)}
               </span>
             )}
+            {clip && <div className="ctl"><AudioClip id={clip.id} script={clip.script} speakers={clip.speakers} /></div>}
             <div className="ctl">
               <AnswerInput
                 id={`${id}-${i}`}

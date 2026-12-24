@@ -35,7 +35,12 @@ export const GAP_TYPES: QuestionType[] = ["sentence_completion", "l_form_complet
 /** Types answered by choosing a letter or numeral from a list. */
 export const SELECT_TYPES: QuestionType[] = ["matching_headings", "matching_information", "l_matching", "l_map_labelling"];
 
-export type Option = { value: string; label: string };
+export type Option = {
+  value: string;
+  label: string;
+  /** Id of a picture in src/content/pictures.tsx. The label then describes it for screen readers. */
+  picture?: string;
+};
 
 export type Question = {
   number: number;
@@ -84,6 +89,8 @@ export type ReadingTest = {
 
 export type DrillItem = {
   prompt: string;
+  /** A short text for this question only (a message or a sign), shown above it. */
+  extract?: string;
   tail?: string;
   options?: Option[];
   answers: string[];

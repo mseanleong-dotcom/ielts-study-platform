@@ -45,6 +45,8 @@ def year(m):
 
 
 def spoken(text):
+    # The voice model says "aunt" the American way ("ant"); this spelling gives the British sound.
+    text = re.sub(r"\b[Aa]unt(s?)\b", r"arnt\1", text)
     return re.sub(r"\b(1[1-9])(\d\d)(s?)\b", year, text)
 
 
