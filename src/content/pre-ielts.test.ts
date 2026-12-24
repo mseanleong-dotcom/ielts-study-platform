@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { recordingFor } from "./audio";
 import { hasPicture } from "./pictures";
-import { PRE_SETS, PRE_UNITS, preAudioSegments, preSet } from "./pre-ielts";
-import { preSteps, preSummary, preUnitProgress } from "@/lib/pre-ielts";
+import { PRE_SETS, PRE_UNITS, preAudioSegments, preSet, soundsSegment, soundWords } from "./pre-ielts";
+import { CONSONANTS, plainWord, SOUNDS, VOWELS, wordParts } from "./sounds";
+import { preSummary, preUnitProgress } from "@/lib/pre-ielts";
 import type { ProgressState } from "@/lib/progress";
 
 describe.each(PRE_UNITS.map((u) => [u.slug, u] as const))("Pre-IELTS unit %s", (_slug, unit) => {
@@ -36,12 +37,14 @@ describe.each(PRE_UNITS.map((u) => [u.slug, u] as const))("Pre-IELTS unit %s", (
   });
 
   it("gives a written model that meets its own word count", () => {
-    if (unit.produce.minWords) expect(unit.produce.model.split(/\s+/).length).toBeGreaterThanOrEqual(unit.produce.minWords);
+    expect(unit.writing.minWords).toBeTruthy();
+    expect(unit.writing.model.split(/\s+/).length).toBeGreaterThanOrEqual(unit.writing.minWords!);
   });
 
-  it("has a different address for each step", () => {
-    const ids = preSteps(unit).map((s) => s.id);
-    expect(new Set(ids).size).toBe(ids.length);
+  it("marks letters in every sound word and records them in order", () => {
+    const words = soundWords(unit);
+    for (const w of words) expect(wordParts(w).some((p) => p.on), w).toBe(true);
+    expect(soundsSegment(unit).script.map((l) => l.text)).toEqual(words.map((w) => `${plainWord(w)}.`));
   });
 });
 
@@ -61,4 +64,12 @@ it("counts a unit as finished only when every question is right", () => {
   expect(preSummary(state).units.done).toBe(1);
   delete levels[`pre-${unit.slug}-quiz`];
   expect(preSummary(state).units.done).toBe(0);
+});
+
+it("charts the 44 sounds of English once each: 20 vowels and 24 consonants", () => {
+  expect([VOWELS.length, CONSONANTS.length]).toEqual([20, 24]);
+  expect(new Set(SOUNDS.map((s) => s.ipa)).size).toBe(44);
+  expect(new Set(SOUNDS.map((s) => s.id)).size).toBe(44);
+  for (const s of SOUNDS) for (const w of s.words) expect(wordParts(w).some((p) => p.on), w).toBe(true);
+  expect(wordParts("l[a]t[e]").filter((p) => p.on).map((p) => p.text)).toEqual(["a", "e"]);
 });

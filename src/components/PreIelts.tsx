@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { recordingFor } from "@/content/audio";
-import { listeningSegmentId, modelSegmentId, PRE_UNITS, preKey, preSet, wordsSegment, type PreProduce, type PreSetId, type PreUnit } from "@/content/pre-ielts";
-import { nextPreUnit, preSetProgress, preStepHref, preSteps, preUnitProgress } from "@/lib/pre-ielts";
+import { modelSegmentId, PRE_UNITS, preKey, preSet, setSegmentId, soundsSegment, wordsSegment, type PreProduce, type PreSetId, type PreUnit } from "@/content/pre-ielts";
+import { CONSONANTS, plainWord, soundSegment, VOWELS, wordParts, type Sound, type WordSegment } from "@/content/sounds";
+import { nextPreUnit, PRE_SKILLS, PRE_STEPS, preSetProgress, preStepHref, preUnitProgress, skillTitle } from "@/lib/pre-ielts";
 import { EMPTY_LESSON, recordLevelCheck, useProgress, type ProgressState } from "@/lib/progress";
 import { AudioClip } from "./Audio";
 import { StepBar } from "./Jae";
@@ -30,7 +31,33 @@ export function PreUnitList({ stage }: { stage: PreUnit["stage"] }) {
               <span>
                 <span className="nm">{u.name}<span className="lvl-chip">{u.topic}</span></span>
                 <span className="jsum">{u.summary}</span>
-                <span className={`st ${s.ok ? "ok" : ""}`}>{preSteps(u).length} steps · {s.label}</span>
+                <span className={`st ${s.ok ? "ok" : ""}`}>{PRE_STEPS.length} steps · {s.label}</span>
+              </span>
+            </Link>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
+/** The units, each linking straight to its step for one skill. */
+export function PreSkillUnits({ skill }: { skill: (typeof PRE_SKILLS)[number]["id"] }) {
+  const progress = useProgress();
+  return (
+    <ol className="path">
+      {PRE_UNITS.map((u) => {
+        const set = PRE_STEPS.find((s) => s.id === skill)?.set;
+        const p = set && preSetProgress(progress, u, set);
+        const done = Boolean(p && p.done >= p.total);
+        return (
+          <li key={u.slug}>
+            <Link href={preStepHref(u, skill)} className="pathcard">
+              <span className="step">{done ? "✓" : u.number}</span>
+              <span>
+                <span className="nm">{skillTitle(u, skill)}</span>
+                <span className="jsum">Stage {u.stage} · Unit {u.number}: {u.name}</span>
+                <span className={`st ${done ? "ok" : ""}`}>{p ? `${p.done} of ${p.total} questions done` : "Not marked · with a model answer"}</span>
               </span>
             </Link>
           </li>
@@ -41,7 +68,7 @@ export function PreUnitList({ stage }: { stage: PreUnit["stage"] }) {
 }
 
 /** Plays one line of a recording at a time. */
-function useLinePlayer(segment: ReturnType<typeof wordsSegment>) {
+function useLinePlayer(segment: WordSegment) {
   const rec = recordingFor(segment);
   const audio = useRef<HTMLAudioElement | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -75,6 +102,87 @@ function useLinePlayer(segment: ReturnType<typeof wordsSegment>) {
   return { ready: Boolean(rec), playing, play };
 }
 
+/** A word with the letters that make the sound picked out. */
+function MarkedWord({ word }: { word: string }) {
+  return <>{wordParts(word).map((p, i) => (p.on ? <mark key={i}>{p.text}</mark> : <span key={i}>{p.text}</span>))}</>;
+}
+
+/** Words to tap and hear. `offset` is where they start in the recording. */
+function WordChips({ words, player, offset = 0 }: { words: string[]; player: ReturnType<typeof useLinePlayer>; offset?: number }) {
+  return (
+    <ul className="sndwords">
+      {words.map((w, i) => (
+        <li key={w}>
+          <button type="button" className={player.playing === offset + i ? "on" : ""} aria-label={`Listen to ${plainWord(w)}`} disabled={!player.ready} onClick={() => void player.play(offset + i)}>
+            <MarkedWord word={w} />
+          </button>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function SoundsIntro({ unit }: { unit: PreUnit }) {
+  const s = unit.sounds;
+  const segment = useMemo(() => soundsSegment(unit), [unit]);
+  const player = useLinePlayer(segment);
+  const groups = [...s.spellings, ...s.extra.groups];
+  const offset = (n: number) => groups.slice(0, n).reduce((sum, g) => sum + g.words.length, 0);
+  return (
+    <>
+      <section>
+        <h2>One sound, many spellings</h2>
+        <div className="sndhead">
+          <span className="ipa">/{s.ipa}/</span>
+          <p>The sound in <b><MarkedWord word={s.keyWord} /></b>. {s.how}</p>
+        </div>
+        <p className="ins">Tap each word. Listen, say it, and look at the yellow letters: they all make the same sound.</p>
+        <div className="sndrows">
+          {s.spellings.map((g, i) => (
+            <div key={g.letters}><b>{g.letters}</b><WordChips words={g.words} player={player} offset={offset(i)} /></div>
+          ))}
+        </div>
+        <p className="trap"><b>Watch out:</b> {s.watchOut}</p>
+        <p><Link href="/pre-ielts/sound-chart">See all 44 sounds of English</Link></p>
+      </section>
+      <section>
+        <h2>{s.extra.title}</h2>
+        <p>{s.extra.rule}</p>
+        <div className="sndrows wide">
+          {s.extra.groups.map((g, i) => (
+            <div key={g.name}><b>{g.name}</b><WordChips words={g.words} player={player} offset={offset(s.spellings.length + i)} /></div>
+          ))}
+        </div>
+      </section>
+    </>
+  );
+}
+
+function SoundCard({ sound }: { sound: Sound }) {
+  const segment = useMemo(() => soundSegment(sound), [sound]);
+  const player = useLinePlayer(segment);
+  return (
+    <li>
+      <span className="ipa">/{sound.ipa}/</span>
+      <WordChips words={sound.words} player={player} />
+    </li>
+  );
+}
+
+/** Every sound of English with common spellings. */
+export function SoundChart() {
+  return (
+    <>
+      {[{ name: "Vowel sounds", sounds: VOWELS }, { name: "Consonant sounds", sounds: CONSONANTS }].map((g) => (
+        <section key={g.name}>
+          <h2>{g.name} ({g.sounds.length})</h2>
+          <ul className="sndchart">{g.sounds.map((s) => <SoundCard key={s.id} sound={s} />)}</ul>
+        </section>
+      ))}
+    </>
+  );
+}
+
 function WordsStep({ unit }: { unit: PreUnit }) {
   const segment = useMemo(() => wordsSegment(unit), [unit]);
   const player = useLinePlayer(segment);
@@ -83,6 +191,7 @@ function WordsStep({ unit }: { unit: PreUnit }) {
       <section>
         <h2>In this unit</h2>
         <ul className="tips">{unit.goals.map((g) => <li key={g}>{g}</li>)}</ul>
+        <p className="note">There are {PRE_STEPS.length} steps. You do not have to finish them in one day: two or three short visits work well.</p>
       </section>
       <section>
         <h2>About you</h2>
@@ -150,6 +259,7 @@ function GrammarIntro({ unit }: { unit: PreUnit }) {
 }
 
 const SET_TITLES: Record<PreSetId, (unit: PreUnit) => string> = {
+  sounds: () => "Practise",
   grammar: () => "Practise",
   reading: (u) => u.reading.title,
   listening: (u) => u.listening.title,
@@ -178,10 +288,10 @@ function CheckedSet({ unit, id }: { unit: PreUnit; id: PreSetId }) {
         instructions={set.instructions}
         options={set.options}
         showOptions={set.showOptions}
-        audio={set.recording && { id: listeningSegmentId(unit.slug), ...set.recording }}
+        audio={set.recording && { id: setSegmentId(unit.slug, id), ...set.recording }}
         itemAudio={(i) => {
           const recording = set.items[i].recording;
-          return recording && { id: listeningSegmentId(unit.slug, i), ...recording };
+          return recording && { id: setSegmentId(unit.slug, id, i), ...recording };
         }}
         progress={all.levels?.[key] ?? EMPTY_LESSON}
         record={(i, v, ok) => recordLevelCheck(key, i, v, ok)}
@@ -214,7 +324,7 @@ function ProduceStep({ unit, produce }: { unit: PreUnit; produce: PreProduce }) 
         <ul className="tips">{produce.points.map((x) => <li key={x}>{x}</li>)}</ul>
         <h3 className="sub3">Useful phrases</h3>
         <ul className="prephrases">{produce.phrases.map((x) => <li key={x}>{x}</li>)}</ul>
-        {produce.kind === "write" && <MessageBox min={produce.minWords ?? 25} />}
+        {produce.minWords && <MessageBox min={produce.minWords} />}
       </section>
       <section>
         <h2>Model answer</h2>
@@ -242,7 +352,7 @@ function ProduceStep({ unit, produce }: { unit: PreUnit; produce: PreProduce }) 
 /** One step of a unit, with the step bar above and the next step below. */
 export function PreUnitStepView({ unit, stepId }: { unit: PreUnit; stepId: string }) {
   const progress = useProgress();
-  const steps = preSteps(unit);
+  const steps = PRE_STEPS;
   const i = Math.max(0, steps.findIndex((s) => s.id === stepId));
   const step = steps[i];
   const prev = steps[i - 1];
@@ -262,9 +372,10 @@ export function PreUnitStepView({ unit, stepId }: { unit: PreUnit; stepId: strin
       />
 
       {step.id === "words" && <WordsStep unit={unit} />}
+      {step.id === "sounds" && <SoundsIntro unit={unit} />}
       {step.id === "grammar" && <GrammarIntro unit={unit} />}
       {step.set && <CheckedSet unit={unit} id={step.set} />}
-      {(step.id === "write" || step.id === "speak") && <ProduceStep unit={unit} produce={unit.produce} />}
+      {(step.id === "speaking" || step.id === "writing") && <ProduceStep key={step.id} unit={unit} produce={unit[step.id]} />}
 
       <div className="next">
         <p>{next ? <b>Next: {next.name}.</b> : after ? <><b>Next unit:</b> {after.name}.</> : <><b>That is the last unit for now.</b> More units are on the way.</>}</p>

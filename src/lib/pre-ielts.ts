@@ -1,19 +1,34 @@
 import { PRE_SETS, PRE_UNITS, preKey, preSet, type PreSetId, type PreUnit } from "@/content/pre-ielts";
+import { plainWord } from "@/content/sounds";
 import type { ProgressState } from "./progress";
 
-/** One screen of a unit. */
+/** One screen of a unit. Every unit has the same steps. */
 export type PreStep = { id: string; name: string; set?: PreSetId };
 
-export function preSteps(unit: PreUnit): PreStep[] {
-  return [
-    { id: "words", name: "Words" },
-    { id: "grammar", name: "Grammar", set: "grammar" },
-    { id: "reading", name: "Reading", set: "reading" },
-    { id: "listening", name: "Listening", set: "listening" },
-    unit.produce.kind === "write" ? { id: "write", name: "Writing" } : { id: "speak", name: "Speaking" },
-    { id: "quiz", name: "Quiz", set: "quiz" },
-  ];
-}
+export const PRE_STEPS: PreStep[] = [
+  { id: "words", name: "Words" },
+  { id: "sounds", name: "Sounds", set: "sounds" },
+  { id: "grammar", name: "Grammar", set: "grammar" },
+  { id: "reading", name: "Reading", set: "reading" },
+  { id: "listening", name: "Listening", set: "listening" },
+  { id: "speaking", name: "Speaking" },
+  { id: "writing", name: "Writing" },
+  { id: "quiz", name: "Quiz", set: "quiz" },
+];
+
+/** The steps students can open directly from "Practise by skill". */
+export const PRE_SKILLS = [
+  { id: "listening", name: "Listening", blurb: "Short conversations and picture questions." },
+  { id: "reading", name: "Reading", blurb: "Messages, signs and short texts." },
+  { id: "speaking", name: "Speaking", blurb: "Questions to answer out loud, with a recorded model." },
+  { id: "writing", name: "Writing", blurb: "Short messages and emails, with a model and a checklist." },
+  { id: "grammar", name: "Grammar", blurb: "One clear point at a time, with practice." },
+  { id: "sounds", name: "Sounds", blurb: "Say a sound, then learn the ways to spell it." },
+] as const;
+
+/** What a unit covers for one skill, for the lists. */
+export const skillTitle = (unit: PreUnit, skill: (typeof PRE_SKILLS)[number]["id"]) =>
+  skill === "sounds" ? `/${unit.sounds.ipa}/ as in ${plainWord(unit.sounds.keyWord)}` : unit[skill].title;
 
 /** The first step lives at the unit's own address. */
 export const preStepHref = (unit: PreUnit, stepId: string) =>

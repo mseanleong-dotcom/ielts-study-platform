@@ -1,3 +1,4 @@
+import { SOUNDS, soundSegment, wordListSegment } from "./sounds";
 import type { DrillItem, Option, QuestionType, ScriptLine, VoiceSpec } from "./types";
 
 /**
@@ -28,8 +29,19 @@ export type PreSet = {
   items: PreItem[];
 };
 
+/** One sound and its spellings, then a second pronunciation point. Words use the [marks] from sounds.ts. */
+export type PreSounds = {
+  ipa: string;
+  /** A word everyone knows that has the sound. */
+  keyWord: string;
+  how: string;
+  spellings: { letters: string; words: string[] }[];
+  watchOut: string;
+  extra: { title: string; rule: string; groups: { name: string; words: string[] }[] };
+  practice: PreSet;
+};
+
 export type PreProduce = {
-  kind: "speak" | "write";
   title: string;
   task: string;
   points: string[];
@@ -54,6 +66,7 @@ export type PreUnit = {
   aboutYou: string[];
   words: PreWord[];
   realLife: { title: string; text: string };
+  sounds: PreSounds;
   grammar: {
     title: string;
     points: { name: string; rule: string; examples: string[] }[];
@@ -62,7 +75,8 @@ export type PreUnit = {
   };
   reading: PreSet & { title: string };
   listening: PreSet & { title: string };
-  produce: PreProduce;
+  speaking: PreProduce;
+  writing: PreProduce;
   quiz: PreSet;
 };
 
@@ -71,6 +85,9 @@ const pics = (...p: [picture: string, label: string][]): Option[] => p.map(([pic
 
 const CHOOSE = "Choose the best answer, then check it. Use the hint if you are stuck.";
 
+/** One word, for "Which word do you hear?" */
+const heard = (word: string): PreRecording => ({ speakers: { Speaker: { sex: "female" } }, script: [{ speaker: "Speaker", text: `${word}.` }] });
+
 const FAMILY: PreUnit = {
   slug: "meet-my-family",
   stage: 1,
@@ -78,7 +95,7 @@ const FAMILY: PreUnit = {
   name: "Meet my family",
   topic: "People and personal details",
   summary: "Talk about your family, and ask and answer questions about people.",
-  goals: ["use 14 words about family and people", "ask and answer questions in the present simple", "find facts about people in short texts", "answer questions about yourself out loud"],
+  goals: ["use 14 words about family and people", "say and spell the sound in \"uncle\"", "ask and answer questions in the present simple", "find facts about people in short texts", "answer questions about yourself out loud", "write an email about your family"],
   aboutYou: ["How many people are in your family?", "Who are you most like?"],
   words: [
     { word: "parents", meaning: "your mother and father", example: "My parents work in the same office." },
@@ -99,6 +116,39 @@ const FAMILY: PreUnit = {
   realLife: {
     title: "One word, many people",
     text: "Chinese has different words for 表哥, 表妹, 堂哥 and 堂妹. In English, they are all \"cousin\". To say more, add a few words: \"my older cousin\", or \"my cousin on my dad's side\". Aunt and uncle work the same way: \"my mum's older sister\".",
+  },
+  sounds: {
+    ipa: "ʌ",
+    keyWord: "[u]ncle",
+    how: "Open your mouth a little and make a short sound. Do not smile: that makes the sound in \"cat\".",
+    spellings: [
+      { letters: "u", words: ["[u]ncle", "s[u]n", "f[u]nny"] },
+      { letters: "o", words: ["m[o]ther", "br[o]ther", "s[o]n"] },
+      { letters: "ou", words: ["c[ou]sin", "y[ou]ng", "c[ou]ntry"] },
+    ],
+    watchOut: "The same letters can have other sounds. Compare \"young\" with \"mouth\", and \"mother\" with \"phone\". \"Son\" and \"sun\" look different but sound the same.",
+    extra: {
+      title: "How to say -s with he and she",
+      rule: "The -s ending has three sounds. After sounds like p, k and t, it is /s/. After most other sounds, it is /z/. After s, sh, ch and similar sounds, add an extra beat: /ɪz/.",
+      groups: [
+        { name: "/s/", words: ["work[s]", "like[s]", "cook[s]"] },
+        { name: "/z/", words: ["play[s]", "run[s]", "drive[s]"] },
+        { name: "/ɪz/", words: ["teach[es]", "wash[es]", "watch[es]"] },
+      ],
+    },
+    practice: {
+      type: "multiple_choice",
+      instructions: "Listen where there is a recording. Choose the best answer, then check it.",
+      items: [
+        { prompt: "Which word do you hear?", options: abc("cap", "cup", "cop"), answers: ["B"], hint: "It has the same sound as \"uncle\".", why: "The word is \"cup\", with the sound /ʌ/.", recording: heard("cup") },
+        { prompt: "Which word do you hear?", options: abc("ran", "rain", "run"), answers: ["C"], hint: "The sound is short, and your mouth is not wide.", why: "The word is \"run\", with the sound /ʌ/.", recording: heard("run") },
+        { prompt: "Which word has the sound /ʌ/?", options: abc("mother", "home", "phone"), answers: ["A"], hint: "Say each word slowly. All three have the letter o.", why: "The o in \"mother\" is /ʌ/. In \"home\" and \"phone\" it is /əʊ/." },
+        { prompt: "Which letters make the sound /ʌ/ in \"cousin\"?", options: abc("s", "i", "ou"), answers: ["C"], hint: "Two letters work together.", why: "In \"cousin\", ou makes /ʌ/." },
+        { prompt: "Which word does NOT have the sound /ʌ/?", options: abc("uniform", "brother", "funny"), answers: ["A"], hint: "One word starts like \"you\".", why: "\"Uniform\" starts with the sounds in \"you\". \"Brother\" and \"funny\" have /ʌ/." },
+        { prompt: "How does this word end?", options: abc("/s/, like \"works\"", "/z/, like \"plays\"", "/ɪz/, like \"washes\""), answers: ["C"], hint: "Count the beats. Is there an extra one?", why: "The word is \"teaches\". After ch, the ending is /ɪz/.", recording: heard("teaches") },
+        { prompt: "How does this word end?", options: abc("/s/, like \"works\"", "/z/, like \"plays\"", "/ɪz/, like \"washes\""), answers: ["B"], hint: "There is no extra beat, and the last sound is soft, like a bee.", why: "The word is \"drives\". After v, the ending is /z/.", recording: heard("drives") },
+      ],
+    },
   },
   grammar: {
     title: "Present simple and question words",
@@ -180,8 +230,7 @@ const FAMILY: PreUnit = {
       { prompt: "Ben's sister, Amy", answers: ["D"], hint: "She has lessons every Friday.", why: "She has dance lessons every Friday." },
     ],
   },
-  produce: {
-    kind: "speak",
+  speaking: {
     title: "Answer questions about yourself",
     task: "In the A2 Key for Schools speaking test, the examiner first asks you easy questions about yourself. Read each question and answer it out loud. Try to say two sentences each time, not one word.",
     points: ["What's your surname?", "Where do you live?", "Who do you live with?", "Tell me something about a person in your family."],
@@ -202,6 +251,16 @@ const FAMILY: PreUnit = {
     },
     modelNotes: ["Jason adds one more fact to every answer.", "He uses -s with he: works, makes.", "He gives a reason with because."],
     checklist: ["I answered in sentences, not single words.", "I added one more fact each time.", "I used -s with he and she.", "I used because once."],
+  },
+  writing: {
+    title: "Write an email about your family",
+    task: "You have a new pen friend, Sofia. She wants to know about your family. Write an email to Sofia. Write 25 words or more. In your email:",
+    points: ["say who you live with", "describe one person in your family", "ask Sofia a question about her family"],
+    phrases: ["Hi Sofia,", "I live with …", "My … is very …", "He / She likes …", "Do you have …?", "Write soon!"],
+    model: "Hi Sofia,\nThank you for your email. I live with my parents and my grandmother. My grandmother is very funny and she makes great cakes! Do you have any brothers or sisters?\nWrite soon!\nIvy",
+    modelNotes: ["Ivy answers all three points.", "She uses -s with she: makes.", "Her question has do + you + verb."],
+    checklist: ["I wrote about all three points.", "I wrote 25 words or more.", "I used -s with he and she.", "My question ends with a question mark.", "I started with Hi and finished with my name."],
+    minWords: 25,
   },
   quiz: {
     type: "multiple_choice",
@@ -229,7 +288,7 @@ const MY_DAY: PreUnit = {
   name: "My day, hour by hour",
   topic: "Daily life",
   summary: "Talk about what you usually do and what you are doing now.",
-  goals: ["use 14 words about daily life and time", "choose between the present simple and present continuous", "understand short messages and signs", "write a 25-word message to a friend"],
+  goals: ["use 14 words about daily life and time", "say and spell the sound in \"day\"", "choose between the present simple and present continuous", "understand short messages and signs", "talk about your day, and write a message to a friend"],
   aboutYou: ["What time do you get up on school days?", "What is your favourite part of the day?"],
   words: [
     { word: "wake up", meaning: "to stop sleeping", example: "I wake up at seven, but I stay in bed." },
@@ -250,6 +309,39 @@ const MY_DAY: PreUnit = {
   realLife: {
     title: "Two ways to tell the time",
     text: "Ferry and flight times often use the 24-hour clock. When you speak, use 12 hours. 07:15 is \"quarter past seven\", 18:30 is \"half past six in the evening\", and 20:45 is \"quarter to nine at night\".",
+  },
+  sounds: {
+    ipa: "eɪ",
+    keyWord: "d[ay]",
+    how: "This sound moves. Start with the sound in \"bed\", then close your mouth a little, as if you are starting to smile.",
+    spellings: [
+      { letters: "a + e", words: ["w[a]k[e]", "l[a]t[e]", "m[a]k[e]"] },
+      { letters: "ay", words: ["d[ay]", "pl[ay]", "alw[ay]s"] },
+      { letters: "ai", words: ["r[ai]n", "tr[ai]n"] },
+      { letters: "ea, eigh, ey", words: ["br[ea]k", "[eigh]t", "th[ey]"] },
+    ],
+    watchOut: "The letters ea have the sound /eɪ/ in \"break\", but not in \"breakfast\". There they sound like the e in \"bed\". \"Said\" also has the sound in \"bed\".",
+    extra: {
+      title: "The strong part of a word",
+      rule: "In a word with two or more parts, one part is stronger: it is louder and longer. When two short words join to make one noun, the first part is usually strong.",
+      groups: [
+        { name: "Strong first part", words: ["[break]fast", "[home]work", "[week]day", "[mid]night"] },
+        { name: "Strong second part", words: ["to[day]", "to[night]", "a[gain]"] },
+      ],
+    },
+    practice: {
+      type: "multiple_choice",
+      instructions: "Listen where there is a recording. Choose the best answer, then check it.",
+      items: [
+        { prompt: "Which word do you hear?", options: abc("let", "late", "light"), answers: ["B"], hint: "It has the same sound as \"day\".", why: "The word is \"late\", with the sound /eɪ/.", recording: heard("late") },
+        { prompt: "Which word do you hear?", options: abc("wait", "wet", "white"), answers: ["A"], hint: "The sound moves: it is not short.", why: "The word is \"wait\". The letters ai make /eɪ/.", recording: heard("wait") },
+        { prompt: "Which word has the sound /eɪ/?", options: abc("bread", "break", "breakfast"), answers: ["B"], hint: "All three have ea, but only one sounds like \"day\".", why: "\"Break\" has /eɪ/. \"Bread\" and \"breakfast\" have the sound in \"bed\"." },
+        { prompt: "Which letters make the sound /eɪ/ in \"eight\"?", options: abc("eigh", "gh", "t"), answers: ["A"], hint: "Four letters work together.", why: "In \"eight\", eigh makes one sound: /eɪ/." },
+        { prompt: "Which word does NOT have the sound /eɪ/?", options: abc("they", "rain", "said"), answers: ["C"], hint: "One of these words sounds like \"bed\".", why: "\"Said\" has the same sound as \"bed\"." },
+        { prompt: "Which part of \"homework\" is strong?", options: abc("home", "work", "both parts"), answers: ["A"], hint: "Two short words make one noun.", why: "We say HOMEwork, with a strong first part.", recording: heard("homework") },
+        { prompt: "Which word has a strong second part?", options: abc("breakfast", "weekday", "today"), answers: ["C"], hint: "Say each word and clap on the loud part.", why: "We say toDAY, but BREAKfast and WEEKday." },
+      ],
+    },
   },
   grammar: {
     title: "Present simple or present continuous?",
@@ -351,8 +443,29 @@ const MY_DAY: PreUnit = {
       },
     ],
   },
-  produce: {
-    kind: "write",
+  speaking: {
+    title: "Talk about your day",
+    task: "In the A2 Key for Schools speaking test, the examiner asks about your everyday life. Read each question and answer it out loud. Try to say two sentences each time.",
+    points: ["What time do you get up on school days?", "What do you usually have for breakfast?", "How do you go to school?", "Tell me something about your weekends."],
+    phrases: ["I usually … at …", "I always … before school.", "I sometimes …, but I never …", "At the weekend I …", "I like … because …"],
+    model: "Examiner: What time do you get up on school days?\nStudent: I usually get up at seven. I'm always tired!\nExaminer: What do you usually have for breakfast?\nStudent: I have an egg and some bread. I never drink coffee.\nExaminer: How do you go to school?\nStudent: I usually take the bus with my friend. Sometimes we walk.\nExaminer: Tell me something about your weekends.\nStudent: I get up late on Saturdays. In the afternoon I play table tennis with my sister. I like weekends because I don't have any classes.",
+    modelRecording: {
+      speakers: { Examiner: { sex: "male" }, Student: { sex: "female" } },
+      script: [
+        { speaker: "Examiner", text: "What time do you get up on school days?" },
+        { speaker: "Student", text: "I usually get up at seven. I'm always tired!" },
+        { speaker: "Examiner", text: "What do you usually have for breakfast?" },
+        { speaker: "Student", text: "I have an egg and some bread. I never drink coffee." },
+        { speaker: "Examiner", text: "How do you go to school?" },
+        { speaker: "Student", text: "I usually take the bus with my friend. Sometimes we walk." },
+        { speaker: "Examiner", text: "Tell me something about your weekends." },
+        { speaker: "Student", text: "I get up late on Saturdays. In the afternoon I play table tennis with my sister. I like weekends because I don't have any classes." },
+      ],
+    },
+    modelNotes: ["The student uses always, usually, sometimes and never.", "She uses the present simple for habits.", "She adds one more fact to every answer."],
+    checklist: ["I answered in sentences, not single words.", "I used usually, sometimes or never.", "I said the times clearly.", "I gave a reason with because."],
+  },
+  writing: {
     title: "Write a message to a friend",
     task: "Your friend Alex wants to visit you on Saturday. Write a message to Alex. Write 25 words or more. In your message:",
     points: ["say what time you get up on Saturdays", "say what you usually do in the afternoon", "say what time Alex can come"],
@@ -383,10 +496,10 @@ export const PRE_UNITS: PreUnit[] = [FAMILY, MY_DAY];
 export const getPreUnit = (slug: string) => PRE_UNITS.find((u) => u.slug === slug);
 
 /** Every checked set in a unit, by step. Progress is kept in progress.levels under preKey. */
-export const PRE_SETS = ["grammar", "reading", "listening", "quiz"] as const;
+export const PRE_SETS = ["sounds", "grammar", "reading", "listening", "quiz"] as const;
 export type PreSetId = (typeof PRE_SETS)[number];
 
-export const preSet = (unit: PreUnit, id: PreSetId): PreSet => (id === "grammar" ? unit.grammar.practice : unit[id]);
+export const preSet = (unit: PreUnit, id: PreSetId): PreSet => (id === "grammar" || id === "sounds" ? unit[id].practice : unit[id]);
 export const preKey = (slug: string, set: PreSetId) => `pre-${slug}-${set}`;
 
 /** Recordings -------------------------------------------------------------- */
@@ -394,19 +507,28 @@ export const preKey = (slug: string, set: PreSetId) => `pre-${slug}-${set}`;
 export type PreSegment = { id: string } & PreRecording;
 
 /** All the unit's words, one per line, so each can be played on its own. */
-export const wordsSegment = (unit: PreUnit): PreSegment => ({
-  id: `pre-${unit.slug}-words`,
-  speakers: { Speaker: { sex: "female" } },
-  script: unit.words.map((w) => ({ speaker: "Speaker", text: `${w.word}.`, pauseAfter: 1.5 })),
-});
-export const listeningSegmentId = (slug: string, item?: number) => `pre-${slug}-listening${item === undefined ? "" : `-${item + 1}`}`;
+export const wordsSegment = (unit: PreUnit): PreSegment => wordListSegment(`pre-${unit.slug}-words`, unit.words.map((w) => w.word));
+
+/** The words in the Sounds step: the spellings first, then the second point. */
+export const soundWords = (unit: PreUnit) => [...unit.sounds.spellings, ...unit.sounds.extra.groups].flatMap((g) => g.words);
+export const soundsSegment = (unit: PreUnit): PreSegment => wordListSegment(`pre-${unit.slug}-sounds`, soundWords(unit));
+
+/** The recording for a whole set, or for one question in it. */
+export const setSegmentId = (slug: string, set: PreSetId, item?: number) => `pre-${slug}-${set}${item === undefined ? "" : `-${item + 1}`}`;
 export const modelSegmentId = (slug: string) => `pre-${slug}-model`;
 
 export function preAudioSegments(): PreSegment[] {
-  return PRE_UNITS.flatMap((u) => [
+  const units = PRE_UNITS.flatMap((u) => [
     wordsSegment(u),
-    ...(u.listening.recording ? [{ id: listeningSegmentId(u.slug), ...u.listening.recording }] : []),
-    ...u.listening.items.flatMap((it, i) => (it.recording ? [{ id: listeningSegmentId(u.slug, i), ...it.recording }] : [])),
-    ...(u.produce.modelRecording ? [{ id: modelSegmentId(u.slug), ...u.produce.modelRecording }] : []),
+    soundsSegment(u),
+    ...PRE_SETS.flatMap((id) => {
+      const set = preSet(u, id);
+      return [
+        ...(set.recording ? [{ id: setSegmentId(u.slug, id), ...set.recording }] : []),
+        ...set.items.flatMap((it, i) => (it.recording ? [{ id: setSegmentId(u.slug, id, i), ...it.recording }] : [])),
+      ];
+    }),
+    ...(u.speaking.modelRecording ? [{ id: modelSegmentId(u.slug), ...u.speaking.modelRecording }] : []),
   ]);
+  return [...units, ...SOUNDS.map(soundSegment)];
 }
