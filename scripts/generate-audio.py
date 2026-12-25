@@ -8,6 +8,8 @@ Run:
   npx tsx scripts/export-audio-scripts.ts > /tmp/audio-scripts.json
   /tmp/tts/bin/python scripts/generate-audio.py /tmp/audio-scripts.json /path/to/model-dir [--all]
 
+The Pre-IELTS girls and women are recorded first, by lively_voice.py.
+
 Single words (ids starting "word-") are recorded and checked by word_audio.py, which needs extra setup.
 
 Only scripts whose text changed since the last run are generated, unless --all is given.
@@ -20,6 +22,7 @@ import soundfile as sf
 from kokoro_onnx import Kokoro
 
 from breath import shorten_last_breath
+from lively_voice import file_name
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "public", "audio")
@@ -194,6 +197,12 @@ def corrected(kokoro, text, long_a):
 SENTENCE = re.compile(r"(?<=[.?!])\s+(?=[A-Z])")
 
 
+def lively_line(text):
+    """A line of a Pre-IELTS girl or woman, which lively_voice.py has already recorded and checked."""
+    samples, _ = sf.read(os.path.join(os.environ.get("LIVELY_DIR", "/tmp/lively"), file_name(text)), dtype="float32")
+    return samples
+
+
 def voice_for(kokoro, spec):
     """A Kokoro voice name, or a weighted blend such as "bf_emma*0.6+bf_isabella*0.4"."""
     if "+" not in spec and "*" not in spec:
@@ -254,6 +263,13 @@ def main():
                 parts.append(np.zeros(int(gap * sr), dtype=np.float32))
                 t += gap
             d = (seg.get("delivery") or {}).get(line["speaker"]) or {}
+            if seg["voices"][line["speaker"]] == "qwen_lily":
+                samples = lively_line(line["text"])
+                parts.append(samples)
+                lines.append([round(t, 2), round(t + len(samples) / sr, 2)])
+                t += len(samples) / sr
+                prev = line
+                continue
             voice = voice_for(kokoro, seg["voices"][line["speaker"]])
             # With a sentence pause set, each sentence is spoken on its own and joined with that much silence.
             sentences = SENTENCE.split(line["text"].strip()) if d.get("sentencePause") else [line["text"]]

@@ -80,9 +80,10 @@ export function kokoroCast(speakers: Record<string, VoiceSpec>): Record<string, 
   return cast;
 }
 
-/** The Pre-IELTS cast. "bm_lewis" swallows sounds (his "stomach ache" is hard to follow), so the narrator's clearer voice plays the boys and men. */
+/** The Pre-IELTS cast. "bm_lewis" swallows sounds (his "stomach ache" is hard to follow), so the narrator's clearer voice plays the boys and men.
+ * The girls and women have a voice with more rise and fall, recorded by scripts/lively_voice.py. Chosen by ear in December 2026. */
 export function preKokoroCast(speakers: Record<string, VoiceSpec>): Record<string, string> {
-  return Object.fromEntries(Object.entries(kokoroCast(speakers)).map(([name, voice]) => [name, voice === "bm_lewis" ? "bm_george" : voice]));
+  return Object.fromEntries(Object.entries(kokoroCast(speakers)).map(([name, voice]) => [name, voice === "bm_lewis" ? "bm_george" : voice.startsWith("bf_") ? "qwen_lily" : voice]));
 }
 
 /**

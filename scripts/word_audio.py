@@ -18,9 +18,9 @@ import soundfile as sf
 from scipy.signal import resample_poly
 
 from breath import SR, STEP, loudness, shorten_breath
+from ears import THREADS, recognisers, transcript
 
 VOICE = "bf_emma"
-THREADS = int(os.environ.get("THREADS", 4))
 # The dots make the voice stop before the word, so that the word can be cut out in silence.
 CARRIERS = ["Here is the next word... ", "Now listen to the word... ", "Now listen to this one... ", "Now, please say this word... ", "Can you say this word... ", "Look at the picture... "]
 SPEEDS = [0.85, 0.92, 0.78, 1.0, 0.7]
@@ -74,7 +74,7 @@ def letters(text):
 
 class WordRecorder:
     def __init__(self, model_dir):
-        import onnx, torch, sherpa_onnx, panphon.distance
+        import onnx, torch, panphon.distance
         from kokoro_onnx import Kokoro
         timed = os.path.join(model_dir, "kokoro-timed.onnx")
         if not os.path.exists(timed):
@@ -93,10 +93,7 @@ class WordRecorder:
         from allosaurus.app import read_recognizer
         self.phones = read_recognizer()
         torch.load = load
-        w = os.environ["WHISPER_DIR"]
-        self.whisper = sherpa_onnx.OfflineRecognizer.from_whisper(encoder=f"{w}/small.en-encoder.int8.onnx", decoder=f"{w}/small.en-decoder.int8.onnx", tokens=f"{w}/small.en-tokens.txt", num_threads=THREADS)
-        p = os.environ["PARAKEET_DIR"]
-        self.parakeet = sherpa_onnx.OfflineRecognizer.from_transducer(encoder=f"{p}/encoder.int8.onnx", decoder=f"{p}/decoder.int8.onnx", joiner=f"{p}/joiner.int8.onnx", tokens=f"{p}/tokens.txt", num_threads=THREADS, model_type="nemo_transducer")
+        self.parakeet, self.whisper = recognisers()
         self.distance = panphon.distance.Distance()
 
     @staticmethod
@@ -175,10 +172,7 @@ class WordRecorder:
         return heard, self.distance.weighted_feature_edit_distance(target, heard) / max(1, len(target))
 
     def hear(self, recogniser, w16):
-        s = recogniser.create_stream()
-        s.accept_waveform(16000, np.concatenate([np.zeros(6400, np.float32), w16, np.zeros(9600, np.float32)]))
-        recogniser.decode_stream(s)
-        return s.result.text.strip()
+        return transcript(recogniser, w16)
 
     def record(self, word):
         ph = SAY.get(word.lower()) or self.phonemes(word)
