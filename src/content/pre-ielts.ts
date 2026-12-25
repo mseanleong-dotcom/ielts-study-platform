@@ -1,3 +1,8 @@
+import { FOOD } from "./pre-units/what-shall-we-eat";
+import { HOBBIES } from "./pre-units/free-time-fun";
+import { abc, BOY, CHOOSE, GIRL } from "./pre-units/kit";
+import { ROOM } from "./pre-units/my-room";
+import { RULES } from "./pre-units/rules-at-school";
 import { SOUNDS, wordSegment } from "./sounds";
 import type { DrillItem, Option, QuestionType, ScriptLine, VoiceSpec } from "./types";
 
@@ -40,6 +45,8 @@ export type Timeline = {
   note: string;
 };
 
+export type SoundPoint = { title: string; rule: string; groups: { name: string; words: string[] }[] };
+
 /** One sound and its spellings, then a second pronunciation point. Words use the [marks] from sounds.ts. */
 export type PreSounds = {
   ipa: string;
@@ -48,7 +55,9 @@ export type PreSounds = {
   how: string;
   spellings: { letters: string; words: string[] }[];
   watchOut: string;
-  extra: { title: string; rule: string; groups: { name: string; words: string[] }[] };
+  extra: SoundPoint;
+  /** A third point, for units with more sounds to cover. */
+  more?: SoundPoint;
   practice: PreSet;
 };
 
@@ -92,10 +101,7 @@ export type PreUnit = {
   quiz: PreSet;
 };
 
-const abc = (...labels: string[]): Option[] => labels.map((label, i) => ({ value: "ABCDEFGH"[i], label }));
 const pics = (...p: [picture: string, label: string][]): Option[] => p.map(([picture, label], i) => ({ value: "ABC"[i], label, picture }));
-
-const CHOOSE = "Choose the best answer, then check it. Use the hint if you are stuck.";
 
 const FAMILY: PreUnit = {
   slug: "meet-my-family",
@@ -290,9 +296,6 @@ const FAMILY: PreUnit = {
     ],
   },
 };
-
-const GIRL: VoiceSpec = { sex: "female" };
-const BOY: VoiceSpec = { sex: "male" };
 
 const MY_DAY: PreUnit = {
   slug: "my-day",
@@ -507,7 +510,7 @@ const MY_DAY: PreUnit = {
   },
 };
 
-export const PRE_UNITS: PreUnit[] = [FAMILY, MY_DAY];
+export const PRE_UNITS: PreUnit[] = [FAMILY, MY_DAY, RULES, ROOM, FOOD, HOBBIES];
 
 export const getPreUnit = (slug: string) => PRE_UNITS.find((u) => u.slug === slug);
 
@@ -523,7 +526,7 @@ export const preKey = (slug: string, set: PreSetId) => `pre-${slug}-${set}`;
 export type PreSegment = { id: string } & PreRecording;
 
 /** The words in the Sounds step: the spellings first, then the second point. */
-export const soundWords = (unit: PreUnit) => [...unit.sounds.spellings, ...unit.sounds.extra.groups].flatMap((g) => g.words);
+export const soundWords = (unit: PreUnit) => [...unit.sounds.spellings, ...unit.sounds.extra.groups, ...(unit.sounds.more?.groups ?? [])].flatMap((g) => g.words);
 
 /** What a question plays: a single word or its own recording. */
 export function itemSegment(slug: string, set: PreSetId, item: PreItem, i: number): PreSegment | undefined {

@@ -18,8 +18,8 @@ export const PRE_STEPS: PreStep[] = [
 
 /** The steps students can open directly from "Practise by skill". */
 export const PRE_SKILLS = [
-  { id: "listening", name: "Listening", blurb: "Short conversations and picture questions." },
-  { id: "reading", name: "Reading", blurb: "Messages, signs and short texts." },
+  { id: "listening", name: "Listening", blurb: "Short conversations and messages, with questions to answer." },
+  { id: "reading", name: "Reading", blurb: "Messages, posters and short texts." },
   { id: "speaking", name: "Speaking", blurb: "Questions to answer out loud, with a recorded model." },
   { id: "writing", name: "Writing", blurb: "Short messages and emails, with a model and a checklist." },
   { id: "grammar", name: "Grammar", blurb: "One clear point at a time, with practice." },

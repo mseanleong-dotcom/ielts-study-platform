@@ -88,8 +88,8 @@ export function kokoroCast(speakers: Record<string, VoiceSpec>): Record<string, 
 export const EXAMINER_VOICE = { female: "bf_emma*0.6+bf_isabella*0.4", male: "bm_lewis*0.6+bm_george*0.4" } as const;
 export const EXAMINER_DELIVERY = { speed: 0.9, sentencePause: 0.7 };
 
-/** Pre-IELTS recordings are a little slower than the IELTS ones, for A2 and B1 students. */
-export const PRE_DELIVERY = { speed: 0.88 };
+/** Pre-IELTS recordings are a little slower than the IELTS ones, for A2 and B1 students, with the long a in words like "class". */
+export const PRE_DELIVERY = { speed: 0.88, longA: true };
 
 /** Kokoro voices for a Speaking segment: the examiner gets the blended voice, anyone else the usual cast. */
 export function speakingKokoroCast(speakers: Record<string, VoiceSpec>): Record<string, string> {
