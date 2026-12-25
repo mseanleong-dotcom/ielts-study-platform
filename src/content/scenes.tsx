@@ -35,6 +35,36 @@ function Person({ x, y, skin = 0, shirt, hair, style, glasses, children }: Perso
   );
 }
 
+const Sun = ({ x, y, r = 18 }: { x: number; y: number; r?: number }) => <circle cx={x} cy={y} r={r} fill="#FFD23F" {...s} />;
+
+/** About 60 wide and 28 high, with its bottom left corner at x, y. */
+const Cloud = ({ x, y, fill = "#fff" }: { x: number; y: number; fill?: string }) => (
+  <path transform={`translate(${x} ${y})`} d="M8 0c-14 0-12-18 2-17 2-14 24-15 28-3 14-4 22 20 8 20z" fill={fill} {...s} />
+);
+
+const Tree = ({ x, y }: { x: number; y: number }) => (
+  <g transform={`translate(${x} ${y})`}>
+    <path d="M0 0v-30" {...line} stroke="#8A5A36" strokeWidth={9} />
+    <circle cx={0} cy={-46} r={24} fill="#7CC48A" {...s} />
+  </g>
+);
+
+/** Slanting rain in a box. */
+const Rain = ({ x, y, w, h }: { x: number; y: number; w: number; h: number }) => (
+  <path d={Array.from({ length: Math.floor(w / 26) * Math.floor(h / 26) }, (_, i) => `M${x + (i % Math.floor(w / 26)) * 26 + (Math.floor(i / Math.floor(w / 26)) % 2) * 13} ${y + Math.floor(i / Math.floor(w / 26)) * 26}l-5 12`).join("")} {...line} stroke="#3D5A99" />
+);
+
+/** A sheet of paper or a sign with lines of writing. */
+const Notice = ({ x, y, w, h, fill = "#fff" }: { x: number; y: number; w: number; h: number; fill?: string }) => (
+  <g>
+    <rect x={x} y={y} width={w} height={h} rx={5} fill={fill} {...s} />
+    {Array.from({ length: Math.floor((h - 14) / 14) }, (_, i) => <path key={i} d={`M${x + 12} ${y + 17 + i * 14}h${(w - 24) * (i % 2 ? 0.65 : 1)}`} {...line} />)}
+  </g>
+);
+
+const Ground = ({ y, fill = "#7CC48A" }: { y: number; fill?: string }) => <path d={`M0 ${y}h320v${220 - y}H0z`} fill={fill} {...s} />;
+const Back = ({ fill }: { fill: string }) => <rect width={320} height={220} fill={fill} />;
+
 const SCENES: Record<string, { label: string; art: ReactNode }> = {
   kitchen: {
     label: "A girl and her grandmother cooking together in a kitchen",
@@ -355,6 +385,369 @@ const SCENES: Record<string, { label: string; art: ReactNode }> = {
         <path d="M118 190v-18c0-10 16-10 16 0v18M152 190v-14c0-8 16-8 16 0v14M186 190v-18c0-10 16-10 16 0v18" fill="#BFD6FF" {...s} />
         <path d="M250 206l36-6M250 198l36 10" {...line} strokeWidth={4} />
         <circle cx={246} cy={196} r={5} {...line} stroke="#C2410C" /><circle cx={246} cy={208} r={5} {...line} stroke="#C2410C" />
+      </>
+    ),
+  },
+  "museum-front": {
+    label: "A museum with wide steps and four tall columns",
+    art: (
+      <>
+        <Back fill="#CFE3FF" /><Cloud x={14} y={52} /><Ground y={186} fill="#D5D9E4" />
+        <path d="M66 84l94-54 94 54z" fill="#FFD23F" {...s} />
+        <path d="M76 84h168v84H76z" fill="#FFF1B8" {...s} />
+        <path d="M146 168v-46h28v46z" fill="#C2410C" {...s} />
+        {[84, 118, 186, 220].map((x) => <rect key={x} x={x} y={86} width={16} height={82} fill="#fff" {...s} />)}
+        <path d="M64 168h192v12H64zM52 180h216v12H52z" fill="#fff" {...s} />
+        <Notice x={272} y={120} w={36} h={44} /><path d="M290 164v28" {...line} />
+      </>
+    ),
+  },
+  "town-bridge": {
+    label: "A bridge over a river, with a sign and pots of paint in front",
+    art: (
+      <>
+        <Back fill="#CFE3FF" /><Sun x={40} y={38} />
+        <path d="M0 150h320v70H0z" fill="#8FB4FF" {...s} />
+        <path d="M0 108c90-42 230-42 320 0v26c-26-12-38-14-60-20v42h-24v-48c-50-8-102-8-152 0v48H60v-42c-22 6-34 8-60 20z" fill="#FF8A3D" {...s} />
+        <path d="M0 92c90-42 230-42 320 0M40 78v20M100 63v18M160 58v18M220 63v18M280 78v20" {...line} />
+        <Ground y={184} /><path d="M136 158v40M184 158v40" {...line} /><Notice x={124} y={112} w={72} h={46} fill="#FFD23F" />
+        <path d="M218 180h30v26h-30z" fill="#fff" {...s} /><path d="M218 188h30" {...line} stroke="#FF6B1A" strokeWidth={6} />
+        <path d="M20 166h36M232 164h30" {...line} stroke="#fff" />
+      </>
+    ),
+  },
+  "park-gate": {
+    label: "A park with trees, a bike and a playground slide",
+    art: (
+      <>
+        <Back fill="#CFE3FF" /><Cloud x={210} y={46} /><Ground y={150} />
+        <Tree x={36} y={158} /><Tree x={100} y={150} />
+        <path d="M226 170V92h24v78M226 110h24M226 130h24M226 150h24" {...line} strokeWidth={5} />
+        <path d="M250 92c14 40 26 66 56 74" {...line} stroke="#FF6B1A" strokeWidth={10} />
+        <circle cx={106} cy={186} r={19} fill="#fff" {...s} /><circle cx={166} cy={186} r={19} fill="#fff" {...s} />
+        <path d="M106 186l16-34h30l-18 34h-28M134 186l-14-40M166 186l-15-42h12M112 146h16" {...line} stroke="#C2410C" strokeWidth={5} />
+      </>
+    ),
+  },
+  "phone-map": {
+    label: "A phone that shows a map with streets",
+    art: (
+      <>
+        <Back fill="#FFE3D1" />
+        <rect x={98} y={10} width={124} height={200} rx={16} fill={INK} />
+        <rect x={107} y={24} width={106} height={170} rx={5} fill="#BFE3C5" />
+        <path d="M107 70h106M107 140h106M140 24v170M186 24v170" stroke="#fff" strokeWidth={13} />
+        <path d="M107 178c30-14 70 8 106-10v26H107z" fill="#8FB4FF" />
+        <path d="M140 140c-20-26-13-40 0-40s20 14 0 40z" fill="#FF6B1A" {...s} /><circle cx={140} cy={114} r={5} fill="#fff" />
+        <path d="M186 70c-20-26-13-40 0-40s20 14 0 40z" fill="#5E93E8" {...s} /><circle cx={186} cy={44} r={5} fill="#fff" />
+      </>
+    ),
+  },
+  "ticket-shop": {
+    label: "A small ticket shop in front of a castle",
+    art: (
+      <>
+        <Back fill="#CFE3FF" />
+        <path d="M150 170V60h16v14h16V60h16v14h50V60h16v14h16V60h16v110z" fill="#D5D9E4" {...s} />
+        <path d="M222 60V24l28 10-28 10" fill="#FF6B1A" {...s} /><path d="M208 170v-34c0-18 28-18 28 0v34" fill="#5B6B92" {...s} />
+        <Ground y={166} />
+        <path d="M30 100h92v90H30z" fill="#FFD23F" {...s} /><path d="M22 100l12-24h84l12 24z" fill="#C2410C" {...s} />
+        <path d="M46 114h60v36H46z" fill="#fff" {...s} /><path d="M40 150h72" {...line} strokeWidth={6} />
+        <path d="M52 124h48v16H52z" fill="#FF8A3D" {...s} /><path d="M84 124v16" {...line} strokeDasharray="3 5" />
+      </>
+    ),
+  },
+  "car-park": {
+    label: "Two cars in a car park next to a large building with a red cross",
+    art: (
+      <>
+        <Back fill="#CFE3FF" /><Ground y={146} fill="#D5D9E4" />
+        <path d="M70 146V26h180v120z" fill="#fff" {...s} />
+        <path d="M150 38h20v14h14v18h-14v14h-20V70h-14V52h14z" fill="#E0442E" {...s} />
+        {[86, 208].map((x) => [44, 84].map((y) => <rect key={`${x}-${y}`} x={x} y={y} width={28} height={24} fill="#BFD6FF" {...s} />))}
+        <path d="M146 146v-36h28v36z" fill="#8FB4FF" {...s} />
+        <path d="M20 160v54M160 160v54M300 160v54" {...line} stroke="#fff" strokeWidth={6} />
+        {[["#FF8A3D", 40], ["#7CC48A", 180]].map(([fill, x]) => (
+          <g key={x} transform={`translate(${x} 160)`}>
+            <path d="M4 36V22l18-4 12-16h36l12 16 18 4v14z" fill={String(fill)} {...s} /><path d="M30 18l8-10h28l8 10z" fill="#fff" {...s} />
+            <circle cx={24} cy={38} r={9} fill={INK} /><circle cx={80} cy={38} r={9} fill={INK} />
+          </g>
+        ))}
+      </>
+    ),
+  },
+  "shop-market": {
+    label: "A market with clothes hanging in a row",
+    art: (
+      <>
+        <Back fill="#CFE3FF" /><Ground y={186} fill="#E8D3A8" />
+        <path d="M30 190V60M290 190V60" {...line} strokeWidth={7} />
+        <path d="M16 62l18-38h252l18 38z" fill="#fff" {...s} />
+        {[[34, 16], [106, 88], [178, 160], [250, 232]].map(([a, b]) => <path key={a} d={`M${a} 24h36l-${a > 150 ? 0 : 4} 38H${b}z`} fill="#FF6B1A" {...s} />)}
+        <path d="M30 84h260" {...line} />
+        <path d="M58 84l-10 14 10 8v38h44v-38l10-8-10-14-10 6H68z" fill="#8FB4FF" {...s} />
+        <path d="M138 84h14l8 10 8-10h14l-6 34 22 54h-76l22-54z" fill="#FFB3A0" {...s} />
+        <path d="M222 84h42l4 74h-18l-7-46-7 46h-18z" fill="#7CC48A" {...s} />
+      </>
+    ),
+  },
+  "shop-shoes": {
+    label: "Shelves of sports shoes in a shop",
+    art: (
+      <>
+        <Back fill="#FFF1B8" />
+        {[72, 134, 196].map((y) => <path key={y} d={`M20 ${y}h280`} {...line} strokeWidth={7} />)}
+        {[["#8FB4FF", 34, 68], ["#fff", 130, 68], ["#FF6B1A", 226, 68], ["#fff", 34, 130], ["#7CC48A", 130, 130], ["#5B6B92", 226, 130], ["#FFB3A0", 34, 192], ["#8FB4FF", 130, 192], ["#FFD23F", 226, 192]].map(([fill, x, y]) => (
+          <g key={`${x}-${y}`} transform={`translate(${x} ${y})`}>
+            <path d="M0-8v-26c8 6 16 4 20-2l22 20c10 2 18 4 18 8z" fill={String(fill)} {...s} /><path d="M0-8h60v7H0z" fill="#fff" {...s} /><path d="M24-26l-6 6M31-20l-6 6" {...line} />
+          </g>
+        ))}
+      </>
+    ),
+  },
+  "shop-online": {
+    label: "A laptop that shows a jacket, next to an open box",
+    art: (
+      <>
+        <Back fill="#FFE3D1" /><Ground y={170} fill="#E8D3A8" />
+        <rect x={30} y={34} width={164} height={112} rx={8} fill={INK} /><rect x={39} y={43} width={146} height={94} fill="#fff" />
+        <path d="M14 146h196l-10 16H24z" fill="#D5D9E4" {...s} />
+        <path d="M92 58l-22 14 8 18 8-4v38h48V86l8 4 8-18-22-14-10 6h-16z" fill="#5E93E8" {...s} /><path d="M110 66v56" {...line} />
+        <path d="M150 116h26v12h-26z" fill="#FF6B1A" {...s} />
+        <path d="M222 124h80v66h-80z" fill="#C68A5B" {...s} /><path d="M222 124l-14-18h70l24 18zM302 124l12-20" fill="#E8D3A8" {...s} />
+        <path d="M262 124v26" {...line} stroke="#E8D3A8" strokeWidth={10} />
+      </>
+    ),
+  },
+  outfits: {
+    label: "Three outfits: a T-shirt, shorts and trainers; a long dress; and a suit with a tie",
+    art: (
+      <>
+        <Back fill="#FFF1B8" /><path d="M14 22h292" {...line} strokeWidth={6} /><path d="M58 22v14M160 22v14M262 22v14" {...line} />
+        <path d="M44 36l-24 16 9 20 9-5v45h40V67l9 5 9-20-24-16c-4 10-24 10-28 0z" fill="#7CC48A" {...s} />
+        <path d="M36 122h44l6 42H62l-4-22-4 22H30z" fill="#5E93E8" {...s} />
+        {[24, 62].map((x) => <path key={x} d={`M${x} 200v-22c6 5 10 4 13-1l13 13c5 1 7 4 7 10z`} fill="#FF6B1A" {...s} />)}
+        <path d="M144 36h8c2 12 14 12 16 0h8l-3 46 27 100h-80l27-100z" fill="#FFB3A0" {...s} /><path d="M147 84h26" {...line} stroke="#C2410C" strokeWidth={6} />
+        <path d="M246 36l-24 14 5 58 12 2v16h46v-16l12-2 5-58-24-14-16 14z" fill="#5B6B92" {...s} />
+        <path d="M250 38l12 40 12-40-12 10z" fill="#fff" {...s} /><path d="M262 48l-5 8 5 20 5-20z" fill="#E0442E" {...s} />
+        <path d="M239 126h46v76h-18l-5-52-5 52h-18z" fill="#5B6B92" {...s} />
+      </>
+    ),
+  },
+  "sale-window": {
+    label: "A shop window with a swimsuit, a towel and sunglasses",
+    art: (
+      <>
+        <Back fill="#FFE3D1" /><Ground y={194} fill="#D5D9E4" />
+        <path d="M24 50h272v140H24z" fill="#fff" {...s} /><path d="M40 64h170v110H40z" fill="#CFE3FF" {...s} /><path d="M226 64h54v126h-54z" fill="#8FB4FF" {...s} /><circle cx={236} cy={130} r={4} fill={INK} />
+        <path d="M14 50l14-30h264l14 30z" fill="#FF6B1A" {...s} />
+        <path d="M66 78c2 18 4 18 2 32 0 18-6 24 2 38l20 16 20-16c8-14 2-20 2-38-2-14 0-14 2-32-8 0-6 14-24 14s-16-14-24-14z" fill="#FFD23F" {...s} />
+        <path d="M134 84h56v56h-56z" fill="#7CC48A" {...s} /><path d="M134 98h56M134 126h56" {...line} stroke="#fff" strokeWidth={6} />
+        <circle cx={150} cy={160} r={9} fill={INK} /><circle cx={176} cy={160} r={9} fill={INK} /><path d="M159 158h8" {...line} />
+      </>
+    ),
+  },
+  "post-desk": {
+    label: "A machine by a door, and a person behind a post office desk",
+    art: (
+      <>
+        <Back fill="#FFF1B8" /><Ground y={190} fill="#E8D3A8" />
+        <Person x={90} y={82} skin={1} shirt="#5E93E8" hair="#2B2233" style="bun" />
+        <path d="M20 128h150v64H20z" fill="#FF8A3D" {...s} /><path d="M14 128h162" {...line} strokeWidth={8} />
+        <path d="M118 108h42v18h-42z" fill="#fff" {...s} /><path d="M118 108l21 11 21-11" {...line} />
+        <path d="M192 70h48v122h-48z" fill="#8FB4FF" {...s} /><path d="M200 80h32v28h-32z" fill="#fff" {...s} /><path d="M202 148h28" {...line} strokeWidth={6} />
+        {[204, 216, 228].map((x) => <circle key={x} cx={x} cy={124} r={4} fill="#FFD23F" stroke={INK} strokeWidth={2} />)}
+        <path d="M254 34h52v158h-52z" fill="#C68A5B" {...s} /><circle cx={264} cy={118} r={4} fill={INK} />
+      </>
+    ),
+  },
+  "phone-shop": {
+    label: "A phone with a new screen on a repair desk",
+    art: (
+      <>
+        <Back fill="#CFE3FF" /><Ground y={150} fill="#E8D3A8" />
+        <rect x={122} y={36} width={76} height={134} rx={12} fill={INK} /><rect x={130} y={50} width={60} height={104} rx={3} fill="#fff" />
+        <path d="M144 104l12 14 22-30" {...line} stroke="#3E9A55" strokeWidth={8} />
+        <path d="M30 190l60-34M224 160l58 32" {...line} strokeWidth={6} /><path d="M24 194l24-14M262 180l24 14" {...line} stroke="#FF6B1A" strokeWidth={12} />
+        <path d="M30 40h60v42H56l-12 14V82H30z" fill="#fff" {...s} /><path d="M42 56h36M42 68h22" {...line} />
+      </>
+    ),
+  },
+  "book-counter": {
+    label: "Piles of old books in a bookshop",
+    art: (
+      <>
+        <Back fill="#FFE3D1" /><path d="M10 74h300" {...line} strokeWidth={7} />
+        {[["#8FB4FF", 24, 46], ["#FFD23F", 44, 40], ["#C2410C", 64, 50], ["#7CC48A", 84, 42], ["#fff", 124, 48], ["#FF8A3D", 144, 40], ["#5B6B92", 164, 50], ["#FFD23F", 214, 44], ["#8FB4FF", 234, 50], ["#FFB3A0", 254, 38], ["#7CC48A", 274, 47]].map(([fill, x, h]) => <rect key={x} x={x} y={70 - Number(h)} width={18} height={h} fill={String(fill)} {...s} />)}
+        <Ground y={184} fill="#C68A5B" />
+        {[["#FF6B1A", 44, 162], ["#8FB4FF", 52, 142], ["#FFD23F", 40, 122], ["#7CC48A", 188, 162], ["#fff", 180, 142], ["#5E93E8", 192, 122], ["#FF8A3D", 184, 102]].map(([fill, x, y]) => <g key={`${x}-${y}`}><rect x={x} y={y} width={92} height={20} rx={3} fill={String(fill)} {...s} /><path d={`M${Number(x) + 12} ${y}v20`} {...line} /></g>)}
+      </>
+    ),
+  },
+  "toy-shelf": {
+    label: "Shelves of board games in boxes",
+    art: (
+      <>
+        <Back fill="#CFE3FF" />
+        {[96, 190].map((y) => <path key={y} d={`M14 ${y}h292`} {...line} strokeWidth={8} />)}
+        {[["#FF6B1A", 28, 32, 72, 60], ["#FFD23F", 112, 46, 84, 46], ["#7CC48A", 210, 24, 78, 68], ["#8FB4FF", 28, 124, 92, 62], ["#FFB3A0", 134, 138, 66, 48], ["#fff", 214, 118, 74, 68]].map(([fill, x, y, w, h]) => <rect key={`${x}-${y}`} x={x} y={y} width={w} height={h} rx={4} fill={String(fill)} {...s} />)}
+        <path d="M52 50h24v24H52z" fill="#fff" {...s} /><circle cx={64} cy={62} r={3.5} fill={INK} />
+        <path d="M136 82V58h36v24zM136 70h36M154 58v24" {...line} />
+        <path d="M248 40l7 14 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z" fill="#FFD23F" {...s} />
+        <circle cx={58} cy={155} r={12} fill="#FF6B1A" {...s} /><circle cx={88} cy={155} r={12} fill="#FFD23F" {...s} />
+        <path d="M156 174l11-24 11 24z" fill="#5E93E8" {...s} /><path d="M236 136h30v32h-30zM236 152h30M251 136v32" {...line} />
+      </>
+    ),
+  },
+  "store-lift": {
+    label: "The closed doors of a lift, and a customer with shopping bags",
+    art: (
+      <>
+        <Back fill="#FFF1B8" /><Ground y={186} fill="#D5D9E4" />
+        <path d="M152 28h132v160H152z" fill="#8FB4FF" {...s} /><path d="M166 50h52v138h-52zM218 50h52v138h-52z" fill="#D5D9E4" {...s} />
+        <Notice x={192} y={84} w={52} h={48} fill="#FFD23F" /><circle cx={218} cy={39} r={5} fill="#E0442E" />
+        <Person x={76} y={82} skin={2} shirt="#7CC48A" hair="#2B1B14" style="curly" />
+        <path d="M14 158h42v44H14zM98 158h42v44H98z" fill="#FF6B1A" {...s} /><path d="M24 158c0-16 22-16 22 0M108 158c0-16 22-16 22 0" {...line} />
+      </>
+    ),
+  },
+  "morning-run": {
+    label: "A girl running with a small dog by a river as the sun comes up",
+    art: (
+      <>
+        <Back fill="#FFE3D1" /><Sun x={236} y={92} r={30} />
+        <path d="M0 96h320v40H0z" fill="#8FB4FF" {...s} /><path d="M206 110h60M220 122h32" {...line} stroke="#FFD23F" />
+        <Ground y={134} /><path d="M0 164h320v36H0z" fill="#E8D3A8" {...s} />
+        <Tree x={34} y={140} />
+        <path d="M110 122l-6 28-24 8M112 122l22 22-6 30" {...line} strokeWidth={9} /><path d="M80 158l-6-12M126 175h14" {...line} stroke="#FF6B1A" strokeWidth={8} />
+        <path d="M102 84c10-6 20-4 24 2l-6 40h-20z" fill="#FF6B1A" {...s} /><path d="M122 90l12 16 16-6M104 90l-16 14 6 14" {...line} stroke="#C68A5B" strokeWidth={7} />
+        <path d="M104 58c-18-6-24 6-34 2 6 12 22 14 34 8z" fill="#2B1B14" {...s} /><circle cx={118} cy={62} r={17} fill={SKIN[2]} {...s} /><path d="M101 62c-4-26 34-26 34-6-12 2-20-4-24-2-4 1-6 4-10 8z" fill="#2B1B14" {...s} /><circle cx={126} cy={63} r={2.4} fill={INK} />
+        <path d="M196 174l-10 14M206 174l4 14M232 172l-4 16M240 170l12 12" {...line} strokeWidth={6} />
+        <path d="M192 156c14-8 30-6 44-4l6-14 14 4 10 8-6 8-12 2c-4 14-10 16-16 16h-32c-10 0-12-10-8-20z" fill="#C68A5B" {...s} /><path d="M192 160c-10-4-12-14-10-20M242 138l-4 14" {...line} strokeWidth={5} /><circle cx={252} cy={147} r={2.4} fill={INK} />
+      </>
+    ),
+  },
+  "in-bed": {
+    label: "A boy in bed with a hot drink on the table next to him",
+    art: (
+      <>
+        <Back fill="#CFE3FF" /><Ground y={186} fill="#E8D3A8" />
+        <path d="M30 60v136M296 118v78" {...line} strokeWidth={9} /><path d="M30 84h40v70H30z" fill="#C68A5B" {...s} />
+        <rect x={42} y={88} width={64} height={48} rx={12} fill="#fff" {...s} />
+        <circle cx={90} cy={98} r={23} fill={SKIN[0]} {...s} /><path d="M67 98c-4-36 50-36 46 0-6-10-12-14-20-12-10 4-20 2-26 12z" fill="#4A2C1A" {...s} />
+        <path d="M78 101l8 3M102 101l-8 3M84 112c4-4 8-4 12 0" {...line} /><circle cx={90} cy={105} r={4} fill="#E0442E" />
+        <path d="M30 178v-42c30-16 60-18 90-14h152c18 0 24 12 24 24v32z" fill="#FF8A3D" {...s} /><path d="M118 122c-6 20-6 36 0 56M170 122v56M222 122v56" {...line} stroke="#FFD23F" strokeWidth={5} />
+        <path d="M214 74h84" {...line} strokeWidth={7} /><path d="M240 48h28v24h-28z" fill="#fff" {...s} /><path d="M268 53c12 0 12 14 0 14M248 40c-5-7 5-9 0-16M260 40c-5-7 5-9 0-16" {...line} />
+      </>
+    ),
+  },
+  "typhoon-window": {
+    label: "Strong wind and rain outside a window, and a candle inside",
+    art: (
+      <>
+        <Back fill="#5B6B92" />
+        <path d="M40 16h180v136H40z" fill="#3D4C78" {...s} />
+        <path d="M150 152c4-40 0-62-26-84" {...line} stroke="#8A5A36" strokeWidth={9} /><path d="M130 72c-30-24-64-12-78 0 14 2 18 6 24 14 12-4 18 0 24 8 10-8 20-12 30-22z" fill="#7CC48A" {...s} />
+        <path d="M60 34l-12 18M96 30l-12 18M184 34l-12 18M208 62l-12 18M190 100l-12 18M92 112l-12 18M66 122l-10 16M208 122l-10 16" stroke="#BFD6FF" strokeWidth={4} strokeLinecap="round" />
+        <path d="M150 44h44c14 0 14-16 2-14M160 58h50" fill="none" stroke="#fff" strokeWidth={4} strokeLinecap="round" />
+        <path d="M44 20l172 128M216 20L44 148" stroke="#E8D3A8" strokeWidth={7} opacity={0.9} />
+        <path d="M34 10h192v148H34zM130 14v140" {...line} stroke="#fff" strokeWidth={10} />
+        <path d="M0 184h320v36H0z" fill="#C68A5B" {...s} />
+        <circle cx={270} cy={112} r={36} fill="#FFD23F" opacity={0.35} /><path d="M258 138h24v48h-24z" fill="#fff" {...s} /><path d="M270 138v-8" {...line} /><path d="M270 130c-14-12-2-20 0-34 8 12 14 22 0 34z" fill="#FF8A3D" {...s} />
+      </>
+    ),
+  },
+  "story-picnic-1": {
+    label: "Picture 1: a girl and a boy having a picnic in a sunny park",
+    art: (
+      <>
+        <Back fill="#CFE3FF" /><Sun x={270} y={40} r={22} /><Ground y={130} /><Tree x={36} y={142} />
+        <Person x={108} y={84} skin={0} shirt="#FF8A3D" hair="#2B2233" style="long" /><Person x={212} y={84} skin={1} shirt="#5E93E8" hair="#2B1B14" style="short" />
+        <path d="M44 212l30-60h172l30 60z" fill="#fff" {...s} /><path d="M100 152l-14 60M160 152v60M220 152l14 60M62 180h196" {...line} stroke="#E0442E" strokeWidth={5} />
+        <path d="M130 186l18-22 18 22z" fill="#FFD23F" {...s} /><path d="M188 164h14v24h-14z" fill="#FF6B1A" {...s} /><path d="M195 164v-10l8-4" {...line} />
+      </>
+    ),
+  },
+  "story-picnic-2": {
+    label: "Picture 2: dark clouds and heavy rain, and the children running with their basket",
+    art: (
+      <>
+        <Back fill="#8E9BBB" /><Cloud x={20} y={50} fill="#5B6B92" /><Cloud x={120} y={42} fill="#5B6B92" /><Cloud x={222} y={52} fill="#5B6B92" />
+        <Ground y={150} fill="#5FA572" /><Tree x={292} y={160} />
+        {[[92, "#FF8A3D", 0], [190, "#5E93E8", 1]].map(([x, shirt, skin]) => (
+          <g key={x} transform={`translate(${x} 0)`}>
+            <path d="M0 152l-8 24-22 4M4 152l18 20-4 26" {...line} strokeWidth={8} /><path d="M-12 112c8-6 20-6 26 0l-4 42h-20z" fill={String(shirt)} {...s} />
+            <path d="M12 116l20 14M-10 116l-18 12" {...line} stroke={SKIN[Number(skin)]} strokeWidth={7} />
+            {skin === 0 && <path d="M-18 88c-20-2-24 12-34 10 10 12 26 8 36 0z" fill="#2B2233" {...s} />}
+            <circle cx={2} cy={90} r={19} fill={SKIN[Number(skin)]} {...s} /><path d="M-17 90c-4-30 40-30 38-4-14 0-20-6-26-4-6 1-8 4-12 8z" fill="#2B2233" {...s} /><circle cx={10} cy={92} r={2.4} fill={INK} /><circle cx={14} cy={100} r={2.6} fill={INK} />
+          </g>
+        ))}
+        <path d="M118 134h34l-5 24h-24z" fill="#E8D3A8" {...s} /><path d="M122 134c0-18 26-18 26 0" {...line} />
+        <Rain x={14} y={66} w={300} h={140} />
+      </>
+    ),
+  },
+  "story-picnic-3": {
+    label: "Picture 3: the children eating their picnic on the floor at home, with rain outside the window",
+    art: (
+      <>
+        <Back fill="#FFE3D1" /><Ground y={140} fill="#E8D3A8" />
+        <path d="M122 14h76v62h-76z" fill="#8E9BBB" {...s} /><Rain x={134} y={24} w={60} h={54} /><path d="M160 14v62" {...line} />
+        <path d="M10 88h54v70H10z" fill="#7CC48A" {...s} /><path d="M10 118h54" {...line} />
+        <Person x={108} y={92} skin={0} shirt="#FF8A3D" hair="#2B2233" style="long" /><Person x={212} y={92} skin={1} shirt="#5E93E8" hair="#2B1B14" style="short" />
+        <path d="M44 214l30-54h172l30 54z" fill="#fff" {...s} /><path d="M100 160l-14 54M160 160v54M220 160l14 54M62 186h196" {...line} stroke="#E0442E" strokeWidth={5} />
+        <path d="M130 192l18-22 18 22z" fill="#FFD23F" {...s} /><path d="M188 168h14v24h-14z" fill="#FF6B1A" {...s} />
+      </>
+    ),
+  },
+  "island-boat": {
+    label: "A boat on the sea near a small green island",
+    art: (
+      <>
+        <Back fill="#CFE3FF" /><Sun x={48} y={42} /><Cloud x={110} y={50} />
+        <path d="M150 134c20-50 50-62 76-40 26-22 60-4 90 40z" fill="#7CC48A" {...s} /><path d="M232 134v-26h40v26z" fill="#fff" {...s} /><path d="M226 108l26-18 26 18z" fill="#C2410C" {...s} />
+        <path d="M0 134h320v86H0z" fill="#8FB4FF" {...s} /><path d="M150 134h170v10H164z" fill="#FFF1B8" {...s} />
+        <path d="M36 160h132l-18 34H58z" fill="#FF6B1A" {...s} /><path d="M66 134h66v26H66z" fill="#fff" {...s} />{[76, 97, 118].map((x) => <circle key={x} cx={x} cy={147} r={6} fill="#BFD6FF" {...s} />)}
+        <path d="M100 134v-26l24 8-24 8" fill="#FFD23F" {...s} />
+        <path d="M14 204h30M180 180h40M240 204h50M190 208h22" {...line} stroke="#fff" />
+      </>
+    ),
+  },
+  "story-hat-1": {
+    label: "Picture 1: a girl in a yellow hat reading a book on the beach",
+    art: (
+      <>
+        <Back fill="#CFE3FF" /><Sun x={44} y={40} /><path d="M0 104h320v50H0z" fill="#8FB4FF" {...s} /><Ground y={146} fill="#FFE9A8" />
+        <Person x={170} y={104} skin={1} shirt="#FF8A3D" hair="#4A2C1A" style="long" />
+        <path d="M130 88c20-10 60-10 80 0 0 8-80 8-80 0z" fill="#FFD23F" {...s} /><path d="M148 84c0-28 44-28 44 0z" fill="#FFD23F" {...s} /><path d="M148 82h44" {...line} stroke="#FF6B1A" strokeWidth={5} />
+        <path d="M170 152c-12-8-26-8-38-4v38c12-4 26-4 38 4 12-8 26-8 38-4v-38c-12-4-26-4-38 4z" fill="#fff" {...s} /><path d="M170 152v38" {...line} />
+        <path d="M30 112h26M70 126h30M250 116h34" {...line} stroke="#fff" /><path d="M262 196c0-14 24-14 24 0z" fill="#FFB3A0" {...s} />
+      </>
+    ),
+  },
+  "story-hat-2": {
+    label: "Picture 2: the wind blows the hat towards the sea, and the girl looks surprised",
+    art: (
+      <>
+        <Back fill="#CFE3FF" /><Cloud x={20} y={48} /><path d="M0 104h320v50H0z" fill="#8FB4FF" {...s} /><Ground y={146} fill="#FFE9A8" />
+        <Person x={96} y={118} skin={1} shirt="#FF8A3D" hair="#4A2C1A" style="long" /><circle cx={96} cy={131} r={5} fill={INK} />
+        <path d="M122 160l30-36" {...line} stroke={SKIN[1]} strokeWidth={9} />
+        <g transform="translate(228 74) rotate(24)"><path d="M-40 4c20-10 60-10 80 0 0 8-80 8-80 0z" fill="#FFD23F" {...s} /><path d="M-22 0c0-28 44-28 44 0z" fill="#FFD23F" {...s} /><path d="M-22-2h44" {...line} stroke="#FF6B1A" strokeWidth={5} /></g>
+        <path d="M110 40h56c16 0 16-18 2-16M96 58h80M130 76h44" {...line} stroke="#fff" strokeWidth={5} /><path d="M210 120h34M262 134h34" {...line} stroke="#fff" />
+      </>
+    ),
+  },
+  "story-hat-3": {
+    label: "Picture 3: a brown dog brings the hat back, and the girl smiles",
+    art: (
+      <>
+        <Back fill="#CFE3FF" /><Sun x={44} y={40} /><path d="M0 104h320v50H0z" fill="#8FB4FF" {...s} /><Ground y={146} fill="#FFE9A8" />
+        <Person x={92} y={112} skin={1} shirt="#FF8A3D" hair="#4A2C1A" style="long" />
+        <path d="M206 178v26M222 178v26M262 178v26M276 178v26" {...line} stroke="#8A5A36" strokeWidth={9} />
+        <path d="M196 158c20-10 60-10 86-4 8 10 6 26-2 30h-74c-12-4-14-18-10-26z" fill="#A66A3F" {...s} /><path d="M282 156c14-8 16-20 14-30" {...line} stroke="#A66A3F" strokeWidth={9} />
+        <circle cx={204} cy={142} r={21} fill="#A66A3F" {...s} /><path d="M214 124c14 2 14 20 8 30-8-4-14-16-8-30z" fill="#8A5A36" {...s} /><circle cx={198} cy={138} r={2.8} fill={INK} /><ellipse cx={184} cy={144} rx={5} ry={4} fill={INK} />
+        <g transform="translate(166 162) rotate(-12) scale(.72)"><path d="M-40 4c20-10 60-10 80 0 0 8-80 8-80 0z" fill="#FFD23F" {...s} /><path d="M-22 0c0-28 44-28 44 0z" fill="#FFD23F" {...s} /><path d="M-22-2h44" {...line} stroke="#FF6B1A" strokeWidth={5} /></g>
+        <path d="M150 180l-3 9M166 184l-2 9M182 180l-1 9" {...line} stroke="#3D5A99" />
       </>
     ),
   },

@@ -39,6 +39,50 @@ function day(name: string): ReactNode {
   );
 }
 
+function cloud(fill: string): ReactNode {
+  return <path d="M30 70c-24 0-22-32 2-31 4-26 44-28 50-5 26-6 36 36 10 36z" fill={fill} stroke={INK} strokeWidth={4} strokeLinejoin="round" />;
+}
+
+/** A crossroads seen from above, with the way to go. */
+function way(turn: string): ReactNode {
+  const to = { left: "M60 102V60H26M38 48L24 60l14 12", right: "M60 102V60h34M82 48l14 12-14 12", straight: "M60 102V24M48 36l12-14 12 14" }[turn];
+  return to && (
+    <>
+      <rect x={6} y={6} width={108} height={108} rx={8} fill="#BFE3C5" stroke={INK} strokeWidth={4} />
+      <path d="M44 8v104M76 8v104M8 44h104M8 76h104" stroke={INK} strokeWidth={3} />
+      <path d="M46 8h28v104H46zM8 46h104v28H8z" fill="#fff" />
+      <path d={to} {...line} stroke="#E0442E" strokeWidth={8} />
+    </>
+  );
+}
+
+/** Three shops in a row: a cinema (film), a café (cup) and a bookshop (book) at the given place. */
+function row(place: number): ReactNode {
+  const shops = ["film", "cup"];
+  shops.splice(place - 1, 0, "book");
+  return shops.map((shop, i) => (
+    <g key={shop} transform={`translate(${3 + i * 39} 0)`}>
+      <path d="M2 100V40h32v60z" fill={{ film: "#8FB4FF", cup: "#FFB3A0", book: "#FFD23F" }[shop]} stroke={INK} strokeWidth={3} />
+      <path d="M0 40l5-14h26l5 14z" fill="#fff" stroke={INK} strokeWidth={3} strokeLinejoin="round" />
+      <path d="M12 100V80h12v20" fill="#fff" stroke={INK} strokeWidth={3} />
+      {shop === "film" && <path d="M7 50h15v16H7zM22 56l8-5v14l-8-5z" fill="#fff" stroke={INK} strokeWidth={2.5} strokeLinejoin="round" />}
+      {shop === "cup" && <path d="M8 52h15v8c0 8-15 8-15 0zM23 54c7 0 7 7 0 7" fill="#fff" stroke={INK} strokeWidth={2.5} strokeLinejoin="round" />}
+      {shop === "book" && <path d="M18 54c-4-4-8-4-12-2v14c4-2 8-2 12 2 4-4 8-4 12-2V52c-4-2-8-2-12 2zM18 54v14" fill="#fff" stroke={INK} strokeWidth={2.5} strokeLinejoin="round" />}
+    </g>
+  ));
+}
+
+function temperature(degrees: string): ReactNode {
+  const top = 82 - Number(degrees) * 1.6;
+  return (
+    <>
+      <path d="M20 86V22a12 12 0 0 1 24 0v64a18 18 0 1 1-24 0z" fill="#fff" stroke={INK} strokeWidth={4} />
+      <path d={`M32 98V${top}`} stroke="#E0442E" strokeWidth={9} strokeLinecap="round" /><circle cx={32} cy={98} r={10} fill="#E0442E" />
+      <text x={84} y={72} textAnchor="middle" fontSize={34} fontWeight={800} fill={INK}>{degrees}°</text>
+    </>
+  );
+}
+
 const DRAWINGS: Record<string, ReactNode> = {
   egg: (
     <>
@@ -107,12 +151,94 @@ const DRAWINGS: Record<string, ReactNode> = {
       <path d="M60 32v64M22 42c9-2 19-1 28 4M22 56c9-2 19-1 28 4M22 70c9-2 19-1 28 4M98 42c-9-2-19-1-28 4M98 56c-9-2-19-1-28 4M98 70c-9-2-19-1-28 4" {...line} strokeWidth={3} />
     </>
   ),
+  castle: (
+    <>
+      <path d="M12 104V38h12v10h12V38h12v18h24V38h12v10h12V38h12v66z" fill="#D5D9E4" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+      <path d="M48 104V82c0-16 24-16 24 0v22z" fill="#5B6B92" stroke={INK} strokeWidth={4} />
+      <path d="M60 56V16l24 9-24 9" fill="#FF6B1A" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+    </>
+  ),
+  museum: (
+    <>
+      <path d="M12 46l48-30 48 30z" fill="#FFD23F" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+      <path d="M18 46h84v46H18z" fill="#FFF1B8" stroke={INK} strokeWidth={4} />
+      {[24, 46, 66, 88].map((x) => <rect key={x} x={x} y={48} width={9} height={44} fill="#fff" stroke={INK} strokeWidth={3} />)}
+      <path d="M10 92h100v13H10z" fill="#fff" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+    </>
+  ),
+  hospital: (
+    <>
+      <path d="M20 104V18h80v86z" fill="#fff" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+      <path d="M53 26h14v11h11v14H67v11H53V51H42V37h11z" fill="#E0442E" stroke={INK} strokeWidth={3} />
+      <path d="M50 104V76h20v28zM28 72h14v16H28zM78 72h14v16H78z" fill="#8FB4FF" stroke={INK} strokeWidth={4} />
+    </>
+  ),
+  bridge: (
+    <>
+      <path d="M6 84h108v24H6z" fill="#8FB4FF" stroke={INK} strokeWidth={4} />
+      <path d="M6 62c30-30 78-30 108 0v32H92c-4-24-60-24-64 0H6z" fill="#FF8A3D" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+      <path d="M6 50c30-30 78-30 108 0M32 37v12M60 30v12M88 37v12" {...line} />
+    </>
+  ),
+  fountain: (
+    <>
+      <path d="M60 80V34M60 34c-6-20-30-16-30 14M60 34c6-20 30-16 30 14M60 34V14" {...line} stroke="#5E93E8" strokeWidth={6} />
+      <path d="M34 62h52l-10 12H44z" fill="#D5D9E4" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+      <path d="M54 74h12v14H54zM10 86h100l-8 20H18z" fill="#D5D9E4" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+    </>
+  ),
+  gate: (
+    <>
+      <circle cx={60} cy={44} r={24} fill="#7CC48A" stroke={INK} strokeWidth={4} />
+      <path d="M8 104V34h16v70zM96 104V34h16v70z" fill="#C68A5B" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+      <path d="M24 58h72M24 94h72M36 52v50M48 52v50M60 52v50M72 52v50M84 52v50" {...line} strokeWidth={5} />
+    </>
+  ),
+  sun: (
+    <>
+      <circle cx={60} cy={60} r={25} fill="#FFD23F" stroke={INK} strokeWidth={4} />
+      <path d="M60 10v14M60 96v14M10 60h14M96 60h14M25 25l10 10M85 85l10 10M95 25L85 35M35 85L25 95" {...line} stroke="#FF6B1A" strokeWidth={6} />
+    </>
+  ),
+  rain: <>{cloud("#8FB4FF")}<path d="M38 80l-7 20M60 80l-7 20M82 80l-7 20" {...line} stroke="#3D5A99" strokeWidth={6} /></>,
+  snow: <>{cloud("#fff")}{[[34, 84], [60, 84], [86, 84], [46, 102], [74, 102]].map(([x, y]) => <path key={x} d={`M${x - 7} ${y}h14M${x} ${y - 7}v14M${x - 5} ${y - 5}l10 10M${x + 5} ${y - 5}l-10 10`} {...line} stroke="#5E93E8" strokeWidth={2.5} />)}</>,
+  fog: (
+    <>
+      <path d="M8 88l30-48 20 28 16-22 38 42z" fill="#7CC48A" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+      <path d="M6 54h70M36 68h78M8 82h84M28 96h82" {...line} stroke="#fff" strokeWidth={11} />
+      <path d="M6 54h70M36 68h78M8 82h84M28 96h82" {...line} stroke="#8E9BBB" strokeWidth={7} />
+    </>
+  ),
+  wind: <path d="M10 46h62c18 0 18-26 2-24M10 64h84c20 0 20 26 2 24M10 82h46c16 0 16 22 2 20" {...line} stroke="#5E93E8" strokeWidth={7} />,
+  umbrella: (
+    <>
+      <path d="M12 60c4-60 92-60 96 0-8-9-16-9-24 0-8-9-16-9-24 0-8-9-16-9-24 0-8-9-16-9-24 0z" fill="#FF6B1A" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+      <path d="M60 14V8M60 60v36c0 14-18 14-18 2" {...line} strokeWidth={5} />
+    </>
+  ),
+  scarf: (
+    <>
+      <path d="M28 26c18 14 46 14 64 0l8 18c-22 20-58 20-80 0z" fill="#FF8A3D" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+      <path d="M62 50l24-6 8 56-24 5z" fill="#FF8A3D" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+      <path d="M66 66l23-5M69 84l23-5M74 105l2 8M83 103l2 8M92 101l2 8" {...line} />
+    </>
+  ),
+  cap: (
+    <>
+      <path d="M22 72c0-56 66-56 66 0z" fill="#5E93E8" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+      <path d="M22 72h66c16 0 24 6 24 14-20-6-60-6-90-2z" fill="#3D5A99" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+      <path d="M55 30v42" {...line} strokeWidth={3} /><circle cx={55} cy={28} r={4} fill={INK} />
+    </>
+  ),
 };
 
 function draw(id: string): ReactNode | undefined {
   const [kind, a, b] = id.split("-");
   if (kind === "clock") return clock(Number(a), Number(b));
   if (kind === "day") return day(a);
+  if (kind === "way") return way(a);
+  if (kind === "row") return row(Number(a));
+  if (kind === "temp") return temperature(a);
   return DRAWINGS[id];
 }
 

@@ -330,7 +330,7 @@ function MessageBox({ min }: { min: number }) {
   const words = text.trim() ? text.trim().split(/\s+/).length : 0;
   return (
     <div className="jopen">
-      <textarea aria-label="Your message" rows={7} value={text} onChange={(e) => setText(e.target.value)} placeholder="Write your message here. It is not saved or marked." />
+      <textarea aria-label="Your message" rows={7} value={text} onChange={(e) => setText(e.target.value)} placeholder="Write here. It is not saved or marked." />
       <p className={`note ${words >= min ? "okc" : ""}`}>{words} words{words < min ? ` · ${min - words} more to reach ${min}` : " · long enough"}</p>
     </div>
   );
@@ -343,6 +343,7 @@ function ProduceStep({ unit, produce }: { unit: PreUnit; produce: PreProduce }) 
       <section>
         <h2>{produce.title}</h2>
         <p>{produce.task}</p>
+        {produce.pictures && <div className="prestory">{produce.pictures.map((id) => <Scene id={id} key={id} />)}</div>}
         <ul className="tips">{produce.points.map((x) => <li key={x}>{x}</li>)}</ul>
         <h3 className="sub3">Useful phrases</h3>
         <ul className="prephrases">{produce.phrases.map((x) => <li key={x}>{x}</li>)}</ul>

@@ -26,6 +26,12 @@ SAY = {
     "aunt": "\u02c8\u0251\u02d0nt",
     "bath": "b\u02c8\u0251\u02d0\u03b8",
     "class": "kl\u02c8\u0251\u02d0s",
+    "past": "p\u02c8\u0251\u02d0st",
+    "fast": "f\u02c8\u0251\u02d0st",
+    "ask": "\u02c8\u0251\u02d0sk",
+    "castle": "k\u02c8\u0251\u02d0s\u0259l",
+    "passport": "p\u02c8\u0251\u02d0sp\u0254\u02d0t",
+    "excuse": "\u026akskj\u02c8u\u02d0z",  # The verb, as in "excuse me".
     "they": "\u00f0\u02c8e\u026a",
     "early": "\u02c8\u025c\u02d0li",
     "usually": "j\u02c8u\u02d0\u0292u\u0259li",
@@ -33,7 +39,7 @@ SAY = {
 # Words that sound the same, or that a recogniser writes another way.
 SAME = [{"son", "sun"}, {"write", "right"}, {"buy", "by", "bye"}, {"know", "no"}, {"three", "3"}, {"six", "6"}, {"gym", "jim"}, {"ten", "10"}, {"seven", "7"}, {"eight", "8", "ate"},
         {"where", "wear"}, {"wait", "weight"}, {"break", "brake"}, {"blue", "blew"}, {"here", "hear"}, {"red", "read"}, {"bear", "bare"}, {"pear", "pair", "pare"}, {"shoe", "shoo"}, {"great", "grate"}, {"bread", "bred"},
-        {"or", "oar"}, {"whose", "whos"}, {"piece", "peace"}, {"meat", "meet"}, {"road", "rode"}, {"whole", "hole"}, {"build", "billed"}, {"sweet", "suite"}, {"floor", "flaw"}, {"tea", "t"}, {"practise", "practice"}, {"nose", "knows"}, {"new", "knew"}, {"day", "dei"}, {"key", "quay"}, {"teaches", "teachers"}, {"watches", "watchers"}, {"neighbour", "neighbor"}, {"grandparents", "grandparent's"}, {"parents", "parent's"}]
+        {"or", "oar"}, {"whose", "whos"}, {"sale", "sail"}, {"high", "hi"}, {"four", "for", "4"}, {"prize", "prise", "pries"}, {"right", "write"}, {"rained", "reigned"}, {"cheap", "cheep"}, {"beach", "beech"}, {"jeans", "genes", "gene"}, {"ball", "bawl"}, {"thirty", "30"}, {"cash", "cache"}, {"rest", "wrest"}, {"piece", "peace"}, {"meat", "meet"}, {"road", "rode"}, {"whole", "hole"}, {"build", "billed"}, {"sweet", "suite"}, {"floor", "flaw"}, {"tea", "t"}, {"practise", "practice"}, {"nose", "knows"}, {"new", "knew"}, {"day", "dei"}, {"key", "quay"}, {"teaches", "teachers"}, {"watches", "watchers"}, {"neighbour", "neighbor"}, {"grandparents", "grandparent's"}, {"parents", "parent's"}]
 # The phoneme recogniser's own symbols.
 HEARD = [
     (r"\u0259\u028a", "ow"), (r"e\u026a", "ej"), (r"a\u026a", "aj"), (r"a\u028a", "aw"), (r"\u0254\u026a", "oj"),
