@@ -1,4 +1,4 @@
-import { SOUNDS, soundSegment, wordListSegment } from "./sounds";
+import { SOUNDS, wordSegment } from "./sounds";
 import type { DrillItem, Option, QuestionType, ScriptLine, VoiceSpec } from "./types";
 
 /**
@@ -15,18 +15,29 @@ export type PreWord = { word: string; meaning: string; example: string };
 export type PreRecording = { script: ScriptLine[]; speakers: Record<string, VoiceSpec> };
 
 /** A question; the reading and listening tasks can give each one its own text, recording or pictures. */
-export type PreItem = DrillItem & { recording?: PreRecording };
+export type PreItem = DrillItem & { recording?: PreRecording; /** One word to play, for questions about sounds. */ hear?: string; /** A drawing shown with the text, from scenes.tsx. */ scene?: string };
 
 export type PreSet = {
   type: QuestionType;
   instructions: string;
   /** Texts shown above the questions, each with its own heading. */
-  texts?: { title: string; text: string }[];
+  texts?: { title: string; text: string; scene?: string }[];
   recording?: PreRecording;
   options?: Option[];
   /** Show the shared options as a box above the questions. */
   showOptions?: boolean;
   items: PreItem[];
+};
+
+/**
+ * A tense drawn on a line from past to future. Places run from 0 (past) to 100 (future), and now is 50.
+ * Use dots for things that happen again and again or once, and a bar for something that goes on.
+ */
+export type Timeline = {
+  sentence: string;
+  dots?: { at: number; label?: string; /** Different from the others. */ other?: boolean }[];
+  bar?: { from: number; to: number; label?: string };
+  note: string;
 };
 
 /** One sound and its spellings, then a second pronunciation point. Words use the [marks] from sounds.ts. */
@@ -69,7 +80,8 @@ export type PreUnit = {
   sounds: PreSounds;
   grammar: {
     title: string;
-    points: { name: string; rule: string; examples: string[] }[];
+    /** Every point that teaches a tense needs a timeline. */
+    points: { name: string; rule: string; examples: string[]; timelines?: Timeline[] }[];
     mistakes: { wrong: string; right: string; why: string }[];
     practice: PreSet;
   };
@@ -84,9 +96,6 @@ const abc = (...labels: string[]): Option[] => labels.map((label, i) => ({ value
 const pics = (...p: [picture: string, label: string][]): Option[] => p.map(([picture, label], i) => ({ value: "ABC"[i], label, picture }));
 
 const CHOOSE = "Choose the best answer, then check it. Use the hint if you are stuck.";
-
-/** One word, for "Which word do you hear?" */
-const heard = (word: string): PreRecording => ({ speakers: { Speaker: { sex: "female" } }, script: [{ speaker: "Speaker", text: `${word}.` }] });
 
 const FAMILY: PreUnit = {
   slug: "meet-my-family",
@@ -140,20 +149,24 @@ const FAMILY: PreUnit = {
       type: "multiple_choice",
       instructions: "Listen where there is a recording. Choose the best answer, then check it.",
       items: [
-        { prompt: "Which word do you hear?", options: abc("cap", "cup", "cop"), answers: ["B"], hint: "It has the same sound as \"uncle\".", why: "The word is \"cup\", with the sound /ʌ/.", recording: heard("cup") },
-        { prompt: "Which word do you hear?", options: abc("ran", "rain", "run"), answers: ["C"], hint: "The sound is short, and your mouth is not wide.", why: "The word is \"run\", with the sound /ʌ/.", recording: heard("run") },
+        { prompt: "Which word do you hear?", options: abc("cap", "cup", "cop"), answers: ["B"], hint: "It has the same sound as \"uncle\".", why: "The word is \"cup\", with the sound /ʌ/.", hear: "cup" },
+        { prompt: "Which word do you hear?", options: abc("ran", "rain", "run"), answers: ["C"], hint: "The sound is short, and your mouth is not wide.", why: "The word is \"run\", with the sound /ʌ/.", hear: "run" },
         { prompt: "Which word has the sound /ʌ/?", options: abc("mother", "home", "phone"), answers: ["A"], hint: "Say each word slowly. All three have the letter o.", why: "The o in \"mother\" is /ʌ/. In \"home\" and \"phone\" it is /əʊ/." },
         { prompt: "Which letters make the sound /ʌ/ in \"cousin\"?", options: abc("s", "i", "ou"), answers: ["C"], hint: "Two letters work together.", why: "In \"cousin\", ou makes /ʌ/." },
         { prompt: "Which word does NOT have the sound /ʌ/?", options: abc("uniform", "brother", "funny"), answers: ["A"], hint: "One word starts like \"you\".", why: "\"Uniform\" starts with the sounds in \"you\". \"Brother\" and \"funny\" have /ʌ/." },
-        { prompt: "How does this word end?", options: abc("/s/, like \"works\"", "/z/, like \"plays\"", "/ɪz/, like \"washes\""), answers: ["C"], hint: "Count the beats. Is there an extra one?", why: "The word is \"teaches\". After ch, the ending is /ɪz/.", recording: heard("teaches") },
-        { prompt: "How does this word end?", options: abc("/s/, like \"works\"", "/z/, like \"plays\"", "/ɪz/, like \"washes\""), answers: ["B"], hint: "There is no extra beat, and the last sound is soft, like a bee.", why: "The word is \"drives\". After v, the ending is /z/.", recording: heard("drives") },
+        { prompt: "How does this word end?", options: abc("/s/, like \"works\"", "/z/, like \"plays\"", "/ɪz/, like \"washes\""), answers: ["C"], hint: "Count the beats. Is there an extra one?", why: "The word is \"teaches\". After ch, the ending is /ɪz/.", hear: "teaches" },
+        { prompt: "How does this word end?", options: abc("/s/, like \"works\"", "/z/, like \"plays\"", "/ɪz/, like \"washes\""), answers: ["B"], hint: "There is no extra beat, and the last sound is soft, like a bee.", why: "The word is \"drives\". After v, the ending is /z/.", hear: "drives" },
       ],
     },
   },
   grammar: {
     title: "Present simple and question words",
     points: [
-      { name: "Facts and habits", rule: "Use the present simple for things that are true or that happen often. With he, she and it, add -s or -es.", examples: ["I live in Macau.", "My aunt teaches music.", "My cousins visit us every Saturday."] },
+      { name: "Facts and habits", rule: "Use the present simple for things that are true or that happen often. With he, she and it, add -s or -es.", examples: ["I live in Macau.", "My aunt teaches music.", "My cousins visit us every Saturday."],
+        timelines: [
+          { sentence: "I live in Macau.", bar: { from: 4, to: 96, label: "true all the time" }, note: "A fact is true before now, now and after now." },
+          { sentence: "My cousins visit us every Saturday.", dots: [{ at: 8, label: "Sat" }, { at: 24, label: "Sat" }, { at: 40, label: "Sat" }, { at: 60, label: "Sat" }, { at: 76, label: "Sat" }, { at: 92, label: "Sat" }], note: "A habit happens again and again. It does not have to be happening now." },
+        ] },
       { name: "Negatives", rule: "Use don't with I, you, we and they. Use doesn't with he, she and it. The main verb has no -s.", examples: ["We don't have a dog.", "My uncle doesn't like football."] },
       { name: "Questions", rule: "Question word + do or does + person + verb.", examples: ["Where do your grandparents live?", "What does your sister study?", "How many cousins do you have?"] },
       { name: "Questions with be", rule: "With am, is and are, do not use do or does.", examples: ["How old is your brother?", "Who are your neighbours?"] },
@@ -180,9 +193,9 @@ const FAMILY: PreUnit = {
     type: "multiple_choice",
     instructions: "Read about Ivy, Marco and Nadia. For each question, choose the right person.",
     texts: [
-      { title: "Ivy, 13, Macau", text: "I live in Taipa with my parents and my grandparents. I don't have any brothers or sisters, but our flat is never quiet! My grandmother cooks for all of us every evening, and I help her in the kitchen. At the weekend my cousins visit us and we play board games. My aunt teaches music, so she gives me a free piano lesson on Saturdays." },
-      { title: "Marco, 14, Italy", text: "I'm from a small town near the sea. I have two older sisters and one younger brother. My brother and I sleep in the same room. He's very funny, but he talks all night! My parents have a café, and my sisters and I work there on Sundays. We don't often see our grandparents because they live in Brazil, but we talk to them online every week." },
-      { title: "Nadia, 13, Egypt", text: "There are four people in my family: my mum, my dad, my brother and me. My brother and I have the same birthday, and this year we are both thirteen! But we're very different. He loves sport, and I prefer books. My mum is a doctor and often works at night, so my dad makes dinner for us. My uncle lives next door. He has three dogs, and I walk them after school." },
+      { title: "Ivy, 13, Macau", scene: "kitchen", text: "I live in Taipa with my parents and my grandparents. I don't have any brothers or sisters, but our flat is never quiet! My grandmother cooks for all of us every evening, and I help her in the kitchen. At the weekend my cousins visit us and we play board games. My aunt teaches music, so she gives me a free piano lesson on Saturdays." },
+      { title: "Marco, 14, Italy", scene: "seaside", text: "I'm from a small town near the sea. I have two older sisters and one younger brother. My brother and I sleep in the same room. He's very funny, but he talks all night! My parents have a café, and my sisters and I work there on Sundays. We don't often see our grandparents because they live in Brazil, but we talk to them online every week." },
+      { title: "Nadia, 13, Egypt", scene: "twins", text: "There are four people in my family: my mum, my dad, my brother and me. My brother and I have the same birthday, and this year we are both thirteen! But we're very different. He loves sport, and I prefer books. My mum is a doctor and often works at night, so my dad makes dinner for us. My uncle lives next door. He has three dogs, and I walk them after school." },
     ],
     options: abc("Ivy", "Marco", "Nadia"),
     items: [
@@ -333,12 +346,12 @@ const MY_DAY: PreUnit = {
       type: "multiple_choice",
       instructions: "Listen where there is a recording. Choose the best answer, then check it.",
       items: [
-        { prompt: "Which word do you hear?", options: abc("let", "late", "light"), answers: ["B"], hint: "It has the same sound as \"day\".", why: "The word is \"late\", with the sound /eɪ/.", recording: heard("late") },
-        { prompt: "Which word do you hear?", options: abc("wait", "wet", "white"), answers: ["A"], hint: "The sound moves: it is not short.", why: "The word is \"wait\". The letters ai make /eɪ/.", recording: heard("wait") },
+        { prompt: "Which word do you hear?", options: abc("let", "late", "light"), answers: ["B"], hint: "It has the same sound as \"day\".", why: "The word is \"late\", with the sound /eɪ/.", hear: "late" },
+        { prompt: "Which word do you hear?", options: abc("wait", "wet", "white"), answers: ["A"], hint: "The sound moves: it is not short.", why: "The word is \"wait\". The letters ai make /eɪ/.", hear: "wait" },
         { prompt: "Which word has the sound /eɪ/?", options: abc("bread", "break", "breakfast"), answers: ["B"], hint: "All three have ea, but only one sounds like \"day\".", why: "\"Break\" has /eɪ/. \"Bread\" and \"breakfast\" have the sound in \"bed\"." },
         { prompt: "Which letters make the sound /eɪ/ in \"eight\"?", options: abc("eigh", "gh", "t"), answers: ["A"], hint: "Four letters work together.", why: "In \"eight\", eigh makes one sound: /eɪ/." },
         { prompt: "Which word does NOT have the sound /eɪ/?", options: abc("they", "rain", "said"), answers: ["C"], hint: "One of these words sounds like \"bed\".", why: "\"Said\" has the same sound as \"bed\"." },
-        { prompt: "Which part of \"homework\" is strong?", options: abc("home", "work", "both parts"), answers: ["A"], hint: "Two short words make one noun.", why: "We say HOMEwork, with a strong first part.", recording: heard("homework") },
+        { prompt: "Which part of \"homework\" is strong?", options: abc("home", "work", "both parts"), answers: ["A"], hint: "Two short words make one noun.", why: "We say HOMEwork, with a strong first part.", hear: "homework" },
         { prompt: "Which word has a strong second part?", options: abc("breakfast", "weekday", "today"), answers: ["C"], hint: "Say each word and clap on the loud part.", why: "We say toDAY, but BREAKfast and WEEKday." },
       ],
     },
@@ -346,9 +359,12 @@ const MY_DAY: PreUnit = {
   grammar: {
     title: "Present simple or present continuous?",
     points: [
-      { name: "Present simple: what you usually do", rule: "Use it for habits. Always, usually, sometimes and never go before the main verb, but after am, is or are.", examples: ["I usually get up at seven.", "She never eats breakfast.", "He is always late."] },
-      { name: "Present continuous: what is happening now", rule: "Use am, is or are + verb + -ing.", examples: ["I'm doing my homework now.", "They're waiting at the bus stop.", "Are you listening to me?"] },
-      { name: "Look for time words", rule: "Every day, usually and on Mondays go with the simple. Now, at the moment and today often go with the continuous.", examples: ["Dad usually drives to work, but today he's walking."] },
+      { name: "Present simple: what you usually do", rule: "Use it for habits. Always, usually, sometimes and never go before the main verb, but after am, is or are.", examples: ["I usually get up at seven.", "She never eats breakfast.", "He is always late."],
+        timelines: [{ sentence: "I get up at seven every day.", dots: [{ at: 8, label: "7:00" }, { at: 24, label: "7:00" }, { at: 40, label: "7:00" }, { at: 60, label: "7:00" }, { at: 76, label: "7:00" }, { at: 92, label: "7:00" }], note: "Each dot is one morning. It happens again and again." }] },
+      { name: "Present continuous: what is happening now", rule: "Use am, is or are + verb + -ing.", examples: ["I'm doing my homework now.", "They're waiting at the bus stop.", "Are you listening to me?"],
+        timelines: [{ sentence: "I'm doing my homework now.", bar: { from: 36, to: 64, label: "doing my homework" }, note: "It started before now, and it is not finished yet." }] },
+      { name: "Look for time words", rule: "Every day, usually and on Mondays go with the simple. Now, at the moment and today often go with the continuous.", examples: ["Dad usually drives to work, but today he's walking."],
+        timelines: [{ sentence: "Dad usually drives to work, but today he's walking.", dots: [{ at: 8, label: "drives" }, { at: 28, label: "drives" }, { at: 50, label: "is walking", other: true }, { at: 72, label: "drives" }, { at: 92, label: "drives" }], note: "The dark dots are usual days. The orange dot is today: it is different, and it is happening now." }] },
       { name: "Verbs that stay simple", rule: "Like, want, know and need are not usually used with -ing.", examples: ["I want a drink now."] },
     ],
     mistakes: [
@@ -373,12 +389,12 @@ const MY_DAY: PreUnit = {
     type: "multiple_choice",
     instructions: "Read each message or sign. Choose the sentence with the right meaning.",
     items: [
-      { extract: "Leo,\nI'm at work until 7. Your dinner is in the fridge. Please start your homework before I get home!\nMum", prompt: "What does Mum want Leo to do?", options: abc("make dinner for her", "begin his school work before she arrives", "call her at work"), answers: ["B"], hint: "Look for the word \"please\".", why: "\"Start your homework before I get home\" means begin it before she arrives. His dinner is ready." },
-      { extract: "SWIMMING POOL\nMonday to Friday: 7 a.m. – 9 p.m.\nSaturday and Sunday: 9 a.m. – 6 p.m.", prompt: "What does this sign say?", options: abc("The pool closes earlier at the weekend.", "The pool opens at the same time every day.", "The pool is only open on weekdays."), answers: ["A"], hint: "Compare 9 p.m. with 6 p.m.", why: "It closes at 6 p.m. at the weekend and at 9 p.m. on weekdays." },
-      { extract: "Hi Zoe,\nI'm still waiting for the bus. It's very late today. Start breakfast without me!\nKim", prompt: "What is Kim telling Zoe?", options: abc("She is eating breakfast at the bus stop.", "She wants Zoe to come to the bus stop.", "Zoe should not wait for her to eat."), answers: ["C"], hint: "What does \"without me\" mean?", why: "\"Start breakfast without me\" means do not wait for me." },
-      { extract: "ART CLUB\nMiss Wong is ill, so there is no club after school today. Come at lunchtime tomorrow!", prompt: "What should students in the art club do?", options: abc("go to the art room after school today", "go to the club at a different time", "find Miss Wong at lunchtime today"), answers: ["B"], hint: "Is the club today or tomorrow?", why: "The club is at lunchtime tomorrow, not after school today." },
-      { extract: "Hi Dad,\nBasketball usually finishes at 5, but we're playing another school today. Can you come at 6.30?\nSam", prompt: "Why is Sam writing to his dad?", options: abc("to say that there is no basketball today", "to ask him to watch the game at 5", "to ask him to come later than usual"), answers: ["C"], hint: "Compare 5 with 6.30.", why: "Basketball usually finishes at 5, but today Sam wants his dad to come at 6.30." },
-      { extract: "MY DAY: the diary app\nWrite three lines every night. Too tired? You can add them the next morning.", prompt: "What can you do with this app?", options: abc("write about yesterday", "write only three days a week", "read your friends' diaries"), answers: ["A"], hint: "What can you do \"the next morning\"?", why: "If you add your lines the next morning, you are writing about yesterday." },
+      { scene: "fridge", extract: "Leo,\nI'm at work until 7. Your dinner is in the fridge. Please start your homework before I get home!\nMum", prompt: "What does Mum want Leo to do?", options: abc("make dinner for her", "begin his school work before she arrives", "call her at work"), answers: ["B"], hint: "Look for the word \"please\".", why: "\"Start your homework before I get home\" means begin it before she arrives. His dinner is ready." },
+      { scene: "pool", extract: "SWIMMING POOL\nMonday to Friday: 7 a.m. – 9 p.m.\nSaturday and Sunday: 9 a.m. – 6 p.m.", prompt: "What does this sign say?", options: abc("The pool closes earlier at the weekend.", "The pool opens at the same time every day.", "The pool is only open on weekdays."), answers: ["A"], hint: "Compare 9 p.m. with 6 p.m.", why: "It closes at 6 p.m. at the weekend and at 9 p.m. on weekdays." },
+      { scene: "bus-stop", extract: "Hi Zoe,\nI'm still waiting for the bus. It's very late today. Start breakfast without me!\nKim", prompt: "What is Kim telling Zoe?", options: abc("She is eating breakfast at the bus stop.", "She wants Zoe to come to the bus stop.", "Zoe should not wait for her to eat."), answers: ["C"], hint: "What does \"without me\" mean?", why: "\"Start breakfast without me\" means do not wait for me." },
+      { scene: "easel", extract: "ART CLUB\nMiss Wong is ill, so there is no club after school today. Come at lunchtime tomorrow!", prompt: "What should students in the art club do?", options: abc("go to the art room after school today", "go to the club at a different time", "find Miss Wong at lunchtime today"), answers: ["B"], hint: "Is the club today or tomorrow?", why: "The club is at lunchtime tomorrow, not after school today." },
+      { scene: "basketball", extract: "Hi Dad,\nBasketball usually finishes at 5, but we're playing another school today. Can you come at 6.30?\nSam", prompt: "Why is Sam writing to his dad?", options: abc("to say that there is no basketball today", "to ask him to watch the game at 5", "to ask him to come later than usual"), answers: ["C"], hint: "Compare 5 with 6.30.", why: "Basketball usually finishes at 5, but today Sam wants his dad to come at 6.30." },
+      { scene: "diary-app", extract: "MY DAY: the diary app\nWrite three lines every night. Too tired? You can add them the next morning.", prompt: "What can you do with this app?", options: abc("write about yesterday", "write only three days a week", "read your friends' diaries"), answers: ["A"], hint: "What can you do \"the next morning\"?", why: "If you add your lines the next morning, you are writing about yesterday." },
     ],
   },
   listening: {
@@ -506,12 +522,14 @@ export const preKey = (slug: string, set: PreSetId) => `pre-${slug}-${set}`;
 
 export type PreSegment = { id: string } & PreRecording;
 
-/** All the unit's words, one per line, so each can be played on its own. */
-export const wordsSegment = (unit: PreUnit): PreSegment => wordListSegment(`pre-${unit.slug}-words`, unit.words.map((w) => w.word));
-
 /** The words in the Sounds step: the spellings first, then the second point. */
 export const soundWords = (unit: PreUnit) => [...unit.sounds.spellings, ...unit.sounds.extra.groups].flatMap((g) => g.words);
-export const soundsSegment = (unit: PreUnit): PreSegment => wordListSegment(`pre-${unit.slug}-sounds`, soundWords(unit));
+
+/** What a question plays: a single word or its own recording. */
+export function itemSegment(slug: string, set: PreSetId, item: PreItem, i: number): PreSegment | undefined {
+  if (item.hear) return wordSegment(item.hear);
+  return item.recording && { id: setSegmentId(slug, set, i), ...item.recording };
+}
 
 /** The recording for a whole set, or for one question in it. */
 export const setSegmentId = (slug: string, set: PreSetId, item?: number) => `pre-${slug}-${set}${item === undefined ? "" : `-${item + 1}`}`;
@@ -519,16 +537,16 @@ export const modelSegmentId = (slug: string) => `pre-${slug}-model`;
 
 export function preAudioSegments(): PreSegment[] {
   const units = PRE_UNITS.flatMap((u) => [
-    wordsSegment(u),
-    soundsSegment(u),
     ...PRE_SETS.flatMap((id) => {
       const set = preSet(u, id);
       return [
         ...(set.recording ? [{ id: setSegmentId(u.slug, id), ...set.recording }] : []),
-        ...set.items.flatMap((it, i) => (it.recording ? [{ id: setSegmentId(u.slug, id, i), ...it.recording }] : [])),
+        ...set.items.flatMap((it, i) => itemSegment(u.slug, id, it, i) ?? []),
       ];
     }),
     ...(u.speaking.modelRecording ? [{ id: modelSegmentId(u.slug), ...u.speaking.modelRecording }] : []),
   ]);
-  return [...units, ...SOUNDS.map(soundSegment)];
+  const words = [...PRE_UNITS.flatMap((u) => [...u.words.map((w) => w.word), ...soundWords(u)]), ...SOUNDS.flatMap((s) => s.words)];
+  // The same word can be in several places but has one recording.
+  return [...new Map([...units, ...words.map(wordSegment)].map((s) => [s.id, s])).values()];
 }

@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { recordingFor } from "./audio";
 import { hasPicture } from "./pictures";
-import { PRE_SETS, PRE_UNITS, preAudioSegments, preSet, soundsSegment, soundWords } from "./pre-ielts";
-import { CONSONANTS, plainWord, SOUNDS, VOWELS, wordParts } from "./sounds";
+import { hasScene } from "./scenes";
+import { PRE_SETS, PRE_UNITS, preAudioSegments, preSet, soundWords } from "./pre-ielts";
+import { CONSONANTS, SOUNDS, VOWELS, wordParts } from "./sounds";
 import { preSummary, preUnitProgress } from "@/lib/pre-ielts";
 import type { ProgressState } from "@/lib/progress";
 
@@ -36,15 +37,25 @@ describe.each(PRE_UNITS.map((u) => [u.slug, u] as const))("Pre-IELTS unit %s", (
     for (const s of preAudioSegments()) for (const l of s.script) expect(Object.keys(s.speakers)).toContain(l.speaker);
   });
 
+  it("has a picture with every reading text", () => {
+    const scenes = [...(unit.reading.texts ?? []), ...unit.reading.items.filter((it) => it.extract)].map((t) => t.scene);
+    expect(scenes.length).toBeGreaterThan(0);
+    for (const s of scenes) expect(s && hasScene(s), s).toBe(true);
+  });
+
+  it("shows tenses on a timeline", () => {
+    const lines = unit.grammar.points.flatMap((p) => p.timelines ?? []);
+    if (/present|past|future|continuous|perfect|will|going to/i.test(unit.grammar.title)) expect(lines.length).toBeGreaterThan(0);
+    for (const t of lines) for (const at of [...(t.dots ?? []).map((d) => d.at), ...(t.bar ? [t.bar.from, t.bar.to] : [])]) expect(at >= 0 && at <= 100, t.sentence).toBe(true);
+  });
+
   it("gives a written model that meets its own word count", () => {
     expect(unit.writing.minWords).toBeTruthy();
     expect(unit.writing.model.split(/\s+/).length).toBeGreaterThanOrEqual(unit.writing.minWords!);
   });
 
-  it("marks letters in every sound word and records them in order", () => {
-    const words = soundWords(unit);
-    for (const w of words) expect(wordParts(w).some((p) => p.on), w).toBe(true);
-    expect(soundsSegment(unit).script.map((l) => l.text)).toEqual(words.map((w) => `${plainWord(w)}.`));
+  it("marks letters in every sound word", () => {
+    for (const w of soundWords(unit)) expect(wordParts(w).some((p) => p.on), w).toBe(true);
   });
 });
 

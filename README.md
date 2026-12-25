@@ -24,7 +24,7 @@ This is stage 1 (foundations) of the [product plan](https://claude.ai/artifact/D
 | Student profile: name, about me, target band, exam date, a photo shown in a site-chosen frame | `src/app/profile`, `src/components/Profile*.tsx`, `src/lib/profile.ts`, `supabase/migrations/0008_student_profiles.sql` |
 | Photo frames (swap in your own designs here) | `src/content/frames.ts`, `public/frames/` |
 | Personal progress dashboard: band history per skill, lessons completed, vocabulary | `src/components/ProgressDashboard.tsx`, `src/lib/dashboard.ts` |
-| Pre-IELTS path for teens (A2 to B1): units, steps and pictures. Original content; no score | `src/content/pre-ielts.ts`, `src/content/sounds.ts`, `src/content/pictures.tsx`, `src/components/PreIelts.tsx`, `src/app/pre-ielts` |
+| Pre-IELTS path for teens (A2 to B1): units, steps and pictures. Original content; no score | `src/content/pre-ielts.ts`, `src/content/sounds.ts`, `src/content/pictures.tsx`, `src/content/scenes.tsx`, `src/components/PreIelts.tsx`, `src/app/pre-ielts` |
 | Database schema with row-level security | `supabase/migrations/0001_init.sql` |
 
 All passages, questions and lessons are original. Do not add Cambridge or official IELTS material.
@@ -112,6 +112,8 @@ python3 -m venv /tmp/tts && /tmp/tts/bin/pip install kokoro-onnx soundfile
 npx tsx scripts/export-audio-scripts.ts > /tmp/audio-scripts.json
 /tmp/tts/bin/python scripts/generate-audio.py /tmp/audio-scripts.json /tmp/kmodel
 ```
+
+Single words (the Pre-IELTS words, Sounds steps and sound chart) are recorded by `scripts/word_audio.py`, which the command above calls. The voice model adds an extra sound when it is given one word on its own, so each word is cut out of a sentence, and a take is used only when two speech recognisers hear the right word. The script lists any word it is unsure of. It needs a few more downloads, listed at the top of the file.
 
 Only changed scripts are regenerated. ffmpeg is needed.
 

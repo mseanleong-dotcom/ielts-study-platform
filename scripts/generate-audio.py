@@ -8,6 +8,8 @@ Run:
   npx tsx scripts/export-audio-scripts.ts > /tmp/audio-scripts.json
   /tmp/tts/bin/python scripts/generate-audio.py /tmp/audio-scripts.json /path/to/model-dir [--all]
 
+Single words (ids starting "word-") are recorded and checked by word_audio.py, which needs extra setup.
+
 Only scripts whose text changed since the last run are generated, unless --all is given.
 Needs ffmpeg on the PATH.
 """
@@ -70,6 +72,12 @@ def voice_key(seg):
     return json.dumps([seg["voices"], seg.get("delivery")], sort_keys=True) if seg.get("delivery") else None
 
 
+def save(manifest):
+    with open(MANIFEST, "w") as f:
+        json.dump(dict(sorted(manifest.items())), f, indent=1)
+        f.write("\n")
+
+
 def main():
     scripts_path, model_dir = sys.argv[1], sys.argv[2]
     regenerate_all = "--all" in sys.argv
@@ -79,6 +87,7 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     keep = {s["id"] for s in segments}
     manifest = {k: v for k, v in manifest.items() if k in keep}
+    words, doubtful = None, []
     for seg in segments:
         old = manifest.get(seg["id"])
         if not regenerate_all and old and old["hash"] == seg["hash"] and old.get("voice") == voice_key(seg) and os.path.exists(os.path.join(ROOT, "public", old["src"].lstrip("/"))):
@@ -86,6 +95,18 @@ def main():
         parts, lines, t, sr = [], [], 0.0, 24000
         prev = None
         for line in seg["script"]:
+            if seg.get("word"):
+                if words is None:
+                    from word_audio import WordRecorder
+                    words = WordRecorder(model_dir)
+                samples, ok = words.record(seg["word"])
+                if not ok:
+                    doubtful.append(seg["word"])
+                parts.append(samples)
+                t += len(samples) / sr
+                lines.append([0.0, round(t, 2)])
+                prev = {"pauseAfter": 0.1}
+                continue
             if prev is not None:
                 gap = prev.get("pauseAfter") or (0.25 if prev["speaker"] == line["speaker"] else 0.45)
                 parts.append(np.zeros(int(gap * sr), dtype=np.float32))
@@ -113,14 +134,15 @@ def main():
         with tempfile.NamedTemporaryFile(suffix=".wav") as wav:
             sf.write(wav.name, audio, sr)
             mp3 = os.path.join(OUT, seg["id"] + ".mp3")
-            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", wav.name, "-ac", "1", "-c:a", "libmp3lame", "-q:a", "6", mp3], check=True)
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", wav.name, "-ac", "1", "-c:a", "libmp3lame", "-q:a", "2" if seg.get("word") else "6", mp3], check=True)
         manifest[seg["id"]] = {"src": f"/audio/{seg['id']}.mp3", "hash": seg["hash"], "duration": round(t, 2), "lines": lines}
         if voice_key(seg):
             manifest[seg["id"]]["voice"] = voice_key(seg)
+        save(manifest)
         print(f"{seg['id']}: {t:.0f} s, {os.path.getsize(mp3) // 1024} KB", flush=True)
-    with open(MANIFEST, "w") as f:
-        json.dump(dict(sorted(manifest.items())), f, indent=1)
-        f.write("\n")
+    if doubtful:
+        print("Listen to these words before publishing:", ", ".join(doubtful))
+    save(manifest)
 
 
 if __name__ == "__main__":
