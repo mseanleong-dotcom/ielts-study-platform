@@ -10,6 +10,13 @@ import { WEATHER } from "./pre-units/rain-or-shine";
 import { RULES } from "./pre-units/rules-at-school";
 import { ACTIVE } from "./pre-units/stay-active";
 import { OUTFIT } from "./pre-units/the-right-outfit";
+import { TRANSPORT } from "./pre-units/getting-there";
+import { FEELINGS } from "./pre-units/how-do-you-feel";
+import { GREEN } from "./pre-units/our-green-weekend";
+import { WORK } from "./pre-units/people-at-work";
+import { SCREENS } from "./pre-units/screens-and-songs";
+import { TOUCH } from "./pre-units/staying-in-touch";
+import { INVITED } from "./pre-units/you-are-invited";
 import { SOUNDS, wordSegment } from "./sounds";
 import type { DrillItem, Option, QuestionType, ScriptLine, VoiceSpec } from "./types";
 
@@ -517,7 +524,7 @@ const MY_DAY: PreUnit = {
   },
 };
 
-export const PRE_UNITS: PreUnit[] = [FAMILY, MY_DAY, RULES, ROOM, FOOD, HOBBIES, WAY, OUTFIT, SHOP, ACTIVE, HEALTH, WEATHER, TRIP];
+export const PRE_UNITS: PreUnit[] = [FAMILY, MY_DAY, RULES, ROOM, FOOD, HOBBIES, WAY, OUTFIT, SHOP, ACTIVE, HEALTH, WEATHER, TRIP, TRANSPORT, SCREENS, TOUCH, FEELINGS, INVITED, WORK, GREEN];
 
 export const getPreUnit = (slug: string) => PRE_UNITS.find((u) => u.slug === slug);
 

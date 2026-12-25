@@ -8,6 +8,8 @@ Run:
   npx tsx scripts/export-audio-scripts.ts > /tmp/audio-scripts.json
   /tmp/tts/bin/python scripts/generate-audio.py /tmp/audio-scripts.json /path/to/model-dir [--all]
 
+The Pre-IELTS girls and women are recorded first, by lively_voice.py.
+
 Single words (ids starting "word-") are recorded and checked by word_audio.py, which needs extra setup.
 
 Only scripts whose text changed since the last run are generated, unless --all is given.
@@ -18,6 +20,9 @@ import json, os, re, subprocess, sys, tempfile
 import numpy as np
 import soundfile as sf
 from kokoro_onnx import Kokoro
+
+from breath import shorten_last_breath
+from lively_voice import file_name
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "public", "audio")
@@ -54,7 +59,7 @@ def spoken(text):
 
 
 # The pronunciation dictionary says these words with the short a of "cat"; standard British English has a long one.
-LONG_A_WORDS = re.compile(r"\b(after\w*|class\w*|glass\w*|grass|danc\w*|last|past|fast|ask\w*|answer\w*|bath\w*|path|plants?|castles?|passports?|basketball|laugh\w*)\b", re.I)
+LONG_A_WORDS = re.compile(r"\b(after\w*|class\w*|glass\w*|grass|danc\w*|last|past|fast|ask\w*|answer\w*|bath\w*|path|plant\w*|staff|password\w*|castles?|passports?|basketball|laugh\w*)\b", re.I)
 
 
 # Words that the pronunciation dictionary gets wrong or unclear: the text, its sounds in the dictionary, the right sounds.
@@ -67,7 +72,9 @@ SAY = [
     # It rhymes with "sun"; the dictionary's version is heard as "non".
     (r"\b[Nn]one\b", "n\u02c8\u0252n", "n\u02c8\u028cn"),
     (r"\bwelcome\b", "w\u02c8\u025blk\u028cm", "w\u02c8\u025blk\u0259m"),
-    (r"\bexciting\b", "\u025bks\u02c8a\u026at", "\u026aks\u02c8a\u026at"),
+    (r"\b[Ee]xcit(ing|ed)\b", "\u025bks\u02c8a\u026at", "\u026aks\u02c8a\u026at"),
+    (r"\benvironment\b", "\u025bnv\u02c8a\u026a", "\u026anv\u02c8a\u026a"),
+    (r"\bLisbon\b", "l\u02c8\u026asb\u0259n", "l\u02c8\u026azb\u0259n"),
     (r"\bexpensive\b", "\u025bksp\u02c8\u025bns", "\u026aksp\u02c8\u025bns"),
     # The verb, not the noun.
     (r"\bships use\b", "\u0283\u02c8\u026aps j\u02c8u\u02d0s", "\u0283\u02c8\u026aps j\u02c8u\u02d0z"),
@@ -190,6 +197,12 @@ def corrected(kokoro, text, long_a):
 SENTENCE = re.compile(r"(?<=[.?!])\s+(?=[A-Z])")
 
 
+def lively_line(text):
+    """A line of a Pre-IELTS girl or woman, which lively_voice.py has already recorded and checked."""
+    samples, _ = sf.read(os.path.join(os.environ.get("LIVELY_DIR", "/tmp/lively"), file_name(text)), dtype="float32")
+    return samples
+
+
 def voice_for(kokoro, spec):
     """A Kokoro voice name, or a weighted blend such as "bf_emma*0.6+bf_isabella*0.4"."""
     if "+" not in spec and "*" not in spec:
@@ -250,6 +263,13 @@ def main():
                 parts.append(np.zeros(int(gap * sr), dtype=np.float32))
                 t += gap
             d = (seg.get("delivery") or {}).get(line["speaker"]) or {}
+            if seg["voices"][line["speaker"]] == "qwen_lily":
+                samples = lively_line(line["text"])
+                parts.append(samples)
+                lines.append([round(t, 2), round(t + len(samples) / sr, 2)])
+                t += len(samples) / sr
+                prev = line
+                continue
             voice = voice_for(kokoro, seg["voices"][line["speaker"]])
             # With a sentence pause set, each sentence is spoken on its own and joined with that much silence.
             sentences = SENTENCE.split(line["text"].strip()) if d.get("sentencePause") else [line["text"]]
@@ -257,8 +277,9 @@ def main():
             for i, sentence in enumerate(sentences):
                 if i:
                     chunks.append(np.zeros(int(d["sentencePause"] * sr), dtype=np.float32))
-                audio_part, sr = speak(kokoro, corrected(kokoro, spoken(sentence), d.get("longA")), voice, d.get("speed", 1.0))
-                chunks.append(audio_part)
+                phonemes = corrected(kokoro, spoken(sentence), d.get("longA"))
+                audio_part, sr = speak(kokoro, phonemes, voice, d.get("speed", 1.0))
+                chunks.append(shorten_last_breath(audio_part, sr, phonemes))
             samples = np.concatenate(chunks)
             parts.append(samples)
             dur = len(samples) / sr

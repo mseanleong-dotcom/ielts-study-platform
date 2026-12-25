@@ -17,10 +17,10 @@ import numpy as np
 import soundfile as sf
 from scipy.signal import resample_poly
 
-SR = 24000
-STEP = SR // 200
+from breath import SR, STEP, loudness, shorten_breath
+from ears import THREADS, recognisers, transcript
+
 VOICE = "bf_emma"
-THREADS = int(os.environ.get("THREADS", 4))
 # The dots make the voice stop before the word, so that the word can be cut out in silence.
 CARRIERS = ["Here is the next word... ", "Now listen to the word... ", "Now listen to this one... ", "Now, please say this word... ", "Can you say this word... ", "Look at the picture... "]
 SPEEDS = [0.85, 0.92, 0.78, 1.0, 0.7]
@@ -41,6 +41,15 @@ SAY = {
     "excuse": "\u026akskj\u02c8u\u02d0z",  # The verb, as in "excuse me".
     "they": "\u00f0\u02c8e\u026a",
     "early": "\u02c8\u025c\u02d0li",
+    "laugh": "l\u02c8\u0251\u02d0f",
+    "grass": "\u0261\u0279\u02c8\u0251\u02d0s",
+    "password": "p\u02c8\u0251\u02d0sw\u025c\u02d0d",
+    "staff": "st\u02c8\u0251\u02d0f",
+    "plant": "pl\u02c8\u0251\u02d0nt",
+    "scissors": "s\u02c8\u026az\u0259z",
+    "opinion": "\u0259p\u02c8\u026anj\u0259n",
+    "enjoy": "\u026and\u0292\u02c8\u0254\u026a",
+    "environment": "\u026anv\u02c8a\u026a\u0279\u0259nm\u0259nt",
     "trousers": "t\u0279\u02c8a\u028az\u0259z",
     "exciting": "\u026aks\u02c8a\u026at\u026a\u014b",
     "expensive": "\u026aksp\u02c8\u025bns\u026av",
@@ -48,9 +57,9 @@ SAY = {
     "usually": "j\u02c8u\u02d0\u0292u\u0259li",
 }
 # Words that sound the same, or that a recogniser writes another way.
-SAME = [{"son", "sun"}, {"write", "right"}, {"buy", "by", "bye"}, {"know", "no"}, {"three", "3"}, {"six", "6"}, {"gym", "jim"}, {"ten", "10"}, {"seven", "7"}, {"eight", "8", "ate"},
+SAME = [{"their", "there", "theyre"}, {"week", "weak"}, {"son", "sun"}, {"write", "right"}, {"buy", "by", "bye"}, {"know", "no"}, {"three", "3"}, {"six", "6"}, {"gym", "jim"}, {"ten", "10"}, {"seven", "7"}, {"eight", "8", "ate"},
         {"where", "wear"}, {"wait", "weight"}, {"break", "brake"}, {"blue", "blew"}, {"here", "hear"}, {"red", "read"}, {"bear", "bare"}, {"pear", "pair", "pare"}, {"shoe", "shoo"}, {"great", "grate"}, {"bread", "bred"},
-        {"or", "oar"}, {"whose", "whos"}, {"sale", "sail"}, {"high", "hi"}, {"four", "for", "4"}, {"prize", "prise", "pries"}, {"right", "write"}, {"rained", "reigned"}, {"cheap", "cheep"}, {"beach", "beech"}, {"jeans", "genes", "gene"}, {"ball", "bawl"}, {"thirty", "30"}, {"cash", "cache"}, {"rest", "wrest"}, {"piece", "peace"}, {"meat", "meet"}, {"road", "rode"}, {"whole", "hole"}, {"build", "billed"}, {"sweet", "suite"}, {"floor", "flaw"}, {"tea", "t"}, {"practise", "practice"}, {"nose", "knows"}, {"new", "knew"}, {"day", "dei"}, {"key", "quay"}, {"teaches", "teachers"}, {"watches", "watchers"}, {"neighbour", "neighbor"}, {"grandparents", "grandparent's"}, {"parents", "parent's"}]
+        {"or", "oar"}, {"whose", "whos"}, {"sale", "sail"}, {"high", "hi"}, {"four", "for", "4"}, {"prize", "prise", "pries"}, {"right", "write"}, {"rained", "reigned"}, {"cheap", "cheep"}, {"beach", "beech"}, {"jeans", "genes", "gene"}, {"ball", "bawl"}, {"thirty", "30"}, {"cash", "cache"}, {"rest", "wrest"}, {"piece", "peace"}, {"meat", "meet"}, {"road", "rode"}, {"programme", "program"}, {"whole", "hole"}, {"build", "billed"}, {"sweet", "suite"}, {"floor", "flaw"}, {"tea", "t"}, {"practise", "practice"}, {"nose", "knows"}, {"new", "knew"}, {"day", "dei"}, {"key", "quay"}, {"teaches", "teachers"}, {"watches", "watchers"}, {"neighbour", "neighbor"}, {"grandparents", "grandparent's"}, {"parents", "parent's"}]
 # The phoneme recogniser's own symbols.
 HEARD = [
     (r"\u0259\u028a", "ow"), (r"e\u026a", "ej"), (r"a\u026a", "aj"), (r"a\u028a", "aw"), (r"\u0254\u026a", "oj"),
@@ -65,7 +74,7 @@ def letters(text):
 
 class WordRecorder:
     def __init__(self, model_dir):
-        import onnx, torch, sherpa_onnx, panphon.distance
+        import onnx, torch, panphon.distance
         from kokoro_onnx import Kokoro
         timed = os.path.join(model_dir, "kokoro-timed.onnx")
         if not os.path.exists(timed):
@@ -84,10 +93,7 @@ class WordRecorder:
         from allosaurus.app import read_recognizer
         self.phones = read_recognizer()
         torch.load = load
-        w = os.environ["WHISPER_DIR"]
-        self.whisper = sherpa_onnx.OfflineRecognizer.from_whisper(encoder=f"{w}/small.en-encoder.int8.onnx", decoder=f"{w}/small.en-decoder.int8.onnx", tokens=f"{w}/small.en-tokens.txt", num_threads=THREADS)
-        p = os.environ["PARAKEET_DIR"]
-        self.parakeet = sherpa_onnx.OfflineRecognizer.from_transducer(encoder=f"{p}/encoder.int8.onnx", decoder=f"{p}/decoder.int8.onnx", joiner=f"{p}/joiner.int8.onnx", tokens=f"{p}/tokens.txt", num_threads=THREADS, model_type="nemo_transducer")
+        self.parakeet, self.whisper = recognisers()
         self.distance = panphon.distance.Distance()
 
     @staticmethod
@@ -111,7 +117,7 @@ class WordRecorder:
         a, d = self.kokoro.sess.run(None, {"tokens": [[0] + tokens + [0]], "style": style, "speed": np.full(1, speed, np.float32)})
         a, d = a.ravel(), np.asarray(d).ravel()
         start = d[: 1 + len(before)].sum() * len(a) / d.sum()
-        level = self.level(a)
+        level = loudness(a)
         # The timings can run a little behind the sound, so the word starts at the quietest point near its timing.
         t = int(start) // STEP
         lo, hi = max(0, t - 60), max(1, t + 4)
@@ -121,7 +127,7 @@ class WordRecorder:
         # Skip most of the pause, but keep the quiet beginning of sounds such as "h" and "f".
         x = max(x, x + int(np.argmax(level[x:] > top - PAUSE)) - 10)
         w = a[x * STEP : (end + 1) * STEP].copy()
-        w = self.shorten_breath(w, word)
+        w = shorten_breath(w, word)
         fade_in, fade_out = int(0.01 * SR), int(0.05 * SR)
         w[:fade_in] *= np.linspace(0, 1, fade_in)
         w[-fade_out:] *= np.linspace(1, 0, fade_out)
@@ -134,7 +140,7 @@ class WordRecorder:
         """Sharp clicks after the last vowel, which the voice model sometimes leaves in a fading sound."""
         n = SR // 1000
         peak = np.abs(a[: len(a) // n * n]).reshape(-1, n).max(1)
-        voiced = np.where(WordRecorder.level(a) > WordRecorder.level(a).max() - 10)[0][-1] * STEP // n
+        voiced = np.where(loudness(a) > loudness(a).max() - 10)[0][-1] * STEP // n
         count, last = 0, -99
         for i in range(voiced + 10, len(peak) - 5):
             around = np.median(peak[max(0, i - 15) : i + 16])
@@ -143,35 +149,6 @@ class WordRecorder:
                     count += 1
                 last = i
         return count
-
-    @staticmethod
-    def shorten_breath(a, word):
-        """After a last sound like "p" or "ch" the voice model breathes out for so long that "cheap" can sound like "cheapy"."""
-        last = word.rstrip()[-1]
-        level = WordRecorder.level(a)
-        tail = max(0, int(np.where(level > level.max() - 10)[0][-1]) - 20)
-        if last in "pbtdk\u0261":
-            # The burst is the biggest jump out of the silence just before it.
-            jump = level[tail + 3 :] - level[tail:-3]
-            low = level[tail:-3] < level.max() - 18
-            if not low.any():
-                return a
-            burst = tail + 3 + int(np.argmax(np.where(low, jump, -99)))
-            if jump[burst - tail - 3] < 8:
-                return a
-            hold = burst + (10 if last in "td" else 7)
-        elif last in "szfv\u03b8\u00f0\u0283\u0292":
-            hiss = WordRecorder.level(np.diff(a, n=3, prepend=[0, 0, 0]))
-            hiss[: max(0, int(np.where(level > level.max() - 10)[0][-1]) - 20)] = -99
-            hold = int(np.where(hiss > hiss.max() - 12)[0][-1])
-        else:
-            return a
-        t = np.arange(len(a)) / SR - hold * STEP / SR
-        return a * 10 ** (-np.clip(t, 0, None) * 400 / 20).astype(np.float32)
-
-    @staticmethod
-    def level(a):
-        return 20 * np.log10(np.sqrt(np.convolve(a**2, np.ones(STEP * 3) / (STEP * 3), "same")[::STEP].clip(0)) + 1e-6)
 
     @staticmethod
     def bursts(level, top):
@@ -195,10 +172,7 @@ class WordRecorder:
         return heard, self.distance.weighted_feature_edit_distance(target, heard) / max(1, len(target))
 
     def hear(self, recogniser, w16):
-        s = recogniser.create_stream()
-        s.accept_waveform(16000, np.concatenate([np.zeros(6400, np.float32), w16, np.zeros(9600, np.float32)]))
-        recogniser.decode_stream(s)
-        return s.result.text.strip()
+        return transcript(recogniser, w16)
 
     def record(self, word):
         ph = SAY.get(word.lower()) or self.phonemes(word)
