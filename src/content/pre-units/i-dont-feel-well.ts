@@ -141,14 +141,14 @@ export const HEALTH: PreUnit = {
     task: "Your friend doesn't feel well. Work with a partner, or say both parts on your own. Then change parts.",
     points: ["Ask what the matter is.", "Say what is wrong.", "Say what your friend needs to do.", "Say something kind."],
     phrases: ["What's the matter?", "I have a …", "My … hurts.", "You need to …", "You needn't …", "I hope you feel better soon."],
-    model: "Ruth: Hi, Theo. You don't look well. What's the matter?\nTheo: I have a stomach ache. I ate three burgers at lunch!\nRuth: Three? Oh, Theo! Do you feel sick?\nTheo: A little. Do you think I need to see a doctor?\nRuth: No, you needn't see a doctor. But you need to rest. You should lie down and drink some water.\nTheo: But we have football practice at four.\nRuth: You don't need to go today. I'll tell the coach.\nTheo: Thanks, Ruth. You're a good friend.\nRuth: That's OK. I hope you feel better soon!",
+    model: "Ruth: Hi, Theo. You don't look well. What's the matter?\nTheo: I have a stomach ache. I ate three burgers at lunch!\nRuth: Three? Oh, Theo! Do you feel sick?\nTheo: Yes, a little. Do you think I need to see a doctor?\nRuth: No, you needn't see a doctor. But you need to rest. You should lie down and drink some water.\nTheo: But we have football practice at four.\nRuth: You don't need to go today. I'll tell the coach.\nTheo: Thanks, Ruth. You're a good friend.\nRuth: That's OK. I hope you feel better soon!",
     modelRecording: {
       speakers: { Ruth: GIRL, Theo: BOY },
       script: [
         { speaker: "Ruth", text: "Hi, Theo. You don't look well. What's the matter?" },
         { speaker: "Theo", text: "I have a stomach ache. I ate three burgers at lunch!" },
         { speaker: "Ruth", text: "Three? Oh, Theo! Do you feel sick?" },
-        { speaker: "Theo", text: "A little. Do you think I need to see a doctor?" },
+        { speaker: "Theo", text: "Yes, a little. Do you think I need to see a doctor?" },
         { speaker: "Ruth", text: "No, you needn't see a doctor. But you need to rest. You should lie down and drink some water." },
         { speaker: "Theo", text: "But we have football practice at four." },
         { speaker: "Ruth", text: "You don't need to go today. I'll tell the coach." },

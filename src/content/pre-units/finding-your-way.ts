@@ -166,7 +166,7 @@ export const WAY: PreUnit = {
     task: "A visitor to your town asks you for help. Tell the visitor how to get from your school to a place you know well. Say it out loud, then try another place.",
     points: ["Which way do you go first?", "Where do you turn?", "What do you walk past?", "Where is the place exactly?"],
     phrases: ["Go straight on …", "Turn left at …", "Go past …", "It's next to …", "It's about five minutes on foot."],
-    model: "Visitor: Excuse me. How do I get to the museum?\nStudent: It's easy. Go out of the school and turn left. Go straight on to the traffic lights.\nVisitor: OK. And then?\nStudent: Turn right at the traffic lights and walk past the bank. Then go across the square. The museum is on the corner, opposite the park.\nVisitor: Is it far?\nStudent: No, it's about ten minutes on foot. Don't take the bus, because there's a lot of traffic.\nVisitor: Thank you very much!\nStudent: You're welcome. Have a nice day!",
+    model: "Visitor: Excuse me. How do I get to the museum?\nStudent: It's easy. Go out of the school and turn left. Go straight on to the traffic lights.\nVisitor: OK. And then?\nStudent: Turn right at the traffic lights and walk past the bank. Then go across the square. The museum is on the corner, opposite the park.\nVisitor: Is it far from here?\nStudent: No, it's about ten minutes on foot. Don't take the bus, because there's a lot of traffic.\nVisitor: Thank you very much!\nStudent: You're welcome. Have a nice day!",
     modelRecording: {
       speakers: { Visitor: BOY, Student: GIRL },
       script: [
@@ -174,7 +174,7 @@ export const WAY: PreUnit = {
         { speaker: "Student", text: "It's easy. Go out of the school and turn left. Go straight on to the traffic lights." },
         { speaker: "Visitor", text: "OK. And then?" },
         { speaker: "Student", text: "Turn right at the traffic lights and walk past the bank. Then go across the square. The museum is on the corner, opposite the park." },
-        { speaker: "Visitor", text: "Is it far?" },
+        { speaker: "Visitor", text: "Is it far from here?" },
         { speaker: "Student", text: "No, it's about ten minutes on foot. Don't take the bus, because there's a lot of traffic." },
         { speaker: "Visitor", text: "Thank you very much!" },
         { speaker: "Student", text: "You're welcome. Have a nice day!" },

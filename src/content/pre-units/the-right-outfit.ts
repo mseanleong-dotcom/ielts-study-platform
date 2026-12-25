@@ -53,7 +53,7 @@ export const OUTFIT: PreUnit = {
       instructions: LISTEN,
       items: [
         { prompt: "Which word do you hear?", options: abc("walk", "work", "week"), answers: ["B"], hint: "Your lips do not move.", why: "The word is \"work\", with the long sound /ɜː/.", hear: "work" },
-        { prompt: "Which word do you hear?", options: abc("bird", "bed", "bad"), answers: ["A"], hint: "Is the sound long or short?", why: "The word is \"bird\". It is long, with /ɜː/.", hear: "bird" },
+        { prompt: "Which word do you hear?", options: abc("turn", "ten", "tan"), answers: ["A"], hint: "Is the sound long or short?", why: "The word is \"turn\". It is long, with /ɜː/.", hear: "turn" },
         { prompt: "Which word has the sound /ɜː/?", options: abc("sport", "store", "word"), answers: ["C"], hint: "Which letter comes before or?", why: "After w, the letters or make /ɜː/: word, work, world." },
         { prompt: "Which word does NOT have the sound /ɜː/?", options: abc("wear", "early", "skirt"), answers: ["A"], hint: "Two of the words have ear, but they are different.", why: "\"Wear\" has the sound in \"chair\". \"Early\" and \"skirt\" have /ɜː/." },
         { prompt: "Which letters make the sound /ʃ/ in \"station\"?", options: abc("st", "ti", "on"), answers: ["B"], hint: "Look in the middle of the word.", why: "In \"station\", ti makes /ʃ/." },
