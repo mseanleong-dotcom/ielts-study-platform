@@ -813,7 +813,7 @@ details.ladder{scroll-margin-top:calc(var(--head) + 12px)}
 .sndchart>li{display:grid;gap:10px;align-content:start;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
 .jtiles.short .jtile{min-height:0;align-content:start}
 
-.scened{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,15em);gap:18px;align-items:center}
+.scened{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,15em);gap:18px;align-items:start}
 .scened .scene{order:2}
 .scened.qtext{grid-template-columns:minmax(0,1fr) minmax(0,11em)}
 .scene{display:block;width:100%;height:auto;border-radius:12px;border:2px solid var(--ink)}

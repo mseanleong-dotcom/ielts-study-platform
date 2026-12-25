@@ -89,7 +89,7 @@ export const HOBBIES: PreUnit = {
     },
   },
   reading: {
-    title: "The boy who builds with paper",
+    title: "An unusual hobby",
     type: "multiple_choice",
     instructions: "Read the article about an unusual hobby. For each question, choose the right answer.",
     texts: [
