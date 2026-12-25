@@ -54,7 +54,7 @@ def spoken(text):
 
 
 # The pronunciation dictionary says these words with the short a of "cat"; standard British English has a long one.
-LONG_A_WORDS = re.compile(r"\b(after\w*|class\w*|glass\w*|grass|danc\w*|last|past|fast|ask\w*|answer\w*|bath\w*|path|plants?)\b", re.I)
+LONG_A_WORDS = re.compile(r"\b(after\w*|class\w*|glass\w*|grass|danc\w*|last|past|fast|ask\w*|answer\w*|bath\w*|path|plants?|castles?|passports?|basketball|laugh\w*)\b", re.I)
 
 
 # Words that the pronunciation dictionary gets wrong or unclear: the text, its sounds in the dictionary, the right sounds.
@@ -66,6 +66,9 @@ SAY = [
     (r"\bLindqvist\b", "l\u02c8\u026andkv\u026ast", "l\u02c8\u026andkw\u026ast"),
     # It rhymes with "sun"; the dictionary's version is heard as "non".
     (r"\b[Nn]one\b", "n\u02c8\u0252n", "n\u02c8\u028cn"),
+    (r"\bwelcome\b", "w\u02c8\u025blk\u028cm", "w\u02c8\u025blk\u0259m"),
+    (r"\bexciting\b", "\u025bks\u02c8a\u026at", "\u026aks\u02c8a\u026at"),
+    (r"\bexpensive\b", "\u025bksp\u02c8\u025bns", "\u026aksp\u02c8\u025bns"),
     # The verb, not the noun.
     (r"\bships use\b", "\u0283\u02c8\u026aps j\u02c8u\u02d0s", "\u0283\u02c8\u026aps j\u02c8u\u02d0z"),
 ]
@@ -176,6 +179,8 @@ def corrected(kokoro, text, long_a):
         if old not in phonemes:
             print(f"CHECK: SAY found no {old} in: {text}", flush=True)
         phonemes = phonemes.replace(old, new)
+    # "One", "ones" and "everyone" rhyme with "sun".
+    phonemes = re.sub(r"(?<!s)w([\u02c8\u02cc]?)\u0252n(z?)\b", "w\\1\u028cn\\2", phonemes)
     for w in words:
         p = kokoro.tokenizer.phonemize(w, "en-gb")
         phonemes = phonemes.replace(p, re.sub(r"(?<=[\u02c8\u02cc])a(?!\u026a|\u028a)", "\u0251\u02d0", p))

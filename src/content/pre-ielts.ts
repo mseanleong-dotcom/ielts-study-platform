@@ -1,8 +1,15 @@
 import { FOOD } from "./pre-units/what-shall-we-eat";
 import { HOBBIES } from "./pre-units/free-time-fun";
-import { abc, BOY, CHOOSE, GIRL } from "./pre-units/kit";
+import { TRIP } from "./pre-units/a-trip-to-remember";
+import { SHOP } from "./pre-units/can-i-help-you";
+import { WAY } from "./pre-units/finding-your-way";
+import { HEALTH } from "./pre-units/i-dont-feel-well";
+import { abc, BOY, CHOOSE, GIRL, pics } from "./pre-units/kit";
 import { ROOM } from "./pre-units/my-room";
+import { WEATHER } from "./pre-units/rain-or-shine";
 import { RULES } from "./pre-units/rules-at-school";
+import { ACTIVE } from "./pre-units/stay-active";
+import { OUTFIT } from "./pre-units/the-right-outfit";
 import { SOUNDS, wordSegment } from "./sounds";
 import type { DrillItem, Option, QuestionType, ScriptLine, VoiceSpec } from "./types";
 
@@ -64,6 +71,8 @@ export type PreSounds = {
 export type PreProduce = {
   title: string;
   task: string;
+  /** Drawings to talk or write about, from scenes.tsx, in order. */
+  pictures?: string[];
   points: string[];
   phrases: string[];
   model: string;
@@ -100,8 +109,6 @@ export type PreUnit = {
   writing: PreProduce;
   quiz: PreSet;
 };
-
-const pics = (...p: [picture: string, label: string][]): Option[] => p.map(([picture, label], i) => ({ value: "ABC"[i], label, picture }));
 
 const FAMILY: PreUnit = {
   slug: "meet-my-family",
@@ -510,7 +517,7 @@ const MY_DAY: PreUnit = {
   },
 };
 
-export const PRE_UNITS: PreUnit[] = [FAMILY, MY_DAY, RULES, ROOM, FOOD, HOBBIES];
+export const PRE_UNITS: PreUnit[] = [FAMILY, MY_DAY, RULES, ROOM, FOOD, HOBBIES, WAY, OUTFIT, SHOP, ACTIVE, HEALTH, WEATHER, TRIP];
 
 export const getPreUnit = (slug: string) => PRE_UNITS.find((u) => u.slug === slug);
 

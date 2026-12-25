@@ -80,6 +80,11 @@ export function kokoroCast(speakers: Record<string, VoiceSpec>): Record<string, 
   return cast;
 }
 
+/** The Pre-IELTS cast. "bm_lewis" swallows sounds (his "stomach ache" is hard to follow), so the narrator's clearer voice plays the boys and men. */
+export function preKokoroCast(speakers: Record<string, VoiceSpec>): Record<string, string> {
+  return Object.fromEntries(Object.entries(kokoroCast(speakers)).map(([name, voice]) => [name, voice === "bm_lewis" ? "bm_george" : voice]));
+}
+
 /**
  * The Speaking examiner's Kokoro voice: a blend of two British voices (weights after "*"),
  * a little slower than normal, with a longer pause between sentences, so it sounds less

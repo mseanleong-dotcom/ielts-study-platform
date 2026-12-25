@@ -816,6 +816,7 @@ details.ladder{scroll-margin-top:calc(var(--head) + 12px)}
 .scened{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,15em);gap:18px;align-items:start}
 .scened .scene{order:2}
 .scened.qtext{grid-template-columns:minmax(0,1fr) minmax(0,11em)}
+.prestory{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:14px;margin:0 0 18px;max-width:58em}.prestory .scene:only-child{max-width:30em}
 .scene{display:block;width:100%;height:auto;border-radius:12px;border:2px solid var(--ink)}
 @media (max-width:600px){.scened,.scened.qtext{grid-template-columns:minmax(0,1fr);gap:12px}.scened .scene{order:0;max-width:18em}}
 .tline{margin:8px 0 2px;padding:12px 14px;border-radius:10px;background:var(--bg);max-width:32em}

@@ -42,7 +42,7 @@ describe.each(PRE_UNITS.map((u) => [u.slug, u] as const))("Pre-IELTS unit %s", (
   it("has a picture with every reading text", () => {
     const scenes = [...(unit.reading.texts ?? []), ...unit.reading.items.filter((it) => it.extract)].map((t) => t.scene);
     expect(scenes.length).toBeGreaterThan(0);
-    for (const s of scenes) expect(s && hasScene(s), s).toBe(true);
+    for (const s of [...scenes, ...(unit.speaking.pictures ?? []), ...(unit.writing.pictures ?? [])]) expect(s && hasScene(s), s).toBe(true);
   });
 
   it("shows tenses on a timeline", () => {
