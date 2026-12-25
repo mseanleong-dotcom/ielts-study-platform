@@ -11,6 +11,7 @@ Run:
 Single words (ids starting "word-") are recorded and checked by word_audio.py, which needs extra setup.
 
 Only scripts whose text changed since the last run are generated, unless --all is given.
+To record some scripts again, for example after changing SAY or CLEAN_ENDINGS, give --only=id,id.
 Needs ffmpeg on the PATH.
 """
 import json, os, re, subprocess, sys, tempfile
@@ -56,12 +57,48 @@ def spoken(text):
 LONG_A_WORDS = re.compile(r"\b(after\w*|class\w*|glass\w*|grass|danc\w*|last|past|fast|ask\w*|answer\w*|bath\w*|path|plants?)\b", re.I)
 
 
-def british(kokoro, text):
-    """The phonemes of a sentence with long a's put right, or None if it has none of these words."""
-    words = {m.group(0).lower() for m in LONG_A_WORDS.finditer(text)}
-    if not words:
+# Words that the pronunciation dictionary gets wrong or unclear: the text, its sounds in the dictionary, the right sounds.
+SAY = [
+    (r"\bKiran\b", "k\u02c8\u025c\u02d0\u0279\u0259n", "k\u02c8\u026a\u0279\u0259n"),
+    (r"\bFrederic\b", "f\u0279\u025bd\u02c8\u025b\u0279\u026ak", "f\u0279\u02c8\u025bd\u0279\u026ak"),
+    (r"\bHokulea\b", "h\u02c8\u0259\u028akj\u028al\u02cci\u0259", "h\u02cc\u0259\u028aku\u02d0l\u02c8e\u026a\u0259"),
+    # The usual English way to say it, "Lindquist"; with a v it is heard as "Lindfist".
+    (r"\bLindqvist\b", "l\u02c8\u026andkv\u026ast", "l\u02c8\u026andkw\u026ast"),
+    # It rhymes with "sun"; the dictionary's version is heard as "non".
+    (r"\b[Nn]one\b", "n\u02c8\u0252n", "n\u02c8\u028cn"),
+    # The verb, not the noun.
+    (r"\bships use\b", "\u0283\u02c8\u026aps j\u02c8u\u02d0s", "\u0283\u02c8\u026aps j\u02c8u\u02d0z"),
+]
+
+# Short sentences after which the voice model adds a small extra sound ("Good morning" is heard as "Good morning, T").
+# The recording is faded out once it is this many dB below its loudest point.
+CLEAN_ENDINGS = {"Good morning.": 13, "Why?": 13, "Have you ever bought food online?": 13, "Hi Kiran.": 13}
+
+# Here a fade does not help, but the sentence is clean when the voice model gets it without its question mark.
+NO_END_MARK = {"And what can I call you?"}
+
+
+def clean_ending(samples, sr, drop):
+    step = sr // 100
+    n = len(samples) // step
+    level = 20 * np.log10(np.sqrt((samples[: n * step].reshape(n, step) ** 2).mean(axis=1)) + 1e-6)
+    end = int(np.where(level > level.max() - drop)[0][-1] + 1) * step
+    out = samples[: end + int(0.05 * sr)].copy()
+    out[end:] *= np.cos(np.linspace(0, np.pi / 2, len(out) - end)) ** 2
+    return out
+
+
+def corrected(kokoro, text, long_a):
+    """The phonemes of a sentence with known mistakes put right, or None if it has none."""
+    words = {m.group(0).lower() for m in LONG_A_WORDS.finditer(text)} if long_a else set()
+    fixes = [(old, new) for pattern, old, new in SAY if re.search(pattern, text)]
+    if not words and not fixes:
         return None
     phonemes = kokoro.tokenizer.phonemize(text, "en-gb")
+    for old, new in fixes:
+        if old not in phonemes:
+            print(f"CHECK: SAY found no {old} in: {text}", flush=True)
+        phonemes = phonemes.replace(old, new)
     for w in words:
         p = kokoro.tokenizer.phonemize(w, "en-gb")
         phonemes = phonemes.replace(p, re.sub(r"(?<=[\u02c8\u02cc])a(?!\u026a|\u028a)", "\u0251\u02d0", p))
@@ -97,6 +134,7 @@ def save(manifest):
 def main():
     scripts_path, model_dir = sys.argv[1], sys.argv[2]
     regenerate_all = "--all" in sys.argv
+    only = next((set(a[7:].split(",")) for a in sys.argv if a.startswith("--only=")), None)
     segments = json.load(open(scripts_path))
     manifest = json.load(open(MANIFEST)) if os.path.exists(MANIFEST) else {}
     kokoro = Kokoro(os.path.join(model_dir, "kokoro-v1.0.onnx"), os.path.join(model_dir, "voices-v1.0.bin"))
@@ -106,7 +144,9 @@ def main():
     words, doubtful = None, []
     for seg in segments:
         old = manifest.get(seg["id"])
-        if not regenerate_all and old and old["hash"] == seg["hash"] and old.get("voice") == voice_key(seg) and os.path.exists(os.path.join(ROOT, "public", old["src"].lstrip("/"))):
+        if only is not None and seg["id"] not in only:
+            continue
+        if only is None and not regenerate_all and old and old["hash"] == seg["hash"] and old.get("voice") == voice_key(seg) and os.path.exists(os.path.join(ROOT, "public", old["src"].lstrip("/"))):
             continue
         parts, lines, t, sr = [], [], 0.0, 24000
         prev = None
@@ -133,11 +173,16 @@ def main():
             sentences = SENTENCE.split(line["text"].strip()) if d.get("sentencePause") else [line["text"]]
             chunks = []
             for i, sentence in enumerate(sentences):
+                if sentence in NO_END_MARK:
+                    sentence = sentence.rstrip("?")
                 if i:
                     chunks.append(np.zeros(int(d["sentencePause"] * sr), dtype=np.float32))
-                fixed = british(kokoro, spoken(sentence)) if d.get("longA") else None
+                fixed = corrected(kokoro, spoken(sentence), d.get("longA"))
                 audio_part, sr = kokoro.create(fixed or spoken(sentence), is_phonemes=bool(fixed), voice=voice, speed=d.get("speed", 1.0), lang="en-gb")
-                chunks.append(audio_part.astype(np.float32))
+                audio_part = audio_part.astype(np.float32)
+                if sentence in CLEAN_ENDINGS:
+                    audio_part = clean_ending(audio_part, sr, CLEAN_ENDINGS[sentence])
+                chunks.append(audio_part)
             samples = np.concatenate(chunks)
             parts.append(samples)
             dur = len(samples) / sr
