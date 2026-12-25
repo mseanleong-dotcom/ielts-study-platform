@@ -113,6 +113,11 @@ def without_click(samples, sr):
     return samples
 
 
+def speech_span(level):
+    loud = np.where(level > -40)[0]
+    return loud[0], loud[-1]
+
+
 def speak(kokoro, phonemes, voice, speed):
     """One sentence, or a line of them, with a clean ending."""
     def say(p):
@@ -124,24 +129,30 @@ def speak(kokoro, phonemes, voice, speed):
     if ENDS_IN_NOISE.search(re.sub(r"[^\w]", "", phonemes)) or breath(plain, sr) < 50 or len(phonemes) > 400:
         return plain, sr
     step = sr // 100
-    spoken_for = np.where(levels(plain, sr) > -40)[0][-1] - breath(plain, sr) // 10
+    spoken_for = speech_span(levels(plain, sr))[1] - breath(plain, sr) // 10
     best, best_breath = plain, breath(plain, sr)
     for follow_on in FOLLOW_ONS:
-        a, _ = say(phonemes + " " + kokoro.tokenizer.phonemize(follow_on, "en-gb"))
+        follow_on = kokoro.tokenizer.phonemize(follow_on, "en-gb")
+        a, _ = say(phonemes + " " + follow_on)
         level = levels(a, sr)
-        # The pause nearest to where the sentence ended when it was alone.
+        start, end = speech_span(levels(say(follow_on)[0], sr))
+        last = speech_span(level)[1]
+        # Only the pause between the two sentences will do, or the last word is cut off ("Goodbye" became "Good b").
+        # After it there is no more speech than the follow-on alone, which is said a little faster here. A short pause
+        # before the sentence should have ended is a gap inside a word.
         pauses, i = [], 0
         while i < len(level):
             j = i
             while j < len(level) and level[j] < -40:
                 j += 1
-            if j - i >= 5 and i > 5 and j < len(level) - 40:
+            inside_a_word = j - i < 10 and i < spoken_for - 8
+            if j - i >= 5 and i > 5 and 0.6 < (last - j) / (end - start) <= 0.95 and not inside_a_word:
                 pauses.append((i, j))
             i = j + 1
         if not pauses:
             continue
         i, j = min(pauses, key=lambda p: abs(p[0] - spoken_for))
-        if abs(i - spoken_for) > max(15, 0.12 * spoken_for):
+        if abs(i - spoken_for) > max(15, 0.25 * spoken_for):
             continue
         # The quietest point, or an earlier one that is quiet enough: a breath can follow it.
         quiet = np.where(level[i:j] < -58)[0]
