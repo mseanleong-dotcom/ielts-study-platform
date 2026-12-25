@@ -43,7 +43,7 @@ export const INVITED: PreUnit = {
       title: "Teeth or lips? /v/ and /w/",
       rule: "For /v/, put your top teeth on your bottom lip and use your voice. For /w/, make your lips small and round, as if you are going to blow out a candle. Your teeth do not touch your lip.",
       groups: [
-        { name: "/v/", words: ["in[v]ite", "[v]isit", "fi[ve]"] },
+        { name: "/v/", words: ["in[v]ite", "[v]isit", "ri[v]er"] },
         { name: "/w/", words: ["[w]eek", "[w]inter", "[wh]ite"] },
       ],
     },
@@ -143,13 +143,13 @@ export const INVITED: PreUnit = {
     task: "You and a friend are planning a party for your class. Decide what you need. Take turns to give ideas. Read both parts of the model, then change the ideas.",
     points: ["When and where is the party?", "What are you going to eat and drink?", "What games or music are you going to have?", "Who is going to do each job?"],
     phrases: ["Shall we …?", "How about …?", "I'll bring …", "Good idea!", "I'm not sure. What about …?"],
-    model: "Mei: Shall we have the party on the last day of term?\nJack: Good idea! We can have it in the classroom.\nMei: What shall we eat?\nJack: How about pizza? Everybody likes it.\nMei: It's a bit expensive. Shall we ask everyone to bring a snack?\nJack: Yes, that's better. I'll bring some fruit.\nMei: And I'm going to make biscuits. What about music?\nJack: My brother has a good speaker. I'll ask him tonight.\nMei: Great! I think it'll be a fantastic party.",
+    model: "Mei: Shall we have the party on the last day of term?\nJack: Good idea! We can have it in the classroom.\nMei: What food shall we buy?\nJack: How about pizza? Everybody likes it.\nMei: It's a bit expensive. Shall we ask everyone to bring a snack?\nJack: Yes, that's better. I'll bring some fruit.\nMei: And I'm going to make biscuits. What about music?\nJack: My brother has a good speaker. I'll ask him tonight.\nMei: Great! I think it'll be a fantastic party.",
     modelRecording: {
       speakers: { Mei: GIRL, Jack: BOY },
       script: [
         { speaker: "Mei", text: "Shall we have the party on the last day of term?" },
         { speaker: "Jack", text: "Good idea! We can have it in the classroom." },
-        { speaker: "Mei", text: "What shall we eat?" },
+        { speaker: "Mei", text: "What food shall we buy?" },
         { speaker: "Jack", text: "How about pizza? Everybody likes it." },
         { speaker: "Mei", text: "It's a bit expensive. Shall we ask everyone to bring a snack?" },
         { speaker: "Jack", text: "Yes, that's better. I'll bring some fruit." },

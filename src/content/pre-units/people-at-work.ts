@@ -23,7 +23,7 @@ export const WORK: PreUnit = {
     { word: "manager", meaning: "the person who tells a group of workers what to do", example: "She's the manager of a big hotel." },
     { word: "office", meaning: "a room where people work at desks", example: "Mum's office is on the tenth floor." },
     { word: "factory", meaning: "a building where people and machines make things", example: "They make trains in that factory." },
-    { word: "earn", meaning: "to get money for your work", example: "I earn ten dollars when I wash the car." },
+    { word: "earn money", meaning: "to get money for your work", example: "I earn money when I wash the car." },
     { word: "staff", meaning: "all the people who work in a place", example: "The staff at the library are very kind." },
   ],
   realLife: {
@@ -58,7 +58,7 @@ export const WORK: PreUnit = {
         { prompt: "Which word has the sound /ð/?", options: abc("think", "birthday", "mother"), answers: ["C"], hint: "Your voice is on.", why: "\"Mother\" has /ð/. \"Think\" and \"birthday\" have /θ/." },
         { prompt: "Which word starts with the weak sound /ə/?", options: abc("about", "after", "apple"), answers: ["A"], hint: "Which a is very short and weak?", why: "\"About\" starts with /ə/. The strong part is \"bout\"." },
         { prompt: "What is the first sound in this word?", options: abc("/s/, like \"six\"", "/θ/, like \"three\"", "/f/, like \"five\""), answers: ["B"], hint: "You do it with your head!", why: "The word is \"think\". It starts with /θ/.", hear: "think" },
-        { prompt: "Which word does NOT end with the sound /ə/?", options: abc("farmer", "engineer", "actor"), answers: ["B"], hint: "In one word, the last part is the strong part.", why: "We say en-gi-NEER. It ends with the sound in \"here\"." },
+        { prompt: "Which word does NOT end with the sound /ə/?", options: abc("farmer", "factory", "actor"), answers: ["B"], hint: "Say the end of each word. One ends like \"happy\".", why: "\"Factory\" ends with the sound in \"happy\". \"Farmer\" and \"actor\" end with the weak sound /ə/." },
       ],
     },
   },

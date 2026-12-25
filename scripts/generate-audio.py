@@ -19,6 +19,8 @@ import numpy as np
 import soundfile as sf
 from kokoro_onnx import Kokoro
 
+from breath import shorten_last_breath
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "public", "audio")
 MANIFEST = os.path.join(ROOT, "src", "content", "audio-manifest.json")
@@ -259,8 +261,9 @@ def main():
             for i, sentence in enumerate(sentences):
                 if i:
                     chunks.append(np.zeros(int(d["sentencePause"] * sr), dtype=np.float32))
-                audio_part, sr = speak(kokoro, corrected(kokoro, spoken(sentence), d.get("longA")), voice, d.get("speed", 1.0))
-                chunks.append(audio_part)
+                phonemes = corrected(kokoro, spoken(sentence), d.get("longA"))
+                audio_part, sr = speak(kokoro, phonemes, voice, d.get("speed", 1.0))
+                chunks.append(shorten_last_breath(audio_part, sr, phonemes))
             samples = np.concatenate(chunks)
             parts.append(samples)
             dur = len(samples) / sr

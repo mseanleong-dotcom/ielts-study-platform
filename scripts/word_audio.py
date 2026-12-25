@@ -17,8 +17,8 @@ import numpy as np
 import soundfile as sf
 from scipy.signal import resample_poly
 
-SR = 24000
-STEP = SR // 200
+from breath import SR, STEP, loudness, shorten_breath
+
 VOICE = "bf_emma"
 THREADS = int(os.environ.get("THREADS", 4))
 # The dots make the voice stop before the word, so that the word can be cut out in silence.
@@ -59,7 +59,7 @@ SAY = {
 # Words that sound the same, or that a recogniser writes another way.
 SAME = [{"their", "there", "theyre"}, {"week", "weak"}, {"son", "sun"}, {"write", "right"}, {"buy", "by", "bye"}, {"know", "no"}, {"three", "3"}, {"six", "6"}, {"gym", "jim"}, {"ten", "10"}, {"seven", "7"}, {"eight", "8", "ate"},
         {"where", "wear"}, {"wait", "weight"}, {"break", "brake"}, {"blue", "blew"}, {"here", "hear"}, {"red", "read"}, {"bear", "bare"}, {"pear", "pair", "pare"}, {"shoe", "shoo"}, {"great", "grate"}, {"bread", "bred"},
-        {"or", "oar"}, {"whose", "whos"}, {"sale", "sail"}, {"high", "hi"}, {"four", "for", "4"}, {"prize", "prise", "pries"}, {"right", "write"}, {"rained", "reigned"}, {"cheap", "cheep"}, {"beach", "beech"}, {"jeans", "genes", "gene"}, {"ball", "bawl"}, {"thirty", "30"}, {"cash", "cache"}, {"rest", "wrest"}, {"piece", "peace"}, {"meat", "meet"}, {"road", "rode"}, {"whole", "hole"}, {"build", "billed"}, {"sweet", "suite"}, {"floor", "flaw"}, {"tea", "t"}, {"practise", "practice"}, {"nose", "knows"}, {"new", "knew"}, {"day", "dei"}, {"key", "quay"}, {"teaches", "teachers"}, {"watches", "watchers"}, {"neighbour", "neighbor"}, {"grandparents", "grandparent's"}, {"parents", "parent's"}]
+        {"or", "oar"}, {"whose", "whos"}, {"sale", "sail"}, {"high", "hi"}, {"four", "for", "4"}, {"prize", "prise", "pries"}, {"right", "write"}, {"rained", "reigned"}, {"cheap", "cheep"}, {"beach", "beech"}, {"jeans", "genes", "gene"}, {"ball", "bawl"}, {"thirty", "30"}, {"cash", "cache"}, {"rest", "wrest"}, {"piece", "peace"}, {"meat", "meet"}, {"road", "rode"}, {"programme", "program"}, {"whole", "hole"}, {"build", "billed"}, {"sweet", "suite"}, {"floor", "flaw"}, {"tea", "t"}, {"practise", "practice"}, {"nose", "knows"}, {"new", "knew"}, {"day", "dei"}, {"key", "quay"}, {"teaches", "teachers"}, {"watches", "watchers"}, {"neighbour", "neighbor"}, {"grandparents", "grandparent's"}, {"parents", "parent's"}]
 # The phoneme recogniser's own symbols.
 HEARD = [
     (r"\u0259\u028a", "ow"), (r"e\u026a", "ej"), (r"a\u026a", "aj"), (r"a\u028a", "aw"), (r"\u0254\u026a", "oj"),
@@ -120,7 +120,7 @@ class WordRecorder:
         a, d = self.kokoro.sess.run(None, {"tokens": [[0] + tokens + [0]], "style": style, "speed": np.full(1, speed, np.float32)})
         a, d = a.ravel(), np.asarray(d).ravel()
         start = d[: 1 + len(before)].sum() * len(a) / d.sum()
-        level = self.level(a)
+        level = loudness(a)
         # The timings can run a little behind the sound, so the word starts at the quietest point near its timing.
         t = int(start) // STEP
         lo, hi = max(0, t - 60), max(1, t + 4)
@@ -130,7 +130,7 @@ class WordRecorder:
         # Skip most of the pause, but keep the quiet beginning of sounds such as "h" and "f".
         x = max(x, x + int(np.argmax(level[x:] > top - PAUSE)) - 10)
         w = a[x * STEP : (end + 1) * STEP].copy()
-        w = self.shorten_breath(w, word)
+        w = shorten_breath(w, word)
         fade_in, fade_out = int(0.01 * SR), int(0.05 * SR)
         w[:fade_in] *= np.linspace(0, 1, fade_in)
         w[-fade_out:] *= np.linspace(1, 0, fade_out)
@@ -143,7 +143,7 @@ class WordRecorder:
         """Sharp clicks after the last vowel, which the voice model sometimes leaves in a fading sound."""
         n = SR // 1000
         peak = np.abs(a[: len(a) // n * n]).reshape(-1, n).max(1)
-        voiced = np.where(WordRecorder.level(a) > WordRecorder.level(a).max() - 10)[0][-1] * STEP // n
+        voiced = np.where(loudness(a) > loudness(a).max() - 10)[0][-1] * STEP // n
         count, last = 0, -99
         for i in range(voiced + 10, len(peak) - 5):
             around = np.median(peak[max(0, i - 15) : i + 16])
@@ -152,35 +152,6 @@ class WordRecorder:
                     count += 1
                 last = i
         return count
-
-    @staticmethod
-    def shorten_breath(a, word):
-        """After a last sound like "p" or "ch" the voice model breathes out for so long that "cheap" can sound like "cheapy"."""
-        last = word.rstrip()[-1]
-        level = WordRecorder.level(a)
-        tail = max(0, int(np.where(level > level.max() - 10)[0][-1]) - 20)
-        if last in "pbtdk\u0261":
-            # The burst is the biggest jump out of the silence just before it.
-            jump = level[tail + 3 :] - level[tail:-3]
-            low = level[tail:-3] < level.max() - 18
-            if not low.any():
-                return a
-            burst = tail + 3 + int(np.argmax(np.where(low, jump, -99)))
-            if jump[burst - tail - 3] < 8:
-                return a
-            hold = burst + (10 if last in "td" else 7)
-        elif last in "szfv\u03b8\u00f0\u0283\u0292":
-            hiss = WordRecorder.level(np.diff(a, n=3, prepend=[0, 0, 0]))
-            hiss[: max(0, int(np.where(level > level.max() - 10)[0][-1]) - 20)] = -99
-            hold = int(np.where(hiss > hiss.max() - 12)[0][-1])
-        else:
-            return a
-        t = np.arange(len(a)) / SR - hold * STEP / SR
-        return a * 10 ** (-np.clip(t, 0, None) * 400 / 20).astype(np.float32)
-
-    @staticmethod
-    def level(a):
-        return 20 * np.log10(np.sqrt(np.convolve(a**2, np.ones(STEP * 3) / (STEP * 3), "same")[::STEP].clip(0)) + 1e-6)
 
     @staticmethod
     def bursts(level, top):

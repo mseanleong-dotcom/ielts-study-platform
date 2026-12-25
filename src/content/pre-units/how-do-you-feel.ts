@@ -35,7 +35,7 @@ export const FEELINGS: PreUnit = {
     keyWord: "h[ear]",
     how: "Start with the short sound in \"sit\", then relax your mouth. The two parts join together as one sound.",
     spellings: [
-      { letters: "ear", words: ["h[ear]", "n[ear]", "y[ear]"] },
+      { letters: "ear", words: ["h[ear]", "n[ear]", "cl[ear]"] },
       { letters: "ere", words: ["h[ere]"] },
       { letters: "ea, eer", words: ["id[ea]", "ch[eer]"] },
     ],
@@ -52,7 +52,7 @@ export const FEELINGS: PreUnit = {
       type: "multiple_choice",
       instructions: LISTEN,
       items: [
-        { prompt: "Which word do you hear?", options: abc("yes", "year", "your"), answers: ["B"], hint: "It has twelve months.", why: "The word is \"year\", with the sound /ɪə/.", hear: "year" },
+        { prompt: "Which word do you hear?", options: abc("nice", "near", "nurse"), answers: ["B"], hint: "It is the opposite of \"far\".", why: "The word is \"near\", with the sound /ɪə/.", hear: "near" },
         { prompt: "Which word do you hear?", options: abc("here", "hair", "her"), answers: ["A"], hint: "It is the opposite of \"there\".", why: "The word is \"here\", with /ɪə/.", hear: "here" },
         { prompt: "Which word sounds the same as \"here\"?", options: abc("hair", "her", "hear"), answers: ["C"], hint: "You do it with your ears.", why: "\"Here\" and \"hear\" sound the same." },
         { prompt: "Which word does NOT have the sound /ɪə/?", options: abc("near", "early", "idea"), answers: ["B"], hint: "One of them has the sound in \"girl\".", why: "\"Early\" has /ɜː/. \"Near\" and \"idea\" have /ɪə/." },
