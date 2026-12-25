@@ -11,7 +11,7 @@ Run:
 Single words (ids starting "word-") are recorded and checked by word_audio.py, which needs extra setup.
 
 Only scripts whose text changed since the last run are generated, unless --all is given.
-To record some scripts again, for example after changing SAY or CLEAN_ENDINGS, give --only=id,id.
+To record some scripts again, for example after changing SAY, give --only=id,id.
 Needs ffmpeg on the PATH.
 """
 import json, os, re, subprocess, sys, tempfile
@@ -70,30 +70,107 @@ SAY = [
     (r"\bships use\b", "\u0283\u02c8\u026aps j\u02c8u\u02d0s", "\u0283\u02c8\u026aps j\u02c8u\u02d0z"),
 ]
 
-# Short sentences after which the voice model adds a small extra sound ("Good morning" is heard as "Good morning, T").
-# The recording is faded out once it is this many dB below its loudest point.
-CLEAN_ENDINGS = {"Good morning.": 13, "Why?": 13, "Have you ever bought food online?": 13, "Hi Kiran.": 13}
+# The voice model often breathes out loudly, or clicks, after a sentence recorded on its own: "Good morning" is heard as
+# "Good morning, T". Such a sentence is recorded again with one of these after it, and cut out at the pause between them.
+FOLLOW_ONS = ["We can move on to the next one now.", "Let me tell you a little more about it.", "Now we can go on to another one.", "Please tell me the reason."]
+# A sentence whose last sound is one of these ends in real noise, so a noisy ending is right.
+ENDS_IN_NOISE = re.compile("[ptkbd\u0261f v\u03b8\u00f0sz\u0283\u0292\u02a7\u02a4h]$".replace(" ", ""))
 
-# Here a fade does not help, but the sentence is clean when the voice model gets it without its question mark.
-NO_END_MARK = {"And what can I call you?"}
 
-
-def clean_ending(samples, sr, drop):
+def levels(samples, sr):
+    """Loudness in dB of each 10 ms."""
     step = sr // 100
     n = len(samples) // step
-    level = 20 * np.log10(np.sqrt((samples[: n * step].reshape(n, step) ** 2).mean(axis=1)) + 1e-6)
-    end = int(np.where(level > level.max() - drop)[0][-1] + 1) * step
-    out = samples[: end + int(0.05 * sr)].copy()
-    out[end:] *= np.cos(np.linspace(0, np.pi / 2, len(out) - end)) ** 2
-    return out
+    return 20 * np.log10(np.sqrt((samples[: n * step].reshape(n, step) ** 2).mean(axis=1)) + 1e-6)
+
+
+def breath(samples, sr):
+    """Milliseconds of breath noise at the end, after the voice has stopped."""
+    step = sr // 100
+    loud = np.where(levels(samples, sr)[:-1] > -45)[0]
+    if len(loud) == 0:
+        return 0
+    i = loud[-1]
+    while i > 0:
+        power = np.abs(np.fft.rfft(samples[i * step : (i + 2) * step] * np.hanning(2 * step))) ** 2
+        if power[50:].sum() <= 0.25 * power[2:20].sum():
+            break
+        i -= 1
+    return int(loud[-1] - i) * 10
+
+
+def without_click(samples, sr):
+    """Drop a click that comes after the end of the speech."""
+    loud = levels(samples, sr) > -62
+    i = len(loud) - 1
+    while i > 0 and not loud[i]:
+        i -= 1
+    j = i
+    while j > 0 and loud[j]:
+        j -= 1
+    if i - j <= 4 and j > 10 and not loud[j - 6 : j + 1].any():
+        return samples[: (j - 5) * (sr // 100)]
+    return samples
+
+
+def speech_span(level):
+    loud = np.where(level > -40)[0]
+    return loud[0], loud[-1]
+
+
+def speak(kokoro, phonemes, voice, speed):
+    """One sentence, or a line of them, with a clean ending."""
+    def say(p):
+        a, sr = kokoro.create(p, is_phonemes=True, voice=voice, speed=speed, lang="en-gb")
+        return a.astype(np.float32), sr
+
+    plain, sr = say(phonemes)
+    plain = without_click(plain, sr)
+    if ENDS_IN_NOISE.search(re.sub(r"[^\w]", "", phonemes)) or breath(plain, sr) < 50 or len(phonemes) > 400:
+        return plain, sr
+    step = sr // 100
+    spoken_for = speech_span(levels(plain, sr))[1] - breath(plain, sr) // 10
+    best, best_breath = plain, breath(plain, sr)
+    for follow_on in FOLLOW_ONS:
+        follow_on = kokoro.tokenizer.phonemize(follow_on, "en-gb")
+        a, _ = say(phonemes + " " + follow_on)
+        level = levels(a, sr)
+        start, end = speech_span(levels(say(follow_on)[0], sr))
+        last = speech_span(level)[1]
+        # Only the pause between the two sentences will do, or the last word is cut off ("Goodbye" became "Good b").
+        # After it there is no more speech than the follow-on alone, which is said a little faster here. A short pause
+        # before the sentence should have ended is a gap inside a word.
+        pauses, i = [], 0
+        while i < len(level):
+            j = i
+            while j < len(level) and level[j] < -40:
+                j += 1
+            inside_a_word = j - i < 10 and i < spoken_for - 8
+            if j - i >= 5 and i > 5 and 0.6 < (last - j) / (end - start) <= 0.95 and not inside_a_word:
+                pauses.append((i, j))
+            i = j + 1
+        if not pauses:
+            continue
+        i, j = min(pauses, key=lambda p: abs(p[0] - spoken_for))
+        if abs(i - spoken_for) > max(15, 0.25 * spoken_for):
+            continue
+        # The quietest point, or an earlier one that is quiet enough: a breath can follow it.
+        quiet = np.where(level[i:j] < -58)[0]
+        cut = a[: (i + int(quiet[0] if len(quiet) else np.argmin(level[i:j]))) * step].copy()
+        fade = min(len(cut), 2 * step)
+        cut[-fade:] *= np.linspace(1, 0, fade)
+        if breath(cut, sr) < best_breath:
+            best, best_breath = cut, breath(cut, sr)
+        if best_breath <= 20:
+            break
+    print(f"  clean ending: {breath(plain, sr)} -> {best_breath} ms of breath, {phonemes[-40:]}" + ("  CHECK" if best_breath >= 50 else ""), flush=True)
+    return best, sr
 
 
 def corrected(kokoro, text, long_a):
-    """The phonemes of a sentence with known mistakes put right, or None if it has none."""
+    """The phonemes of a sentence, with known mistakes put right."""
     words = {m.group(0).lower() for m in LONG_A_WORDS.finditer(text)} if long_a else set()
     fixes = [(old, new) for pattern, old, new in SAY if re.search(pattern, text)]
-    if not words and not fixes:
-        return None
     phonemes = kokoro.tokenizer.phonemize(text, "en-gb")
     for old, new in fixes:
         if old not in phonemes:
@@ -173,15 +250,9 @@ def main():
             sentences = SENTENCE.split(line["text"].strip()) if d.get("sentencePause") else [line["text"]]
             chunks = []
             for i, sentence in enumerate(sentences):
-                if sentence in NO_END_MARK:
-                    sentence = sentence.rstrip("?")
                 if i:
                     chunks.append(np.zeros(int(d["sentencePause"] * sr), dtype=np.float32))
-                fixed = corrected(kokoro, spoken(sentence), d.get("longA"))
-                audio_part, sr = kokoro.create(fixed or spoken(sentence), is_phonemes=bool(fixed), voice=voice, speed=d.get("speed", 1.0), lang="en-gb")
-                audio_part = audio_part.astype(np.float32)
-                if sentence in CLEAN_ENDINGS:
-                    audio_part = clean_ending(audio_part, sr, CLEAN_ENDINGS[sentence])
+                audio_part, sr = speak(kokoro, corrected(kokoro, spoken(sentence), d.get("longA")), voice, d.get("speed", 1.0))
                 chunks.append(audio_part)
             samples = np.concatenate(chunks)
             parts.append(samples)
