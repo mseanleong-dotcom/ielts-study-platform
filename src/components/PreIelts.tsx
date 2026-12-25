@@ -3,10 +3,10 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { recordingFor } from "@/content/audio";
-import { itemSegment, modelSegmentId, PRE_UNITS, preKey, preSet, setSegmentId, type PreProduce, type PreSetId, type PreUnit, type Timeline } from "@/content/pre-ielts";
+import { itemSegment, modelSegmentId, preKey, preSet, setSegmentId, type PreProduce, type PreSetId, type PreUnit, type Timeline } from "@/content/pre-ielts";
 import { Scene } from "@/content/scenes";
 import { CONSONANTS, plainWord, VOWELS, wordParts, wordSegment, type Sound } from "@/content/sounds";
-import { nextPreUnit, PRE_SKILLS, PRE_STEPS, preSetProgress, preStepHref, preUnitProgress, skillTitle } from "@/lib/pre-ielts";
+import { levelOf, levelUnits, nextPreUnit, PRE_LEVELS, PRE_SKILLS, PRE_STEPS, preLevelHref, preSetProgress, preStepHref, preSummary, preUnitProgress, skillTitle } from "@/lib/pre-ielts";
 import { EMPTY_LESSON, recordLevelCheck, useProgress, type ProgressState } from "@/lib/progress";
 import { AudioClip } from "./Audio";
 import { StepBar } from "./Jae";
@@ -18,12 +18,35 @@ function unitStatus(progress: ProgressState, unit: PreUnit) {
   return { ok: false, label: p.done ? `In progress · ${p.done} of ${p.total} questions` : `${p.total} questions · not started` };
 }
 
+/** The levels, as cards. A level with no units yet is shown but can't be opened. */
+export function PreLevelCards() {
+  const progress = useProgress();
+  return (
+    <div className="jtiles">
+      {PRE_LEVELS.map((l) => {
+        const units = levelUnits(l.stage);
+        const { done, total } = preSummary(progress, units).units;
+        const inside = (
+          <>
+            <span className="lvlname">{l.name}</span>
+            <b>{l.title}</b>
+            <span className="muted">{l.about}</span>
+            <span><b className="pick">Choose this if:</b> {l.choose}</span>
+            <span className={`st ${total && done === total ? "ok" : ""}`}>{total ? `${done} of ${total} units finished` : "Coming later"}</span>
+          </>
+        );
+        return units.length ? <Link key={l.id} href={preLevelHref(l.id)} className="jtile level">{inside}</Link> : <div key={l.id} className="jtile level later">{inside}</div>;
+      })}
+    </div>
+  );
+}
+
 /** The units of one stage, as cards. */
 export function PreUnitList({ stage }: { stage: PreUnit["stage"] }) {
   const progress = useProgress();
   return (
     <ol className="path">
-      {PRE_UNITS.filter((u) => u.stage === stage).map((u) => {
+      {levelUnits(stage).map((u) => {
         const s = unitStatus(progress, u);
         return (
           <li key={u.slug}>
@@ -45,27 +68,30 @@ export function PreUnitList({ stage }: { stage: PreUnit["stage"] }) {
 /** The units, each linking straight to its step for one skill. */
 export function PreSkillUnits({ skill }: { skill: (typeof PRE_SKILLS)[number]["id"] }) {
   const progress = useProgress();
-  return (
-    <ol className="path">
-      {PRE_UNITS.map((u) => {
-        const set = PRE_STEPS.find((s) => s.id === skill)?.set;
-        const p = set && preSetProgress(progress, u, set);
-        const done = Boolean(p && p.done >= p.total);
-        return (
-          <li key={u.slug}>
-            <Link href={preStepHref(u, skill)} className="pathcard">
-              <span className="step">{done ? "✓" : u.number}</span>
-              <span>
-                <span className="nm">{skillTitle(u, skill)}</span>
-                <span className="jsum">Stage {u.stage} · Unit {u.number}: {u.name}</span>
-                <span className={`st ${done ? "ok" : ""}`}>{p ? `${p.done} of ${p.total} questions done` : "Not marked · with a model answer"}</span>
-              </span>
-            </Link>
-          </li>
-        );
-      })}
-    </ol>
-  );
+  return PRE_LEVELS.filter((l) => levelUnits(l.stage).length).map((l) => (
+    <section key={l.id}>
+      <h2>{l.name}</h2>
+      <ol className="path">
+        {levelUnits(l.stage).map((u) => {
+          const set = PRE_STEPS.find((s) => s.id === skill)?.set;
+          const p = set && preSetProgress(progress, u, set);
+          const done = Boolean(p && p.done >= p.total);
+          return (
+            <li key={u.slug}>
+              <Link href={preStepHref(u, skill)} className="pathcard">
+                <span className="step">{done ? "✓" : u.number}</span>
+                <span>
+                  <span className="nm">{skillTitle(u, skill)}</span>
+                  <span className="jsum">Unit {u.number}: {u.name}</span>
+                  <span className={`st ${done ? "ok" : ""}`}>{p ? `${p.done} of ${p.total} questions done` : "Not marked · with a model answer"}</span>
+                </span>
+              </Link>
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+  ));
 }
 
 const hasRecording = (word: string) => Boolean(recordingFor(wordSegment(word)));
@@ -121,12 +147,25 @@ function SoundsIntro({ unit }: { unit: PreUnit }) {
   return (
     <>
       <section>
-        <h2>One sound, many spellings</h2>
-        <div className="sndhead">
-          <span className="ipa">/{s.ipa}/</span>
-          <p>The sound in <b><MarkedWord word={s.keyWord} /></b>. {s.how}</p>
-        </div>
-        <p className="ins">Tap each word. Listen, say it, and look at the yellow letters: they all make the same sound.</p>
+        {s.title ? (
+          <>
+            <h2>{s.title}</h2>
+            <div className="sndhead long">
+              <span className="ipa"><MarkedWord word={s.keyWord} /></span>
+              <p>{s.how}</p>
+            </div>
+            <p className="ins">Tap each one. Listen and say it, and look at the yellow letters.</p>
+          </>
+        ) : (
+          <>
+            <h2>One sound, many spellings</h2>
+            <div className="sndhead">
+              <span className="ipa">/{s.ipa}/</span>
+              <p>The sound in <b><MarkedWord word={s.keyWord} /></b>. {s.how}</p>
+            </div>
+            <p className="ins">Tap each word. Listen, say it, and look at the yellow letters: they all make the same sound.</p>
+          </>
+        )}
         <div className="sndrows">
           {s.spellings.map((g) => (
             <div key={g.letters}><b>{g.letters}</b><WordChips words={g.words} player={player} /></div>
@@ -384,7 +423,7 @@ export function PreUnitStepView({ unit, stepId }: { unit: PreUnit; stepId: strin
   const s = unitStatus(progress, unit);
   return (
     <article className="lesson jae">
-      <p className="crumb"><Link href="/pre-ielts">Pre-IELTS</Link> · Stage {unit.stage} · Unit {unit.number}</p>
+      <p className="crumb"><Link href="/pre-ielts">Pre-IELTS</Link> · <Link href={preLevelHref(levelOf(unit).id)}>{levelOf(unit).name}</Link> · Unit {unit.number}</p>
       <h1>{unit.name}</h1>
       <p className={`status ${s.ok ? "ok" : ""}`}>{s.label}</p>
       <StepBar

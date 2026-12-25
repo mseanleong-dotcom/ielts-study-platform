@@ -700,6 +700,11 @@ details.ladder{scroll-margin-top:calc(var(--head) + 12px)}
 .jtile .step{width:34px;height:34px;border-radius:50%;background:var(--yellow);color:var(--ink);border:2px solid var(--ink);display:grid;place-items:center;font-weight:800}
 .jtile b{font-family:var(--font-display),var(--font-sans),sans-serif;font-weight:400;font-size:21px}
 .jtile .muted{font-size:16px}
+.jtile.level .lvlname{justify-self:start;padding:2px 14px;border:2px solid var(--ink);border-radius:999px;background:var(--yellow);font-weight:800;font-size:19px}
+.jtile.level .pick{font:inherit;font-weight:700;font-size:16px}
+.jtile.level{font-size:16px}
+.jtile.level.later{background:none;border-style:dashed}
+.jtile.level.later:hover{border-color:var(--line);box-shadow:none}
 .jtile .st{margin-top:auto;font-size:15px;color:var(--soft)}
 .jtile .st.ok,.okc{color:var(--green)}
 .jsum{display:block;font-size:16px;color:var(--soft);margin:2px 0}
@@ -800,6 +805,7 @@ details.ladder{scroll-margin-top:calc(var(--head) + 12px)}
 .sndhead{display:flex;align-items:center;gap:18px;margin:0 0 14px}
 .sndhead .ipa{padding:12px 18px;border:2px solid var(--ink);border-radius:14px;background:var(--panel)}
 .sndhead p{margin:0}
+@media (max-width:600px){.sndhead.long{flex-direction:column;align-items:flex-start;gap:12px}.sndhead.long .ipa{font-size:28px}}
 .sndwords{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .sndwords button{min-height:44px;padding:4px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-size:20px;font-weight:600;white-space:nowrap}
 .sndwords button:hover{border-color:var(--ink)}

@@ -23,12 +23,24 @@ export const PRE_SKILLS = [
   { id: "speaking", name: "Speaking", blurb: "Questions to answer out loud, with a recorded model." },
   { id: "writing", name: "Writing", blurb: "Short messages and emails, with a model and a checklist." },
   { id: "grammar", name: "Grammar", blurb: "One clear point at a time, with practice." },
-  { id: "sounds", name: "Sounds", blurb: "Say a sound, then learn the ways to spell it." },
+  { id: "sounds", name: "Sounds", blurb: "Learn the sounds of English and their spellings, then how to speak clearly." },
 ] as const;
+
+/** The levels students choose from. All of them are open, and each has its own progress. */
+export const PRE_LEVELS: { id: string; stage: PreUnit["stage"] | 3; name: string; title: string; choose: string; about: string }[] = [
+  { id: "a2", stage: 1, name: "A2", title: "Everyday English", choose: "You can say simple things about yourself, but you often look for words.", about: "Everyday topics, short texts and clear pronunciation, one sound at a time." },
+  { id: "b1", stage: 2, name: "B1", title: "Longer texts, bigger ideas", choose: "You can talk about your day and the past, and you want to say more.", about: "Longer articles and interviews, emails and stories of about 100 words, and speaking clearly in longer sentences." },
+  { id: "bridge", stage: 3, name: "Bridge", title: "Bridge to IELTS", choose: "B1 feels comfortable, and IELTS is your next step.", about: "Paragraphs, charts, long passages and speaking for a minute." },
+];
+
+export const getPreLevel = (id: string) => PRE_LEVELS.find((l) => l.id === id);
+export const levelOf = (unit: PreUnit) => PRE_LEVELS.find((l) => l.stage === unit.stage)!;
+export const levelUnits = (stage: number) => PRE_UNITS.filter((u) => u.stage === stage);
+export const preLevelHref = (id: string) => `/pre-ielts/level/${id}`;
 
 /** What a unit covers for one skill, for the lists. */
 export const skillTitle = (unit: PreUnit, skill: (typeof PRE_SKILLS)[number]["id"]) =>
-  skill === "sounds" ? `/${unit.sounds.ipa}/ as in ${plainWord(unit.sounds.keyWord)}` : unit[skill].title;
+  skill === "sounds" ? unit.sounds.title ?? `/${unit.sounds.ipa}/ as in ${plainWord(unit.sounds.keyWord)}` : unit[skill].title;
 
 /** The first step lives at the unit's own address. */
 export const preStepHref = (unit: PreUnit, stepId: string) =>
@@ -57,9 +69,9 @@ export function preUnitProgress(progress: ProgressState, unit: PreUnit): PreProg
   }));
 }
 
-/** For the progress page: units with every question answered, and questions answered. */
-export function preSummary(progress: ProgressState) {
-  const all = PRE_UNITS.map((u) => preUnitProgress(progress, u));
+/** Units with every question answered, and questions answered: for the whole path, or for one level. */
+export function preSummary(progress: ProgressState, units: PreUnit[] = PRE_UNITS) {
+  const all = units.map((u) => preUnitProgress(progress, u));
   return {
     units: { done: all.filter((p) => p.done >= p.total).length, total: all.length },
     questions: { done: all.reduce((n, p) => n + p.done, 0), total: all.reduce((n, p) => n + p.total, 0) },

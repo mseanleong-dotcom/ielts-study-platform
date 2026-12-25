@@ -230,6 +230,47 @@ const DRAWINGS: Record<string, ReactNode> = {
       <path d="M55 30v42" {...line} strokeWidth={3} /><circle cx={55} cy={28} r={4} fill={INK} />
     </>
   ),
+  farm: (
+    <>
+      <path d="M4 92h112v20H4z" fill="#7CC48A" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+      <path d="M14 92V52l26-24 26 24v40z" fill="#E0442E" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+      <path d="M28 92V64h24v28M28 64l24 28M52 64L28 92" {...line} stroke="#fff" /><path d="M28 92V64h24v28z" {...line} strokeWidth={3} />
+      <path d="M76 92V34c0-16 26-16 26 0v58z" fill="#D5D9E4" stroke={INK} strokeWidth={4} /><path d="M76 50h26M76 70h26" {...line} strokeWidth={3} />
+    </>
+  ),
+  flats: (
+    <>
+      <rect x={30} y={8} width={60} height={104} rx={3} fill="#FFE3D1" stroke={INK} strokeWidth={4} />
+      {[18, 36, 54, 72].map((y) => [40, 55, 70].map((x) => <rect key={`${x}-${y}`} x={x} y={y} width={10} height={11} fill="#8FB4FF" stroke={INK} strokeWidth={2.5} />))}
+      <rect x={52} y={92} width={16} height={20} fill="#3D5A99" stroke={INK} strokeWidth={3} /><path d="M8 112h104" {...line} />
+    </>
+  ),
+  houseboat: (
+    <>
+      <path d="M0 84h120v32H0z" fill="#8FB4FF" /><path d="M24 74V42h64v32z" fill="#FFD23F" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+      <path d="M18 42h76" {...line} strokeWidth={6} /><path d="M34 52h12v12H34zM54 52h12v12H54z" fill="#fff" stroke={INK} strokeWidth={3} /><path d="M74 74V52h9v22" fill="#fff" stroke={INK} strokeWidth={3} />
+      <path d="M78 40V24h8v16" fill="#5B6B92" stroke={INK} strokeWidth={3} /><path d="M6 74h108l-14 24H20z" fill="#C2410C" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+      <path d="M6 108c8-6 14-6 22 0s14 6 22 0 14-6 22 0 14 6 22 0 14-6 20 0" {...line} stroke="#fff" />
+    </>
+  ),
+  sofa: (
+    <>
+      <path d="M22 62V44c0-8 6-12 12-12h52c6 0 12 4 12 12v18z" fill="#7CC48A" stroke={INK} strokeWidth={4} strokeLinejoin="round" /><path d="M60 32v34" {...line} strokeWidth={3} />
+      <path d="M26 66h68v16H26z" fill="#BFE3C5" stroke={INK} strokeWidth={4} /><path d="M8 58c0-10 18-10 18 0v24h68V58c0-10 18-10 18 0v36H8z" fill="#7CC48A" stroke={INK} strokeWidth={4} strokeLinejoin="round" /><path d="M20 94v10M100 94v10" {...line} strokeWidth={6} />
+    </>
+  ),
+  mirror: (
+    <>
+      <ellipse cx={60} cy={60} rx={36} ry={48} fill="#C68A5B" stroke={INK} strokeWidth={4} /><ellipse cx={60} cy={60} rx={26} ry={38} fill="#DCEBFF" stroke={INK} strokeWidth={4} />
+      <path d="M48 62l20-26M52 78l24-32" {...line} stroke="#fff" strokeWidth={6} />
+    </>
+  ),
+  lamp: (
+    <>
+      <path d="M36 14h48l16 40H20z" fill="#FFD23F" stroke={INK} strokeWidth={4} strokeLinejoin="round" /><path d="M60 54v46" {...line} strokeWidth={6} /><path d="M36 108c0-12 48-12 48 0z" fill="#5E93E8" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+      <path d="M78 56v16" {...line} strokeWidth={3} /><circle cx={78} cy={76} r={4} fill={INK} />
+    </>
+  ),
 };
 
 function draw(id: string): ReactNode | undefined {

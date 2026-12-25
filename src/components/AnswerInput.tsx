@@ -69,7 +69,7 @@ export function AnswerInput({
   }
   if (SELECT_TYPES.includes(type)) {
     const placeholder =
-      type === "matching_headings" ? "Choose a heading" : type === "matching_information" ? "Choose a paragraph" : "Choose a letter";
+      type === "matching_headings" ? "Choose a heading" : type === "matching_information" ? (options?.some((o) => o.label) ? "Choose an answer" : "Choose a paragraph") : "Choose a letter";
     return (
       <select id={id} aria-label={label} value={value} disabled={disabled} onChange={(e) => onChange(e.target.value)}>
         <option value="">{placeholder}</option>

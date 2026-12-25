@@ -5,7 +5,7 @@ import { hasScene } from "./scenes";
 import { PRE_SETS, PRE_UNITS, preAudioSegments, preSet, soundWords } from "./pre-ielts";
 import { TYPED_TYPES } from "./types";
 import { CONSONANTS, SOUNDS, VOWELS, wordParts } from "./sounds";
-import { preSummary, preUnitProgress } from "@/lib/pre-ielts";
+import { levelOf, levelUnits, PRE_LEVELS, preSummary, preUnitProgress } from "@/lib/pre-ielts";
 import type { ProgressState } from "@/lib/progress";
 
 describe.each(PRE_UNITS.map((u) => [u.slug, u] as const))("Pre-IELTS unit %s", (_slug, unit) => {
@@ -77,6 +77,14 @@ it("counts a unit as finished only when every question is right", () => {
   expect(preSummary(state).units.done).toBe(1);
   delete levels[`pre-${unit.slug}-quiz`];
   expect(preSummary(state).units.done).toBe(0);
+});
+
+it("puts every unit in one level, numbered in order, with its own progress", () => {
+  expect(PRE_LEVELS.flatMap((l) => levelUnits(l.stage))).toEqual(PRE_UNITS);
+  expect(PRE_UNITS.map((u) => u.number)).toEqual(PRE_UNITS.map((_, i) => i + 1));
+  expect(PRE_UNITS.map((u) => levelOf(u).name)).toEqual(PRE_UNITS.map((u) => (u.stage === 1 ? "A2" : "B1")));
+  const none: ProgressState = { lessons: {}, attempts: [], levels: {} };
+  expect(preSummary(none, levelUnits(2)).units).toEqual({ done: 0, total: levelUnits(2).length });
 });
 
 it("charts the 44 sounds of English once each: 20 vowels and 24 consonants", () => {
