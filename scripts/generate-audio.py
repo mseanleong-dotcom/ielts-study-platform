@@ -52,6 +52,22 @@ def spoken(text):
     return re.sub(r"\b(1[1-9])(\d\d)(s?)\b", year, text)
 
 
+# The pronunciation dictionary says these words with the short a of "cat"; standard British English has a long one.
+LONG_A_WORDS = re.compile(r"\b(after\w*|class\w*|glass\w*|grass|danc\w*|last|past|fast|ask\w*|answer\w*|bath\w*|path|plants?)\b", re.I)
+
+
+def british(kokoro, text):
+    """The phonemes of a sentence with long a's put right, or None if it has none of these words."""
+    words = {m.group(0).lower() for m in LONG_A_WORDS.finditer(text)}
+    if not words:
+        return None
+    phonemes = kokoro.tokenizer.phonemize(text, "en-gb")
+    for w in words:
+        p = kokoro.tokenizer.phonemize(w, "en-gb")
+        phonemes = phonemes.replace(p, re.sub(r"(?<=[\u02c8\u02cc])a(?!\u026a|\u028a)", "\u0251\u02d0", p))
+    return phonemes
+
+
 SENTENCE = re.compile(r"(?<=[.?!])\s+(?=[A-Z])")
 
 
@@ -119,7 +135,8 @@ def main():
             for i, sentence in enumerate(sentences):
                 if i:
                     chunks.append(np.zeros(int(d["sentencePause"] * sr), dtype=np.float32))
-                audio_part, sr = kokoro.create(spoken(sentence), voice=voice, speed=d.get("speed", 1.0), lang="en-gb")
+                fixed = british(kokoro, spoken(sentence)) if d.get("longA") else None
+                audio_part, sr = kokoro.create(fixed or spoken(sentence), is_phonemes=bool(fixed), voice=voice, speed=d.get("speed", 1.0), lang="en-gb")
                 chunks.append(audio_part.astype(np.float32))
             samples = np.concatenate(chunks)
             parts.append(samples)

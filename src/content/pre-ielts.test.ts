@@ -3,6 +3,7 @@ import { recordingFor } from "./audio";
 import { hasPicture } from "./pictures";
 import { hasScene } from "./scenes";
 import { PRE_SETS, PRE_UNITS, preAudioSegments, preSet, soundWords } from "./pre-ielts";
+import { TYPED_TYPES } from "./types";
 import { CONSONANTS, SOUNDS, VOWELS, wordParts } from "./sounds";
 import { preSummary, preUnitProgress } from "@/lib/pre-ielts";
 import type { ProgressState } from "@/lib/progress";
@@ -24,6 +25,7 @@ describe.each(PRE_UNITS.map((u) => [u.slug, u] as const))("Pre-IELTS unit %s", (
   it("offers every answer as an option, spread over the letters", () => {
     for (const id of PRE_SETS) {
       const set = preSet(unit, id);
+      if (TYPED_TYPES.includes(set.type)) continue;
       const letters = set.items.map((it) => {
         expect((it.options ?? set.options)?.map((o) => o.value), it.prompt).toContain(it.answers[0]);
         return it.answers[0];

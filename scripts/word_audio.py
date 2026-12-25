@@ -33,7 +33,7 @@ SAY = {
 # Words that sound the same, or that a recogniser writes another way.
 SAME = [{"son", "sun"}, {"write", "right"}, {"buy", "by", "bye"}, {"know", "no"}, {"three", "3"}, {"six", "6"}, {"gym", "jim"}, {"ten", "10"}, {"seven", "7"}, {"eight", "8", "ate"},
         {"where", "wear"}, {"wait", "weight"}, {"break", "brake"}, {"blue", "blew"}, {"here", "hear"}, {"red", "read"}, {"bear", "bare"}, {"pear", "pair", "pare"}, {"shoe", "shoo"}, {"great", "grate"}, {"bread", "bred"},
-        {"or", "oar"}, {"day", "dei"}, {"key", "quay"}, {"teaches", "teachers"}, {"watches", "watchers"}, {"neighbour", "neighbor"}, {"grandparents", "grandparent's"}, {"parents", "parent's"}]
+        {"or", "oar"}, {"whose", "whos"}, {"piece", "peace"}, {"meat", "meet"}, {"road", "rode"}, {"whole", "hole"}, {"build", "billed"}, {"sweet", "suite"}, {"floor", "flaw"}, {"tea", "t"}, {"practise", "practice"}, {"nose", "knows"}, {"new", "knew"}, {"day", "dei"}, {"key", "quay"}, {"teaches", "teachers"}, {"watches", "watchers"}, {"neighbour", "neighbor"}, {"grandparents", "grandparent's"}, {"parents", "parent's"}]
 # The phoneme recogniser's own symbols.
 HEARD = [
     (r"\u0259\u028a", "ow"), (r"e\u026a", "ej"), (r"a\u026a", "aj"), (r"a\u028a", "aw"), (r"\u0254\u026a", "oj"),
@@ -74,7 +74,8 @@ class WordRecorder:
 
     def phonemes(self, text):
         p = self.kokoro.tokenizer.phonemize(text, "en-gb").replace("r", "\u0279").replace("i\u0259", "\u026a\u0259").replace("\u0250", "\u0259")
-        return p
+        # A word on its own is always stressed.
+        return p if "\u02c8" in p else p.replace("\u02cc", "\u02c8")
 
     def cuts(self, carrier, word, speed):
         """The word cut out of one sentence, once for each tail length, with how quiet the start is."""

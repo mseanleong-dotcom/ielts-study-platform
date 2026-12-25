@@ -135,15 +135,17 @@ function SoundsIntro({ unit }: { unit: PreUnit }) {
         <p className="trap"><b>Watch out:</b> {s.watchOut}</p>
         <p><Link href="/pre-ielts/sound-chart">See all 44 sounds of English</Link></p>
       </section>
-      <section>
-        <h2>{s.extra.title}</h2>
-        <p>{s.extra.rule}</p>
-        <div className="sndrows wide">
-          {s.extra.groups.map((g) => (
-            <div key={g.name}><b>{g.name}</b><WordChips words={g.words} player={player} /></div>
-          ))}
-        </div>
-      </section>
+      {[s.extra, ...(s.more ? [s.more] : [])].map((x) => (
+        <section key={x.title}>
+          <h2>{x.title}</h2>
+          <p>{x.rule}</p>
+          <div className="sndrows wide">
+            {x.groups.map((g) => (
+              <div key={g.name}><b>{g.name}</b><WordChips words={g.words} player={player} /></div>
+            ))}
+          </div>
+        </section>
+      ))}
     </>
   );
 }

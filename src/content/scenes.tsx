@@ -223,6 +223,141 @@ const SCENES: Record<string, { label: string; art: ReactNode }> = {
       </>
     ),
   },
+  "cooking-club": {
+    label: "Two students and a teacher cooking pizza in a school kitchen",
+    art: (
+      <>
+        <rect width={320} height={220} fill="#CFE3FF" />
+        <path d="M0 24h320M0 48h320M0 72h320M40 0v90M80 0v90M120 0v90M160 0v90M200 0v90M240 0v90M280 0v90" {...line} stroke="#fff" strokeWidth={2} />
+        <rect x={112} y={12} width={96} height={30} rx={4} fill="#FFD23F" {...s} />
+        <path d="M124 27h72" {...line} strokeWidth={5} />
+        <Person x={66} y={104} shirt="#7CC48A" hair="#2B2233" style="short" />
+        <Person x={160} y={92} skin={1} shirt="#fff" hair="#4A2C1A" style="bun" />
+        <Person x={254} y={104} skin={2} shirt="#FF8A3D" hair="#2B1B14" style="curly" />
+        <path d="M0 160h320v60H0z" fill="#fff" {...s} />
+        <ellipse cx={160} cy={178} rx={58} ry={19} fill="#FFD23F" {...s} />
+        <ellipse cx={160} cy={176} rx={48} ry={13} fill="#FF8A3D" {...s} strokeWidth={2} />
+        {[[134, 173], [152, 181], [166, 171], [186, 178]].map(([x, y]) => <ellipse key={x} cx={x} cy={y} rx={7} ry={4} fill="#C2410C" />)}
+        <path d="M40 176h44c0 24-44 24-44 0z" fill="#8FB4FF" {...s} />
+        <path d="M66 172l14-28" {...line} strokeWidth={5} />
+        <path d="M246 188l20-22 9 8-20 22z" fill="#E8D3A8" {...s} />
+        <path d="M270 170l12-13" {...line} strokeWidth={6} />
+      </>
+    ),
+  },
+  "room-tidy": {
+    label: "A small, tidy bedroom with a desk, a chair and a bed next to a window",
+    art: (
+      <>
+        <rect width={320} height={220} fill="#FFF1B8" />
+        <path d="M0 176h320v44H0z" fill="#E8D3A8" {...s} />
+        <rect x={24} y={20} width={110} height={76} rx={4} fill="#BFD6FF" {...s} />
+        <path d="M26 84h106M40 84V60h20v24M70 84V48h16v36M98 84V64h22v20" {...line} strokeWidth={2} />
+        <path d="M79 20v76" {...line} />
+        <path d="M24 20c10 26 4 52-6 80h-6V14h134v86h-8c-10-28-14-54-4-80z" fill="#FF8A3D" {...s} />
+        <path d="M20 138h132v26H20z" fill="#8FB4FF" {...s} />
+        <path d="M20 118v62M152 138v42" {...line} strokeWidth={7} />
+        <rect x={26} y={124} width={36} height={16} rx={7} fill="#fff" {...s} />
+        <path d="M200 124h100M208 124v56M292 124v56" {...line} strokeWidth={7} />
+        <path d="M264 122v-20M250 102l8-20h14l8 20z" fill="#FFD23F" {...s} />
+        <path d="M208 121v-10h30v10z" fill="#7CC48A" {...s} />
+        <path d="M222 142h36M224 142v40M256 142v40M256 142v-30" {...line} stroke="#C2410C" strokeWidth={6} />
+      </>
+    ),
+  },
+  "room-bunks": {
+    label: "A bedroom with one bed above another, and a yellow line on the floor",
+    art: (
+      <>
+        <rect width={320} height={220} fill="#CFE3FF" />
+        <path d="M0 168h320v52H0z" fill="#E8D3A8" {...s} />
+        <path d="M168 168l-20 52h14l20-52z" fill="#FFD23F" {...s} strokeWidth={2} />
+        <path d="M24 64h118v18H24z" fill="#FF8A3D" {...s} />
+        <path d="M24 136h118v18H24z" fill="#7CC48A" {...s} />
+        <rect x={28} y={50} width={32} height={15} rx={7} fill="#fff" {...s} />
+        <rect x={28} y={122} width={32} height={15} rx={7} fill="#fff" {...s} />
+        <path d="M20 34v146M146 34v146M120 82v98M120 100h26M120 120h26M120 164h26" {...line} strokeWidth={6} />
+        <path d="M196 168V34h54v134z" fill="#C68A5B" {...s} />
+        <circle cx={240} cy={106} r={4} fill={INK} />
+        <path d="M268 168v-40h40v40z" fill="#8FB4FF" {...s} />
+        <path d="M268 148h40" {...line} />
+        <circle cx={288} cy={138} r={2.5} fill={INK} /><circle cx={288} cy={158} r={2.5} fill={INK} />
+        <circle cx={288} cy={112} r={15} fill="#fff" {...s} />
+        <path d="M288 104l8 6-3 9h-10l-3-9z" fill={INK} />
+        <path d="M206 198c10-10 24-4 34-8 6 10-2 18-14 16s-22 2-20-8z" fill="#FF6B1A" {...s} />
+      </>
+    ),
+  },
+  "room-top": {
+    label: "A bedroom under a roof, with shelves full of books",
+    art: (
+      <>
+        <rect width={320} height={220} fill="#5B6B92" />
+        <path d="M160 8L8 132v88h304v-88z" fill="#FFE3D1" {...s} />
+        <path d="M160 8L8 132M160 8l152 124" {...line} stroke="#C2410C" strokeWidth={12} />
+        <path d="M8 184h304v36H8z" fill="#E8D3A8" {...s} />
+        <circle cx={160} cy={62} r={21} fill="#BFD6FF" {...s} />
+        <path d="M160 41v42M139 62h42" {...line} />
+        {[116, 156].map((y) => <path key={y} d={`M46 ${y}h84`} {...line} strokeWidth={6} />)}
+        {[["#FF6B1A", 50, 20], ["#8FB4FF", 62, 24], ["#FFD23F", 74, 18], ["#7CC48A", 86, 23], ["#fff", 98, 20], ["#C2410C", 110, 24]].map(([fill, x, h]) => (
+          <g key={x}>
+            <rect x={Number(x)} y={114 - Number(h)} width={11} height={Number(h)} fill={String(fill)} {...s} strokeWidth={2} />
+            <rect x={164 - Number(x) + 6 > 118 ? 116 : 170 - Number(x)} y={154 - Number(h)} width={11} height={Number(h)} fill={String(fill)} {...s} strokeWidth={2} />
+          </g>
+        ))}
+        <path d="M168 154h122v24H168z" fill="#7CC48A" {...s} />
+        <path d="M166 178v14M292 134v58" {...line} strokeWidth={7} />
+        <rect x={250} y={140} width={36} height={16} rx={7} fill="#fff" {...s} />
+        <path d="M188 154l16-10 16 10-16 5z" fill="#FFD23F" {...s} />
+      </>
+    ),
+  },
+  "birthday-table": {
+    label: "A dinner table with a birthday cake, a fish and a bowl of soup",
+    art: (
+      <>
+        <rect width={320} height={220} fill="#FFF1B8" />
+        <path d="M0 14c40 26 80 26 106 0 30 26 78 26 108 0 30 26 72 26 106 0" {...line} />
+        {[["#FF6B1A", 24, 24], ["#8FB4FF", 62, 31], ["#7CC48A", 132, 27], ["#FF6B1A", 176, 30], ["#8FB4FF", 240, 28], ["#7CC48A", 284, 27]].map(([fill, x, y]) => <path key={x} d={`M${x} ${y}h20l-10 18z`} fill={String(fill)} {...s} strokeWidth={2} />)}
+        <path d="M0 142h320v78H0z" fill="#fff" {...s} />
+        <path d="M0 142h320v14H0z" fill="#FF8A3D" {...s} />
+        <path d="M116 126h88v34h-88z" fill="#FFB3A0" {...s} />
+        <path d="M116 126c8 16 16 16 22 4 6 14 16 14 22 0 6 14 16 14 22 0 6 12 16 12 22-4v-8h-88z" fill="#fff" {...s} />
+        <path d="M134 118V96M152 118V96M170 118V96M188 118V96" {...line} stroke="#5E93E8" strokeWidth={5} />
+        {[134, 152, 170, 188].map((x) => <path key={x} d={`M${x} 92c-6-6 0-10 0-15 5 5 6 10 0 15z`} fill="#FFD23F" {...s} strokeWidth={2} />)}
+        <path d="M100 160h120" {...line} strokeWidth={6} />
+        <ellipse cx={60} cy={186} rx={48} ry={16} fill="#CFE3FF" {...s} />
+        <path d="M28 186c14-16 40-16 52 0l14-10v20l-14-10c-12 14-38 14-52 0z" fill="#8FB4FF" {...s} />
+        <circle cx={40} cy={184} r={2.5} fill={INK} />
+        <path d="M226 180h72c0 34-72 34-72 0z" fill="#FF6B1A" {...s} />
+        <path d="M250 170c-6-8 6-10 0-18M272 170c-6-8 6-10 0-18" {...line} stroke="#3D5A99" />
+      </>
+    ),
+  },
+  "paper-city": {
+    label: "A boy behind a small city of buildings made from newspaper",
+    art: (
+      <>
+        <rect width={320} height={220} fill="#FFE3D1" />
+        <Person x={160} y={72} skin={1} shirt="#7CC48A" hair="#2B1B14" style="short" />
+        <path d="M0 184h320v36H0z" fill="#E8D3A8" {...s} />
+        {[[16, 112, 44], [66, 84, 34], [214, 92, 36], [258, 120, 46]].map(([x, y, w]) => (
+          <g key={x}>
+            <path d={`M${x} ${y}h${w}V190H${x}z`} fill="#fff" {...s} />
+            <path d={`M${x - 4} ${y}l${w / 2 + 4}-20 ${w / 2 + 4} 20z`} fill="#D5D9E4" {...s} />
+            {[14, 24, 34, 44, 54].map((d) => y + d < 176 && <path key={d} d={`M${x + 7} ${y + d}h${w - 14}`} {...line} stroke="#5B6B92" strokeWidth={2} />)}
+          </g>
+        ))}
+        <path d="M106 142h108v48H106z" fill="#fff" {...s} />
+        <path d="M100 142h120l-20-16h-80z" fill="#D5D9E4" {...s} />
+        <circle cx={160} cy={156} r={9} fill="#FFD23F" {...s} />
+        <path d="M160 151v5l4 3" {...line} strokeWidth={2} />
+        <path d="M118 190v-18c0-10 16-10 16 0v18M152 190v-14c0-8 16-8 16 0v14M186 190v-18c0-10 16-10 16 0v18" fill="#BFD6FF" {...s} />
+        <path d="M250 206l36-6M250 198l36 10" {...line} strokeWidth={4} />
+        <circle cx={246} cy={196} r={5} {...line} stroke="#C2410C" /><circle cx={246} cy={208} r={5} {...line} stroke="#C2410C" />
+      </>
+    ),
+  },
 };
 
 export const hasScene = (id: string) => id in SCENES;
