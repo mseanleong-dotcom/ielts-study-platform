@@ -54,7 +54,7 @@ def spoken(text):
 
 
 # The pronunciation dictionary says these words with the short a of "cat"; standard British English has a long one.
-LONG_A_WORDS = re.compile(r"\b(after\w*|class\w*|glass\w*|grass|danc\w*|last|past|fast|ask\w*|answer\w*|bath\w*|path|plants?|castles?|passports?|basketball|laugh\w*)\b", re.I)
+LONG_A_WORDS = re.compile(r"\b(after\w*|class\w*|glass\w*|grass|danc\w*|last|past|fast|ask\w*|answer\w*|bath\w*|path|plant\w*|staff|password\w*|castles?|passports?|basketball|laugh\w*)\b", re.I)
 
 
 # Words that the pronunciation dictionary gets wrong or unclear: the text, its sounds in the dictionary, the right sounds.
@@ -67,7 +67,9 @@ SAY = [
     # It rhymes with "sun"; the dictionary's version is heard as "non".
     (r"\b[Nn]one\b", "n\u02c8\u0252n", "n\u02c8\u028cn"),
     (r"\bwelcome\b", "w\u02c8\u025blk\u028cm", "w\u02c8\u025blk\u0259m"),
-    (r"\bexciting\b", "\u025bks\u02c8a\u026at", "\u026aks\u02c8a\u026at"),
+    (r"\b[Ee]xcit(ing|ed)\b", "\u025bks\u02c8a\u026at", "\u026aks\u02c8a\u026at"),
+    (r"\benvironment\b", "\u025bnv\u02c8a\u026a", "\u026anv\u02c8a\u026a"),
+    (r"\bLisbon\b", "l\u02c8\u026asb\u0259n", "l\u02c8\u026azb\u0259n"),
     (r"\bexpensive\b", "\u025bksp\u02c8\u025bns", "\u026aksp\u02c8\u025bns"),
     # The verb, not the noun.
     (r"\bships use\b", "\u0283\u02c8\u026aps j\u02c8u\u02d0s", "\u0283\u02c8\u026aps j\u02c8u\u02d0z"),

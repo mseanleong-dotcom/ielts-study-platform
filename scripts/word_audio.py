@@ -41,6 +41,15 @@ SAY = {
     "excuse": "\u026akskj\u02c8u\u02d0z",  # The verb, as in "excuse me".
     "they": "\u00f0\u02c8e\u026a",
     "early": "\u02c8\u025c\u02d0li",
+    "laugh": "l\u02c8\u0251\u02d0f",
+    "grass": "\u0261\u0279\u02c8\u0251\u02d0s",
+    "password": "p\u02c8\u0251\u02d0sw\u025c\u02d0d",
+    "staff": "st\u02c8\u0251\u02d0f",
+    "plant": "pl\u02c8\u0251\u02d0nt",
+    "scissors": "s\u02c8\u026az\u0259z",
+    "opinion": "\u0259p\u02c8\u026anj\u0259n",
+    "enjoy": "\u026and\u0292\u02c8\u0254\u026a",
+    "environment": "\u026anv\u02c8a\u026a\u0279\u0259nm\u0259nt",
     "trousers": "t\u0279\u02c8a\u028az\u0259z",
     "exciting": "\u026aks\u02c8a\u026at\u026a\u014b",
     "expensive": "\u026aksp\u02c8\u025bns\u026av",
@@ -48,7 +57,7 @@ SAY = {
     "usually": "j\u02c8u\u02d0\u0292u\u0259li",
 }
 # Words that sound the same, or that a recogniser writes another way.
-SAME = [{"son", "sun"}, {"write", "right"}, {"buy", "by", "bye"}, {"know", "no"}, {"three", "3"}, {"six", "6"}, {"gym", "jim"}, {"ten", "10"}, {"seven", "7"}, {"eight", "8", "ate"},
+SAME = [{"their", "there", "theyre"}, {"week", "weak"}, {"son", "sun"}, {"write", "right"}, {"buy", "by", "bye"}, {"know", "no"}, {"three", "3"}, {"six", "6"}, {"gym", "jim"}, {"ten", "10"}, {"seven", "7"}, {"eight", "8", "ate"},
         {"where", "wear"}, {"wait", "weight"}, {"break", "brake"}, {"blue", "blew"}, {"here", "hear"}, {"red", "read"}, {"bear", "bare"}, {"pear", "pair", "pare"}, {"shoe", "shoo"}, {"great", "grate"}, {"bread", "bred"},
         {"or", "oar"}, {"whose", "whos"}, {"sale", "sail"}, {"high", "hi"}, {"four", "for", "4"}, {"prize", "prise", "pries"}, {"right", "write"}, {"rained", "reigned"}, {"cheap", "cheep"}, {"beach", "beech"}, {"jeans", "genes", "gene"}, {"ball", "bawl"}, {"thirty", "30"}, {"cash", "cache"}, {"rest", "wrest"}, {"piece", "peace"}, {"meat", "meet"}, {"road", "rode"}, {"whole", "hole"}, {"build", "billed"}, {"sweet", "suite"}, {"floor", "flaw"}, {"tea", "t"}, {"practise", "practice"}, {"nose", "knows"}, {"new", "knew"}, {"day", "dei"}, {"key", "quay"}, {"teaches", "teachers"}, {"watches", "watchers"}, {"neighbour", "neighbor"}, {"grandparents", "grandparent's"}, {"parents", "parent's"}]
 # The phoneme recogniser's own symbols.
