@@ -30,6 +30,13 @@ import { MADE } from "./pre-units/how-its-made";
 import { FIXED } from "./pre-units/getting-things-fixed";
 import { SHOPPING } from "./pre-units/smart-shopping";
 import { TRAVEL } from "./pre-units/ready-to-travel";
+import { CITY } from "./pre-units/city-on-the-move";
+import { WILD } from "./pre-units/wild-places";
+import { STORM } from "./pre-units/when-the-storm-came";
+import { STEPS } from "./pre-units/small-steps-big-change";
+import { NEWS } from "./pre-units/in-the-news";
+import { TOGETHER } from "./pre-units/working-it-out-together";
+import { FUTURE } from "./pre-units/my-future-job";
 import { SOUNDS, wordSegment } from "./sounds";
 import type { DrillItem, Option, QuestionType, ScriptLine, VoiceSpec } from "./types";
 
@@ -540,7 +547,7 @@ const MY_DAY: PreUnit = {
   },
 };
 
-export const PRE_UNITS: PreUnit[] = [FAMILY, MY_DAY, RULES, ROOM, FOOD, HOBBIES, WAY, OUTFIT, SHOP, ACTIVE, HEALTH, WEATHER, TRIP, TRANSPORT, SCREENS, TOUCH, FEELINGS, INVITED, WORK, GREEN, FRIENDS, THEN, LEARN, LANGUAGES, STRANGE, CHOICES, MARKET, WEAR, MATCH, MADE, FIXED, SHOPPING, TRAVEL];
+export const PRE_UNITS: PreUnit[] = [FAMILY, MY_DAY, RULES, ROOM, FOOD, HOBBIES, WAY, OUTFIT, SHOP, ACTIVE, HEALTH, WEATHER, TRIP, TRANSPORT, SCREENS, TOUCH, FEELINGS, INVITED, WORK, GREEN, FRIENDS, THEN, LEARN, LANGUAGES, STRANGE, CHOICES, MARKET, WEAR, MATCH, MADE, FIXED, SHOPPING, TRAVEL, CITY, WILD, STORM, STEPS, NEWS, TOGETHER, FUTURE];
 
 export const getPreUnit = (slug: string) => PRE_UNITS.find((u) => u.slug === slug);
 

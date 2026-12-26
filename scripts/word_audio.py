@@ -98,6 +98,39 @@ SAY = {
     "eighteen": "\u02cce\u026at\u02c8i\u02d0n",
     "three pounds fifteen": "\u03b8\u0279\u02c8i\u02d0 p\u02c8a\u028andz f\u02cc\u026aft\u02c8i\u02d0n",
     "four pounds nineteen": "f\u02c8\u0254\u02d0 p\u02c8a\u028andz n\u02cca\u026ant\u02c8i\u02d0n",
+    # Two nouns: the first one is strong.
+    "bus stop": "b\u02c8\u028cst\u02cc\u0252p",
+    "car park": "k\u02c8\u0251\u02d0 p\u02cc\u0251\u02d0k",
+    "traffic jam": "t\u0279\u02c8af\u026ak d\u0292\u02ccam",
+    "post office": "p\u02c8\u0259\u028ast \u02cc\u0252f\u026as",
+    "bus station": "b\u02c8\u028cs st\u02cce\u026a\u0283\u0259n",
+    "sports centre": "sp\u02c8\u0254\u02d0ts s\u02cc\u025bnt\u0259",
+    "a car park": "\u0259 k\u02c8\u0251\u02d0 p\u02cc\u0251\u02d0k",
+    "a bus station": "\u0259 b\u02c8\u028cs st\u02cce\u026a\u0283\u0259n",
+    # Phrasal verbs: the small word is strong, except in "look after".
+    "work it out": "w\u025c\u02d0k \u026at \u02c8a\u028at",
+    "work out": "w\u025c\u02d0k \u02c8a\u028at",
+    "find out": "fa\u026and \u02c8a\u028at",
+    "carry on": "k\u02cca\u0279i \u02c8\u0252n",
+    "hand in": "h\u02ccand \u02c8\u026an",
+    "hand it in": "h\u02ccand \u026at \u02c8\u026an",
+    "turn up": "t\u025c\u02d0n \u02c8\u028cp",
+    "turn down": "t\u02cc\u025c\u02d0n d\u02c8a\u028an",
+    "turn it down": "t\u02cc\u025c\u02d0n \u026at d\u02c8a\u028an",
+    "throw away": "\u03b8\u0279\u02cc\u0259\u028a \u0259w\u02c8e\u026a",
+    "take part": "t\u02cce\u026ak p\u02c8\u0251\u02d0t",
+    "look after": "l\u02c8\u028ak \u02cc\u0251\u02d0ft\u0259",
+    "so do i": "s\u0259\u028a du\u02d0 \u02c8a\u026a",
+    "so am i": "s\u0259\u028a \u0259m \u02c8a\u026a",
+    "so can i": "s\u0259\u028a k\u0259n \u02c8a\u026a",
+    "nor do i": "n\u0254\u02d0 du\u02d0 \u02c8a\u026a",
+    "nor am i": "n\u0254\u02d0\u0279 \u0259m \u02c8a\u026a",
+    "path": "p\u02c8\u0251\u02d0\u03b8",
+    "photograph": "f\u02c8\u0259\u028at\u0259\u0261\u0279\u02cc\u0251\u02d0f",
+    "experience": "\u026aksp\u02c8\u026a\u0259\u0279\u026a\u0259ns",
+    "underground": "\u02c8\u028cnd\u0259\u0261\u0279\u02cca\u028and",
+    # The verb. "A record" is the noun.
+    "record": "\u0279\u026ak\u02c8\u0254\u02d0d",
     # Fast speech: "gonna".
     "i'm going to pack": "a\u026am \u0261\u0259n\u0259 p\u02c8ak",
     "we're going to fly": "w\u026a\u0259 \u0261\u0259n\u0259 fl\u02c8a\u026a",
@@ -106,7 +139,7 @@ SAY = {
 # Words that sound the same, or that a recogniser writes another way.
 SAME = [{"their", "there", "theyre"}, {"week", "weak"}, {"son", "sun"}, {"write", "right"}, {"buy", "by", "bye"}, {"know", "no"}, {"three", "3"}, {"six", "6"}, {"gym", "jim"}, {"ten", "10"}, {"seven", "7"}, {"eight", "8", "ate"},
         {"where", "wear"}, {"wait", "weight"}, {"break", "brake"}, {"blue", "blew"}, {"here", "hear"}, {"red", "read"}, {"bear", "bare"}, {"pear", "pair", "pare"}, {"shoe", "shoo"}, {"great", "grate"}, {"bread", "bred"},
-        {"or", "oar"}, {"whose", "whos"}, {"sale", "sail"}, {"high", "hi"}, {"four", "for", "4"}, {"prize", "prise", "pries"}, {"right", "write"}, {"rained", "reigned"}, {"cheap", "cheep"}, {"beach", "beech"}, {"jeans", "genes", "gene"}, {"ball", "bawl"}, {"thirty", "30"}, {"cash", "cache"}, {"rest", "wrest"}, {"piece", "peace"}, {"meat", "meet"}, {"road", "rode"}, {"programme", "program"}, {"whole", "hole"}, {"build", "billed"}, {"sweet", "suite"}, {"floor", "flaw"}, {"tea", "t"}, {"practise", "practice"}, {"nose", "knows"}, {"new", "knew"}, {"day", "dei"}, {"key", "quay"}, {"teaches", "teachers"}, {"watches", "watchers"}, {"neighbour", "neighbor"}, {"grandparents", "grandparent's"}, {"parents", "parent's"}, {"apologise", "apologize"}, {"realise", "realize"}, {"realised", "realized"}, {"neighbourhood", "neighborhood"}, {"flu", "flew"}, {"course", "coarse"}, {"steak", "stake"}, {"lock", "loch", "locke"}, {"didn't use to play", "didn't used to play"}, {"sixteen", "16"}, {"thirteen", "13"}, {"eighteen", "18"}, {"sixty", "60"}, {"eighty", "80"}, {"two pounds fifty", "£2.50", "2 pounds 50"}, {"three pounds fifteen", "£3.15", "3 pounds 15"}, {"six pounds eighty", "£6.80", "6 pounds 80"}, {"four pounds nineteen", "£4.19", "4 pounds 19"}, {"flavour", "flavor"}, {"raw", "roar"}, {"sauce", "source"}, {"caught", "court"}, {"beat", "beet"}, {"queue", "cue", "q"}, {"waste", "waist"}, {"plain", "plane"}, {"i'm going to pack", "i'm gonna pack"}, {"we're going to fly", "we're gonna fly"}, {"she's going to stay", "she's gonna stay"}, {"they weren't sold", "they werent sold"}, {"i'll call you", "i will call you"}, {"I'd help", "I would help"}]
+        {"or", "oar"}, {"whose", "whos"}, {"sale", "sail"}, {"high", "hi"}, {"four", "for", "4"}, {"prize", "prise", "pries"}, {"right", "write"}, {"rained", "reigned"}, {"cheap", "cheep"}, {"beach", "beech"}, {"jeans", "genes", "gene"}, {"ball", "bawl"}, {"thirty", "30"}, {"cash", "cache"}, {"rest", "wrest"}, {"piece", "peace"}, {"meat", "meet"}, {"road", "rode"}, {"programme", "program"}, {"whole", "hole"}, {"build", "billed"}, {"sweet", "suite"}, {"floor", "flaw"}, {"tea", "t"}, {"practise", "practice"}, {"nose", "knows"}, {"new", "knew"}, {"day", "dei"}, {"key", "quay"}, {"teaches", "teachers"}, {"watches", "watchers"}, {"neighbour", "neighbor"}, {"grandparents", "grandparent's"}, {"parents", "parent's"}, {"apologise", "apologize"}, {"realise", "realize"}, {"realised", "realized"}, {"neighbourhood", "neighborhood"}, {"flu", "flew"}, {"course", "coarse"}, {"steak", "stake"}, {"lock", "loch", "locke"}, {"didn't use to play", "didn't used to play"}, {"sixteen", "16"}, {"thirteen", "13"}, {"eighteen", "18"}, {"sixty", "60"}, {"eighty", "80"}, {"two pounds fifty", "£2.50", "2 pounds 50"}, {"three pounds fifteen", "£3.15", "3 pounds 15"}, {"six pounds eighty", "£6.80", "6 pounds 80"}, {"four pounds nineteen", "£4.19", "4 pounds 19"}, {"flavour", "flavor"}, {"raw", "roar"}, {"sauce", "source"}, {"caught", "court"}, {"beat", "beet"}, {"queue", "cue", "q"}, {"waste", "waist"}, {"plain", "plane"}, {"i'm going to pack", "i'm gonna pack"}, {"we're going to fly", "we're gonna fly"}, {"she's going to stay", "she's gonna stay"}, {"they weren't sold", "they werent sold"}, {"i'll call you", "i will call you"}, {"I'd help", "I would help"}, {"fare", "fair"}, {"route", "root"}, {"heal", "heel", "he'll"}, {"wave", "waive"}, {"warn", "worn"}, {"boss", "bos"}, {"turn up", "turnip"}, {"sports centre", "sports center"}, {"feed", "fede"}, {"review", "revue"}, {"to record", "2 record"}, {"to present", "2 present"}, {"to increase", "2 increase"}, {"to interview", "2 interview"}, {"to report", "2 report"}, {"to review", "2 review"}, {"nor do I", "nor do eye"}, {"advertisement", "advertizement"}, {"humid", "humed"}, {"harbour", "harbor"}]
 # The phoneme recogniser's own symbols.
 HEARD = [
     (r"\u0259\u028a", "ow"), (r"e\u026a", "ej"), (r"a\u026a", "aj"), (r"a\u028a", "aw"), (r"\u0254\u026a", "oj"),

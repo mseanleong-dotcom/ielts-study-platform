@@ -31,7 +31,6 @@ export default async function PreLevelPage({ params }: PageProps<"/pre-ielts/lev
       <section>
         <h2>Units</h2>
         <PreUnitList stage={level.stage} />
-        {level.id === "b1" && <p className="note">More units are on the way.</p>}
       </section>
     </div>
   );
