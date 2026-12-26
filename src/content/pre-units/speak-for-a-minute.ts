@@ -75,7 +75,7 @@ export const MINUTE: PreUnit = {
     title: "One story, four tenses: past, used to, present and future",
     points: [
       { name: "The story: past simple", rule: "Use the past simple for each thing that happened, one after another.", examples: ["She opened the box and laughed.", "We took the last bus home."],
-        timelines: [{ sentence: "She opened the box and laughed.", dots: [{ at: 20, label: "opened" }, { at: 34, label: "laughed" }], note: "Two finished actions, in order." }] },
+        timelines: [{ sentence: "She opened the box and laughed.", dots: [{ at: 12, label: "opened" }, { at: 37, label: "laughed" }], note: "Two finished actions, in order." }] },
       { name: "The background: past continuous", rule: "Use was or were + -ing for what was already happening. It paints the picture around your story.", examples: ["It was raining when we arrived.", "Everybody was singing."],
         timelines: [{ sentence: "It was raining when we arrived.", bar: { from: 10, to: 42, label: "was raining" }, dots: [{ at: 28, other: true }], note: "The rain started before we arrived, and it went on. The large dot is when we arrived." }] },
       { name: "Before and now: used to and the present simple", rule: "Use used to for something that was true for a long time in the past but isn't now. Use the present simple for now.", examples: ["I used to be afraid of water.", "Now I swim every day."],
