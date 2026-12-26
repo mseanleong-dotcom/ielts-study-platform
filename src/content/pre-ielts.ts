@@ -41,6 +41,10 @@ import { PARAGRAPH } from "./pre-units/from-sentences-to-a-paragraph";
 import { THINK } from "./pre-units/what-do-you-think";
 import { CHART } from "./pre-units/reading-a-simple-chart";
 import { TWO_CHARTS } from "./pre-units/two-charts-one-story";
+import { PASSAGES } from "./pre-units/longer-passages";
+import { NOT_SAID } from "./pre-units/true-false-or-not-said";
+import { TALK } from "./pre-units/listening-to-a-talk";
+import { MINUTE } from "./pre-units/speak-for-a-minute";
 import { SOUNDS, wordSegment } from "./sounds";
 import type { DrillItem, Option, QuestionType, ScriptLine, VoiceSpec } from "./types";
 import type { Visual } from "./writing/types";
@@ -567,7 +571,7 @@ const MY_DAY: PreUnit = {
   },
 };
 
-export const PRE_UNITS: PreUnit[] = [FAMILY, MY_DAY, RULES, ROOM, FOOD, HOBBIES, WAY, OUTFIT, SHOP, ACTIVE, HEALTH, WEATHER, TRIP, TRANSPORT, SCREENS, TOUCH, FEELINGS, INVITED, WORK, GREEN, FRIENDS, THEN, LEARN, LANGUAGES, STRANGE, CHOICES, MARKET, WEAR, MATCH, MADE, FIXED, SHOPPING, TRAVEL, CITY, WILD, STORM, STEPS, NEWS, TOGETHER, FUTURE, PARAGRAPH, THINK, CHART, TWO_CHARTS];
+export const PRE_UNITS: PreUnit[] = [FAMILY, MY_DAY, RULES, ROOM, FOOD, HOBBIES, WAY, OUTFIT, SHOP, ACTIVE, HEALTH, WEATHER, TRIP, TRANSPORT, SCREENS, TOUCH, FEELINGS, INVITED, WORK, GREEN, FRIENDS, THEN, LEARN, LANGUAGES, STRANGE, CHOICES, MARKET, WEAR, MATCH, MADE, FIXED, SHOPPING, TRAVEL, CITY, WILD, STORM, STEPS, NEWS, TOGETHER, FUTURE, PARAGRAPH, THINK, CHART, TWO_CHARTS, PASSAGES, NOT_SAID, TALK, MINUTE];
 
 export const getPreUnit = (slug: string) => PRE_UNITS.find((u) => u.slug === slug);
 

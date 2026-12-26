@@ -154,9 +154,23 @@ SAY = {
     "i'm going to pack": "a\u026am \u0261\u0259n\u0259 p\u02c8ak",
     "we're going to fly": "w\u026a\u0259 \u0261\u0259n\u0259 fl\u02c8a\u026a",
     "she's going to stay": "\u0283i\u02d0z \u0261\u0259n\u0259 st\u02c8e\u026a",
+    # Natural speech: "t" and "d" go before a consonant, and "can" is weak.
+    "last week": "l\u02c8\u0251\u02d0s w\u02c8i\u02d0k",
+    "last evening": "l\u02cc\u0251\u02d0st \u02c8i\u02d0vn\u026a\u014b",
+    "next day": "n\u02c8\u025bks d\u02c8e\u026a",
+    "first thing": "f\u02c8\u025c\u02d0s \u03b8\u02c8\u026a\u014b",
+    "most people": "m\u02c8\u0259\u028as p\u02c8i\u02d0p\u0259l",
+    "cold day": "k\u02c8\u0259\u028al d\u02c8e\u026a",
+    "second time": "s\u02c8\u025bk\u0259n t\u02c8a\u026am",
+    "next one": "n\u02c8\u025bkst w\u02cc\u028cn",
+    "most of them": "m\u02c8\u0259\u028ast \u0259v \u00f0\u0259m",
+    "i can swim": "a\u026a k\u0259n sw\u02c8\u026am",
+    "she can cook": "\u0283i\u02d0 k\u0259n k\u02c8\u028ak",
+    "we can see it": "wi\u02d0 k\u0259n s\u02c8i\u02d0 \u026at",
+    "according to": "\u0259k\u02c8\u0254\u02d0d\u026a\u014b t\u028a",
 }
 # Words that sound the same, or that a recogniser writes another way.
-SAME = [{"their", "there", "theyre"}, {"week", "weak"}, {"son", "sun"}, {"write", "right"}, {"buy", "by", "bye"}, {"know", "no"}, {"three", "3"}, {"six", "6"}, {"gym", "jim"}, {"ten", "10"}, {"seven", "7"}, {"eight", "8", "ate"},
+SAME = [{"favourite", "favorite"}, {"aren't", "aunt"}, {"their", "there", "theyre"}, {"week", "weak"}, {"son", "sun"}, {"write", "right"}, {"buy", "by", "bye"}, {"know", "no"}, {"three", "3"}, {"six", "6"}, {"gym", "jim"}, {"ten", "10"}, {"seven", "7"}, {"eight", "8", "ate"},
         {"where", "wear"}, {"wait", "weight"}, {"break", "brake"}, {"blue", "blew"}, {"here", "hear"}, {"red", "read"}, {"bear", "bare"}, {"pear", "pair", "pare"}, {"shoe", "shoo"}, {"great", "grate"}, {"bread", "bred"},
         {"or", "oar"}, {"whose", "whos"}, {"sale", "sail"}, {"high", "hi"}, {"four", "for", "4"}, {"prize", "prise", "pries"}, {"right", "write"}, {"rained", "reigned"}, {"cheap", "cheep"}, {"beach", "beech"}, {"jeans", "genes", "gene"}, {"ball", "bawl"}, {"thirty", "30"}, {"cash", "cache"}, {"rest", "wrest"}, {"piece", "peace"}, {"meat", "meet"}, {"road", "rode"}, {"programme", "program"}, {"whole", "hole"}, {"build", "billed"}, {"sweet", "suite"}, {"floor", "flaw"}, {"tea", "t"}, {"practise", "practice"}, {"nose", "knows"}, {"new", "knew"}, {"day", "dei"}, {"key", "quay"}, {"teaches", "teachers"}, {"watches", "watchers"}, {"neighbour", "neighbor"}, {"grandparents", "grandparent's"}, {"parents", "parent's"}, {"apologise", "apologize"}, {"realise", "realize"}, {"realised", "realized"}, {"neighbourhood", "neighborhood"}, {"flu", "flew"}, {"course", "coarse"}, {"steak", "stake"}, {"lock", "loch", "locke"}, {"didn't use to play", "didn't used to play"}, {"sixteen", "16"}, {"thirteen", "13"}, {"eighteen", "18"}, {"sixty", "60"}, {"eighty", "80"}, {"two pounds fifty", "£2.50", "2 pounds 50"}, {"three pounds fifteen", "£3.15", "3 pounds 15"}, {"six pounds eighty", "£6.80", "6 pounds 80"}, {"four pounds nineteen", "£4.19", "4 pounds 19"}, {"flavour", "flavor"}, {"raw", "roar"}, {"sauce", "source"}, {"caught", "court"}, {"beat", "beet"}, {"queue", "cue", "q"}, {"waste", "waist"}, {"plain", "plane"}, {"i'm going to pack", "i'm gonna pack"}, {"we're going to fly", "we're gonna fly"}, {"she's going to stay", "she's gonna stay"}, {"they weren't sold", "they werent sold"}, {"i'll call you", "i will call you"}, {"I'd help", "I would help"}, {"fare", "fair"}, {"route", "root"}, {"heal", "heel", "he'll"}, {"wave", "waive"}, {"warn", "worn"}, {"boss", "bos"}, {"turn up", "turnip"}, {"sports centre", "sports center"}, {"feed", "fede"}, {"review", "revue"}, {"to record", "2 record"}, {"to present", "2 present"}, {"to increase", "2 increase"}, {"to interview", "2 interview"}, {"to report", "2 report"}, {"to review", "2 review"}, {"nor do I", "nor do eye"}, {"advertisement", "advertizement"}, {"humid", "humed"}, {"harbour", "harbor"}, {"fifty per cent", "50", "50 percent"}, {"ten per cent", "10", "10 percent"}, {"nineteen ninety", "1990"}, {"twenty ten", "2010", "2010s"}, {"twenty twenty-five", "2025"}, {"two point five", "2.5"}, {"six point three", "6.3"}, {"two thirds", "2/3", "two-thirds"}, {"three quarters", "3/4", "3 quarters"}, {"a half", "1/2"}, {"a third", "1/3"}, {"a quarter", "1/4"}, {"four books", "4 books", "for books"}, {"four o'clock", "4 o'clock", "4:00"}, {"in favour of", "in favor of"}, {"main", "mane", "maine"}, {"rose", "rows"}, {"link", "linc"}, {"reach", "reech"}, {"fewer", "fuer"}]
 # The phoneme recogniser's own symbols.

@@ -453,17 +453,17 @@ export function PreUnitStepView({ unit, stepId }: { unit: PreUnit; stepId: strin
       {step.set && <CheckedSet unit={unit} id={step.set} />}
       {(step.id === "speaking" || step.id === "writing") && <ProduceStep key={step.id} unit={unit} produce={unit[step.id]} />}
 
-      {step.id === "quiz" && unit.leadsTo && <div className="lvl-tips"><p><b>Ready for more?</b> This unit leads to <Link href={unit.leadsTo.href}>{unit.leadsTo.label}</Link>. It is harder, so finish the bridge units first if you like.</p></div>}
+      {step.id === "quiz" && unit.leadsTo && <div className="lvl-tips"><p><b>Ready for more?</b> This unit leads to <Link href={unit.leadsTo.href}>{unit.leadsTo.label}</Link>. It is harder, so {after ? "finish the bridge units first if you like" : "take the placement test first if you like"}.</p></div>}
 
       <div className="next">
-        <p>{next ? <b>Next: {next.name}.</b> : after ? <><b>Next unit:</b> {after.name}.</> : <><b>That is the last unit for now.</b> More units are on the way.</>}</p>
+        <p>{next ? <b>Next: {next.name}.</b> : after ? <><b>Next unit:</b> {after.name}.</> : <><b>That is the last unit. Well done!</b> Now find out where to start in IELTS: the placement test takes about 15 minutes.</>}</p>
         {prev && <Link className="btn" href={preStepHref(unit, prev.id)}>Back: {prev.name}</Link>}
         {next ? (
           <Link className="btn primary" href={preStepHref(unit, next.id)}>Next: {next.name}</Link>
         ) : after ? (
           <Link className="btn primary" href={`/pre-ielts/${after.slug}`}>Start Unit {after.number}</Link>
         ) : (
-          <Link className="btn primary" href="/pre-ielts">Pre-IELTS home</Link>
+          <Link className="btn primary" href="/start">Take the placement test</Link>
         )}
       </div>
     </article>

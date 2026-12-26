@@ -1767,6 +1767,85 @@ const SCENES: Record<string, { label: string; art: ReactNode }> = {
       </>
     ),
   },
+  "grass-bridge": {
+    label: "People are walking on a long rope bridge made of grass, high above a river in the mountains",
+    art: (
+      <>
+        <Back fill="#CFE3FF" /><Sun x={270} y={34} /><Cloud x={40} y={48} />
+        <path d="M0 220V84l52-34 48 62 24 108zM320 220V70l-46-22-50 60-30 112z" fill="#C68A5B" {...s} /><path d="M52 50l-18 12 12 8 10-6 12 8zM274 48l-14 16 14 2 8-6 14 2z" fill="#fff" {...s} strokeWidth={2} />
+        <path d="M112 220c10-24 78-24 90 0z" fill="#5E93E8" {...s} /><path d="M134 212h16M160 208h18" {...line} stroke="#fff" />
+        <path d="M66 92c50 62 140 62 186 0" {...line} strokeWidth={9} /><path d="M66 92c50 62 140 62 186 0" {...line} stroke="#D9B23A" strokeWidth={5} />
+        <path d="M66 120c50 62 140 62 186 0" {...line} strokeWidth={15} /><path d="M66 120c50 62 140 62 186 0" {...line} stroke="#D9B23A" strokeWidth={10} />
+        {[[82, 107, 134], [102, 122, 149], [124, 132, 159], [148, 137, 164], [172, 137, 164], [196, 131, 158], [216, 121, 148], [236, 107, 133]].map(([x, a, b]) => <path key={x} d={`M${x} ${a}v${b - a}`} {...line} stroke="#D9B23A" strokeWidth={3} />)}
+        <g transform="translate(136 108) scale(.62)"><Walker x={0} y={0} skin={2} shirt="#E0442E" hair="#2B1B14" style="long" /></g><g transform="translate(186 108) scale(.62)"><Walker x={0} y={0} skin={2} shirt="#7CC48A" hair="#2B1B14" style="short" /></g>
+      </>
+    ),
+  },
+  octopus: {
+    label: "An orange octopus at the bottom of the sea, next to a coconut shell and some fish",
+    art: (
+      <>
+        <Back fill="#5E93E8" /><path d="M0 0h320v40c-40 14-60-8-100 4s-70-10-110 0-70 6-110-6z" fill="#8FB4FF" /><Ground y={184} fill="#FFE9A8" />
+        <path d="M24 186c-10-20 10-26 0-48M40 186c10-18-8-26 4-40M296 186c10-20-10-28 0-52" {...line} stroke="#2E8B57" strokeWidth={6} />
+        {["M124 128c-22 6-30 36-58 26", "M130 136c-12 20-20 46-48 46", "M144 142c-2 22-6 44-24 50", "M156 144c-2 20 0 40-6 52", "M170 144c4 20 4 40 14 50", "M182 142c6 22 16 44 34 46", "M194 136c12 18 26 36 48 28", "M198 126c22 4 36 26 56 8"].map((p) => <g key={p}><path d={p} {...line} strokeWidth={19} /><path d={p} {...line} stroke="#FF8A3D" strokeWidth={13} /></g>)}
+        <path d="M118 120c-12-84 98-84 86 0 4 34-90 34-86 0z" fill="#FF8A3D" {...s} /><path d="M128 126h66v12h-66z" fill="#FF8A3D" />
+        <circle cx={144} cy={108} r={12} fill="#fff" {...s} /><circle cx={180} cy={108} r={12} fill="#fff" {...s} /><circle cx={146} cy={110} r={5} fill={INK} /><circle cx={178} cy={110} r={5} fill={INK} /><path d="M152 128c6 6 14 6 20 0" {...line} />
+        <path d="M242 196c0-26 48-26 48 0z" fill="#8A5A36" {...s} /><path d="M254 188c4-6 8-8 12-8" {...line} stroke="#C68A5B" />
+        {[[52, 84, "#FFD23F"], [262, 72, "#D9C8F0"], [236, 40, "#FFD23F"]].map(([x, y, f]) => <g key={x} transform={`translate(${x} ${y})`}><path d="M-16 0c8-14 24-14 32 0-8 14-24 14-32 0zM16 0l12-9v18z" fill={String(f)} {...s} strokeWidth={2.5} /><circle cx={-6} cy={-2} r={2} fill={INK} /></g>)}
+        {[[100, 60], [108, 42], [216, 82]].map(([x, y]) => <circle key={x} cx={x} cy={y} r={5} fill="none" stroke="#fff" strokeWidth={2.5} />)}
+      </>
+    ),
+  },
+  "taking-notes": {
+    label: "A student is listening and writing short notes. A picture of an elephant is on the screen",
+    art: (
+      <>
+        <Back fill="#FFF1B8" /><path d="M150 18h150v104H150z" fill="#fff" {...s} /><path d="M225 122v18" {...line} strokeWidth={6} />
+        <path d="M184 98V74c0-24 52-24 56 0v24h-12V86h-26v12z" fill="#8E9BBB" {...s} /><path d="M238 66c10-10 30-6 30 12v18c0 8 10 8 10 0" {...line} strokeWidth={13} /><path d="M238 66c10-10 30-6 30 12v18c0 8 10 8 10 0" {...line} stroke="#8E9BBB" strokeWidth={8} /><circle cx={252} cy={64} r={15} fill="#8E9BBB" {...s} /><path d="M240 56c-14-8-20 18-4 22 8 0 10-14 4-22z" fill="#D5D9E4" {...s} /><circle cx={257} cy={62} r={2.4} fill={INK} />
+        <Person x={76} y={96} skin={1} shirt="#7CC48A" hair="#2B1B14" style="long" />
+        <path d="M0 168h320v52H0z" fill="#C68A5B" {...s} /><path d="M62 178h92l10 36H52z" fill="#fff" {...s} />
+        {[186, 195, 204].map((y, i) => <g key={y}><circle cx={74 - i * 2} cy={y} r={2.5} fill="#E0442E" /><path d={`M${82 - i * 2} ${y}h${[34, 22, 40][i]}`} {...line} strokeWidth={2.5} /></g>)}
+        <path d="M136 164l-12 22" {...line} strokeWidth={7} /><path d="M136 164l-12 22" {...line} stroke="#FFD23F" strokeWidth={4} />
+      </>
+    ),
+  },
+  "messy-notes": {
+    label: "A student is writing very fast. The page is completely full of words",
+    art: (
+      <>
+        <Back fill="#FFE3D1" /><circle cx={262} cy={52} r={26} fill="#fff" {...s} /><path d="M262 52V34M262 52l12 8" {...line} strokeWidth={4} />
+        <Person x={160} y={82} skin={0} shirt="#5E93E8" hair="#8A5A36" style="curly"><path d="M-15-8l8-3M15-8l-8-3" {...line} strokeWidth={2.5} /></Person><path d="M196 52c6 6 6 12 0 14-6-2-6-8 0-14z" fill="#8FB4FF" {...s} strokeWidth={2} /><path d="M120 50c5 5 5 10 0 12-5-2-5-7 0-12z" fill="#8FB4FF" {...s} strokeWidth={2} />
+        <path d="M0 156h320v64H0z" fill="#C68A5B" {...s} /><path d="M94 148h132l16 66H78z" fill="#fff" {...s} />
+        {[156, 163, 170, 177, 184, 191, 198, 205].map((y, i) => <path key={y} d={`M${100 - i * 1.6} ${y}q4-4 8 0t8 0 8 0 8 0 8 0 8 0 8 0 8 0 8 0 8 0 8 0 8 0 8 0`} {...line} strokeWidth={1.8} />)}
+        <path d="M212 152l-16 26" {...line} strokeWidth={7} /><path d="M212 152l-16 26" {...line} stroke="#E0442E" strokeWidth={4} /><path d="M218 176l10 3M216 184l8 6" {...line} strokeWidth={2.5} />
+      </>
+    ),
+  },
+  "sixty-seconds": {
+    label: "A brother and sister are washing the dishes together, and he is talking",
+    art: (
+      <>
+        <Back fill="#BFE3C5" /><path d="M116 14h88v62h-88z" fill="#14295E" {...s} /><path d="M160 14v62M116 46h88" {...line} stroke="#fff" /><circle cx={184} cy={30} r={7} fill="#FFD23F" />
+        <path d="M16 20h84v40l-14 0-8 12-2-12H16z" fill="#fff" {...s} /><path d="M26 32h62M26 44h40" {...line} />
+        <Person x={98} y={104} skin={0} shirt="#FF8A3D" hair="#6B3F22" style="short" /><Person x={226} y={102} skin={0} shirt="#D9C8F0" hair="#6B3F22" style="long" />
+        <path d="M0 166h320v54H0z" fill="#D5D9E4" {...s} /><path d="M118 172h92v34h-92z" fill="#8FB4FF" {...s} />{[[130, 172, 9], [146, 168, 12], [166, 170, 10], [184, 167, 12], [200, 172, 8]].map(([x, y, r]) => <circle key={x} cx={x} cy={y} r={r} fill="#fff" {...s} strokeWidth={2} />)}
+        <path d="M164 160v-26c0-14 22-14 22 0v6" {...line} strokeWidth={8} /><path d="M164 160v-26c0-14 22-14 22 0v6" {...line} stroke="#D5D9E4" strokeWidth={4} />
+        <circle cx={116} cy={158} r={20} fill="#fff" {...s} /><circle cx={116} cy={158} r={11} fill="#CFE3FF" {...s} strokeWidth={2} />
+        {[246, 260, 274, 288].map((x) => <ellipse key={x} cx={x} cy={164} rx={6} ry={20} fill="#fff" {...s} />)}<path d="M232 184h70v8h-70z" fill="#8A5A36" {...s} />
+      </>
+    ),
+  },
+  "unforgettable-day": {
+    label: "Four ideas for a day to remember: a birthday, a camping trip, a concert and a boat trip",
+    art: (
+      <Four fills={["#FFE3D1", "#5B6B92", "#D9C8F0", "#CFE3FF"]}>
+        <g><path d="M46 88V58h68v30z" fill="#FFB3A0" {...s} /><path d="M46 62c0-12 68-12 68 0-8 12-14 9-20 0-6 12-14 12-20 0-8 10-18 10-28 0z" fill="#fff" {...s} />{[62, 80, 98].map((x) => <g key={x}><path d={`M${x} 52V36`} {...line} stroke="#E0442E" strokeWidth={5} /><path d={`M${x} 32c-5-6 0-10 0-13 0 3 5 7 0 13z`} fill="#FFD23F" {...s} strokeWidth={2} /></g>)}<path d="M32 90h96" {...line} strokeWidth={6} /></g>
+        <g><path d="M0 84h160v26H0z" fill="#2E8B57" {...s} /><Small id="tent" x={34} y={20} size={82} />{[[20, 20], [136, 16], [122, 40], [28, 48], [80, 12]].map(([x, y]) => <circle key={x} cx={x} cy={y} r={2.5} fill="#FFD23F" />)}</g>
+        <g><path d="M0 84h160v26H0z" fill="#14295E" {...s} /><path d="M10 0l34 84H0V30zM150 0l-34 84h44V30z" fill="#FFD23F" opacity={0.5} /><Small id="guitar" x={42} y={6} size={78} /></g>
+        <g><Sun x={132} y={22} r={12} /><path d="M0 72c20-10 34 6 54-2s36 6 54-2 34 6 52-2v44H0z" fill="#5E93E8" {...s} /><path d="M40 62h76l-14 24H54z" fill="#E0442E" {...s} /><path d="M76 62V16l32 40H76" fill="#fff" {...s} /></g>
+      </Four>
+    ),
+  },
 };
 
 export const hasScene = (id: string) => id in SCENES;
