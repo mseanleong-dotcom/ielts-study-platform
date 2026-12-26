@@ -79,6 +79,8 @@ SAY = [
     # The habit in the past has the sound /s/; the dictionary gives the /z/ of "I used a pen".
     (r"(?<!was )(?<!were )(?<!is )(?<!are )\b[Uu]sed to\b", "j\u02c8u\u02d0zd", "j\u02c8u\u02d0st"),
     (r"\buse to\b", "j\u02c8u\u02d0z", "j\u02c8u\u02d0s"),
+    (r"\b[Tt]rousers\b", "t\u0279\u02c8a\u028as\u0259z", "t\u0279\u02c8a\u028az\u0259z"),
+    (r"\bExcuse me\b", "\u025bkskj\u02c8u\u02d0s", "\u026akskj\u02c8u\u02d0z"),
     # The verb, not the noun.
     (r"\bships use\b", "\u0283\u02c8\u026aps j\u02c8u\u02d0s", "\u0283\u02c8\u026aps j\u02c8u\u02d0z"),
 ]

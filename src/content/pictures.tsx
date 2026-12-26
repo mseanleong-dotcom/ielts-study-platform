@@ -83,6 +83,15 @@ function temperature(degrees: string): ReactNode {
   );
 }
 
+/** A jacket; anything in `children` is drawn on top. */
+const Jacket = ({ children }: { children?: ReactNode }) => (
+  <>
+    <path d="M42 14h36l22 14 14 62-18 4-3-14v28H27V80l-3 14-18-4 14-62z" fill="#2E8B57" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+    {children}
+    <path d="M42 14l18 18 18-18M60 32v76M27 80V48M93 80V48" fill="none" stroke={INK} strokeWidth={4} strokeLinejoin="round" strokeLinecap="round" />
+  </>
+);
+
 const DRAWINGS: Record<string, ReactNode> = {
   egg: (
     <>
@@ -271,9 +280,106 @@ const DRAWINGS: Record<string, ReactNode> = {
       <path d="M78 56v16" {...line} strokeWidth={3} /><circle cx={78} cy={76} r={4} fill={INK} />
     </>
   ),
+  dress: (
+    <>
+      <path d="M42 12l8 16c6 6 14 6 20 0l8-16 14 8-10 28 22 58c-28 10-60 10-88 0l22-58-10-28z" fill="#E0442E" stroke={INK} strokeWidth={4} strokeLinejoin="round" /><path d="M38 48c14 6 30 6 44 0" {...line} />
+    </>
+  ),
+  skirt: (
+    <>
+      <path d="M40 18h40l22 82c-28 12-56 12-84 0z" fill="#5E93E8" stroke={INK} strokeWidth={4} strokeLinejoin="round" /><path d="M38 28h44" {...line} strokeWidth={5} /><path d="M50 44l-10 56M70 44l10 56M60 44v60" {...line} strokeWidth={3} />
+    </>
+  ),
+  trousers: (
+    <>
+      <path d="M36 12h48l10 96H68l-8-62-8 62H26z" fill="#5B6B92" stroke={INK} strokeWidth={4} strokeLinejoin="round" /><path d="M36 24h48M60 24v20" {...line} />
+    </>
+  ),
+  gloves: (
+    <>
+      {[0, 1].map((i) => (
+        <g key={i} transform={i ? "translate(120 6) scale(-1 1)" : "translate(0 -4)"}>
+          <path d="M18 104V70L8 56c-4-6 4-12 9-7l7 8V28c0-8 9-8 9 0v18-26c0-8 9-8 9 0v26-20c0-8 9-8 9 0v44l-4 34z" fill="#A66A3F" stroke={INK} strokeWidth={4} strokeLinejoin="round" /><path d="M17 92h32" {...line} />
+        </g>
+      ))}
+    </>
+  ),
+  "jacket-plain": <Jacket />,
+  "jacket-pockets": <Jacket><path d="M30 72h20v18H30zM70 72h20v18H70zM30 78h20M70 78h20" fill="#CFE3FF" stroke={INK} strokeWidth={3} strokeLinejoin="round" /></Jacket>,
+  "jacket-stripes": <Jacket><path d="M27 52h31M62 52h31M27 68h31M62 68h31M27 84h31M62 84h31M27 98h31M62 98h31" fill="none" stroke="#fff" strokeWidth={6} /></Jacket>,
+  bag: (
+    <>
+      <path d="M40 48V34c0-26 40-26 40 0v14" {...line} strokeWidth={6} /><path d="M18 46h84l8 60H10z" fill="#5E93E8" stroke={INK} strokeWidth={4} strokeLinejoin="round" /><path d="M42 66h36v24c-12 8-24 8-36 0z" fill="#8FB4FF" stroke={INK} strokeWidth={4} strokeLinejoin="round" /><path d="M46 72h28" {...line} stroke="#FFD23F" strokeWidth={3} strokeDasharray="4 5" />
+    </>
+  ),
+  belt: (
+    <>
+      <path d="M6 48h108v24H6z" fill="#A66A3F" stroke={INK} strokeWidth={4} strokeLinejoin="round" /><path d="M42 40h34v40H42z" fill="#FFD23F" stroke={INK} strokeWidth={4} strokeLinejoin="round" /><path d="M51 49h16v22H51z" fill="#A66A3F" stroke={INK} strokeWidth={4} strokeLinejoin="round" /><path d="M44 60h20" {...line} />{[88, 98].map((x) => <circle key={x} cx={x} cy={60} r={2.5} fill={INK} />)}
+    </>
+  ),
+  boots: (
+    <>
+      {[0, 48].map((x) => (
+        <g key={x} transform={`translate(${x} 0)`}><path d="M14 16h28v56l20 12c6 4 6 16 4 20H14z" fill="#A66A3F" stroke={INK} strokeWidth={4} strokeLinejoin="round" /><path d="M12 104h56" {...line} strokeWidth={8} /><path d="M12 12h32v14H12z" fill="#FFF1B8" stroke={INK} strokeWidth={4} strokeLinejoin="round" /></g>
+      ))}
+    </>
+  ),
+  trainers: (
+    <>
+      <path d="M10 88V46c10 8 20 8 28 0l34 28c12 4 34 4 38 14z" fill="#FF8A3D" stroke={INK} strokeWidth={4} strokeLinejoin="round" /><path d="M8 88h104v8c0 6-4 10-10 10H18c-6 0-10-4-10-10z" fill="#fff" stroke={INK} strokeWidth={4} strokeLinejoin="round" /><path d="M44 62l10-10M54 70l10-10M64 77l9-9" {...line} stroke="#fff" strokeWidth={5} /><path d="M18 74c10 4 18 4 28-4" {...line} stroke="#fff" />
+    </>
+  ),
+  shoes: (
+    <>
+      <path d="M10 92V54c10-8 24-8 34 2 8 14 22 18 44 20 16 2 22 8 22 16z" fill="#3B3B3B" stroke={INK} strokeWidth={4} strokeLinejoin="round" /><path d="M10 92h100v8H42v8H10z" fill="#5B6B92" stroke={INK} strokeWidth={4} strokeLinejoin="round" /><path d="M44 58l-14 14M52 66L40 78" {...line} stroke="#fff" strokeWidth={3} />
+    </>
+  ),
+  plane: (
+    <>
+      <path d="M14 66c-8-8-8-18-6-26l12 2 10 14h28L42 18h14l28 38h20c14 0 14 18 0 18H84L56 104H42l14-30H26c-6 0-10-4-12-8z" fill="#fff" stroke={INK} strokeWidth={4} strokeLinejoin="round" />{[66, 78, 90].map((x) => <circle key={x} cx={x} cy={64} r={2.6} fill={INK} />)}
+    </>
+  ),
+  ferry: (
+    <>
+      <path d="M0 88h120v28H0z" fill="#8FB4FF" /><path d="M34 34h54v16H34z" fill="#CFE3FF" stroke={INK} strokeWidth={4} strokeLinejoin="round" /><path d="M22 50h78v20H22z" fill="#fff" stroke={INK} strokeWidth={4} strokeLinejoin="round" />{[32, 48, 64, 80].map((x) => <circle key={x} cx={x + 4} cy={60} r={4} fill="#8FB4FF" stroke={INK} strokeWidth={3} />)}
+      <path d="M62 14h16v20H62z" fill="#E0442E" stroke={INK} strokeWidth={4} strokeLinejoin="round" /><path d="M6 70h108l-14 28H20z" fill="#5E93E8" stroke={INK} strokeWidth={4} strokeLinejoin="round" /><path d="M4 108c8-6 16-6 24 0s16 6 24 0 16-6 24 0 16 6 24 0 10-6 16-2" {...line} stroke="#fff" />
+    </>
+  ),
+  train: (
+    <>
+      <path d="M26 92V34c0-28 68-28 68 0v58z" fill="#2E8B57" stroke={INK} strokeWidth={4} strokeLinejoin="round" /><path d="M36 40h48v24H36z" fill="#CFE3FF" stroke={INK} strokeWidth={4} strokeLinejoin="round" /><path d="M60 40v24" {...line} /><circle cx={40} cy={78} r={6} fill="#FFD23F" stroke={INK} strokeWidth={3} /><circle cx={80} cy={78} r={6} fill="#FFD23F" stroke={INK} strokeWidth={3} /><path d="M40 92l-16 20M80 92l16 20M32 102h56" {...line} strokeWidth={5} />
+    </>
+  ),
+  passport: (
+    <>
+      <rect x={24} y={8} width={72} height={104} rx={7} fill="#7A2E3A" stroke={INK} strokeWidth={4} strokeLinejoin="round" /><circle cx={60} cy={52} r={20} {...line} stroke="#FFD23F" /><path d="M40 52h40M60 32c-14 12-14 28 0 40M60 32c14 12 14 28 0 40" {...line} stroke="#FFD23F" strokeWidth={3} /><path d="M42 90h36" {...line} stroke="#FFD23F" /><path d="M46 22h28" {...line} stroke="#FFD23F" />
+    </>
+  ),
+  camera: (
+    <>
+      <path d="M10 38h26l8-14h32l8 14h26v62H10z" fill="#5B6B92" stroke={INK} strokeWidth={4} strokeLinejoin="round" /><circle cx={60} cy={67} r={23} fill="#fff" stroke={INK} strokeWidth={4} /><circle cx={60} cy={67} r={13} fill="#5E93E8" stroke={INK} strokeWidth={4} /><path d="M92 50h8" {...line} stroke="#FFD23F" strokeWidth={7} />
+    </>
+  ),
+  tent: (
+    <>
+      <path d="M2 96h116v18H2z" fill="#7CC48A" stroke={INK} strokeWidth={4} strokeLinejoin="round" /><path d="M60 20l48 80H12z" fill="#FF8A3D" stroke={INK} strokeWidth={4} strokeLinejoin="round" /><path d="M60 44l18 56H42z" fill="#5B6B92" stroke={INK} strokeWidth={4} strokeLinejoin="round" /><path d="M60 20l-6-10M60 20l6-10" {...line} />
+    </>
+  ),
+  hotel: (
+    <>
+      <rect x={20} y={28} width={80} height={84} fill="#FFE3D1" stroke={INK} strokeWidth={4} strokeLinejoin="round" /><rect x={26} y={6} width={68} height={24} rx={4} fill="#E0442E" stroke={INK} strokeWidth={4} strokeLinejoin="round" /><text x={60} y={24} textAnchor="middle" fontSize={16} fontWeight={700} fill="#fff">HOTEL</text>
+      {[38, 58].map((y) => [29, 52, 75].map((x) => <rect key={`${x}-${y}`} x={x} y={y} width={15} height={13} fill="#8FB4FF" stroke={INK} strokeWidth={3} />))}<path d="M46 112V82h28v30M60 82v30" fill="#fff" stroke={INK} strokeWidth={4} strokeLinejoin="round" /><path d="M8 112h104" {...line} />
+    </>
+  ),
+  cottage: (
+    <>
+      <path d="M2 98h116v16H2z" fill="#7CC48A" stroke={INK} strokeWidth={4} strokeLinejoin="round" /><path d="M80 40V18h12v32" fill="#C68A5B" stroke={INK} strokeWidth={4} strokeLinejoin="round" /><path d="M22 100V56h76v44z" fill="#FFF8E7" stroke={INK} strokeWidth={4} strokeLinejoin="round" /><path d="M10 60l50-40 50 40z" fill="#B0713F" stroke={INK} strokeWidth={4} strokeLinejoin="round" /><path d="M50 100V74c0-10 20-10 20 0v26z" fill="#2E8B57" stroke={INK} strokeWidth={4} strokeLinejoin="round" /><path d="M30 68h13v13H30zM77 68h13v13H77z" fill="#8FB4FF" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+    </>
+  ),
 };
 
-function draw(id: string): ReactNode | undefined {
+/** The drawing on its own, 120 by 120, to use inside another one. */
+export function draw(id: string): ReactNode | undefined {
   const [kind, a, b] = id.split("-");
   if (kind === "clock") return clock(Number(a), Number(b));
   if (kind === "day") return day(a);
