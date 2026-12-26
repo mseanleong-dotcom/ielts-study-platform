@@ -16,6 +16,12 @@ import { GREEN } from "./pre-units/our-green-weekend";
 import { WORK } from "./pre-units/people-at-work";
 import { SCREENS } from "./pre-units/screens-and-songs";
 import { TOUCH } from "./pre-units/staying-in-touch";
+import { CHOICES } from "./pre-units/healthy-choices";
+import { FRIENDS } from "./pre-units/friends-and-feelings";
+import { LANGUAGES } from "./pre-units/one-family-three-languages";
+import { LEARN } from "./pre-units/ways-to-learn";
+import { STRANGE } from "./pre-units/a-strange-evening";
+import { THEN } from "./pre-units/then-and-now";
 import { INVITED } from "./pre-units/you-are-invited";
 import { SOUNDS, wordSegment } from "./sounds";
 import type { DrillItem, Option, QuestionType, ScriptLine, VoiceSpec } from "./types";
@@ -61,10 +67,13 @@ export type Timeline = {
 
 export type SoundPoint = { title: string; rule: string; groups: { name: string; words: string[] }[] };
 
-/** One sound and its spellings, then a second pronunciation point. Words use the [marks] from sounds.ts. */
-export type PreSounds = {
-  ipa: string;
-  /** A word everyone knows that has the sound. */
+/**
+ * Stage 1: one sound and its spellings, then a second pronunciation point.
+ * Stage 2: a point about speaking clearly, with a title in place of the sound's symbol.
+ * Words use the [marks] from sounds.ts.
+ */
+export type PreSounds = ({ ipa: string; title?: undefined } | { title: string; ipa?: undefined }) & {
+  /** A word everyone knows that has the sound, or shows the point. */
   keyWord: string;
   how: string;
   spellings: { letters: string; words: string[] }[];
@@ -524,7 +533,7 @@ const MY_DAY: PreUnit = {
   },
 };
 
-export const PRE_UNITS: PreUnit[] = [FAMILY, MY_DAY, RULES, ROOM, FOOD, HOBBIES, WAY, OUTFIT, SHOP, ACTIVE, HEALTH, WEATHER, TRIP, TRANSPORT, SCREENS, TOUCH, FEELINGS, INVITED, WORK, GREEN];
+export const PRE_UNITS: PreUnit[] = [FAMILY, MY_DAY, RULES, ROOM, FOOD, HOBBIES, WAY, OUTFIT, SHOP, ACTIVE, HEALTH, WEATHER, TRIP, TRANSPORT, SCREENS, TOUCH, FEELINGS, INVITED, WORK, GREEN, FRIENDS, THEN, LEARN, LANGUAGES, STRANGE, CHOICES];
 
 export const getPreUnit = (slug: string) => PRE_UNITS.find((u) => u.slug === slug);
 

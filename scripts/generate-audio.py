@@ -76,6 +76,9 @@ SAY = [
     (r"\benvironment\b", "\u025bnv\u02c8a\u026a", "\u026anv\u02c8a\u026a"),
     (r"\bLisbon\b", "l\u02c8\u026asb\u0259n", "l\u02c8\u026azb\u0259n"),
     (r"\bexpensive\b", "\u025bksp\u02c8\u025bns", "\u026aksp\u02c8\u025bns"),
+    # The habit in the past has the sound /s/; the dictionary gives the /z/ of "I used a pen".
+    (r"(?<!was )(?<!were )(?<!is )(?<!are )\b[Uu]sed to\b", "j\u02c8u\u02d0zd", "j\u02c8u\u02d0st"),
+    (r"\buse to\b", "j\u02c8u\u02d0z", "j\u02c8u\u02d0s"),
     # The verb, not the noun.
     (r"\bships use\b", "\u0283\u02c8\u026aps j\u02c8u\u02d0s", "\u0283\u02c8\u026aps j\u02c8u\u02d0z"),
 ]

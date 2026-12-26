@@ -23,10 +23,8 @@ export default async function PreSkillPage({ params }: PageProps<"/pre-ielts/pra
         <h1>{found.name}</h1>
         <p>{found.blurb} Each one is part of a unit, so do the unit&apos;s words first if the topic is new.</p>
       </section>
-      <section>
-        <PreSkillUnits skill={found.id} />
-        {found.id === "sounds" && <p><Link href="/pre-ielts/sound-chart">See all 44 sounds of English</Link></p>}
-      </section>
+      <PreSkillUnits skill={found.id} />
+      {found.id === "sounds" && <p><Link href="/pre-ielts/sound-chart">See all 44 sounds of English</Link></p>}
     </div>
   );
 }

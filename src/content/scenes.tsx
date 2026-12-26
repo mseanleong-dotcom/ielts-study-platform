@@ -1043,6 +1043,175 @@ const SCENES: Record<string, { label: string; art: ReactNode }> = {
       </>
     ),
   },
+  "friends-phone": {
+    label: "A phone with a message on it, in front of a cinema in the evening",
+    art: (
+      <>
+        <Back fill="#3D4C78" /><path d="M150 196V60h156v136z" fill="#E0442E" {...s} /><path d="M140 40h176v36H140z" fill="#FFD23F" {...s} />
+        {[156, 180, 204, 228, 252, 276, 300].map((x) => <circle key={x} cx={x} cy={58} r={6} fill="#fff" {...s} />)}
+        <path d="M168 94h40v54h-40zM248 94h40v54h-40z" fill="#CFE3FF" {...s} /><path d="M216 196v-62h26v62z" fill="#14295E" {...s} /><path d="M180 108l16 12-16 12zM258 108h20M258 120h20M258 132h12" {...line} /><Ground y={194} fill="#8E9BBB" />
+        <rect x={34} y={30} width={98} height={172} rx={14} fill="#14295E" stroke="#fff" strokeWidth={3} /><rect x={42} y={46} width={82} height={136} rx={4} fill="#fff" {...s} />
+        <path d="M50 60h60v46H64l-14 11z" fill="#BFE3C5" {...s} /><path d="M60 73h40M60 84h40M60 95h24" {...line} /><path d="M62 128h54v34l-10-8H62z" fill="#FFE9A8" {...s} /><path d="M72 141h32" {...line} /><circle cx={83} cy={192} r={4} fill="#fff" />
+      </>
+    ),
+  },
+  "friends-fridge": {
+    label: "A note on the door of a fridge",
+    art: (
+      <>
+        <Back fill="#FFE3D1" /><Ground y={192} fill="#C68A5B" /><path d="M0 116h84v80H0zM250 116h70v80h-70z" fill="#8FB4FF" {...s} /><path d="M0 104h90v14H0zM244 104h76v14h-76z" fill="#fff" {...s} />
+        <path d="M22 104V74h32v30zM54 82c14 0 14 16 0 16" fill="#FFD23F" {...s} /><path d="M268 104V62l8-10h14l8 10v42z" fill="#fff" {...s} /><path d="M268 78h30" {...line} stroke="#5E93E8" strokeWidth={7} />
+        <rect x={98} y={12} width={138} height={188} rx={12} fill="#E6EBF7" {...s} /><path d="M98 72h138M112 34v24M112 90v40" {...line} strokeWidth={5} />
+        <g transform="rotate(-4 176 120)"><Notice x={134} y={86} w={82} h={84} fill="#FFF1B8" /><circle cx={175} cy={90} r={6} fill="#E0442E" {...s} /></g>
+        <path d="M150 34h18v18h-18z" fill="#7CC48A" {...s} /><circle cx={202} cy={44} r={10} fill="#FF8A3D" {...s} />
+      </>
+    ),
+  },
+  "friends-board": {
+    label: "A notice board on the wall of a school canteen",
+    art: (
+      <>
+        <Back fill="#FFF1B8" /><rect x={54} y={14} width={212} height={108} rx={6} fill="#C68A5B" {...s} />
+        <Notice x={116} y={24} w={92} h={86} /><Notice x={68} y={30} w={38} h={44} fill="#BFE3C5" /><Notice x={218} y={36} w={38} h={52} fill="#FFE3D1" />
+        {[162, 87, 237].map((x, i) => <circle key={x} cx={x} cy={[28, 34, 40][i]} r={4} fill="#E0442E" {...s} strokeWidth={2} />)}
+        <Ground y={196} fill="#D5D9E4" /><path d="M24 150h272v14H24z" fill="#5E93E8" {...s} /><path d="M52 164v42M268 164v42" {...line} strokeWidth={8} />
+        <path d="M78 150c0-22 48-22 48 0z" fill="#FFD23F" {...s} /><path d="M66 150h72" {...line} strokeWidth={5} /><path d="M176 122h20l-3 28h-14z" fill="#FF8A3D" {...s} /><path d="M222 138a11 11 0 1 0 22 0c0-12-22-12-22 0z" fill="#E0442E" {...s} /><path d="M233 129l4-9" {...line} />
+        <path d="M42 206h48M136 206h48M230 206h48" {...line} strokeWidth={7} />
+      </>
+    ),
+  },
+  "friends-laptop": {
+    label: "A laptop on a desk, next to an open birthday card",
+    art: (
+      <>
+        <Back fill="#D9C8F0" /><Ground y={166} fill="#C68A5B" />
+        <rect x={34} y={54} width={156} height={102} rx={8} fill="#14295E" {...s} /><rect x={42} y={62} width={140} height={86} rx={3} fill="#fff" {...s} /><path d="M54 78h60M54 94h112M54 108h96M54 122h112M54 136h40" {...line} /><path d="M18 156h188l14 18H4z" fill="#D5D9E4" {...s} /><path d="M34 165h154" {...line} strokeWidth={5} strokeDasharray="1 11" />
+        <path d="M226 178V86l38 14v92z" fill="#FFB3A0" {...s} /><path d="M264 100l38-14v92l-38 14z" fill="#fff" {...s} /><path d="M274 118l18-6M274 134l18-6M274 150l12-4" {...line} /><path d="M236 146v-20l18 6v20zM240 124v-10M250 128v-10" fill="#FFD23F" {...s} />
+        <circle cx={262} cy={40} r={17} fill="#FFD23F" {...s} /><path d="M262 40V28M262 40l8 5" {...line} />
+      </>
+    ),
+  },
+  "friends-group": {
+    label: "Photos of four friends on a table, next to scissors",
+    art: (
+      <>
+        <Back fill="#BFE3C5" />
+        {([[16, 18, -5, "#FF8A3D", 0, "#4A2C1A", "long"], [118, 14, 4, "#5E93E8", 2, "#2B1B14", "short"], [218, 22, -3, "#FFD23F", 1, "#2B2233", "bun"], [58, 114, 5, "#E0442E", 0, "#8A5A36", "curly"]] as const).map(([x, y, turn, shirt, skin, hair, style]) => (
+          <g key={x} transform={`rotate(${turn} ${x + 42} ${y + 46})`}><rect x={x} y={y} width={84} height={92} rx={3} fill="#fff" {...s} /><rect x={x + 8} y={y + 8} width={68} height={64} fill="#CFE3FF" {...s} /><g transform={`translate(${x + 42} ${y + 40}) scale(.41)`}><Person x={0} y={0} shirt={shirt} skin={skin} hair={hair} style={style} /></g></g>
+        ))}
+        <g transform="translate(228 168) rotate(-24)"><path d="M-10-6l64-26M-10 6l64 14" {...line} stroke="#8E9BBB" strokeWidth={8} /><circle cx={-26} cy={-14} r={13} {...line} stroke="#E0442E" strokeWidth={7} /><circle cx={-26} cy={14} r={13} {...line} stroke="#E0442E" strokeWidth={7} /><circle cx={0} cy={0} r={4} fill={INK} /></g>
+      </>
+    ),
+  },
+  "homes-country": {
+    label: "Different homes in the countryside: a cottage, a farmhouse, a block of flats by the sea and a wooden house by a lake",
+    art: (
+      <>
+        <Back fill="#CFE3FF" /><Sun x={294} y={24} r={12} /><path d="M0 84c40-26 100-26 160 0v28H0z" fill="#9FD3A8" {...s} /><path d="M52 98V64h56v34z" fill="#fff" {...s} /><path d="M42 68l38-34 38 34z" fill="#E0442E" {...s} /><path d="M74 98V78h14v20z" fill="#5E93E8" {...s} /><path d="M100 48V30h10v26" fill="#C68A5B" {...s} />
+        <path d="M160 88h160v24H160z" fill="#7CC48A" {...s} /><path d="M184 98V50h84v48z" fill="#FFD9B8" {...s} /><path d="M176 54l18-26h64l18 26z" fill="#C2410C" {...s} /><path d="M196 62h14v14h-14zM242 62h14v14h-14zM219 98V72h14v26z" fill="#fff" {...s} /><path d="M284 98V66c0-14 24-14 24 0v32z" fill="#E0442E" {...s} />
+        <path d="M0 112h160v108H0z" fill="#FFE9A8" {...s} /><path d="M0 186h160v34H0z" fill="#5E93E8" {...s} /><path d="M46 186v-62h68v62z" fill="#fff" {...s} />{[132, 150, 168].map((y) => <path key={y} d={`M54 ${y}h52v8H54z`} fill="#8FB4FF" {...s} strokeWidth={2} />)}<path d="M12 204c8-6 16-6 24 0s16 6 24 0M96 204c8-6 16-6 24 0s16 6 24 0" {...line} stroke="#fff" />
+        <path d="M160 112h160v108H160z" fill="#9FD3A8" {...s} /><path d="M160 184h160v36H160z" fill="#8FB4FF" {...s} /><path d="M200 184v-34h60v34z" fill="#C68A5B" {...s} /><path d="M190 154l40-28 40 28z" fill="#8A5A36" {...s} /><path d="M200 162h60M200 173h60" {...line} strokeWidth={2} /><path d="M222 184v-22h16v22z" fill="#FFD23F" {...s} /><Tree x={294} y={182} /><path d="M176 200h40l-8 10h-24z" fill="#FF6B1A" {...s} />
+        <path d="M160 0v220M0 112h320" {...line} stroke="#fff" strokeWidth={6} />
+      </>
+    ),
+  },
+  "homes-town": {
+    label: "Different homes: city flats, a low house with a garden, a house on a hill and a tall stone tower",
+    art: (
+      <>
+        <Back fill="#CFE3FF" />
+        <path d="M14 110V36h38v74zM58 110V14h44v96zM108 110V48h38v62z" fill="#FFE3D1" {...s} />{[[22, 46], [36, 46], [22, 66], [36, 66], [68, 26], [84, 26], [68, 46], [84, 46], [68, 66], [84, 66], [116, 58], [130, 58], [116, 78], [130, 78]].map(([x, y]) => <path key={`${x}${y}`} d={`M${x} ${y}h8v10h-8z`} fill="#FFD23F" {...s} strokeWidth={2} />)}
+        <path d="M160 88h160v24H160z" fill="#7CC48A" {...s} /><path d="M180 98V62h120v36z" fill="#fff" {...s} /><path d="M170 66l18-26h104l18 26z" fill="#5B6B92" {...s} /><path d="M228 98V70h20v28z" fill="#2E8B57" {...s} /><path d="M194 72h22v14h-22zM262 72h22v14h-22z" fill="#8FB4FF" {...s} />
+        <path d="M0 220v-24c30-50 60-62 84-62s50 16 76 62v24z" fill="#7CC48A" {...s} /><path d="M56 154v-26h52v26z" fill="#FFD23F" {...s} /><path d="M48 132l34-18 34 18z" fill="#E0442E" {...s} /><path d="M76 154v-16h12v16z" fill="#fff" {...s} /><path d="M82 156c-20 18 20 26-4 62" {...line} stroke="#fff" strokeWidth={6} />
+        <path d="M160 190h160v30H160z" fill="#5E93E8" {...s} /><path d="M176 220c6-26 50-34 72-34s54 8 60 34z" fill="#D5D9E4" {...s} /><path d="M222 190l6-60h32l6 60z" fill="#C9CDD8" {...s} /><path d="M218 130h52v-12h-10v6h-10v-6h-12v6h-10v-6h-10z" fill="#8E9BBB" {...s} />{[142, 158, 174].map((y) => <path key={y} d={`M240 ${y}h8v9h-8z`} fill={INK} />)}
+        <path d="M160 0v220M0 112h320" {...line} stroke="#fff" strokeWidth={6} />
+      </>
+    ),
+  },
+  "old-photo": {
+    label: "An old family photo: a woman with white hair in a long blue dress and a boy in a cap, both smiling, in front of a cottage. There are hills behind the house, two chickens on the left, an old bicycle by the wall on the right, and an oil lamp in the window",
+    art: (
+      <>
+        <Back fill="#C68A5B" /><rect x={8} y={8} width={304} height={204} fill="#FFF8E7" {...s} /><rect x={18} y={18} width={284} height={184} fill="#E9E1C9" {...s} />
+        <path d="M18 92c50-50 90-40 130-18 40-40 100-40 154 10v40H18z" fill="#B9C7A2" {...s} />
+        <path d="M74 156V76h172v80z" fill="#FFF8E7" {...s} /><path d="M60 82l28-44h144l28 44z" fill="#B0713F" {...s} />
+        <path d="M88 94h36v32H88z" fill="#CFE3FF" {...s} /><path d="M98 126v-6h16v6zM102 120c-4-16 12-16 8 0z" fill="#FFD23F" {...s} strokeWidth={2} />
+        <path d="M19 152h282v49H19z" fill="#B9A97C" {...s} />
+        <g transform="translate(152 104) scale(.62)"><path d="M-36 78c0-34 12-46 36-46s36 12 36 46l10 70h-92z" fill="#5E93E8" {...s} /><Person x={0} y={0} skin={0} shirt="#5E93E8" hair="#F3F3F3" style="bun" /></g>
+        <g transform="translate(204 124) scale(.55)"><path d="M-22 74h18v50h-18zM4 74h18v50H4z" fill="#5B6B92" {...s} /><Person x={0} y={0} skin={0} shirt="#FFF1B8" hair="#8A5A36" style="short"><path d="M-25-6c0-26 50-26 50 0z" fill="#5B6B92" {...s} /><path d="M20-6h16" {...line} strokeWidth={6} /></Person></g>
+        <g transform="translate(262 164)"><circle cx={-16} cy={8} r={16} {...line} /><circle cx={20} cy={8} r={16} {...line} /><path d="M-16 8l10-22h18L2 8h-18M2 8l-10-27M20 8L11-22h9M-14-20h12" {...line} stroke="#3B3B3B" strokeWidth={4} /></g>
+        {[[44, 176, "#fff"], [82, 188, "#A66A3F"]].map(([x, y, fill]) => <g key={x} transform={`translate(${x} ${y})`}><path d="M-14-4c8 6 14 0 16-10 8-4 12 0 12 6-2 12-10 16-18 14s-10-6-10-10z" fill={String(fill)} {...s} /><path d="M8-16l2-6 4 6" fill="#E0442E" {...s} strokeWidth={2} /><path d="M14-9l6 2M-4 6v8M2 6v8" {...line} strokeWidth={2.5} /><circle cx={10} cy={-10} r={1.6} fill={INK} /></g>)}
+      </>
+    ),
+  },
+  "study-desk": {
+    label: "A girl at a desk with an open book, at night",
+    art: (
+      <>
+        <Back fill="#5B6B92" /><rect x={196} y={16} width={98} height={76} rx={4} fill="#14295E" {...s} /><path d="M262 30a17 17 0 1 0 14 26 14 14 0 0 1-14-26z" fill="#FFD23F" /><path d="M245 16v76M196 54h98" {...line} stroke="#fff" strokeWidth={4} />
+        <circle cx={48} cy={44} r={26} fill="#fff" {...s} /><path d="M48 44V26M48 44l-6-14" {...line} strokeWidth={4} />
+        <path d="M250 176L208 98l52-22 58 100z" fill="#FFF1B8" opacity={0.35} />
+        <Person x={142} y={92} skin={2} shirt="#FFD23F" hair="#2B1B14" style="curly" />
+        <path d="M0 170h320v50H0z" fill="#C68A5B" {...s} />
+        <path d="M142 162c-14-9-34-9-50-3v42c16-6 36-6 50 3 14-9 34-9 50-3v-42c-16-6-36-6-50 3z" fill="#fff" {...s} /><path d="M142 162v42M102 172c10-3 20-3 30 1M102 184c10-3 20-3 30 1M152 173c10-4 20-4 30-1M152 185c10-4 20-4 30-1" {...line} strokeWidth={2.5} />
+        <path d="M246 176h54v10h-54zM273 176v-52l-26-22" {...line} strokeWidth={6} /><path d="M228 108l22-26 20 18-24 24z" fill="#FF6B1A" {...s} />
+        <path d="M18 172h46v-14H18zM22 158h40v-14H22zM16 144h44v-14H16z" fill="#7CC48A" {...s} /><path d="M22 158h40v-14H22z" fill="#E0442E" {...s} />
+      </>
+    ),
+  },
+  "family-table": {
+    label: "A family of four talking at the dinner table",
+    art: (
+      <>
+        <Back fill="#FFE9A8" /><path d="M160 0v18" {...line} strokeWidth={5} /><path d="M126 40c0-28 68-28 68 0z" fill="#E0442E" {...s} />
+        <Person x={46} y={96} skin={1} shirt="#7CC48A" hair="#2B1B14" style="curly" /><Person x={122} y={108} skin={1} shirt="#FF8A3D" hair="#2B1B14" style="long" /><Person x={198} y={108} skin={0} shirt="#5E93E8" hair="#2B1B14" style="short" /><Person x={274} y={96} skin={0} shirt="#D9C8F0" hair="#14295E" style="bun" />
+        <path d="M66 22h42v28H88l-10 10V50H66z" fill="#fff" {...s} /><path d="M212 22h42v28h-12v10l-10-10h-20z" fill="#fff" {...s} /><path d="M76 32h22M76 41h14M222 32h22M222 41h14" {...line} strokeWidth={2.5} />
+        <path d="M0 162h320v58H0z" fill="#fff" {...s} /><path d="M0 182h320" {...line} stroke="#FFB3A0" strokeWidth={6} />
+        <path d="M128 164h64c0 24-12 30-32 30s-32-6-32-30z" fill="#5B6B92" {...s} /><path d="M136 164c4-14 14-10 18-4 6-10 16-8 18 0 6-6 12-2 14 4z" fill="#7CC48A" {...s} />
+        {[44, 98, 222, 276].map((x) => <g key={x}><ellipse cx={x} cy={196} rx={22} ry={9} fill="#CFE3FF" {...s} /><path d={`M${x - 10} 194c4-10 16-10 20 0z`} fill="#fff" {...s} strokeWidth={2} /></g>)}
+      </>
+    ),
+  },
+  "strange-house": {
+    label: "A dark, empty house at night, with a small yellow light in one window",
+    art: (
+      <>
+        <Back fill="#2C3A66" /><path d="M56 22a22 22 0 1 0 20 32 18 18 0 0 1-20-32z" fill="#FFF1B8" />{[[110, 24], [20, 80], [280, 30], [300, 84], [210, 18]].map(([x, y]) => <circle key={x} cx={x} cy={y} r={2.5} fill="#FFF1B8" />)}
+        <path d="M0 176h320v44H0z" fill="#3E6B52" {...s} /><path d="M92 182V84h136v98z" fill="#7F8BB0" {...s} /><path d="M78 88l82-58 82 58z" fill="#4A5580" {...s} /><path d="M200 60V34h16v38" fill="#4A5580" {...s} />
+        <path d="M108 100h34v28h-34zM178 100h34v28h-34zM108 142h34v28h-34z" fill="#14295E" {...s} /><path d="M178 100h34v28h-34z" fill="#FFD23F" {...s} /><path d="M195 100v28M125 100v28M125 142v28" {...line} />
+        <path d="M172 182v-42h26v42z" fill="#8A5A36" {...s} /><circle cx={192} cy={162} r={2.6} fill="#FFD23F" /><path d="M160 220l12-38h26l16 38z" fill="#8E9BBB" {...s} />
+        <path d="M268 178v-66M268 142l26-28M268 128l-20-24M294 114l2-18M294 114l14-4M248 104l-10-4M268 112l4-20" {...line} stroke="#14295E" strokeWidth={6} />
+        {[10, 34, 58].map((x) => <path key={x} d={`M${x} 196v-34l8-9 8 9v34z`} fill="#C9CDD8" {...s} />)}<path d="M4 172h76" {...line} />
+      </>
+    ),
+  },
+  "class-walk": {
+    label: "Students and a teacher walking round a sports field, under the moon in a morning sky",
+    art: (
+      <>
+        <Back fill="#CFE3FF" /><circle cx={254} cy={44} r={24} fill="#fff" {...s} /><circle cx={246} cy={38} r={4} fill="#D5D9E4" /><circle cx={262} cy={50} r={5} fill="#D5D9E4" /><Cloud x={30} y={50} />
+        <Ground y={110} /><path d="M-10 216c0-70 90-90 170-90s170 20 170 90z" fill="#E08A5B" {...s} /><path d="M50 220c4-44 60-56 110-56s106 12 110 56z" fill="#7CC48A" {...s} /><path d="M20 220c4-58 70-76 140-76s136 18 140 76" {...line} stroke="#fff" />
+        <path d="M14 110V74h70v36zM8 78l41-24 41 24z" fill="#FFE9A8" {...s} /><path d="M42 110V88h14v22z" fill="#5E93E8" {...s} />
+        {([[78, 128, "#FF8A3D", 0, "#4A2C1A", "long"], [130, 116, "#5E93E8", 2, "#2B1B14", "short"], [184, 116, "#FFD23F", 1, "#2B2233", "bun"], [238, 128, "#E0442E", 0, "#8A5A36", "curly"]] as const).map(([x, y, shirt, skin, hair, style], i) => (
+          <g key={x} transform={`translate(${x} ${y}) scale(.5)`}><path d={i % 2 ? "M-10 76l-18 48M10 76l16 44" : "M-10 76l14 48M10 76l-16 46"} {...line} strokeWidth={13} /><Person x={0} y={0} shirt={shirt} skin={skin} hair={hair} style={style} glasses={i === 2} /></g>
+        ))}
+      </>
+    ),
+  },
+  "healthy-ideas": {
+    label: "Five ideas: fruit in the canteen, a bike club, lessons that start later, a day without phones and a swimming lesson",
+    art: (
+      <>
+        <Back fill="#fff" /><path d="M0 0h106v110H0z" fill="#FFE9A8" /><path d="M106 0h108v110H106z" fill="#CFE3FF" /><path d="M214 0h106v110H214z" fill="#D9C8F0" /><path d="M0 110h160v110H0z" fill="#FFE3D1" /><path d="M160 110h160v110H160z" fill="#8FB4FF" />
+        <path d="M20 62h66c0 24-12 32-33 32S20 86 20 62z" fill="#5E93E8" {...s} /><circle cx={40} cy={50} r={14} fill="#E0442E" {...s} /><circle cx={66} cy={50} r={14} fill="#FF8A3D" {...s} /><path d="M40 36l4-8M28 62c20 10 44 8 58-18-10 4-26 8-34 18z" fill="#FFD23F" {...s} />
+        <g transform="translate(158 66)"><circle cx={-24} cy={8} r={19} fill="#fff" {...s} /><circle cx={26} cy={8} r={19} fill="#fff" {...s} /><path d="M-24 8l14-30h28L4 8h-28M4 8l-14-36M26 8L15-34h12M-18-30h16" {...line} stroke="#E0442E" strokeWidth={5} /></g>
+        <circle cx={267} cy={58} r={32} fill="#fff" {...s} /><path d="M267 58V38M267 58l16 10M244 26l-10 10M290 26l10 10" {...line} strokeWidth={5} /><path d="M284 84l12 0-12 14h12" {...line} />
+        <rect x={56} y={122} width={48} height={86} rx={8} fill="#14295E" {...s} /><rect x={62} y={132} width={36} height={60} fill="#CFE3FF" {...s} /><path d="M34 200l92-70" {...line} stroke="#E0442E" strokeWidth={9} />
+        <path d="M184 168c18-10 34-10 50-2" {...line} stroke={SKIN[1]} strokeWidth={15} /><path d="M232 164c8-24 26-32 42-18" {...line} stroke={SKIN[1]} strokeWidth={10} /><circle cx={250} cy={168} r={15} fill={SKIN[1]} {...s} /><path d="M235 166c0-22 30-22 30-2z" fill="#FFD23F" {...s} /><path d="M160 184c12-8 20-8 30 0s20 8 30 0 20-8 30 0 20 8 30 0 20-8 40 0v36H160z" fill="#5E93E8" {...s} /><path d="M184 204c8-6 16-6 24 0s16 6 24 0 16-6 24 0" {...line} stroke="#fff" />
+        <path d="M106 0v110M214 0v110M0 110h320M160 110v110" {...line} stroke="#fff" strokeWidth={6} />
+      </>
+    ),
+  },
 };
 
 export const hasScene = (id: string) => id in SCENES;

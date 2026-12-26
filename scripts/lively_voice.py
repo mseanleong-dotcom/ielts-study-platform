@@ -32,9 +32,9 @@ USUAL_PITCH = 195  # Hz
 
 ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
 TENS = "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()
-ORDINALS = {"1st": "first", "2nd": "second", "3rd": "third", "5th": "fifth", "9th": "ninth"}
+ORDINALS = {"1st": "first", "2nd": "second", "3rd": "third", "5th": "fifth", "9th": "ninth", "12th": "twelfth"}
 # Other ways that a recogniser writes the same words.
-SAME = {"ok": "okay", "onto": "ontoo", "dolby": "dalby",  "favourite": "favorite", "colour": "color", "centre": "center", "practise": "practice", "programme": "program", "grey": "gray", "mum": "mom", "theatre": "theater", "metres": "meters", "kilometres": "kilometers", "jon": "john", "caf\u00e9": "cafe", "hi": "high", "to": "too", "two": "too", "by": "buy", "bye": "buy", "for": "four"}
+SAME = {"ok": "okay", "onto": "ontoo", "dolby": "dalby",  "favourite": "favorite", "colour": "color", "centre": "center", "practise": "practice", "programme": "program", "grey": "gray", "mum": "mom", "theatre": "theater", "metres": "meters", "kilometres": "kilometers", "jon": "john", "neighbors": "neighbours", "may": "mei", "mae": "mei", "caf\u00e9": "cafe", "hi": "high", "to": "too", "two": "too", "by": "buy", "bye": "buy", "for": "four"}
 
 
 def number(m):
@@ -51,7 +51,8 @@ def plain(text):
     text = text.lower().replace("\u2019", "'").replace("-", " ")
     text = re.sub(r"\b(\d\d?)[: .]?(\d\d)\b(?! dollars)", lambda m: m.group(0) if len(m.group(0)) < 4 else f"{m.group(1)} {m.group(2)}", text)
     text = re.sub(r"\$(\d+)", r"\1 dollars", text)
-    text = re.sub(r"\b\d(st|nd|rd|th)\b", lambda m: ORDINALS.get(m.group(0), m.group(0)), text)
+    text = re.sub(r"\u00a3(\d+)", r"\1 pounds", text)
+    text = re.sub(r"\b\d+(st|nd|rd|th)\b", lambda m: ORDINALS.get(m.group(0), m.group(0)), text)
     text = re.sub(r"\d+", number, text)
     for short, full in {"'re": " are", "'m": " am", "'ll": " will", "'ve": " have"}.items():
         text = text.replace(short, full)

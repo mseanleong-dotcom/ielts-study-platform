@@ -55,11 +55,25 @@ SAY = {
     "expensive": "\u026aksp\u02c8\u025bns\u026av",
     "welcome": "w\u02c8\u025blk\u0259m",
     "usually": "j\u02c8u\u02d0\u0292u\u0259li",
+    "used to": "j\u02c8u\u02d0st t\u0259",
+    "used to live": "j\u02c8u\u02d0st t\u0259 l\u02c8\u026av",
+    "used to play": "j\u02c8u\u02d0st t\u0259 pl\u02c8e\u026a",
+    "didn't use to play": "d\u02c8\u026adnt j\u02c8u\u02d0s t\u0259 pl\u02c8e\u026a",
+    "a lot of people": "\u0259 l\u02c8\u0252t \u0259v p\u02c8i\u02d0p\u0259l",
+    "black and white": "bl\u02c8ak \u0259n w\u02c8a\u026at",
+    "bread and butter": "b\u0279\u02c8\u025bd \u0259n b\u02c8\u028ct\u0259",
+    "translate": "t\u0279anzl\u02c8e\u026at",
+    "translation": "t\u0279anzl\u02c8e\u026a\u0283\u0259n",
+    "afternoon": "\u02cc\u0251\u02d0ft\u0259n\u02c8u\u02d0n",
+    "advanced": "\u0259dv\u02c8\u0251\u02d0nst",
+    "embarrassed": "\u026amb\u02c8a\u0279\u0259st",
+    "encourage": "\u026ank\u02c8\u028c\u0279\u026ad\u0292",
+    "explain": "\u026akspl\u02c8e\u026an",
 }
 # Words that sound the same, or that a recogniser writes another way.
 SAME = [{"their", "there", "theyre"}, {"week", "weak"}, {"son", "sun"}, {"write", "right"}, {"buy", "by", "bye"}, {"know", "no"}, {"three", "3"}, {"six", "6"}, {"gym", "jim"}, {"ten", "10"}, {"seven", "7"}, {"eight", "8", "ate"},
         {"where", "wear"}, {"wait", "weight"}, {"break", "brake"}, {"blue", "blew"}, {"here", "hear"}, {"red", "read"}, {"bear", "bare"}, {"pear", "pair", "pare"}, {"shoe", "shoo"}, {"great", "grate"}, {"bread", "bred"},
-        {"or", "oar"}, {"whose", "whos"}, {"sale", "sail"}, {"high", "hi"}, {"four", "for", "4"}, {"prize", "prise", "pries"}, {"right", "write"}, {"rained", "reigned"}, {"cheap", "cheep"}, {"beach", "beech"}, {"jeans", "genes", "gene"}, {"ball", "bawl"}, {"thirty", "30"}, {"cash", "cache"}, {"rest", "wrest"}, {"piece", "peace"}, {"meat", "meet"}, {"road", "rode"}, {"programme", "program"}, {"whole", "hole"}, {"build", "billed"}, {"sweet", "suite"}, {"floor", "flaw"}, {"tea", "t"}, {"practise", "practice"}, {"nose", "knows"}, {"new", "knew"}, {"day", "dei"}, {"key", "quay"}, {"teaches", "teachers"}, {"watches", "watchers"}, {"neighbour", "neighbor"}, {"grandparents", "grandparent's"}, {"parents", "parent's"}]
+        {"or", "oar"}, {"whose", "whos"}, {"sale", "sail"}, {"high", "hi"}, {"four", "for", "4"}, {"prize", "prise", "pries"}, {"right", "write"}, {"rained", "reigned"}, {"cheap", "cheep"}, {"beach", "beech"}, {"jeans", "genes", "gene"}, {"ball", "bawl"}, {"thirty", "30"}, {"cash", "cache"}, {"rest", "wrest"}, {"piece", "peace"}, {"meat", "meet"}, {"road", "rode"}, {"programme", "program"}, {"whole", "hole"}, {"build", "billed"}, {"sweet", "suite"}, {"floor", "flaw"}, {"tea", "t"}, {"practise", "practice"}, {"nose", "knows"}, {"new", "knew"}, {"day", "dei"}, {"key", "quay"}, {"teaches", "teachers"}, {"watches", "watchers"}, {"neighbour", "neighbor"}, {"grandparents", "grandparent's"}, {"parents", "parent's"}, {"apologise", "apologize"}, {"realise", "realize"}, {"realised", "realized"}, {"neighbourhood", "neighborhood"}, {"flu", "flew"}, {"course", "coarse"}, {"steak", "stake"}, {"lock", "loch", "locke"}, {"didn't use to play", "didn't used to play"}, {"I'd help", "I would help"}]
 # The phoneme recogniser's own symbols.
 HEARD = [
     (r"\u0259\u028a", "ow"), (r"e\u026a", "ej"), (r"a\u026a", "aj"), (r"a\u028a", "aw"), (r"\u0254\u026a", "oj"),
