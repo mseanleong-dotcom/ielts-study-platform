@@ -39,7 +39,7 @@ export const FIXED: PreUnit = {
       { letters: "n + it + on, off", words: ["tur[n it o]n", "tur[n it o]ff"] },
       { letters: "g + it + in", words: ["plu[g it i]n"] },
     ],
-    watchOut: "It always goes in the middle. We say \"pick it up\", never \"pick up it\".",
+    watchOut: "The word it always goes in the middle. We say \"pick it up\", never \"pick up it\".",
     extra: {
       title: "After a vowel sound",
       rule: "When a word ends with a vowel sound, a very small /w/ or /j/ joins it to the next word. You don't need to add it. It comes when you don't stop between the words.",

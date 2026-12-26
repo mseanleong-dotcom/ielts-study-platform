@@ -41,7 +41,7 @@ export const SHOPPING: PreUnit = {
     watchOut: "The n at the end of -teen is important. Say it clearly. If a person still doesn't understand, say the numbers one by one: \"thirteen, one three\".",
     extra: {
       title: "How to say prices",
-      rule: "For £2.50, you can say \"two pounds fifty\". In a shop, people often say only \"two fifty\". Don't say \"two pounds and fifty pence\". It's right, but it sounds slow.",
+      rule: "For £2.50, you can say \"two pounds fifty\". In a shop, people often say only \"two fifty\". \"Two pounds and fifty pence\" is right, too, but it sounds slow.",
       groups: [
         { name: "£2.50, £6.80", words: ["two pounds [fif]ty", "six pounds [eigh]ty"] },
         { name: "£3.15, £4.19", words: ["three pounds fif[teen]", "four pounds nine[teen]"] },
@@ -140,14 +140,14 @@ export const SHOPPING: PreUnit = {
     pictures: ["present-ideas"],
     points: ["Is each idea a good one? Why, or why not?", "Will the teacher use it?", "Is £50 enough?", "Which one is the best, and why?"],
     phrases: ["Shall we start with …?", "If we buy …, she'll …", "That's true, but …", "I don't think it's worth …", "So, shall we choose …?"],
-    model: "Shall we start with the flowers? They're beautiful, but if we buy flowers, she'll only have them for a week.\nThat's true. What about the cake? Everyone likes cake!\nYes, but it'll be gone in ten minutes. How about a book? She loves reading.\nIt's a nice idea, but we don't know which books she's already read. Unless we ask her, we might choose the wrong one.\nYou're right. The watch is lovely, but I don't think that we can afford a good one with fifty pounds. The quality won't be great.\nI agree. So there's the photo album. If everyone brings a photo and writes a few words, it'll be really personal. And it's cheap!\nBrilliant! She'll keep it for ever. So, shall we choose the album?\nYes, let's do that. And we can spend the rest of the money on a cake!",
+    model: "Shall we start with the flowers? They're beautiful, but if we buy flowers, she'll only have them for a week.\nThat's true. What about the cake? Everyone likes cake!\nYes, but it'll be gone in ten minutes. How about a book? She loves reading.\nIt's a nice idea, but we don't know what she's already read. Unless we ask her, we might choose the wrong book.\nYou're right. The watch is lovely, but I don't think that we can afford a good one with fifty pounds. The quality won't be great.\nI agree. So there's the photo album. If everyone brings a photo and writes a few words, it'll be really personal. And it's cheap!\nBrilliant! She'll keep it for ever. So, shall we choose the album?\nYes, let's do that. And we can spend the rest of the money on a cake!",
     modelRecording: {
       speakers: { Mia: GIRL, Tom: BOY },
       script: [
         { speaker: "Mia", text: "Shall we start with the flowers? They're beautiful, but if we buy flowers, she'll only have them for a week." },
         { speaker: "Tom", text: "That's true. What about the cake? Everyone likes cake!" },
         { speaker: "Mia", text: "Yes, but it'll be gone in ten minutes. How about a book? She loves reading." },
-        { speaker: "Tom", text: "It's a nice idea, but we don't know which books she's already read. Unless we ask her, we might choose the wrong one." },
+        { speaker: "Tom", text: "It's a nice idea, but we don't know what she's already read. Unless we ask her, we might choose the wrong book." },
         { speaker: "Mia", text: "You're right. The watch is lovely, but I don't think that we can afford a good one with fifty pounds. The quality won't be great." },
         { speaker: "Tom", text: "I agree. So there's the photo album. If everyone brings a photo and writes a few words, it'll be really personal. And it's cheap!" },
         { speaker: "Mia", text: "Brilliant! She'll keep it for ever. So, shall we choose the album?" },

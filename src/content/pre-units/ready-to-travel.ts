@@ -113,7 +113,7 @@ export const TRAVEL: PreUnit = {
       { prompt: "How are they going to travel to the island?", options: pics(["plane", "by plane"], ["ferry", "by ferry"], ["train", "by train"]), answers: ["B"], hint: "One way is too expensive, and they don't need another one.", why: "Flying costs too much, so they will take the ferry from the town.",
         recording: { speakers: { Woman: GIRL, Man: BOY }, script: [
           { speaker: "Woman", text: "I've looked at flights to the island, and they're really expensive in August." },
-          { speaker: "Man", text: "Then let's take the ferry. There's one every morning." },
+          { speaker: "Man", text: "Then how about going by ferry? There's one every morning." },
           { speaker: "Woman", text: "Good idea. Do we need to get a train to the ferry?" },
           { speaker: "Man", text: "No, it leaves from our town. We can walk there!" },
         ] } },

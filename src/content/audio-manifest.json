@@ -2725,6 +2725,70 @@
   ],
   "voice": "[{\"Examiner\": \"bm_george\", \"Student\": \"qwen_lily\"}, {\"Examiner\": {\"longA\": true, \"speed\": 0.88}, \"Student\": {\"longA\": true, \"speed\": 0.88}}]"
  },
+ "pre-from-market-to-table-listening": {
+  "src": "/audio/pre-from-market-to-table-listening.mp3",
+  "hash": "427f6f86",
+  "duration": 62.98,
+  "lines": [
+   [
+    0.0,
+    6.46
+   ],
+   [
+    7.46,
+    15.27
+   ],
+   [
+    16.77,
+    21.34
+   ],
+   [
+    22.84,
+    28.83
+   ],
+   [
+    30.33,
+    36.56
+   ],
+   [
+    38.06,
+    44.25
+   ],
+   [
+    45.75,
+    54.37
+   ],
+   [
+    55.87,
+    62.48
+   ]
+  ],
+  "voice": "[{\"Man\": \"bm_george\"}, {\"Man\": {\"longA\": true, \"speed\": 0.88}}]"
+ },
+ "pre-from-market-to-table-model": {
+  "src": "/audio/pre-from-market-to-table-model.mp3",
+  "hash": "1318d248",
+  "duration": 40.48,
+  "lines": [
+   [
+    0.0,
+    7.2
+   ],
+   [
+    7.45,
+    17.69
+   ],
+   [
+    17.94,
+    31.83
+   ],
+   [
+    32.08,
+    39.98
+   ]
+  ],
+  "voice": "[{\"Student\": \"qwen_lily\"}, {\"Student\": {\"longA\": true, \"speed\": 0.88}}]"
+ },
  "pre-getting-there-listening-1": {
   "src": "/audio/pre-getting-there-listening-1.mp3",
   "hash": "f5031d25",
@@ -2844,6 +2908,142 @@
    ]
   ],
   "voice": "[{\"Lucy\": \"qwen_lily\", \"Noah\": \"bm_george\"}, {\"Lucy\": {\"longA\": true, \"speed\": 0.88}, \"Noah\": {\"longA\": true, \"speed\": 0.88}}]"
+ },
+ "pre-getting-things-fixed-listening-1": {
+  "src": "/audio/pre-getting-things-fixed-listening-1.mp3",
+  "hash": "a82fc287",
+  "duration": 15.99,
+  "lines": [
+   [
+    0.0,
+    2.33
+   ],
+   [
+    2.78,
+    11.61
+   ],
+   [
+    12.06,
+    15.49
+   ]
+  ],
+  "voice": "[{\"Girl\": \"qwen_lily\", \"Man\": \"bm_george\"}, {\"Girl\": {\"longA\": true, \"speed\": 0.88}, \"Man\": {\"longA\": true, \"speed\": 0.88}}]"
+ },
+ "pre-getting-things-fixed-listening-2": {
+  "src": "/audio/pre-getting-things-fixed-listening-2.mp3",
+  "hash": "ddd027fc",
+  "duration": 18.84,
+  "lines": [
+   [
+    0.0,
+    7.18
+   ],
+   [
+    7.63,
+    15.03
+   ],
+   [
+    15.48,
+    18.34
+   ]
+  ],
+  "voice": "[{\"Boy\": \"bm_george\", \"Girl\": \"qwen_lily\"}, {\"Boy\": {\"longA\": true, \"speed\": 0.88}, \"Girl\": {\"longA\": true, \"speed\": 0.88}}]"
+ },
+ "pre-getting-things-fixed-listening-3": {
+  "src": "/audio/pre-getting-things-fixed-listening-3.mp3",
+  "hash": "d92c7807",
+  "duration": 15.55,
+  "lines": [
+   [
+    0.0,
+    15.05
+   ]
+  ],
+  "voice": "[{\"Woman\": \"qwen_lily\"}, {\"Woman\": {\"longA\": true, \"speed\": 0.88}}]"
+ },
+ "pre-getting-things-fixed-listening-4": {
+  "src": "/audio/pre-getting-things-fixed-listening-4.mp3",
+  "hash": "a131622a",
+  "duration": 19.47,
+  "lines": [
+   [
+    0.0,
+    4.25
+   ],
+   [
+    4.7,
+    12.62
+   ],
+   [
+    13.07,
+    18.97
+   ]
+  ],
+  "voice": "[{\"Dad\": \"bm_george\", \"Girl\": \"qwen_lily\"}, {\"Dad\": {\"longA\": true, \"speed\": 0.88}, \"Girl\": {\"longA\": true, \"speed\": 0.88}}]"
+ },
+ "pre-getting-things-fixed-listening-5": {
+  "src": "/audio/pre-getting-things-fixed-listening-5.mp3",
+  "hash": "eee66890",
+  "duration": 19.7,
+  "lines": [
+   [
+    0.0,
+    19.2
+   ]
+  ],
+  "voice": "[{\"Man\": \"bm_george\"}, {\"Man\": {\"longA\": true, \"speed\": 0.88}}]"
+ },
+ "pre-getting-things-fixed-listening-6": {
+  "src": "/audio/pre-getting-things-fixed-listening-6.mp3",
+  "hash": "82504973",
+  "duration": 19.44,
+  "lines": [
+   [
+    0.0,
+    4.12
+   ],
+   [
+    4.57,
+    9.26
+   ],
+   [
+    9.71,
+    13.32
+   ],
+   [
+    13.77,
+    15.31
+   ],
+   [
+    15.76,
+    18.94
+   ]
+  ],
+  "voice": "[{\"Boy\": \"bm_george\", \"Girl\": \"qwen_lily\"}, {\"Boy\": {\"longA\": true, \"speed\": 0.88}, \"Girl\": {\"longA\": true, \"speed\": 0.88}}]"
+ },
+ "pre-getting-things-fixed-model": {
+  "src": "/audio/pre-getting-things-fixed-model.mp3",
+  "hash": "4052b14d",
+  "duration": 46.9,
+  "lines": [
+   [
+    0.0,
+    8.51
+   ],
+   [
+    8.76,
+    18.7
+   ],
+   [
+    18.95,
+    30.37
+   ],
+   [
+    30.62,
+    46.4
+   ]
+  ],
+  "voice": "[{\"Student\": \"qwen_lily\"}, {\"Student\": {\"longA\": true, \"speed\": 0.88}}]"
  },
  "pre-healthy-choices-listening-1": {
   "src": "/audio/pre-healthy-choices-listening-1.mp3",
@@ -3096,6 +3296,70 @@
    ]
   ],
   "voice": "[{\"Student\": \"qwen_lily\"}, {\"Student\": {\"longA\": true, \"speed\": 0.88}}]"
+ },
+ "pre-how-its-made-listening": {
+  "src": "/audio/pre-how-its-made-listening.mp3",
+  "hash": "6f4bde3e",
+  "duration": 66.67,
+  "lines": [
+   [
+    0.0,
+    5.17
+   ],
+   [
+    6.17,
+    13.33
+   ],
+   [
+    14.83,
+    24.21
+   ],
+   [
+    25.71,
+    32.59
+   ],
+   [
+    34.09,
+    42.02
+   ],
+   [
+    43.52,
+    50.22
+   ],
+   [
+    51.72,
+    57.15
+   ],
+   [
+    58.65,
+    66.17
+   ]
+  ],
+  "voice": "[{\"Guide\": \"qwen_lily\"}, {\"Guide\": {\"longA\": true, \"speed\": 0.88}}]"
+ },
+ "pre-how-its-made-model": {
+  "src": "/audio/pre-how-its-made-model.mp3",
+  "hash": "f73119aa",
+  "duration": 45.52,
+  "lines": [
+   [
+    0.0,
+    8.58
+   ],
+   [
+    8.83,
+    18.6
+   ],
+   [
+    18.85,
+    36.23
+   ],
+   [
+    36.48,
+    45.02
+   ]
+  ],
+  "voice": "[{\"Student\": \"bm_george\"}, {\"Student\": {\"longA\": true, \"speed\": 0.88}}]"
  },
  "pre-i-dont-feel-well-listening": {
   "src": "/audio/pre-i-dont-feel-well-listening.mp3",
@@ -3977,6 +4241,126 @@
   ],
   "voice": "[{\"Examiner\": \"bm_george\", \"Student\": \"qwen_lily\"}, {\"Examiner\": {\"longA\": true, \"speed\": 0.88}, \"Student\": {\"longA\": true, \"speed\": 0.88}}]"
  },
+ "pre-ready-to-travel-listening-1": {
+  "src": "/audio/pre-ready-to-travel-listening-1.mp3",
+  "hash": "35805580",
+  "duration": 17.04,
+  "lines": [
+   [
+    0.0,
+    4.08
+   ],
+   [
+    4.53,
+    8.32
+   ],
+   [
+    8.77,
+    12.73
+   ],
+   [
+    13.18,
+    16.54
+   ]
+  ],
+  "voice": "[{\"Man\": \"bm_george\", \"Woman\": \"qwen_lily\"}, {\"Man\": {\"longA\": true, \"speed\": 0.88}, \"Woman\": {\"longA\": true, \"speed\": 0.88}}]"
+ },
+ "pre-ready-to-travel-listening-2": {
+  "src": "/audio/pre-ready-to-travel-listening-2.mp3",
+  "hash": "72b11ac9",
+  "duration": 14.75,
+  "lines": [
+   [
+    0.0,
+    2.72
+   ],
+   [
+    3.17,
+    6.88
+   ],
+   [
+    7.33,
+    8.41
+   ],
+   [
+    8.86,
+    14.25
+   ]
+  ],
+  "voice": "[{\"Boy\": \"bm_george\", \"Mum\": \"qwen_lily\"}, {\"Boy\": {\"longA\": true, \"speed\": 0.88}, \"Mum\": {\"longA\": true, \"speed\": 0.88}}]"
+ },
+ "pre-ready-to-travel-listening-3": {
+  "src": "/audio/pre-ready-to-travel-listening-3.mp3",
+  "hash": "517985ab",
+  "duration": 16.48,
+  "lines": [
+   [
+    0.0,
+    15.98
+   ]
+  ],
+  "voice": "[{\"Speaker\": \"qwen_lily\"}, {\"Speaker\": {\"longA\": true, \"speed\": 0.88}}]"
+ },
+ "pre-ready-to-travel-listening-4": {
+  "src": "/audio/pre-ready-to-travel-listening-4.mp3",
+  "hash": "dda66f2c",
+  "duration": 17.08,
+  "lines": [
+   [
+    0.0,
+    3.43
+   ],
+   [
+    3.88,
+    12.71
+   ],
+   [
+    13.16,
+    14.21
+   ],
+   [
+    14.66,
+    16.58
+   ]
+  ],
+  "voice": "[{\"Boy\": \"bm_george\", \"Girl\": \"qwen_lily\"}, {\"Boy\": {\"longA\": true, \"speed\": 0.88}, \"Girl\": {\"longA\": true, \"speed\": 0.88}}]"
+ },
+ "pre-ready-to-travel-listening-5": {
+  "src": "/audio/pre-ready-to-travel-listening-5.mp3",
+  "hash": "0b9d29e4",
+  "duration": 19.32,
+  "lines": [
+   [
+    0.0,
+    18.82
+   ]
+  ],
+  "voice": "[{\"Man\": \"bm_george\"}, {\"Man\": {\"longA\": true, \"speed\": 0.88}}]"
+ },
+ "pre-ready-to-travel-model": {
+  "src": "/audio/pre-ready-to-travel-model.mp3",
+  "hash": "0ca50c7c",
+  "duration": 45.42,
+  "lines": [
+   [
+    0.0,
+    8.81
+   ],
+   [
+    9.06,
+    24.06
+   ],
+   [
+    24.31,
+    36.12
+   ],
+   [
+    36.37,
+    44.92
+   ]
+  ],
+  "voice": "[{\"Student\": \"qwen_lily\"}, {\"Student\": {\"longA\": true, \"speed\": 0.88}}]"
+ },
  "pre-rules-at-school-listening": {
   "src": "/audio/pre-rules-at-school-listening.mp3",
   "hash": "5bc5abe6",
@@ -4132,6 +4516,102 @@
    ]
   ],
   "voice": "[{\"Examiner\": \"qwen_lily\", \"Student\": \"bm_george\"}, {\"Examiner\": {\"longA\": true, \"speed\": 0.88}, \"Student\": {\"longA\": true, \"speed\": 0.88}}]"
+ },
+ "pre-smart-shopping-listening": {
+  "src": "/audio/pre-smart-shopping-listening.mp3",
+  "hash": "44376b51",
+  "duration": 80.41,
+  "lines": [
+   [
+    0.0,
+    10.16
+   ],
+   [
+    10.61,
+    21.72
+   ],
+   [
+    22.72,
+    24.32
+   ],
+   [
+    24.77,
+    32.9
+   ],
+   [
+    33.9,
+    36.05
+   ],
+   [
+    36.5,
+    43.59
+   ],
+   [
+    44.59,
+    48.36
+   ],
+   [
+    48.81,
+    56.76
+   ],
+   [
+    57.76,
+    60.08
+   ],
+   [
+    60.53,
+    67.83
+   ],
+   [
+    68.83,
+    70.99
+   ],
+   [
+    71.44,
+    79.91
+   ]
+  ],
+  "voice": "[{\"Max\": \"bm_george\", \"Presenter\": \"qwen_lily\"}, {\"Max\": {\"longA\": true, \"speed\": 0.88}, \"Presenter\": {\"longA\": true, \"speed\": 0.88}}]"
+ },
+ "pre-smart-shopping-model": {
+  "src": "/audio/pre-smart-shopping-model.mp3",
+  "hash": "b4f9dfda",
+  "duration": 54.2,
+  "lines": [
+   [
+    0.0,
+    8.32
+   ],
+   [
+    8.77,
+    12.29
+   ],
+   [
+    12.74,
+    18.2
+   ],
+   [
+    18.64,
+    26.2
+   ],
+   [
+    26.65,
+    34.32
+   ],
+   [
+    34.77,
+    44.18
+   ],
+   [
+    44.63,
+    48.71
+   ],
+   [
+    49.16,
+    53.7
+   ]
+  ],
+  "voice": "[{\"Mia\": \"qwen_lily\", \"Tom\": \"bm_george\"}, {\"Mia\": {\"longA\": true, \"speed\": 0.88}, \"Tom\": {\"longA\": true, \"speed\": 0.88}}]"
  },
  "pre-stay-active-listening": {
   "src": "/audio/pre-stay-active-listening.mp3",
@@ -4312,6 +4792,86 @@
    ]
   ],
   "voice": "[{\"Examiner\": \"bm_george\", \"Student\": \"qwen_lily\"}, {\"Examiner\": {\"longA\": true, \"speed\": 0.88}, \"Student\": {\"longA\": true, \"speed\": 0.88}}]"
+ },
+ "pre-the-big-match-listening": {
+  "src": "/audio/pre-the-big-match-listening.mp3",
+  "hash": "0ffcb3a5",
+  "duration": 81.61,
+  "lines": [
+   [
+    0.0,
+    9.17
+   ],
+   [
+    9.62,
+    18.05
+   ],
+   [
+    19.05,
+    20.7
+   ],
+   [
+    21.15,
+    29.27
+   ],
+   [
+    30.27,
+    32.72
+   ],
+   [
+    33.17,
+    42.27
+   ],
+   [
+    43.27,
+    45.79
+   ],
+   [
+    46.24,
+    57.99
+   ],
+   [
+    58.99,
+    61.45
+   ],
+   [
+    61.9,
+    70.44
+   ],
+   [
+    71.44,
+    73.85
+   ],
+   [
+    74.3,
+    81.11
+   ]
+  ],
+  "voice": "[{\"Hana\": \"qwen_lily\", \"Presenter\": \"bm_george\"}, {\"Hana\": {\"longA\": true, \"speed\": 0.88}, \"Presenter\": {\"longA\": true, \"speed\": 0.88}}]"
+ },
+ "pre-the-big-match-model": {
+  "src": "/audio/pre-the-big-match-model.mp3",
+  "hash": "2a420622",
+  "duration": 41.04,
+  "lines": [
+   [
+    0.0,
+    10.56
+   ],
+   [
+    10.81,
+    25.82
+   ],
+   [
+    26.07,
+    33.09
+   ],
+   [
+    33.34,
+    40.54
+   ]
+  ],
+  "voice": "[{\"Student\": \"qwen_lily\"}, {\"Student\": {\"longA\": true, \"speed\": 0.88}}]"
  },
  "pre-the-right-outfit-listening-1": {
   "src": "/audio/pre-the-right-outfit-listening-1.mp3",
@@ -4600,6 +5160,130 @@
    ]
   ],
   "voice": "[{\"Friend\": \"qwen_lily\", \"Student\": \"bm_george\"}, {\"Friend\": {\"longA\": true, \"speed\": 0.88}, \"Student\": {\"longA\": true, \"speed\": 0.88}}]"
+ },
+ "pre-what-i-wear-and-why-listening-1": {
+  "src": "/audio/pre-what-i-wear-and-why-listening-1.mp3",
+  "hash": "ea6cc092",
+  "duration": 15.55,
+  "lines": [
+   [
+    0.0,
+    4.4
+   ],
+   [
+    4.85,
+    9.03
+   ],
+   [
+    9.48,
+    15.05
+   ]
+  ],
+  "voice": "[{\"Dad\": \"bm_george\", \"Girl\": \"qwen_lily\"}, {\"Dad\": {\"longA\": true, \"speed\": 0.88}, \"Girl\": {\"longA\": true, \"speed\": 0.88}}]"
+ },
+ "pre-what-i-wear-and-why-listening-2": {
+  "src": "/audio/pre-what-i-wear-and-why-listening-2.mp3",
+  "hash": "179cad3b",
+  "duration": 16.29,
+  "lines": [
+   [
+    0.0,
+    4.39
+   ],
+   [
+    4.84,
+    8.04
+   ],
+   [
+    8.49,
+    15.79
+   ]
+  ],
+  "voice": "[{\"Man\": \"bm_george\", \"Woman\": \"qwen_lily\"}, {\"Man\": {\"longA\": true, \"speed\": 0.88}, \"Woman\": {\"longA\": true, \"speed\": 0.88}}]"
+ },
+ "pre-what-i-wear-and-why-listening-3": {
+  "src": "/audio/pre-what-i-wear-and-why-listening-3.mp3",
+  "hash": "2b210037",
+  "duration": 17.9,
+  "lines": [
+   [
+    0.0,
+    3.67
+   ],
+   [
+    4.12,
+    9.62
+   ],
+   [
+    10.07,
+    14.2
+   ],
+   [
+    14.65,
+    17.4
+   ]
+  ],
+  "voice": "[{\"Boy\": \"bm_george\", \"Woman\": \"qwen_lily\"}, {\"Boy\": {\"longA\": true, \"speed\": 0.88}, \"Woman\": {\"longA\": true, \"speed\": 0.88}}]"
+ },
+ "pre-what-i-wear-and-why-listening-4": {
+  "src": "/audio/pre-what-i-wear-and-why-listening-4.mp3",
+  "hash": "8dac3ad7",
+  "duration": 18.45,
+  "lines": [
+   [
+    0.0,
+    3.01
+   ],
+   [
+    3.46,
+    11.59
+   ],
+   [
+    12.04,
+    14.88
+   ],
+   [
+    15.33,
+    17.95
+   ]
+  ],
+  "voice": "[{\"Boy\": \"bm_george\", \"Girl\": \"qwen_lily\"}, {\"Boy\": {\"longA\": true, \"speed\": 0.88}, \"Girl\": {\"longA\": true, \"speed\": 0.88}}]"
+ },
+ "pre-what-i-wear-and-why-listening-5": {
+  "src": "/audio/pre-what-i-wear-and-why-listening-5.mp3",
+  "hash": "eba567b6",
+  "duration": 16.98,
+  "lines": [
+   [
+    0.0,
+    16.48
+   ]
+  ],
+  "voice": "[{\"Teacher\": \"qwen_lily\"}, {\"Teacher\": {\"longA\": true, \"speed\": 0.88}}]"
+ },
+ "pre-what-i-wear-and-why-model": {
+  "src": "/audio/pre-what-i-wear-and-why-model.mp3",
+  "hash": "35e8b1f7",
+  "duration": 46.73,
+  "lines": [
+   [
+    0.0,
+    9.22
+   ],
+   [
+    9.47,
+    19.15
+   ],
+   [
+    19.4,
+    32.31
+   ],
+   [
+    32.56,
+    46.23
+   ]
+  ],
+  "voice": "[{\"Student\": \"bm_george\"}, {\"Student\": {\"longA\": true, \"speed\": 0.88}}]"
  },
  "pre-what-shall-we-eat-listening": {
   "src": "/audio/pre-what-shall-we-eat-listening.mp3",
@@ -6005,6 +6689,61 @@
   ],
   "voice": "[{\"Examiner\": \"bf_emma*0.6+bf_isabella*0.4\"}, {\"Examiner\": {\"sentencePause\": 0.7, \"speed\": 0.9}}]"
  },
+ "word-a-bit-of": {
+  "src": "/audio/word-a-bit-of.mp3",
+  "hash": "c8047448",
+  "duration": 0.8,
+  "lines": [
+   [
+    0.0,
+    0.7
+   ]
+  ]
+ },
+ "word-a-bottle-of": {
+  "src": "/audio/word-a-bottle-of.mp3",
+  "hash": "d2abcc45",
+  "duration": 1.15,
+  "lines": [
+   [
+    0.0,
+    1.05
+   ]
+  ]
+ },
+ "word-a-bowl-of": {
+  "src": "/audio/word-a-bowl-of.mp3",
+  "hash": "306c7305",
+  "duration": 1.12,
+  "lines": [
+   [
+    0.0,
+    1.02
+   ]
+  ]
+ },
+ "word-a-glass-of": {
+  "src": "/audio/word-a-glass-of.mp3",
+  "hash": "5d5093ff",
+  "duration": 1.23,
+  "lines": [
+   [
+    0.0,
+    1.12
+   ]
+  ]
+ },
+ "word-a-lot-of": {
+  "src": "/audio/word-a-lot-of.mp3",
+  "hash": "03b56410",
+  "duration": 1.03,
+  "lines": [
+   [
+    0.0,
+    0.93
+   ]
+  ]
+ },
  "word-a-lot-of-people": {
   "src": "/audio/word-a-lot-of-people.mp3",
   "hash": "880ec88b",
@@ -6016,6 +6755,17 @@
    ]
   ]
  },
+ "word-a-slice-of": {
+  "src": "/audio/word-a-slice-of.mp3",
+  "hash": "19270221",
+  "duration": 1.21,
+  "lines": [
+   [
+    0.0,
+    1.11
+   ]
+  ]
+ },
  "word-about": {
   "src": "/audio/word-about.mp3",
   "hash": "bf02efb8",
@@ -6024,6 +6774,17 @@
    [
     0.0,
     0.62
+   ]
+  ]
+ },
+ "word-abroad": {
+  "src": "/audio/word-abroad.mp3",
+  "hash": "a340206c",
+  "duration": 0.89,
+  "lines": [
+   [
+    0.0,
+    0.79
    ]
   ]
  },
@@ -6046,6 +6807,17 @@
    [
     0.0,
     0.88
+   ]
+  ]
+ },
+ "word-accommodation": {
+  "src": "/audio/word-accommodation.mp3",
+  "hash": "01486407",
+  "duration": 1.26,
+  "lines": [
+   [
+    0.0,
+    1.16
    ]
   ]
  },
@@ -6090,6 +6862,17 @@
    [
     0.0,
     1.25
+   ]
+  ]
+ },
+ "word-afford": {
+  "src": "/audio/word-afford.mp3",
+  "hash": "6ace5e99",
+  "duration": 0.82,
+  "lines": [
+   [
+    0.0,
+    0.72
    ]
   ]
  },
@@ -6346,6 +7129,17 @@
    ]
   ]
  },
+ "word-bake": {
+  "src": "/audio/word-bake.mp3",
+  "hash": "f230dfe4",
+  "duration": 0.62,
+  "lines": [
+   [
+    0.0,
+    0.52
+   ]
+  ]
+ },
  "word-balcony": {
   "src": "/audio/word-balcony.mp3",
   "hash": "cc8a5d57",
@@ -6412,6 +7206,17 @@
    ]
   ]
  },
+ "word-bargain": {
+  "src": "/audio/word-bargain.mp3",
+  "hash": "8f30cc49",
+  "duration": 0.86,
+  "lines": [
+   [
+    0.0,
+    0.76
+   ]
+  ]
+ },
  "word-bath": {
   "src": "/audio/word-bath.mp3",
   "hash": "20cc7b04",
@@ -6442,6 +7247,17 @@
    [
     0.0,
     0.53
+   ]
+  ]
+ },
+ "word-beat": {
+  "src": "/audio/word-beat.mp3",
+  "hash": "e42d587b",
+  "duration": 0.71,
+  "lines": [
+   [
+    0.0,
+    0.61
    ]
   ]
  },
@@ -6599,6 +7415,17 @@
    ]
   ]
  },
+ "word-boarding-pass": {
+  "src": "/audio/word-boarding-pass.mp3",
+  "hash": "cae1a490",
+  "duration": 1.14,
+  "lines": [
+   [
+    0.0,
+    1.03
+   ]
+  ]
+ },
  "word-boat": {
   "src": "/audio/word-boat.mp3",
   "hash": "ed53ef1d",
@@ -6607,6 +7434,17 @@
    [
     0.0,
     0.52
+   ]
+  ]
+ },
+ "word-boil": {
+  "src": "/audio/word-boil.mp3",
+  "hash": "9b8f187d",
+  "duration": 0.77,
+  "lines": [
+   [
+    0.0,
+    0.67
    ]
   ]
  },
@@ -6709,6 +7547,17 @@
    ]
   ]
  },
+ "word-brand": {
+  "src": "/audio/word-brand.mp3",
+  "hash": "e1f9de2c",
+  "duration": 0.82,
+  "lines": [
+   [
+    0.0,
+    0.72
+   ]
+  ]
+ },
  "word-brave": {
   "src": "/audio/word-brave.mp3",
   "hash": "4d4ed971",
@@ -6750,6 +7599,17 @@
    [
     0.0,
     0.54
+   ]
+  ]
+ },
+ "word-break-down": {
+  "src": "/audio/word-break-down.mp3",
+  "hash": "909a6eb4",
+  "duration": 1.01,
+  "lines": [
+   [
+    0.0,
+    0.91
    ]
   ]
  },
@@ -6808,6 +7668,17 @@
    ]
   ]
  },
+ "word-bug": {
+  "src": "/audio/word-bug.mp3",
+  "hash": "8df832dd",
+  "duration": 0.58,
+  "lines": [
+   [
+    0.0,
+    0.48
+   ]
+  ]
+ },
  "word-build": {
   "src": "/audio/word-build.mp3",
   "hash": "58c908bb",
@@ -6863,6 +7734,17 @@
    ]
   ]
  },
+ "word-cancel": {
+  "src": "/audio/word-cancel.mp3",
+  "hash": "9dfe3c35",
+  "duration": 0.94,
+  "lines": [
+   [
+    0.0,
+    0.84
+   ]
+  ]
+ },
  "word-candle": {
   "src": "/audio/word-candle.mp3",
   "hash": "eb88853c",
@@ -6871,6 +7753,28 @@
    [
     0.0,
     0.74
+   ]
+  ]
+ },
+ "word-cap": {
+  "src": "/audio/word-cap.mp3",
+  "hash": "7e7cf63b",
+  "duration": 0.74,
+  "lines": [
+   [
+    0.0,
+    0.65
+   ]
+  ]
+ },
+ "word-captain": {
+  "src": "/audio/word-captain.mp3",
+  "hash": "0a099953",
+  "duration": 0.87,
+  "lines": [
+   [
+    0.0,
+    0.77
    ]
   ]
  },
@@ -6929,6 +7833,17 @@
    ]
   ]
  },
+ "word-casual": {
+  "src": "/audio/word-casual.mp3",
+  "hash": "ca70a160",
+  "duration": 0.92,
+  "lines": [
+   [
+    0.0,
+    0.82
+   ]
+  ]
+ },
  "word-cat": {
   "src": "/audio/word-cat.mp3",
   "hash": "fc2385bf",
@@ -6948,6 +7863,17 @@
    [
     0.0,
     0.54
+   ]
+  ]
+ },
+ "word-caught": {
+  "src": "/audio/word-caught.mp3",
+  "hash": "b9c887b7",
+  "duration": 0.76,
+  "lines": [
+   [
+    0.0,
+    0.66
    ]
   ]
  },
@@ -6995,6 +7921,17 @@
    ]
   ]
  },
+ "word-championship": {
+  "src": "/audio/word-championship.mp3",
+  "hash": "bc0e81c4",
+  "duration": 1.24,
+  "lines": [
+   [
+    0.0,
+    1.14
+   ]
+  ]
+ },
  "word-change": {
   "src": "/audio/word-change.mp3",
   "hash": "f1c6f157",
@@ -7036,6 +7973,17 @@
    [
     0.0,
     0.63
+   ]
+  ]
+ },
+ "word-check-in": {
+  "src": "/audio/word-check-in.mp3",
+  "hash": "7ffd5412",
+  "duration": 0.88,
+  "lines": [
+   [
+    0.0,
+    0.78
    ]
   ]
  },
@@ -7135,6 +8083,17 @@
    [
     0.0,
     0.6
+   ]
+  ]
+ },
+ "word-choice": {
+  "src": "/audio/word-choice.mp3",
+  "hash": "f2622f1a",
+  "duration": 0.88,
+  "lines": [
+   [
+    0.0,
+    0.78
    ]
   ]
  },
@@ -7358,6 +8317,17 @@
    ]
   ]
  },
+ "word-complain": {
+  "src": "/audio/word-complain.mp3",
+  "hash": "5f95664e",
+  "duration": 0.96,
+  "lines": [
+   [
+    0.0,
+    0.86
+   ]
+  ]
+ },
  "word-concentrate": {
   "src": "/audio/word-concentrate.mp3",
   "hash": "88733f6f",
@@ -7468,6 +8438,17 @@
    ]
   ]
  },
+ "word-cotton": {
+  "src": "/audio/word-cotton.mp3",
+  "hash": "6d27b52e",
+  "duration": 0.8,
+  "lines": [
+   [
+    0.0,
+    0.7
+   ]
+  ]
+ },
  "word-cough": {
   "src": "/audio/word-cough.mp3",
   "hash": "cbdad161",
@@ -7534,6 +8515,17 @@
    ]
   ]
  },
+ "word-crowd": {
+  "src": "/audio/word-crowd.mp3",
+  "hash": "7e91397c",
+  "duration": 0.84,
+  "lines": [
+   [
+    0.0,
+    0.74
+   ]
+  ]
+ },
  "word-cry": {
   "src": "/audio/word-cry.mp3",
   "hash": "5a629cff",
@@ -7567,6 +8559,17 @@
    ]
   ]
  },
+ "word-currency": {
+  "src": "/audio/word-currency.mp3",
+  "hash": "578e4dd2",
+  "duration": 1.0,
+  "lines": [
+   [
+    0.0,
+    0.9
+   ]
+  ]
+ },
  "word-curtain": {
   "src": "/audio/word-curtain.mp3",
   "hash": "5aaafa71",
@@ -7586,6 +8589,17 @@
    [
     0.0,
     0.8
+   ]
+  ]
+ },
+ "word-customs": {
+  "src": "/audio/word-customs.mp3",
+  "hash": "111898df",
+  "duration": 0.98,
+  "lines": [
+   [
+    0.0,
+    0.89
    ]
   ]
  },
@@ -7644,6 +8658,17 @@
    ]
   ]
  },
+ "word-defeat": {
+  "src": "/audio/word-defeat.mp3",
+  "hash": "f5a014f2",
+  "duration": 0.94,
+  "lines": [
+   [
+    0.0,
+    0.84
+   ]
+  ]
+ },
  "word-degree": {
   "src": "/audio/word-degree.mp3",
   "hash": "99a66913",
@@ -7677,6 +8702,17 @@
    ]
   ]
  },
+ "word-deliver": {
+  "src": "/audio/word-deliver.mp3",
+  "hash": "3e67480c",
+  "duration": 0.79,
+  "lines": [
+   [
+    0.0,
+    0.69
+   ]
+  ]
+ },
  "word-dentist": {
   "src": "/audio/word-dentist.mp3",
   "hash": "8fb57e76",
@@ -7699,6 +8735,17 @@
    ]
   ]
  },
+ "word-design": {
+  "src": "/audio/word-design.mp3",
+  "hash": "f9f1ba79",
+  "duration": 0.89,
+  "lines": [
+   [
+    0.0,
+    0.79
+   ]
+  ]
+ },
  "word-desk": {
   "src": "/audio/word-desk.mp3",
   "hash": "851ffe48",
@@ -7718,6 +8765,28 @@
    [
     0.0,
     0.68
+   ]
+  ]
+ },
+ "word-destination": {
+  "src": "/audio/word-destination.mp3",
+  "hash": "4a7e3b5f",
+  "duration": 1.14,
+  "lines": [
+   [
+    0.0,
+    1.03
+   ]
+  ]
+ },
+ "word-develop": {
+  "src": "/audio/word-develop.mp3",
+  "hash": "75afacfc",
+  "duration": 0.86,
+  "lines": [
+   [
+    0.0,
+    0.77
    ]
   ]
  },
@@ -7806,6 +8875,28 @@
    [
     0.0,
     1.05
+   ]
+  ]
+ },
+ "word-discount": {
+  "src": "/audio/word-discount.mp3",
+  "hash": "ccde1f3e",
+  "duration": 0.98,
+  "lines": [
+   [
+    0.0,
+    0.88
+   ]
+  ]
+ },
+ "word-do-it-again": {
+  "src": "/audio/word-do-it-again.mp3",
+  "hash": "4a834de1",
+  "duration": 1.0,
+  "lines": [
+   [
+    0.0,
+    0.9
    ]
   ]
  },
@@ -8007,6 +9098,28 @@
    ]
   ]
  },
+ "word-eighteen": {
+  "src": "/audio/word-eighteen.mp3",
+  "hash": "1d94dcf0",
+  "duration": 0.94,
+  "lines": [
+   [
+    0.0,
+    0.84
+   ]
+  ]
+ },
+ "word-eighty": {
+  "src": "/audio/word-eighty.mp3",
+  "hash": "8e4dec71",
+  "duration": 0.86,
+  "lines": [
+   [
+    0.0,
+    0.76
+   ]
+  ]
+ },
  "word-electricity": {
   "src": "/audio/word-electricity.mp3",
   "hash": "79be92b0",
@@ -8128,6 +9241,28 @@
    ]
   ]
  },
+ "word-equipment": {
+  "src": "/audio/word-equipment.mp3",
+  "hash": "cc01023b",
+  "duration": 1.01,
+  "lines": [
+   [
+    0.0,
+    0.91
+   ]
+  ]
+ },
+ "word-exchange": {
+  "src": "/audio/word-exchange.mp3",
+  "hash": "10fd4320",
+  "duration": 1.1,
+  "lines": [
+   [
+    0.0,
+    1.0
+   ]
+  ]
+ },
  "word-exciting": {
   "src": "/audio/word-exciting.mp3",
   "hash": "38acc664",
@@ -8183,6 +9318,17 @@
    ]
   ]
  },
+ "word-explore": {
+  "src": "/audio/word-explore.mp3",
+  "hash": "dec39716",
+  "duration": 0.94,
+  "lines": [
+   [
+    0.0,
+    0.84
+   ]
+  ]
+ },
  "word-factory": {
   "src": "/audio/word-factory.mp3",
   "hash": "60036c29",
@@ -8213,6 +9359,17 @@
    [
     0.0,
     0.85
+   ]
+  ]
+ },
+ "word-fashionable": {
+  "src": "/audio/word-fashionable.mp3",
+  "hash": "fb3aa177",
+  "duration": 1.12,
+  "lines": [
+   [
+    0.0,
+    1.02
    ]
   ]
  },
@@ -8293,6 +9450,17 @@
    ]
   ]
  },
+ "word-final": {
+  "src": "/audio/word-final.mp3",
+  "hash": "c7597067",
+  "duration": 0.92,
+  "lines": [
+   [
+    0.0,
+    0.82
+   ]
+  ]
+ },
  "word-fish": {
   "src": "/audio/word-fish.mp3",
   "hash": "ab5633c1",
@@ -8301,6 +9469,17 @@
    [
     0.0,
     0.64
+   ]
+  ]
+ },
+ "word-fish-and-chips": {
+  "src": "/audio/word-fish-and-chips.mp3",
+  "hash": "6a576403",
+  "duration": 1.27,
+  "lines": [
+   [
+    0.0,
+    1.17
    ]
   ]
  },
@@ -8326,6 +9505,17 @@
    ]
   ]
  },
+ "word-flavour": {
+  "src": "/audio/word-flavour.mp3",
+  "hash": "2ac49a5c",
+  "duration": 0.96,
+  "lines": [
+   [
+    0.0,
+    0.86
+   ]
+  ]
+ },
  "word-flight": {
   "src": "/audio/word-flight.mp3",
   "hash": "874cffdd",
@@ -8334,6 +9524,17 @@
    [
     0.0,
     0.82
+   ]
+  ]
+ },
+ "word-flood": {
+  "src": "/audio/word-flood.mp3",
+  "hash": "9113cd0f",
+  "duration": 0.89,
+  "lines": [
+   [
+    0.0,
+    0.79
    ]
   ]
  },
@@ -8447,6 +9648,17 @@
    ]
   ]
  },
+ "word-four-pounds-nineteen": {
+  "src": "/audio/word-four-pounds-nineteen.mp3",
+  "hash": "296e0de4",
+  "duration": 1.67,
+  "lines": [
+   [
+    0.0,
+    1.56
+   ]
+  ]
+ },
  "word-free": {
   "src": "/audio/word-free.mp3",
   "hash": "643a86ad",
@@ -8502,6 +9714,17 @@
    ]
   ]
  },
+ "word-frozen": {
+  "src": "/audio/word-frozen.mp3",
+  "hash": "07a2aded",
+  "duration": 1.05,
+  "lines": [
+   [
+    0.0,
+    0.95
+   ]
+  ]
+ },
  "word-fruit": {
   "src": "/audio/word-fruit.mp3",
   "hash": "eac98225",
@@ -8510,6 +9733,17 @@
    [
     0.0,
     0.61
+   ]
+  ]
+ },
+ "word-fry": {
+  "src": "/audio/word-fry.mp3",
+  "hash": "1d6c8492",
+  "duration": 0.92,
+  "lines": [
+   [
+    0.0,
+    0.82
    ]
   ]
  },
@@ -8623,6 +9857,39 @@
    ]
   ]
  },
+ "word-give-up": {
+  "src": "/audio/word-give-up.mp3",
+  "hash": "fd307091",
+  "duration": 0.81,
+  "lines": [
+   [
+    0.0,
+    0.71
+   ]
+  ]
+ },
+ "word-glass": {
+  "src": "/audio/word-glass.mp3",
+  "hash": "7f73bb37",
+  "duration": 0.85,
+  "lines": [
+   [
+    0.0,
+    0.75
+   ]
+  ]
+ },
+ "word-gloves": {
+  "src": "/audio/word-gloves.mp3",
+  "hash": "3a75afbd",
+  "duration": 0.85,
+  "lines": [
+   [
+    0.0,
+    0.75
+   ]
+  ]
+ },
  "word-go-to-school": {
   "src": "/audio/word-go-to-school.mp3",
   "hash": "411c068c",
@@ -8642,6 +9909,17 @@
    [
     0.0,
     0.65
+   ]
+  ]
+ },
+ "word-goalkeeper": {
+  "src": "/audio/word-goalkeeper.mp3",
+  "hash": "6ed78a3c",
+  "duration": 1.13,
+  "lines": [
+   [
+    0.0,
+    1.03
    ]
   ]
  },
@@ -8744,6 +10022,17 @@
    ]
   ]
  },
+ "word-guidebook": {
+  "src": "/audio/word-guidebook.mp3",
+  "hash": "a73e1224",
+  "duration": 0.92,
+  "lines": [
+   [
+    0.0,
+    0.82
+   ]
+  ]
+ },
  "word-guitar": {
   "src": "/audio/word-guitar.mp3",
   "hash": "4e3b0199",
@@ -8774,6 +10063,17 @@
    [
     0.0,
     0.63
+   ]
+  ]
+ },
+ "word-hairdresser": {
+  "src": "/audio/word-hairdresser.mp3",
+  "hash": "ce8ccdc7",
+  "duration": 1.03,
+  "lines": [
+   [
+    0.0,
+    0.93
    ]
   ]
  },
@@ -8873,6 +10173,17 @@
    [
     0.0,
     0.67
+   ]
+  ]
+ },
+ "word-heat": {
+  "src": "/audio/word-heat.mp3",
+  "hash": "7fbf3b61",
+  "duration": 0.89,
+  "lines": [
+   [
+    0.0,
+    0.79
    ]
   ]
  },
@@ -9008,6 +10319,17 @@
    ]
   ]
  },
+ "word-hot-and-spicy": {
+  "src": "/audio/word-hot-and-spicy.mp3",
+  "hash": "08ea1cf3",
+  "duration": 1.36,
+  "lines": [
+   [
+    0.0,
+    1.26
+   ]
+  ]
+ },
  "word-hotel": {
   "src": "/audio/word-hotel.mp3",
   "hash": "dd741751",
@@ -9052,6 +10374,17 @@
    ]
   ]
  },
+ "word-hut": {
+  "src": "/audio/word-hut.mp3",
+  "hash": "c88d724c",
+  "duration": 0.83,
+  "lines": [
+   [
+    0.0,
+    0.73
+   ]
+  ]
+ },
  "word-i-d-help": {
   "src": "/audio/word-i-d-help.mp3",
   "hash": "dd2ef9d2",
@@ -9060,6 +10393,28 @@
    [
     0.0,
     0.76
+   ]
+  ]
+ },
+ "word-i-ll-call-you": {
+  "src": "/audio/word-i-ll-call-you.mp3",
+  "hash": "c57732fa",
+  "duration": 1.08,
+  "lines": [
+   [
+    0.0,
+    0.98
+   ]
+  ]
+ },
+ "word-i-m-going-to-pack": {
+  "src": "/audio/word-i-m-going-to-pack.mp3",
+  "hash": "cdbf463a",
+  "duration": 1.2,
+  "lines": [
+   [
+    0.0,
+    1.1
    ]
   ]
  },
@@ -9129,6 +10484,17 @@
    ]
   ]
  },
+ "word-ingredient": {
+  "src": "/audio/word-ingredient.mp3",
+  "hash": "53bc9fda",
+  "duration": 1.2,
+  "lines": [
+   [
+    0.0,
+    1.1
+   ]
+  ]
+ },
  "word-instructions": {
   "src": "/audio/word-instructions.mp3",
   "hash": "d364b93c",
@@ -9137,6 +10503,28 @@
    [
     0.0,
     1.15
+   ]
+  ]
+ },
+ "word-invent": {
+  "src": "/audio/word-invent.mp3",
+  "hash": "b53c2947",
+  "duration": 0.94,
+  "lines": [
+   [
+    0.0,
+    0.84
+   ]
+  ]
+ },
+ "word-invention": {
+  "src": "/audio/word-invention.mp3",
+  "hash": "7f46a8d5",
+  "duration": 1.05,
+  "lines": [
+   [
+    0.0,
+    0.95
    ]
   ]
  },
@@ -9170,6 +10558,39 @@
    [
     0.0,
     0.69
+   ]
+  ]
+ },
+ "word-it-was-found": {
+  "src": "/audio/word-it-was-found.mp3",
+  "hash": "1fda22d3",
+  "duration": 1.07,
+  "lines": [
+   [
+    0.0,
+    0.97
+   ]
+  ]
+ },
+ "word-it-was-made": {
+  "src": "/audio/word-it-was-made.mp3",
+  "hash": "1592c2d0",
+  "duration": 0.91,
+  "lines": [
+   [
+    0.0,
+    0.81
+   ]
+  ]
+ },
+ "word-it-wasn-t-broken": {
+  "src": "/audio/word-it-wasn-t-broken.mp3",
+  "hash": "b14fb7b5",
+  "duration": 1.37,
+  "lines": [
+   [
+    0.0,
+    1.27
    ]
   ]
  },
@@ -9283,6 +10704,17 @@
    ]
   ]
  },
+ "word-journey": {
+  "src": "/audio/word-journey.mp3",
+  "hash": "3f2658d3",
+  "duration": 0.84,
+  "lines": [
+   [
+    0.0,
+    0.74
+   ]
+  ]
+ },
  "word-key": {
   "src": "/audio/word-key.mp3",
   "hash": "81f594f2",
@@ -9313,6 +10745,17 @@
    [
     0.0,
     0.43
+   ]
+  ]
+ },
+ "word-kit": {
+  "src": "/audio/word-kit.mp3",
+  "hash": "4556b7df",
+  "duration": 0.73,
+  "lines": [
+   [
+    0.0,
+    0.64
    ]
   ]
  },
@@ -9357,6 +10800,17 @@
    [
     0.0,
     0.63
+   ]
+  ]
+ },
+ "word-label": {
+  "src": "/audio/word-label.mp3",
+  "hash": "f6b9fec5",
+  "duration": 0.83,
+  "lines": [
+   [
+    0.0,
+    0.73
    ]
   ]
  },
@@ -9437,6 +10891,17 @@
    ]
   ]
  },
+ "word-leather": {
+  "src": "/audio/word-leather.mp3",
+  "hash": "1a65cebc",
+  "duration": 0.77,
+  "lines": [
+   [
+    0.0,
+    0.67
+   ]
+  ]
+ },
  "word-leg": {
   "src": "/audio/word-leg.mp3",
   "hash": "7b7732d7",
@@ -9492,6 +10957,17 @@
    ]
   ]
  },
+ "word-light-bulb": {
+  "src": "/audio/word-light-bulb.mp3",
+  "hash": "164c4072",
+  "duration": 1.1,
+  "lines": [
+   [
+    0.0,
+    1.0
+   ]
+  ]
+ },
  "word-likes": {
   "src": "/audio/word-likes.mp3",
   "hash": "cb30fcef",
@@ -9503,6 +10979,17 @@
    ]
   ]
  },
+ "word-liquid": {
+  "src": "/audio/word-liquid.mp3",
+  "hash": "cd620cc3",
+  "duration": 0.95,
+  "lines": [
+   [
+    0.0,
+    0.85
+   ]
+  ]
+ },
  "word-listen": {
   "src": "/audio/word-listen.mp3",
   "hash": "06a729de",
@@ -9511,6 +10998,17 @@
    [
     0.0,
     0.76
+   ]
+  ]
+ },
+ "word-local": {
+  "src": "/audio/word-local.mp3",
+  "hash": "c99f1a22",
+  "duration": 0.88,
+  "lines": [
+   [
+    0.0,
+    0.78
    ]
   ]
  },
@@ -9580,6 +11078,17 @@
    ]
   ]
  },
+ "word-look-it-up": {
+  "src": "/audio/word-look-it-up.mp3",
+  "hash": "865b47e4",
+  "duration": 0.98,
+  "lines": [
+   [
+    0.0,
+    0.89
+   ]
+  ]
+ },
  "word-look-up": {
   "src": "/audio/word-look-up.mp3",
   "hash": "5b9bd717",
@@ -9599,6 +11108,17 @@
    [
     0.0,
     1.0
+   ]
+  ]
+ },
+ "word-loose": {
+  "src": "/audio/word-loose.mp3",
+  "hash": "124c0d51",
+  "duration": 0.82,
+  "lines": [
+   [
+    0.0,
+    0.72
    ]
   ]
  },
@@ -9701,6 +11221,28 @@
    ]
   ]
  },
+ "word-match": {
+  "src": "/audio/word-match.mp3",
+  "hash": "95f803a8",
+  "duration": 0.84,
+  "lines": [
+   [
+    0.0,
+    0.74
+   ]
+  ]
+ },
+ "word-material": {
+  "src": "/audio/word-material.mp3",
+  "hash": "ee967c0c",
+  "duration": 1.06,
+  "lines": [
+   [
+    0.0,
+    0.96
+   ]
+  ]
+ },
  "word-me": {
   "src": "/audio/word-me.mp3",
   "hash": "00b67ff5",
@@ -9786,6 +11328,17 @@
    [
     0.0,
     0.8
+   ]
+  ]
+ },
+ "word-metal": {
+  "src": "/audio/word-metal.mp3",
+  "hash": "9b36ae3a",
+  "duration": 0.85,
+  "lines": [
+   [
+    0.0,
+    0.76
    ]
   ]
  },
@@ -10218,6 +11771,17 @@
    ]
   ]
  },
+ "word-out-of-order": {
+  "src": "/audio/word-out-of-order.mp3",
+  "hash": "aa717678",
+  "duration": 1.04,
+  "lines": [
+   [
+    0.0,
+    0.94
+   ]
+  ]
+ },
  "word-pack": {
   "src": "/audio/word-pack.mp3",
   "hash": "f0eaa758",
@@ -10339,6 +11903,17 @@
    ]
   ]
  },
+ "word-pay-it-back": {
+  "src": "/audio/word-pay-it-back.mp3",
+  "hash": "f96c59e1",
+  "duration": 1.14,
+  "lines": [
+   [
+    0.0,
+    1.03
+   ]
+  ]
+ },
  "word-pear": {
   "src": "/audio/word-pear.mp3",
   "hash": "6e60588f",
@@ -10380,6 +11955,17 @@
    [
     0.0,
     0.68
+   ]
+  ]
+ },
+ "word-performance": {
+  "src": "/audio/word-performance.mp3",
+  "hash": "f714e4a1",
+  "duration": 1.06,
+  "lines": [
+   [
+    0.0,
+    0.96
    ]
   ]
  },
@@ -10504,6 +12090,39 @@
    ]
   ]
  },
+ "word-pipe": {
+  "src": "/audio/word-pipe.mp3",
+  "hash": "0ad6bda7",
+  "duration": 0.76,
+  "lines": [
+   [
+    0.0,
+    0.66
+   ]
+  ]
+ },
+ "word-pitch": {
+  "src": "/audio/word-pitch.mp3",
+  "hash": "ae06d53d",
+  "duration": 0.66,
+  "lines": [
+   [
+    0.0,
+    0.56
+   ]
+  ]
+ },
+ "word-plain": {
+  "src": "/audio/word-plain.mp3",
+  "hash": "91c61217",
+  "duration": 0.65,
+  "lines": [
+   [
+    0.0,
+    0.55
+   ]
+  ]
+ },
  "word-plant": {
   "src": "/audio/word-plant.mp3",
   "hash": "d7ca20ec",
@@ -10603,6 +12222,28 @@
    ]
   ]
  },
+ "word-plug": {
+  "src": "/audio/word-plug.mp3",
+  "hash": "bbbf5a5b",
+  "duration": 0.79,
+  "lines": [
+   [
+    0.0,
+    0.69
+   ]
+  ]
+ },
+ "word-plug-it-in": {
+  "src": "/audio/word-plug-it-in.mp3",
+  "hash": "0d4806bb",
+  "duration": 0.97,
+  "lines": [
+   [
+    0.0,
+    0.87
+   ]
+  ]
+ },
  "word-pocket": {
   "src": "/audio/word-pocket.mp3",
   "hash": "09b34de5",
@@ -10691,6 +12332,17 @@
    ]
   ]
  },
+ "word-press": {
+  "src": "/audio/word-press.mp3",
+  "hash": "cb23d32a",
+  "duration": 0.77,
+  "lines": [
+   [
+    0.0,
+    0.67
+   ]
+  ]
+ },
  "word-price": {
   "src": "/audio/word-price.mp3",
   "hash": "3b6d7160",
@@ -10710,6 +12362,17 @@
    [
     0.0,
     0.74
+   ]
+  ]
+ },
+ "word-produce": {
+  "src": "/audio/word-produce.mp3",
+  "hash": "ef045e8f",
+  "duration": 0.87,
+  "lines": [
+   [
+    0.0,
+    0.77
    ]
   ]
  },
@@ -10812,6 +12475,28 @@
    ]
   ]
  },
+ "word-quality": {
+  "src": "/audio/word-quality.mp3",
+  "hash": "6011ab04",
+  "duration": 0.93,
+  "lines": [
+   [
+    0.0,
+    0.83
+   ]
+  ]
+ },
+ "word-queue": {
+  "src": "/audio/word-queue.mp3",
+  "hash": "9571f99e",
+  "duration": 0.74,
+  "lines": [
+   [
+    0.0,
+    0.64
+   ]
+  ]
+ },
  "word-quiet": {
   "src": "/audio/word-quiet.mp3",
   "hash": "ecd7970f",
@@ -10867,6 +12552,28 @@
    ]
   ]
  },
+ "word-ran": {
+  "src": "/audio/word-ran.mp3",
+  "hash": "bd2ff81c",
+  "duration": 0.77,
+  "lines": [
+   [
+    0.0,
+    0.67
+   ]
+  ]
+ },
+ "word-raw": {
+  "src": "/audio/word-raw.mp3",
+  "hash": "c21d8231",
+  "duration": 0.75,
+  "lines": [
+   [
+    0.0,
+    0.65
+   ]
+  ]
+ },
  "word-realise": {
   "src": "/audio/word-realise.mp3",
   "hash": "69454d72",
@@ -10889,6 +12596,17 @@
    ]
   ]
  },
+ "word-reasonable": {
+  "src": "/audio/word-reasonable.mp3",
+  "hash": "06479a03",
+  "duration": 1.03,
+  "lines": [
+   [
+    0.0,
+    0.93
+   ]
+  ]
+ },
  "word-receipt": {
   "src": "/audio/word-receipt.mp3",
   "hash": "6c49695b",
@@ -10897,6 +12615,17 @@
    [
     0.0,
     0.72
+   ]
+  ]
+ },
+ "word-recipe": {
+  "src": "/audio/word-recipe.mp3",
+  "hash": "dbce703d",
+  "duration": 0.95,
+  "lines": [
+   [
+    0.0,
+    0.85
    ]
   ]
  },
@@ -10933,6 +12662,28 @@
    ]
   ]
  },
+ "word-reduced": {
+  "src": "/audio/word-reduced.mp3",
+  "hash": "5ba6a019",
+  "duration": 0.97,
+  "lines": [
+   [
+    0.0,
+    0.88
+   ]
+  ]
+ },
+ "word-refund": {
+  "src": "/audio/word-refund.mp3",
+  "hash": "8c8b8a8d",
+  "duration": 0.99,
+  "lines": [
+   [
+    0.0,
+    0.89
+   ]
+  ]
+ },
  "word-reliable": {
   "src": "/audio/word-reliable.mp3",
   "hash": "b36b3425",
@@ -10952,6 +12703,28 @@
    [
     0.0,
     0.56
+   ]
+  ]
+ },
+ "word-repair": {
+  "src": "/audio/word-repair.mp3",
+  "hash": "4ac8123c",
+  "duration": 0.91,
+  "lines": [
+   [
+    0.0,
+    0.81
+   ]
+  ]
+ },
+ "word-replace": {
+  "src": "/audio/word-replace.mp3",
+  "hash": "5f13f357",
+  "duration": 0.97,
+  "lines": [
+   [
+    0.0,
+    0.88
    ]
   ]
  },
@@ -11029,6 +12802,17 @@
    [
     0.0,
     0.64
+   ]
+  ]
+ },
+ "word-robot": {
+  "src": "/audio/word-robot.mp3",
+  "hash": "5b445cbf",
+  "duration": 0.95,
+  "lines": [
+   [
+    0.0,
+    0.85
    ]
   ]
  },
@@ -11131,6 +12915,28 @@
    ]
   ]
  },
+ "word-salt-and-pepper": {
+  "src": "/audio/word-salt-and-pepper.mp3",
+  "hash": "099939fe",
+  "duration": 1.3,
+  "lines": [
+   [
+    0.0,
+    1.2
+   ]
+  ]
+ },
+ "word-sauce": {
+  "src": "/audio/word-sauce.mp3",
+  "hash": "e4ffbdd2",
+  "duration": 0.91,
+  "lines": [
+   [
+    0.0,
+    0.81
+   ]
+  ]
+ },
  "word-sausage": {
   "src": "/audio/word-sausage.mp3",
   "hash": "bb31965a",
@@ -11139,6 +12945,17 @@
    [
     0.0,
     0.74
+   ]
+  ]
+ },
+ "word-save": {
+  "src": "/audio/word-save.mp3",
+  "hash": "f725ca44",
+  "duration": 0.8,
+  "lines": [
+   [
+    0.0,
+    0.7
    ]
   ]
  },
@@ -11241,6 +13058,17 @@
    ]
   ]
  },
+ "word-second-hand": {
+  "src": "/audio/word-second-hand.mp3",
+  "hash": "f1b37659",
+  "duration": 1.23,
+  "lines": [
+   [
+    0.0,
+    1.13
+   ]
+  ]
+ },
  "word-send": {
   "src": "/audio/word-send.mp3",
   "hash": "f50caeb5",
@@ -11260,6 +13088,28 @@
    [
     0.0,
     0.8
+   ]
+  ]
+ },
+ "word-service": {
+  "src": "/audio/word-service.mp3",
+  "hash": "7c240cd2",
+  "duration": 0.97,
+  "lines": [
+   [
+    0.0,
+    0.88
+   ]
+  ]
+ },
+ "word-set-off": {
+  "src": "/audio/word-set-off.mp3",
+  "hash": "4352a420",
+  "duration": 0.98,
+  "lines": [
+   [
+    0.0,
+    0.89
    ]
   ]
  },
@@ -11293,6 +13143,28 @@
    [
     0.0,
     1.08
+   ]
+  ]
+ },
+ "word-she-ll-meet-us": {
+  "src": "/audio/word-she-ll-meet-us.mp3",
+  "hash": "0b4943ed",
+  "duration": 1.09,
+  "lines": [
+   [
+    0.0,
+    0.99
+   ]
+  ]
+ },
+ "word-she-s-going-to-stay": {
+  "src": "/audio/word-she-s-going-to-stay.mp3",
+  "hash": "a8b6a72b",
+  "duration": 1.29,
+  "lines": [
+   [
+    0.0,
+    1.19
    ]
   ]
  },
@@ -11348,6 +13220,17 @@
    [
     0.0,
     0.78
+   ]
+  ]
+ },
+ "word-shot": {
+  "src": "/audio/word-shot.mp3",
+  "hash": "9867469b",
+  "duration": 0.84,
+  "lines": [
+   [
+    0.0,
+    0.74
    ]
   ]
  },
@@ -11461,6 +13344,39 @@
    ]
   ]
  },
+ "word-six-pounds-eighty": {
+  "src": "/audio/word-six-pounds-eighty.mp3",
+  "hash": "cdae4962",
+  "duration": 1.53,
+  "lines": [
+   [
+    0.0,
+    1.43
+   ]
+  ]
+ },
+ "word-sixteen": {
+  "src": "/audio/word-sixteen.mp3",
+  "hash": "898d8e93",
+  "duration": 1.07,
+  "lines": [
+   [
+    0.0,
+    0.97
+   ]
+  ]
+ },
+ "word-sixty": {
+  "src": "/audio/word-sixty.mp3",
+  "hash": "fdb5310a",
+  "duration": 0.97,
+  "lines": [
+   [
+    0.0,
+    0.88
+   ]
+  ]
+ },
  "word-size": {
   "src": "/audio/word-size.mp3",
   "hash": "60fb5910",
@@ -11505,6 +13421,17 @@
    ]
   ]
  },
+ "word-sleeve": {
+  "src": "/audio/word-sleeve.mp3",
+  "hash": "0583979b",
+  "duration": 0.86,
+  "lines": [
+   [
+    0.0,
+    0.77
+   ]
+  ]
+ },
  "word-slice": {
   "src": "/audio/word-slice.mp3",
   "hash": "a5847acd",
@@ -11513,6 +13440,17 @@
    [
     0.0,
     0.74
+   ]
+  ]
+ },
+ "word-smart": {
+  "src": "/audio/word-smart.mp3",
+  "hash": "e24af434",
+  "duration": 0.94,
+  "lines": [
+   [
+    0.0,
+    0.84
    ]
   ]
  },
@@ -11593,6 +13531,17 @@
    ]
   ]
  },
+ "word-sour": {
+  "src": "/audio/word-sour.mp3",
+  "hash": "1be4d430",
+  "duration": 0.89,
+  "lines": [
+   [
+    0.0,
+    0.79
+   ]
+  ]
+ },
  "word-spanish": {
   "src": "/audio/word-spanish.mp3",
   "hash": "48938d6b",
@@ -11626,6 +13575,17 @@
    ]
   ]
  },
+ "word-spicy": {
+  "src": "/audio/word-spicy.mp3",
+  "hash": "1f73de25",
+  "duration": 1.05,
+  "lines": [
+   [
+    0.0,
+    0.95
+   ]
+  ]
+ },
  "word-spoon": {
   "src": "/audio/word-spoon.mp3",
   "hash": "45440c58",
@@ -11645,6 +13605,17 @@
    [
     0.0,
     0.72
+   ]
+  ]
+ },
+ "word-spot": {
+  "src": "/audio/word-spot.mp3",
+  "hash": "0d61f6e3",
+  "duration": 0.77,
+  "lines": [
+   [
+    0.0,
+    0.67
    ]
   ]
  },
@@ -11689,6 +13660,17 @@
    [
     0.0,
     1.15
+   ]
+  ]
+ },
+ "word-stall": {
+  "src": "/audio/word-stall.mp3",
+  "hash": "c1167009",
+  "duration": 0.9,
+  "lines": [
+   [
+    0.0,
+    0.8
    ]
   ]
  },
@@ -11824,6 +13806,17 @@
    ]
   ]
  },
+ "word-style": {
+  "src": "/audio/word-style.mp3",
+  "hash": "57c740dc",
+  "duration": 0.91,
+  "lines": [
+   [
+    0.0,
+    0.81
+   ]
+  ]
+ },
  "word-subject": {
   "src": "/audio/word-subject.mp3",
   "hash": "57d2ad3f",
@@ -11901,6 +13894,17 @@
    ]
   ]
  },
+ "word-supporter": {
+  "src": "/audio/word-supporter.mp3",
+  "hash": "733bb4d3",
+  "duration": 1.03,
+  "lines": [
+   [
+    0.0,
+    0.93
+   ]
+  ]
+ },
  "word-surname": {
   "src": "/audio/word-surname.mp3",
   "hash": "b5242ba8",
@@ -11953,6 +13957,39 @@
    [
     0.0,
     0.61
+   ]
+  ]
+ },
+ "word-tall": {
+  "src": "/audio/word-tall.mp3",
+  "hash": "81fecdda",
+  "duration": 0.77,
+  "lines": [
+   [
+    0.0,
+    0.67
+   ]
+  ]
+ },
+ "word-tap": {
+  "src": "/audio/word-tap.mp3",
+  "hash": "bf6865f8",
+  "duration": 0.68,
+  "lines": [
+   [
+    0.0,
+    0.58
+   ]
+  ]
+ },
+ "word-taste": {
+  "src": "/audio/word-taste.mp3",
+  "hash": "de3b297a",
+  "duration": 0.88,
+  "lines": [
+   [
+    0.0,
+    0.78
    ]
   ]
  },
@@ -12121,6 +14158,39 @@
    ]
   ]
  },
+ "word-they-were-made": {
+  "src": "/audio/word-they-were-made.mp3",
+  "hash": "87dc9a47",
+  "duration": 1.04,
+  "lines": [
+   [
+    0.0,
+    0.94
+   ]
+  ]
+ },
+ "word-they-were-sent": {
+  "src": "/audio/word-they-were-sent.mp3",
+  "hash": "838b3286",
+  "duration": 1.11,
+  "lines": [
+   [
+    0.0,
+    1.01
+   ]
+  ]
+ },
+ "word-they-weren-t-sold": {
+  "src": "/audio/word-they-weren-t-sold.mp3",
+  "hash": "2baf5a31",
+  "duration": 1.27,
+  "lines": [
+   [
+    0.0,
+    1.17
+   ]
+  ]
+ },
  "word-thief": {
   "src": "/audio/word-thief.mp3",
   "hash": "df321093",
@@ -12151,6 +14221,17 @@
    [
     0.0,
     1.02
+   ]
+  ]
+ },
+ "word-thirteen": {
+  "src": "/audio/word-thirteen.mp3",
+  "hash": "ab1ffe52",
+  "duration": 1.08,
+  "lines": [
+   [
+    0.0,
+    0.98
    ]
   ]
  },
@@ -12198,6 +14279,17 @@
    ]
   ]
  },
+ "word-three-pounds-fifteen": {
+  "src": "/audio/word-three-pounds-fifteen.mp3",
+  "hash": "489fdf09",
+  "duration": 1.62,
+  "lines": [
+   [
+    0.0,
+    1.52
+   ]
+  ]
+ },
  "word-throw": {
   "src": "/audio/word-throw.mp3",
   "hash": "0e117b73",
@@ -12206,6 +14298,17 @@
    [
     0.0,
     0.75
+   ]
+  ]
+ },
+ "word-throw-it-away": {
+  "src": "/audio/word-throw-it-away.mp3",
+  "hash": "77b246c4",
+  "duration": 1.22,
+  "lines": [
+   [
+    0.0,
+    1.11
    ]
   ]
  },
@@ -12239,6 +14342,17 @@
    [
     0.0,
     0.73
+   ]
+  ]
+ },
+ "word-tight": {
+  "src": "/audio/word-tight.mp3",
+  "hash": "14ea3b27",
+  "duration": 0.78,
+  "lines": [
+   [
+    0.0,
+    0.68
    ]
   ]
  },
@@ -12473,6 +14587,17 @@
    ]
   ]
  },
+ "word-try-it-on": {
+  "src": "/audio/word-try-it-on.mp3",
+  "hash": "c37f17ce",
+  "duration": 1.05,
+  "lines": [
+   [
+    0.0,
+    0.95
+   ]
+  ]
+ },
  "word-try-on": {
   "src": "/audio/word-try-on.mp3",
   "hash": "0b8ed5b9",
@@ -12495,6 +14620,28 @@
    ]
   ]
  },
+ "word-turn-it-off": {
+  "src": "/audio/word-turn-it-off.mp3",
+  "hash": "6758470c",
+  "duration": 0.98,
+  "lines": [
+   [
+    0.0,
+    0.89
+   ]
+  ]
+ },
+ "word-turn-it-on": {
+  "src": "/audio/word-turn-it-on.mp3",
+  "hash": "1ccfd300",
+  "duration": 0.94,
+  "lines": [
+   [
+    0.0,
+    0.84
+   ]
+  ]
+ },
  "word-turn-off": {
   "src": "/audio/word-turn-off.mp3",
   "hash": "572e794d",
@@ -12514,6 +14661,17 @@
    [
     0.0,
     0.72
+   ]
+  ]
+ },
+ "word-two-pounds-fifty": {
+  "src": "/audio/word-two-pounds-fifty.mp3",
+  "hash": "5550c916",
+  "duration": 1.35,
+  "lines": [
+   [
+    0.0,
+    1.25
    ]
   ]
  },
@@ -12657,6 +14815,17 @@
    [
     0.0,
     0.6
+   ]
+  ]
+ },
+ "word-visa": {
+  "src": "/audio/word-visa.mp3",
+  "hash": "4341890c",
+  "duration": 0.91,
+  "lines": [
+   [
+    0.0,
+    0.81
    ]
   ]
  },
@@ -12814,6 +14983,28 @@
    ]
   ]
  },
+ "word-washing-machine": {
+  "src": "/audio/word-washing-machine.mp3",
+  "hash": "cdf82b1f",
+  "duration": 1.25,
+  "lines": [
+   [
+    0.0,
+    1.15
+   ]
+  ]
+ },
+ "word-waste": {
+  "src": "/audio/word-waste.mp3",
+  "hash": "ce8c0805",
+  "duration": 0.9,
+  "lines": [
+   [
+    0.0,
+    0.8
+   ]
+  ]
+ },
  "word-watch": {
   "src": "/audio/word-watch.mp3",
   "hash": "e31f630a",
@@ -12844,6 +15035,28 @@
    [
     0.0,
     0.85
+   ]
+  ]
+ },
+ "word-we-ll-take-a-taxi": {
+  "src": "/audio/word-we-ll-take-a-taxi.mp3",
+  "hash": "43091de8",
+  "duration": 1.42,
+  "lines": [
+   [
+    0.0,
+    1.31
+   ]
+  ]
+ },
+ "word-we-re-going-to-fly": {
+  "src": "/audio/word-we-re-going-to-fly.mp3",
+  "hash": "f4478bf1",
+  "duration": 1.28,
+  "lines": [
+   [
+    0.0,
+    1.18
    ]
   ]
  },
@@ -13034,6 +15247,17 @@
    ]
   ]
  },
+ "word-wooden": {
+  "src": "/audio/word-wooden.mp3",
+  "hash": "45cc7391",
+  "duration": 0.73,
+  "lines": [
+   [
+    0.0,
+    0.64
+   ]
+  ]
+ },
  "word-work": {
   "src": "/audio/word-work.mp3",
   "hash": "3b27bc7c",
@@ -13067,6 +15291,17 @@
    ]
   ]
  },
+ "word-worth": {
+  "src": "/audio/word-worth.mp3",
+  "hash": "b671087b",
+  "duration": 0.76,
+  "lines": [
+   [
+    0.0,
+    0.66
+   ]
+  ]
+ },
  "word-write": {
   "src": "/audio/word-write.mp3",
   "hash": "12a761de",
@@ -13097,6 +15332,28 @@
    [
     0.0,
     0.71
+   ]
+  ]
+ },
+ "word-yes-it-was": {
+  "src": "/audio/word-yes-it-was.mp3",
+  "hash": "2f098a42",
+  "duration": 1.23,
+  "lines": [
+   [
+    0.0,
+    1.12
+   ]
+  ]
+ },
+ "word-yes-they-were": {
+  "src": "/audio/word-yes-they-were.mp3",
+  "hash": "2ab09fbd",
+  "duration": 1.25,
+  "lines": [
+   [
+    0.0,
+    1.15
    ]
   ]
  },
