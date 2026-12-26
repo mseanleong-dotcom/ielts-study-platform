@@ -18,7 +18,7 @@ export default function PreIeltsHome() {
       <section>
         <h2>Choose your level</h2>
         <PreLevelCards />
-        <p className="note">Not sure? Start with A2. Every level is open, so you can change at any time, and your progress is kept in each one. Ready for IELTS now? Go to the <Link href="/ielts">IELTS lessons</Link>.</p>
+        <p className="note">Not sure? <Link href="/pre-ielts/check">Answer 10 quick questions</Link>, and we suggest a level. You don&apos;t have to: every level is open, so you can change at any time, and your progress is kept in each one. Ready for IELTS now? Go to the <Link href="/ielts">IELTS lessons</Link>.</p>
       </section>
       <section>
         <h2>Practise by skill</h2>
@@ -32,6 +32,10 @@ export default function PreIeltsHome() {
           <Link href="/pre-ielts/sound-chart" className="jtile">
             <b>Sound chart</b>
             <span className="muted">All 44 sounds of English, with words to tap and hear.</span>
+          </Link>
+          <Link href="/pre-ielts/grammar" className="jtile">
+            <b>Grammar revision</b>
+            <span className="muted">The grammar of all the units in one place, by topic.</span>
           </Link>
         </div>
       </section>

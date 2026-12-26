@@ -3,11 +3,13 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { recordingFor } from "@/content/audio";
-import { itemSegment, modelSegmentId, preKey, preSet, setSegmentId, type PreProduce, type PreSetId, type PreUnit, type Timeline } from "@/content/pre-ielts";
+import { PRE_GRAMMAR } from "@/content/pre-grammar";
+import { itemSegment, modelSegmentId, PRE_UNITS, preKey, preSet, setSegmentId, type PreProduce, type PreSetId, type PreUnit, type Timeline } from "@/content/pre-ielts";
 import { Scene } from "@/content/scenes";
 import { CONSONANTS, plainWord, VOWELS, wordParts, wordSegment, type Sound } from "@/content/sounds";
 import { levelOf, levelUnits, nextPreUnit, PRE_LEVELS, PRE_SKILLS, PRE_STEPS, preLevelHref, preSetProgress, preStepHref, preSummary, preUnitProgress, skillTitle } from "@/lib/pre-ielts";
 import { EMPTY_LESSON, recordLevelCheck, useProgress, type ProgressState } from "@/lib/progress";
+import { useCheckLevel } from "@/lib/pre-check";
 import { AudioClip } from "./Audio";
 import { StepBar } from "./Jae";
 import { DrillSet } from "./LevelPractice";
@@ -22,6 +24,7 @@ function unitStatus(progress: ProgressState, unit: PreUnit) {
 /** The levels, as cards. A level with no units yet is shown but can't be opened. */
 export function PreLevelCards() {
   const progress = useProgress();
+  const suggested = useCheckLevel();
   return (
     <div className="jtiles">
       {PRE_LEVELS.map((l) => {
@@ -29,7 +32,7 @@ export function PreLevelCards() {
         const { done, total } = preSummary(progress, units).units;
         const inside = (
           <>
-            <span className="lvlname">{l.name}</span>
+            <span className="lvlrow"><span className="lvlname">{l.name}</span>{suggested === l.id && <span className="lvlpick">Suggested for you</span>}</span>
             <b>{l.title}</b>
             <span className="muted">{l.about}</span>
             <span><b className="pick">Choose this if:</b> {l.choose}</span>
@@ -297,35 +300,81 @@ function TimelineFigure({ t }: { t: Timeline }) {
   );
 }
 
+function GrammarPoints({ unit }: { unit: PreUnit }) {
+  return (
+    <div className="crit4 two">
+      {unit.grammar.points.map((p) => (
+        <div key={p.name}>
+          <b>{p.name}</b>
+          <span>{p.rule}</span>
+          {p.timelines?.map((t) => <TimelineFigure key={t.sentence} t={t} />)}
+          <ul className="egs">{p.examples.map((e) => <li key={e}>{e}</li>)}</ul>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function GrammarMistakes({ unit }: { unit: PreUnit }) {
+  return (
+    <ul className="fixes">
+      {unit.grammar.mistakes.map((m) => (
+        <li key={m.wrong}>
+          <p><span className="sr-only">Wrong: </span><del>{m.wrong}</del></p>
+          <p><span className="sr-only">Right: </span><ins>{m.right}</ins></p>
+          <p className="muted">{m.why}</p>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function GrammarIntro({ unit }: { unit: PreUnit }) {
-  const g = unit.grammar;
   return (
     <>
       <section>
-        <h2>{g.title}</h2>
-        <div className="crit4 two">
-          {g.points.map((p) => (
-            <div key={p.name}>
-              <b>{p.name}</b>
-              <span>{p.rule}</span>
-              {p.timelines?.map((t) => <TimelineFigure key={t.sentence} t={t} />)}
-              <ul className="egs">{p.examples.map((e) => <li key={e}>{e}</li>)}</ul>
-            </div>
-          ))}
-        </div>
+        <h2>{unit.grammar.title}</h2>
+        <GrammarPoints unit={unit} />
       </section>
       <section>
         <h2>Common mistakes</h2>
-        <ul className="fixes">
-          {g.mistakes.map((m) => (
-            <li key={m.wrong}>
-              <p><span className="sr-only">Wrong: </span><del>{m.wrong}</del></p>
-              <p><span className="sr-only">Right: </span><ins>{m.right}</ins></p>
-              <p className="muted">{m.why}</p>
-            </li>
-          ))}
-        </ul>
+        <GrammarMistakes unit={unit} />
       </section>
+      <p><Link href="/pre-ielts/grammar">See all the grammar in one place</Link></p>
+    </>
+  );
+}
+
+/** The grammar of every unit, by topic. Each point opens in place, and links to its practice. */
+export function PreGrammarRevision() {
+  const progress = useProgress();
+  return (
+    <>
+      <nav className="gjump" aria-label="Grammar topics">
+        {PRE_GRAMMAR.map((t) => <a key={t.id} href={`#${t.id}`}>{t.title}</a>)}
+      </nav>
+      {PRE_GRAMMAR.map((t) => (
+        <section key={t.id} id={t.id} className="gtopic">
+          <h2>{t.title}</h2>
+          <p>{t.blurb}</p>
+          {PRE_UNITS.filter((u) => t.units.includes(u.number)).map((u) => {
+            const p = preSetProgress(progress, u, "grammar");
+            return (
+              <details key={u.slug} className="grev">
+                <summary>
+                  <b>{u.grammar.title}</b>
+                  <span className="lvl-chip">{levelOf(u).name}</span>
+                  <span className={`st ${p.done >= p.total ? "ok" : ""}`}>{p.done >= p.total ? `✓ Practised · ${p.first} of ${p.total} right first time` : p.done ? `${p.done} of ${p.total} questions done` : "Not practised yet"}</span>
+                </summary>
+                <GrammarPoints unit={u} />
+                <h3 className="sub3">Common mistakes</h3>
+                <GrammarMistakes unit={u} />
+                <p className="gmore"><Link className="btn primary" href={preStepHref(u, "grammar")}>Practise in Unit {u.number}: {u.name}</Link></p>
+              </details>
+            );
+          })}
+        </section>
+      ))}
     </>
   );
 }

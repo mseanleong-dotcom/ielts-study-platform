@@ -845,3 +845,21 @@ details.ladder{scroll-margin-top:calc(var(--head) + 12px)}
 .prefocus li{counter-increment:f;display:grid;gap:4px;align-content:start;border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:12px 16px}
 .prefocus b::before{content:counter(f) ". "}
 .prefocus i{font-family:var(--font-serif),Georgia,serif}
+
+/* Pre-IELTS: grammar revision and the starting check */
+.gjump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.gjump a{padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);text-decoration:none;font-size:16px}
+.gjump a:hover{border-color:var(--ink)}
+.gtopic{scroll-margin-top:calc(var(--head) + 12px)}
+.grev{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:0 16px;margin:0 0 10px}
+.grev summary{cursor:pointer;padding:14px 0;min-height:44px}
+.grev summary .st{display:block;font-size:15px;color:var(--soft)}
+.grev summary .st.ok{color:var(--green)}
+.grev .crit4>div{background:var(--bg)}
+.grev .tline{background:var(--panel)}
+.grev .gmore{margin:16px 0}
+.lvlrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lvlpick{padding:3px 12px;border-radius:999px;background:var(--ink);color:#fff;font-weight:700;font-size:15px}
+.checkres{padding:18px;border:2px solid var(--ink);border-radius:12px;background:var(--panel);margin:0 0 20px}
+.checkres h2{margin-top:0}
+.checkres:focus{outline:none}
