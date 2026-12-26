@@ -13,7 +13,7 @@ export default function PreIeltsHome() {
           For teenagers who want to build their English before they start IELTS. Each unit has useful words, pronunciation, one grammar
           point, and all four skills: reading, listening, speaking and writing. Then a short quiz checks what you know.
         </p>
-        <p className="note">Topics and task types follow the A2 Key for Schools and B1 Preliminary for Schools exams. All texts and questions are our own, and this site is not connected with Cambridge. There is no score here: it is for learning.</p>
+        <p className="note">Topics and task types follow the A2 Key for Schools and B1 Preliminary for Schools exams. The Bridge units then lead to the first IELTS lessons. All texts and questions are our own, and this site is not connected with Cambridge. There is no score here: it is for learning.</p>
       </section>
       <section>
         <h2>Choose your level</h2>

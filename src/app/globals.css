@@ -837,3 +837,11 @@ details.ladder{scroll-margin-top:calc(var(--head) + 12px)}
 .tline .dot{fill:var(--ink)}
 .tline .other .dot{fill:var(--orange);stroke:var(--ink);stroke-width:2.5}
 .tline figcaption{font-size:16px;color:var(--soft)}
+.wvis.big{max-width:38em}
+.wvis.big .wv-tick,.wvis.big .wv-end{font-size:16px}
+.wvis.big .wv-val{font-size:16px;font-weight:700}
+.wvis.big .wv-end{fill:var(--ink)}
+.prefocus{list-style:none;counter-reset:f;margin:14px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20em),1fr));gap:12px}
+.prefocus li{counter-increment:f;display:grid;gap:4px;align-content:start;border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:12px 16px}
+.prefocus b::before{content:counter(f) ". "}
+.prefocus i{font-family:var(--font-serif),Georgia,serif}

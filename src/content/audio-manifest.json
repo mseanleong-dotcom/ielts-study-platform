@@ -2849,6 +2849,94 @@
   ],
   "voice": "[{\"Student\": \"qwen_lily\"}, {\"Student\": {\"longA\": true, \"speed\": 0.88}}]"
  },
+ "pre-from-sentences-to-a-paragraph-listening": {
+  "src": "/audio/pre-from-sentences-to-a-paragraph-listening.mp3",
+  "hash": "1fc9fdbf",
+  "duration": 93.27,
+  "lines": [
+   [
+    0.0,
+    7.02
+   ],
+   [
+    7.47,
+    16.15
+   ],
+   [
+    17.15,
+    19.79
+   ],
+   [
+    20.24,
+    27.54
+   ],
+   [
+    27.99,
+    37.84
+   ],
+   [
+    38.84,
+    43.3
+   ],
+   [
+    43.75,
+    52.15
+   ],
+   [
+    52.6,
+    57.02
+   ],
+   [
+    58.02,
+    62.91
+   ],
+   [
+    63.36,
+    66.84
+   ],
+   [
+    67.29,
+    75.63
+   ],
+   [
+    76.08,
+    80.37
+   ],
+   [
+    81.37,
+    83.7
+   ],
+   [
+    84.15,
+    92.77
+   ]
+  ],
+  "voice": "[{\"Mr Bell\": \"bm_george\", \"Tess\": \"qwen_lily\"}, {\"Mr Bell\": {\"longA\": true, \"speed\": 0.88}, \"Tess\": {\"longA\": true, \"speed\": 0.88}}]"
+ },
+ "pre-from-sentences-to-a-paragraph-model": {
+  "src": "/audio/pre-from-sentences-to-a-paragraph-model.mp3",
+  "hash": "b6bb0679",
+  "duration": 36.47,
+  "lines": [
+   [
+    0.0,
+    4.16
+   ],
+   [
+    4.41,
+    23.63
+   ],
+   [
+    23.88,
+    32.12
+   ],
+   [
+    32.37,
+    35.97
+   ]
+  ],
+  "voice": "[{\"Student\": \"bm_george\"}, {\"Student\": {\"longA\": true, \"speed\": 0.88}}]"
+ },
  "pre-getting-there-listening-1": {
   "src": "/audio/pre-getting-there-listening-1.mp3",
   "hash": "f5031d25",
@@ -4469,6 +4557,82 @@
   ],
   "voice": "[{\"Examiner\": \"bm_george\", \"Student\": \"qwen_lily\"}, {\"Examiner\": {\"longA\": true, \"speed\": 0.88}, \"Student\": {\"longA\": true, \"speed\": 0.88}}]"
  },
+ "pre-reading-a-simple-chart-listening": {
+  "src": "/audio/pre-reading-a-simple-chart-listening.mp3",
+  "hash": "e7b24f09",
+  "duration": 87.7,
+  "lines": [
+   [
+    0.0,
+    11.69
+   ],
+   [
+    12.14,
+    18.07
+   ],
+   [
+    19.07,
+    31.52
+   ],
+   [
+    32.52,
+    36.78
+   ],
+   [
+    37.23,
+    47.18
+   ],
+   [
+    48.18,
+    52.16
+   ],
+   [
+    52.61,
+    61.07
+   ],
+   [
+    62.07,
+    66.36
+   ],
+   [
+    66.81,
+    73.96
+   ],
+   [
+    74.96,
+    77.54
+   ],
+   [
+    77.99,
+    87.2
+   ]
+  ],
+  "voice": "[{\"Mr Tam\": \"bm_george\", \"Student\": \"qwen_lily\"}, {\"Mr Tam\": {\"longA\": true, \"speed\": 0.88}, \"Student\": {\"longA\": true, \"speed\": 0.88}}]"
+ },
+ "pre-reading-a-simple-chart-model": {
+  "src": "/audio/pre-reading-a-simple-chart-model.mp3",
+  "hash": "1ef947ce",
+  "duration": 46.35,
+  "lines": [
+   [
+    0.0,
+    7.25
+   ],
+   [
+    7.5,
+    20.24
+   ],
+   [
+    20.49,
+    38.62
+   ],
+   [
+    38.87,
+    45.85
+   ]
+  ],
+  "voice": "[{\"Student\": \"bm_george\"}, {\"Student\": {\"longA\": true, \"speed\": 0.88}}]"
+ },
  "pre-ready-to-travel-listening-1": {
   "src": "/audio/pre-ready-to-travel-listening-1.mp3",
   "hash": "35805580",
@@ -5405,6 +5569,98 @@
   ],
   "voice": "[{\"Student\": \"bm_george\"}, {\"Student\": {\"longA\": true, \"speed\": 0.88}}]"
  },
+ "pre-two-charts-one-story-listening": {
+  "src": "/audio/pre-two-charts-one-story-listening.mp3",
+  "hash": "d0ee5c06",
+  "duration": 92.15,
+  "lines": [
+   [
+    0.0,
+    6.4
+   ],
+   [
+    6.85,
+    14.49
+   ],
+   [
+    15.49,
+    22.84
+   ],
+   [
+    23.29,
+    29.69
+   ],
+   [
+    30.69,
+    36.82
+   ],
+   [
+    37.27,
+    41.48
+   ],
+   [
+    42.48,
+    48.0
+   ],
+   [
+    48.45,
+    52.82
+   ],
+   [
+    53.27,
+    61.29
+   ],
+   [
+    62.29,
+    68.99
+   ],
+   [
+    69.44,
+    75.92
+   ],
+   [
+    76.37,
+    81.98
+   ],
+   [
+    82.98,
+    88.66
+   ],
+   [
+    89.11,
+    91.65
+   ]
+  ],
+  "voice": "[{\"Ella\": \"qwen_lily\", \"Omar\": \"bm_george\"}, {\"Ella\": {\"longA\": true, \"speed\": 0.88}, \"Omar\": {\"longA\": true, \"speed\": 0.88}}]"
+ },
+ "pre-two-charts-one-story-model": {
+  "src": "/audio/pre-two-charts-one-story-model.mp3",
+  "hash": "73e82931",
+  "duration": 41.01,
+  "lines": [
+   [
+    0.0,
+    4.58
+   ],
+   [
+    4.83,
+    9.86
+   ],
+   [
+    10.11,
+    24.91
+   ],
+   [
+    25.16,
+    33.66
+   ],
+   [
+    33.91,
+    40.51
+   ]
+  ],
+  "voice": "[{\"Student\": \"qwen_lily\"}, {\"Student\": {\"longA\": true, \"speed\": 0.88}}]"
+ },
  "pre-ways-to-learn-listening": {
   "src": "/audio/pre-ways-to-learn-listening.mp3",
   "hash": "6521030e",
@@ -5476,6 +5732,86 @@
    ]
   ],
   "voice": "[{\"Friend\": \"qwen_lily\", \"Student\": \"bm_george\"}, {\"Friend\": {\"longA\": true, \"speed\": 0.88}, \"Student\": {\"longA\": true, \"speed\": 0.88}}]"
+ },
+ "pre-what-do-you-think-listening": {
+  "src": "/audio/pre-what-do-you-think-listening.mp3",
+  "hash": "38802856",
+  "duration": 77.97,
+  "lines": [
+   [
+    0.0,
+    6.54
+   ],
+   [
+    6.99,
+    12.3
+   ],
+   [
+    13.3,
+    20.18
+   ],
+   [
+    20.63,
+    26.3
+   ],
+   [
+    27.3,
+    30.78
+   ],
+   [
+    31.23,
+    39.08
+   ],
+   [
+    39.53,
+    48.22
+   ],
+   [
+    49.22,
+    54.4
+   ],
+   [
+    54.85,
+    59.87
+   ],
+   [
+    60.87,
+    67.67
+   ],
+   [
+    68.12,
+    72.67
+   ],
+   [
+    73.12,
+    77.47
+   ]
+  ],
+  "voice": "[{\"Leo\": \"bm_george\", \"Mia\": \"qwen_lily\"}, {\"Leo\": {\"longA\": true, \"speed\": 0.88}, \"Mia\": {\"longA\": true, \"speed\": 0.88}}]"
+ },
+ "pre-what-do-you-think-model": {
+  "src": "/audio/pre-what-do-you-think-model.mp3",
+  "hash": "2dbe1dfa",
+  "duration": 42.26,
+  "lines": [
+   [
+    0.0,
+    3.78
+   ],
+   [
+    4.03,
+    18.42
+   ],
+   [
+    18.67,
+    35.36
+   ],
+   [
+    35.61,
+    41.76
+   ]
+  ],
+  "voice": "[{\"Student\": \"qwen_lily\"}, {\"Student\": {\"longA\": true, \"speed\": 0.88}}]"
  },
  "pre-what-i-wear-and-why-listening-1": {
   "src": "/audio/pre-what-i-wear-and-why-listening-1.mp3",
@@ -7418,6 +7754,17 @@
    ]
   ]
  },
+ "word-a-half": {
+  "src": "/audio/word-a-half.mp3",
+  "hash": "ab672827",
+  "duration": 0.84,
+  "lines": [
+   [
+    0.0,
+    0.74
+   ]
+  ]
+ },
  "word-a-lot-of": {
   "src": "/audio/word-a-lot-of.mp3",
   "hash": "03b56410",
@@ -7451,6 +7798,17 @@
    ]
   ]
  },
+ "word-a-pair-of-shoes": {
+  "src": "/audio/word-a-pair-of-shoes.mp3",
+  "hash": "5c6a2721",
+  "duration": 1.39,
+  "lines": [
+   [
+    0.0,
+    1.29
+   ]
+  ]
+ },
  "word-a-present": {
   "src": "/audio/word-a-present.mp3",
   "hash": "75bb4e43",
@@ -7459,6 +7817,17 @@
    [
     0.0,
     0.93
+   ]
+  ]
+ },
+ "word-a-quarter": {
+  "src": "/audio/word-a-quarter.mp3",
+  "hash": "141e113a",
+  "duration": 1.01,
+  "lines": [
+   [
+    0.0,
+    0.91
    ]
   ]
  },
@@ -7503,6 +7872,28 @@
    [
     0.0,
     1.11
+   ]
+  ]
+ },
+ "word-a-third": {
+  "src": "/audio/word-a-third.mp3",
+  "hash": "fb930569",
+  "duration": 0.97,
+  "lines": [
+   [
+    0.0,
+    0.87
+   ]
+  ]
+ },
+ "word-a-third-of-the-class": {
+  "src": "/audio/word-a-third-of-the-class.mp3",
+  "hash": "fbaa53df",
+  "duration": 1.47,
+  "lines": [
+   [
+    0.0,
+    1.37
    ]
   ]
  },
@@ -7594,6 +7985,17 @@
    ]
   ]
  },
+ "word-advantage": {
+  "src": "/audio/word-advantage.mp3",
+  "hash": "8a4bd064",
+  "duration": 1.19,
+  "lines": [
+   [
+    0.0,
+    1.08
+   ]
+  ]
+ },
  "word-adventure": {
   "src": "/audio/word-adventure.mp3",
   "hash": "1aad4f2f",
@@ -7638,6 +8040,28 @@
    ]
   ]
  },
+ "word-after-all": {
+  "src": "/audio/word-after-all.mp3",
+  "hash": "b9319a18",
+  "duration": 0.98,
+  "lines": [
+   [
+    0.0,
+    0.89
+   ]
+  ]
+ },
+ "word-after-school": {
+  "src": "/audio/word-after-school.mp3",
+  "hash": "72230ca9",
+  "duration": 1.1,
+  "lines": [
+   [
+    0.0,
+    1.0
+   ]
+  ]
+ },
  "word-afternoon": {
   "src": "/audio/word-afternoon.mp3",
   "hash": "3219b6f3",
@@ -7657,6 +8081,17 @@
    [
     0.0,
     0.68
+   ]
+  ]
+ },
+ "word-against": {
+  "src": "/audio/word-against.mp3",
+  "hash": "7b93a666",
+  "duration": 0.93,
+  "lines": [
+   [
+    0.0,
+    0.83
    ]
   ]
  },
@@ -7690,6 +8125,17 @@
    [
     0.0,
     0.97
+   ]
+  ]
+ },
+ "word-allow": {
+  "src": "/audio/word-allow.mp3",
+  "hash": "3cfab61c",
+  "duration": 0.85,
+  "lines": [
+   [
+    0.0,
+    0.76
    ]
   ]
  },
@@ -7858,6 +8304,17 @@
    ]
   ]
  },
+ "word-argument": {
+  "src": "/audio/word-argument.mp3",
+  "hash": "fa50629e",
+  "duration": 0.98,
+  "lines": [
+   [
+    0.0,
+    0.88
+   ]
+  ]
+ },
  "word-arrive": {
   "src": "/audio/word-arrive.mp3",
   "hash": "442f4e36",
@@ -7902,6 +8359,17 @@
    ]
   ]
  },
+ "word-as-a-result": {
+  "src": "/audio/word-as-a-result.mp3",
+  "hash": "7f859af3",
+  "duration": 1.27,
+  "lines": [
+   [
+    0.0,
+    1.17
+   ]
+  ]
+ },
  "word-ask": {
   "src": "/audio/word-ask.mp3",
   "hash": "41dee2bc",
@@ -7943,6 +8411,28 @@
    [
     0.0,
     0.52
+   ]
+  ]
+ },
+ "word-average": {
+  "src": "/audio/word-average.mp3",
+  "hash": "73e45da2",
+  "duration": 0.92,
+  "lines": [
+   [
+    0.0,
+    0.82
+   ]
+  ]
+ },
+ "word-axis": {
+  "src": "/audio/word-axis.mp3",
+  "hash": "be56684c",
+  "duration": 0.98,
+  "lines": [
+   [
+    0.0,
+    0.88
    ]
   ]
  },
@@ -8023,6 +8513,17 @@
    ]
   ]
  },
+ "word-ban": {
+  "src": "/audio/word-ban.mp3",
+  "hash": "3672eeac",
+  "duration": 0.66,
+  "lines": [
+   [
+    0.0,
+    0.56
+   ]
+  ]
+ },
  "word-band": {
   "src": "/audio/word-band.mp3",
   "hash": "19040b02",
@@ -8053,6 +8554,17 @@
    [
     0.0,
     0.54
+   ]
+  ]
+ },
+ "word-bar-chart": {
+  "src": "/audio/word-bar-chart.mp3",
+  "hash": "42843294",
+  "duration": 1.01,
+  "lines": [
+   [
+    0.0,
+    0.91
    ]
   ]
  },
@@ -8163,6 +8675,17 @@
    [
     0.0,
     0.7
+   ]
+  ]
+ },
+ "word-benefit": {
+  "src": "/audio/word-benefit.mp3",
+  "hash": "30de2eda",
+  "duration": 0.93,
+  "lines": [
+   [
+    0.0,
+    0.83
    ]
   ]
  },
@@ -8936,6 +9459,17 @@
    ]
   ]
  },
+ "word-chart": {
+  "src": "/audio/word-chart.mp3",
+  "hash": "a3046d8f",
+  "duration": 0.8,
+  "lines": [
+   [
+    0.0,
+    0.7
+   ]
+  ]
+ },
  "word-cheap": {
   "src": "/audio/word-cheap.mp3",
   "hash": "bcfcbc96",
@@ -9321,6 +9855,17 @@
    ]
   ]
  },
+ "word-common": {
+  "src": "/audio/word-common.mp3",
+  "hash": "f7b981a0",
+  "duration": 0.73,
+  "lines": [
+   [
+    0.0,
+    0.63
+   ]
+  ]
+ },
  "word-communicate": {
   "src": "/audio/word-communicate.mp3",
   "hash": "c8f33cf8",
@@ -9340,6 +9885,17 @@
    [
     0.0,
     0.78
+   ]
+  ]
+ },
+ "word-compare": {
+  "src": "/audio/word-compare.mp3",
+  "hash": "c8653ad2",
+  "duration": 0.95,
+  "lines": [
+   [
+    0.0,
+    0.85
    ]
   ]
  },
@@ -9761,6 +10317,17 @@
    ]
   ]
  },
+ "word-decrease": {
+  "src": "/audio/word-decrease.mp3",
+  "hash": "e3279cfb",
+  "duration": 0.93,
+  "lines": [
+   [
+    0.0,
+    0.83
+   ]
+  ]
+ },
  "word-defeat": {
   "src": "/audio/word-defeat.mp3",
   "hash": "f5a014f2",
@@ -9904,6 +10471,17 @@
    ]
   ]
  },
+ "word-detail": {
+  "src": "/audio/word-detail.mp3",
+  "hash": "d7da1af0",
+  "duration": 0.95,
+  "lines": [
+   [
+    0.0,
+    0.85
+   ]
+  ]
+ },
  "word-develop": {
   "src": "/audio/word-develop.mp3",
   "hash": "75afacfc",
@@ -9959,6 +10537,17 @@
    ]
   ]
  },
+ "word-difference": {
+  "src": "/audio/word-difference.mp3",
+  "hash": "67b25b9a",
+  "duration": 0.87,
+  "lines": [
+   [
+    0.0,
+    0.77
+   ]
+  ]
+ },
  "word-different": {
   "src": "/audio/word-different.mp3",
   "hash": "91bb8ba4",
@@ -9978,6 +10567,28 @@
    [
     0.0,
     0.53
+   ]
+  ]
+ },
+ "word-disadvantage": {
+  "src": "/audio/word-disadvantage.mp3",
+  "hash": "149df9b8",
+  "duration": 1.22,
+  "lines": [
+   [
+    0.0,
+    1.11
+   ]
+  ]
+ },
+ "word-disagree": {
+  "src": "/audio/word-disagree.mp3",
+  "hash": "d2ed959b",
+  "duration": 0.97,
+  "lines": [
+   [
+    0.0,
+    0.87
    ]
   ]
  },
@@ -10011,6 +10622,17 @@
    [
     0.0,
     0.88
+   ]
+  ]
+ },
+ "word-dislike": {
+  "src": "/audio/word-dislike.mp3",
+  "hash": "85bda77e",
+  "duration": 0.91,
+  "lines": [
+   [
+    0.0,
+    0.81
    ]
   ]
  },
@@ -10421,6 +11043,17 @@
    ]
   ]
  },
+ "word-example": {
+  "src": "/audio/word-example.mp3",
+  "hash": "fde16579",
+  "duration": 1.03,
+  "lines": [
+   [
+    0.0,
+    0.93
+   ]
+  ]
+ },
  "word-exchange": {
   "src": "/audio/word-exchange.mp3",
   "hash": "10fd4320",
@@ -10531,6 +11164,17 @@
    ]
   ]
  },
+ "word-fall": {
+  "src": "/audio/word-fall.mp3",
+  "hash": "0c5fe194",
+  "duration": 0.82,
+  "lines": [
+   [
+    0.0,
+    0.72
+   ]
+  ]
+ },
  "word-fare": {
   "src": "/audio/word-fare.mp3",
   "hash": "6a4bf7c7",
@@ -10630,6 +11274,17 @@
    ]
   ]
  },
+ "word-fewer": {
+  "src": "/audio/word-fewer.mp3",
+  "hash": "62fd8568",
+  "duration": 0.88,
+  "lines": [
+   [
+    0.0,
+    0.78
+   ]
+  ]
+ },
  "word-field": {
   "src": "/audio/word-field.mp3",
   "hash": "2ac6f3e7",
@@ -10638,6 +11293,28 @@
    [
     0.0,
     0.86
+   ]
+  ]
+ },
+ "word-fifty-per-cent": {
+  "src": "/audio/word-fifty-per-cent.mp3",
+  "hash": "4224e408",
+  "duration": 1.4,
+  "lines": [
+   [
+    0.0,
+    1.3
+   ]
+  ]
+ },
+ "word-figure": {
+  "src": "/audio/word-figure.mp3",
+  "hash": "29e07897",
+  "duration": 0.89,
+  "lines": [
+   [
+    0.0,
+    0.79
    ]
   ]
  },
@@ -10682,6 +11359,17 @@
    [
     0.0,
     0.96
+   ]
+  ]
+ },
+ "word-first-of-all": {
+  "src": "/audio/word-first-of-all.mp3",
+  "hash": "0716d9b7",
+  "duration": 1.09,
+  "lines": [
+   [
+    0.0,
+    0.99
    ]
   ]
  },
@@ -10817,6 +11505,28 @@
    ]
   ]
  },
+ "word-for-example": {
+  "src": "/audio/word-for-example.mp3",
+  "hash": "1295c148",
+  "duration": 1.18,
+  "lines": [
+   [
+    0.0,
+    1.07
+   ]
+  ]
+ },
+ "word-for-me": {
+  "src": "/audio/word-for-me.mp3",
+  "hash": "15126f3e",
+  "duration": 0.84,
+  "lines": [
+   [
+    0.0,
+    0.74
+   ]
+  ]
+ },
  "word-forecast": {
   "src": "/audio/word-forecast.mp3",
   "hash": "993d42c0",
@@ -10891,6 +11601,28 @@
    [
     0.0,
     0.71
+   ]
+  ]
+ },
+ "word-four-books": {
+  "src": "/audio/word-four-books.mp3",
+  "hash": "a4db429d",
+  "duration": 1.15,
+  "lines": [
+   [
+    0.0,
+    1.04
+   ]
+  ]
+ },
+ "word-four-o-clock": {
+  "src": "/audio/word-four-o-clock.mp3",
+  "hash": "cac6c70b",
+  "duration": 1.23,
+  "lines": [
+   [
+    0.0,
+    1.13
    ]
   ]
  },
@@ -11356,6 +12088,17 @@
    ]
   ]
  },
+ "word-half-of-the-students": {
+  "src": "/audio/word-half-of-the-students.mp3",
+  "hash": "db3d0d96",
+  "duration": 1.48,
+  "lines": [
+   [
+    0.0,
+    1.38
+   ]
+  ]
+ },
  "word-hand": {
   "src": "/audio/word-hand.mp3",
   "hash": "a82f5dbc",
@@ -11807,6 +12550,28 @@
    ]
   ]
  },
+ "word-impolite": {
+  "src": "/audio/word-impolite.mp3",
+  "hash": "ff23421e",
+  "duration": 1.08,
+  "lines": [
+   [
+    0.0,
+    0.98
+   ]
+  ]
+ },
+ "word-impossible": {
+  "src": "/audio/word-impossible.mp3",
+  "hash": "992ec2c8",
+  "duration": 1.06,
+  "lines": [
+   [
+    0.0,
+    0.96
+   ]
+  ]
+ },
  "word-improve": {
   "src": "/audio/word-improve.mp3",
   "hash": "e4509763",
@@ -11818,6 +12583,28 @@
    ]
   ]
  },
+ "word-in-addition": {
+  "src": "/audio/word-in-addition.mp3",
+  "hash": "3ab21e70",
+  "duration": 1.03,
+  "lines": [
+   [
+    0.0,
+    0.93
+   ]
+  ]
+ },
+ "word-in-favour-of": {
+  "src": "/audio/word-in-favour-of.mp3",
+  "hash": "09b23ad0",
+  "duration": 1.24,
+  "lines": [
+   [
+    0.0,
+    1.14
+   ]
+  ]
+ },
  "word-in-the-end": {
   "src": "/audio/word-in-the-end.mp3",
   "hash": "283cbb80",
@@ -11826,6 +12613,28 @@
    [
     0.0,
     0.87
+   ]
+  ]
+ },
+ "word-increase": {
+  "src": "/audio/word-increase.mp3",
+  "hash": "3d40b0cb",
+  "duration": 0.97,
+  "lines": [
+   [
+    0.0,
+    0.88
+   ]
+  ]
+ },
+ "word-independent": {
+  "src": "/audio/word-independent.mp3",
+  "hash": "f6e42bf5",
+  "duration": 1.17,
+  "lines": [
+   [
+    0.0,
+    1.07
    ]
   ]
  },
@@ -11936,6 +12745,17 @@
    [
     0.0,
     0.69
+   ]
+  ]
+ },
+ "word-issue": {
+  "src": "/audio/word-issue.mp3",
+  "hash": "f2e368d2",
+  "duration": 0.82,
+  "lines": [
+   [
+    0.0,
+    0.72
    ]
   ]
  },
@@ -12379,6 +13199,28 @@
    ]
   ]
  },
+ "word-line-graph": {
+  "src": "/audio/word-line-graph.mp3",
+  "hash": "5ab16869",
+  "duration": 1.17,
+  "lines": [
+   [
+    0.0,
+    1.07
+   ]
+  ]
+ },
+ "word-link": {
+  "src": "/audio/word-link.mp3",
+  "hash": "892568bb",
+  "duration": 0.83,
+  "lines": [
+   [
+    0.0,
+    0.73
+   ]
+  ]
+ },
  "word-liquid": {
   "src": "/audio/word-liquid.mp3",
   "hash": "cd620cc3",
@@ -12555,6 +13397,17 @@
    ]
   ]
  },
+ "word-lowest": {
+  "src": "/audio/word-lowest.mp3",
+  "hash": "fd0322cd",
+  "duration": 0.92,
+  "lines": [
+   [
+    0.0,
+    0.82
+   ]
+  ]
+ },
  "word-luggage": {
   "src": "/audio/word-luggage.mp3",
   "hash": "5f3b7fb3",
@@ -12574,6 +13427,28 @@
    [
     0.0,
     0.85
+   ]
+  ]
+ },
+ "word-main": {
+  "src": "/audio/word-main.mp3",
+  "hash": "f7435688",
+  "duration": 0.8,
+  "lines": [
+   [
+    0.0,
+    0.7
+   ]
+  ]
+ },
+ "word-majority": {
+  "src": "/audio/word-majority.mp3",
+  "hash": "7214f93a",
+  "duration": 1.14,
+  "lines": [
+   [
+    0.0,
+    1.04
    ]
   ]
  },
@@ -12984,6 +13859,17 @@
    ]
   ]
  },
+ "word-necessary": {
+  "src": "/audio/word-necessary.mp3",
+  "hash": "7bf8e392",
+  "duration": 1.17,
+  "lines": [
+   [
+    0.0,
+    1.06
+   ]
+  ]
+ },
  "word-neck": {
   "src": "/audio/word-neck.mp3",
   "hash": "d3d7c5aa",
@@ -13072,6 +13958,17 @@
    ]
   ]
  },
+ "word-nineteen-ninety": {
+  "src": "/audio/word-nineteen-ninety.mp3",
+  "hash": "a76a9e2e",
+  "duration": 1.38,
+  "lines": [
+   [
+    0.0,
+    1.27
+   ]
+  ]
+ },
  "word-noisy": {
   "src": "/audio/word-noisy.mp3",
   "hash": "d73181bd",
@@ -13138,6 +14035,17 @@
    ]
   ]
  },
+ "word-of-course": {
+  "src": "/audio/word-of-course.mp3",
+  "hash": "3fd39179",
+  "duration": 1.0,
+  "lines": [
+   [
+    0.0,
+    0.9
+   ]
+  ]
+ },
  "word-office": {
   "src": "/audio/word-office.mp3",
   "hash": "163dd113",
@@ -13157,6 +14065,17 @@
    [
     0.0,
     1.14
+   ]
+  ]
+ },
+ "word-on-the-other-hand": {
+  "src": "/audio/word-on-the-other-hand.mp3",
+  "hash": "c1e8d458",
+  "duration": 1.35,
+  "lines": [
+   [
+    0.0,
+    1.25
    ]
   ]
  },
@@ -13270,6 +14189,17 @@
    ]
   ]
  },
+ "word-overall": {
+  "src": "/audio/word-overall.mp3",
+  "hash": "8f3db5b0",
+  "duration": 0.96,
+  "lines": [
+   [
+    0.0,
+    0.86
+   ]
+  ]
+ },
  "word-pack": {
   "src": "/audio/word-pack.mp3",
   "hash": "f0eaa758",
@@ -13300,6 +14230,17 @@
    [
     0.0,
     0.56
+   ]
+  ]
+ },
+ "word-paragraph": {
+  "src": "/audio/word-paragraph.mp3",
+  "hash": "258e319d",
+  "duration": 0.99,
+  "lines": [
+   [
+    0.0,
+    0.9
    ]
   ]
  },
@@ -13501,6 +14442,28 @@
    ]
   ]
  },
+ "word-per-cent": {
+  "src": "/audio/word-per-cent.mp3",
+  "hash": "ce1115b6",
+  "duration": 0.85,
+  "lines": [
+   [
+    0.0,
+    0.76
+   ]
+  ]
+ },
+ "word-percentage": {
+  "src": "/audio/word-percentage.mp3",
+  "hash": "618711b3",
+  "duration": 1.04,
+  "lines": [
+   [
+    0.0,
+    0.94
+   ]
+  ]
+ },
  "word-performance": {
   "src": "/audio/word-performance.mp3",
   "hash": "f714e4a1",
@@ -13509,6 +14472,17 @@
    [
     0.0,
     0.96
+   ]
+  ]
+ },
+ "word-period": {
+  "src": "/audio/word-period.mp3",
+  "hash": "9df3e238",
+  "duration": 0.9,
+  "lines": [
+   [
+    0.0,
+    0.8
    ]
   ]
  },
@@ -13864,6 +14838,17 @@
    ]
   ]
  },
+ "word-popular": {
+  "src": "/audio/word-popular.mp3",
+  "hash": "a06996b0",
+  "duration": 0.88,
+  "lines": [
+   [
+    0.0,
+    0.78
+   ]
+  ]
+ },
  "word-portuguese": {
   "src": "/audio/word-portuguese.mp3",
   "hash": "7a6acb40",
@@ -14205,6 +15190,17 @@
    ]
   ]
  },
+ "word-quarter": {
+  "src": "/audio/word-quarter.mp3",
+  "hash": "1fbd6683",
+  "duration": 0.83,
+  "lines": [
+   [
+    0.0,
+    0.73
+   ]
+  ]
+ },
  "word-queue": {
   "src": "/audio/word-queue.mp3",
   "hash": "9571f99e",
@@ -14315,6 +15311,17 @@
    ]
   ]
  },
+ "word-reach": {
+  "src": "/audio/word-reach.mp3",
+  "hash": "821cf0a2",
+  "duration": 0.82,
+  "lines": [
+   [
+    0.0,
+    0.72
+   ]
+  ]
+ },
  "word-realise": {
   "src": "/audio/word-realise.mp3",
   "hash": "69454d72",
@@ -14329,6 +15336,17 @@
  "word-realised": {
   "src": "/audio/word-realised.mp3",
   "hash": "f46ec2cc",
+  "duration": 0.89,
+  "lines": [
+   [
+    0.0,
+    0.79
+   ]
+  ]
+ },
+ "word-reason": {
+  "src": "/audio/word-reason.mp3",
+  "hash": "dfd36727",
   "duration": 0.89,
   "lines": [
    [
@@ -14524,6 +15542,17 @@
    ]
   ]
  },
+ "word-responsible": {
+  "src": "/audio/word-responsible.mp3",
+  "hash": "55971137",
+  "duration": 1.16,
+  "lines": [
+   [
+    0.0,
+    1.05
+   ]
+  ]
+ },
  "word-rest": {
   "src": "/audio/word-rest.mp3",
   "hash": "52dd5aad",
@@ -14532,6 +15561,17 @@
    [
     0.0,
     0.62
+   ]
+  ]
+ },
+ "word-result": {
+  "src": "/audio/word-result.mp3",
+  "hash": "444446a8",
+  "duration": 0.9,
+  "lines": [
+   [
+    0.0,
+    0.8
    ]
   ]
  },
@@ -14590,6 +15630,17 @@
    ]
   ]
  },
+ "word-rise": {
+  "src": "/audio/word-rise.mp3",
+  "hash": "b0473324",
+  "duration": 0.96,
+  "lines": [
+   [
+    0.0,
+    0.86
+   ]
+  ]
+ },
  "word-river": {
   "src": "/audio/word-river.mp3",
   "hash": "bc323ce9",
@@ -14631,6 +15682,17 @@
    [
     0.0,
     0.61
+   ]
+  ]
+ },
+ "word-rose": {
+  "src": "/audio/word-rose.mp3",
+  "hash": "1cb95cae",
+  "duration": 0.92,
+  "lines": [
+   [
+    0.0,
+    0.82
    ]
   ]
  },
@@ -14975,6 +16037,17 @@
    ]
   ]
  },
+ "word-sharply": {
+  "src": "/audio/word-sharply.mp3",
+  "hash": "e1be8692",
+  "duration": 1.02,
+  "lines": [
+   [
+    0.0,
+    0.92
+   ]
+  ]
+ },
  "word-she-d-like-it": {
   "src": "/audio/word-she-d-like-it.mp3",
   "hash": "dc76dfd4",
@@ -15151,6 +16224,17 @@
    ]
   ]
  },
+ "word-similar": {
+  "src": "/audio/word-similar.mp3",
+  "hash": "d6920314",
+  "duration": 0.91,
+  "lines": [
+   [
+    0.0,
+    0.81
+   ]
+  ]
+ },
  "word-sing": {
   "src": "/audio/word-sing.mp3",
   "hash": "d497f716",
@@ -15192,6 +16276,17 @@
    [
     0.0,
     0.65
+   ]
+  ]
+ },
+ "word-six-point-three": {
+  "src": "/audio/word-six-point-three.mp3",
+  "hash": "c02b26b5",
+  "duration": 1.42,
+  "lines": [
+   [
+    0.0,
+    1.31
    ]
   ]
  },
@@ -15291,6 +16386,17 @@
    [
     0.0,
     0.74
+   ]
+  ]
+ },
+ "word-slightly": {
+  "src": "/audio/word-slightly.mp3",
+  "hash": "b01ae377",
+  "duration": 0.98,
+  "lines": [
+   [
+    0.0,
+    0.89
    ]
   ]
  },
@@ -15624,6 +16730,17 @@
    ]
   ]
  },
+ "word-statement": {
+  "src": "/audio/word-statement.mp3",
+  "hash": "59ea4258",
+  "duration": 1.01,
+  "lines": [
+   [
+    0.0,
+    0.91
+   ]
+  ]
+ },
  "word-station": {
   "src": "/audio/word-station.mp3",
   "hash": "aab8ae3f",
@@ -15632,6 +16749,17 @@
    [
     0.0,
     0.89
+   ]
+  ]
+ },
+ "word-steady": {
+  "src": "/audio/word-steady.mp3",
+  "hash": "4d58d011",
+  "duration": 0.87,
+  "lines": [
+   [
+    0.0,
+    0.77
    ]
   ]
  },
@@ -15742,6 +16870,17 @@
    [
     0.0,
     0.79
+   ]
+  ]
+ },
+ "word-strongly": {
+  "src": "/audio/word-strongly.mp3",
+  "hash": "07794f37",
+  "duration": 1.01,
+  "lines": [
+   [
+    0.0,
+    0.91
    ]
   ]
  },
@@ -16097,6 +17236,17 @@
    ]
   ]
  },
+ "word-ten-per-cent": {
+  "src": "/audio/word-ten-per-cent.mp3",
+  "hash": "32334cd9",
+  "duration": 1.21,
+  "lines": [
+   [
+    0.0,
+    1.11
+   ]
+  ]
+ },
  "word-tent": {
   "src": "/audio/word-tent.mp3",
   "hash": "a959ed64",
@@ -16160,6 +17310,17 @@
    [
     0.0,
     0.65
+   ]
+  ]
+ },
+ "word-therefore": {
+  "src": "/audio/word-therefore.mp3",
+  "hash": "178fad93",
+  "duration": 1.01,
+  "lines": [
+   [
+    0.0,
+    0.91
    ]
   ]
  },
@@ -16303,6 +17464,17 @@
    [
     0.0,
     1.52
+   ]
+  ]
+ },
+ "word-three-quarters": {
+  "src": "/audio/word-three-quarters.mp3",
+  "hash": "aad544f4",
+  "duration": 1.29,
+  "lines": [
+   [
+    0.0,
+    1.19
    ]
   ]
  },
@@ -16515,6 +17687,17 @@
    ]
   ]
  },
+ "word-topic": {
+  "src": "/audio/word-topic.mp3",
+  "hash": "1f9989ae",
+  "duration": 0.73,
+  "lines": [
+   [
+    0.0,
+    0.63
+   ]
+  ]
+ },
  "word-torch": {
   "src": "/audio/word-torch.mp3",
   "hash": "ebcbb691",
@@ -16523,6 +17706,17 @@
    [
     0.0,
     0.65
+   ]
+  ]
+ },
+ "word-total": {
+  "src": "/audio/word-total.mp3",
+  "hash": "11a1cd19",
+  "duration": 0.88,
+  "lines": [
+   [
+    0.0,
+    0.78
    ]
   ]
  },
@@ -16834,6 +18028,50 @@
    ]
   ]
  },
+ "word-twenty-ten": {
+  "src": "/audio/word-twenty-ten.mp3",
+  "hash": "dbb0f841",
+  "duration": 0.96,
+  "lines": [
+   [
+    0.0,
+    0.86
+   ]
+  ]
+ },
+ "word-twenty-twenty-five": {
+  "src": "/audio/word-twenty-twenty-five.mp3",
+  "hash": "c3cb864c",
+  "duration": 1.45,
+  "lines": [
+   [
+    0.0,
+    1.34
+   ]
+  ]
+ },
+ "word-twice": {
+  "src": "/audio/word-twice.mp3",
+  "hash": "6980ada3",
+  "duration": 0.88,
+  "lines": [
+   [
+    0.0,
+    0.78
+   ]
+  ]
+ },
+ "word-two-point-five": {
+  "src": "/audio/word-two-point-five.mp3",
+  "hash": "a9a04203",
+  "duration": 1.33,
+  "lines": [
+   [
+    0.0,
+    1.23
+   ]
+  ]
+ },
  "word-two-pounds-fifty": {
   "src": "/audio/word-two-pounds-fifty.mp3",
   "hash": "5550c916",
@@ -16842,6 +18080,17 @@
    [
     0.0,
     1.25
+   ]
+  ]
+ },
+ "word-two-thirds": {
+  "src": "/audio/word-two-thirds.mp3",
+  "hash": "70e8851f",
+  "duration": 1.08,
+  "lines": [
+   [
+    0.0,
+    0.98
    ]
   ]
  },
@@ -16889,6 +18138,28 @@
    ]
   ]
  },
+ "word-unfair": {
+  "src": "/audio/word-unfair.mp3",
+  "hash": "ddf316d4",
+  "duration": 0.92,
+  "lines": [
+   [
+    0.0,
+    0.82
+   ]
+  ]
+ },
+ "word-unhealthy": {
+  "src": "/audio/word-unhealthy.mp3",
+  "hash": "65416f47",
+  "duration": 1.06,
+  "lines": [
+   [
+    0.0,
+    0.96
+   ]
+  ]
+ },
  "word-uniform": {
   "src": "/audio/word-uniform.mp3",
   "hash": "a9015ce7",
@@ -16897,6 +18168,17 @@
    [
     0.0,
     0.93
+   ]
+  ]
+ },
+ "word-unnecessary": {
+  "src": "/audio/word-unnecessary.mp3",
+  "hash": "feb43ead",
+  "duration": 1.24,
+  "lines": [
+   [
+    0.0,
+    1.14
    ]
   ]
  },
@@ -16996,6 +18278,17 @@
    [
     0.0,
     0.73
+   ]
+  ]
+ },
+ "word-view": {
+  "src": "/audio/word-view.mp3",
+  "hash": "e18f4780",
+  "duration": 0.78,
+  "lines": [
+   [
+    0.0,
+    0.68
    ]
   ]
  },
@@ -17392,6 +18685,17 @@
    [
     0.0,
     0.69
+   ]
+  ]
+ },
+ "word-whereas": {
+  "src": "/audio/word-whereas.mp3",
+  "hash": "d8ebae0a",
+  "duration": 1.02,
+  "lines": [
+   [
+    0.0,
+    0.92
    ]
   ]
  },

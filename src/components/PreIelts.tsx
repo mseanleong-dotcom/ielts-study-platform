@@ -11,6 +11,7 @@ import { EMPTY_LESSON, recordLevelCheck, useProgress, type ProgressState } from 
 import { AudioClip } from "./Audio";
 import { StepBar } from "./Jae";
 import { DrillSet } from "./LevelPractice";
+import { WritingVisual } from "./WritingVisual";
 
 function unitStatus(progress: ProgressState, unit: PreUnit) {
   const p = preUnitProgress(progress, unit);
@@ -247,6 +248,17 @@ function WordsStep({ unit }: { unit: PreUnit }) {
           ))}
         </ul>
       </section>
+      {unit.focus && (
+        <section>
+          <h2>{unit.focus.title}</h2>
+          <p>{unit.focus.text}</p>
+          {unit.focus.visual && <WritingVisual visual={unit.focus.visual} big />}
+          <ol className="prefocus">
+            {unit.focus.steps.map((s) => <li key={s.name}><b>{s.name}</b><span>{s.text}</span><i>{s.example}</i></li>)}
+          </ol>
+          {unit.focus.together && <><h3 className="sub3">Now put it together</h3><div className="extract">{unit.focus.together}</div></>}
+        </section>
+      )}
       <section>
         <h2>Real life: {unit.realLife.title}</h2>
         <div className="lvl-tips"><p>{unit.realLife.text}</p></div>
@@ -334,12 +346,13 @@ function CheckedSet({ unit, id }: { unit: PreUnit; id: PreSetId }) {
   return (
     <section className="levels">
       <h2>{SET_TITLES[id](unit)}</h2>
-      {set.texts?.map((t) => (
+      {set.texts?.filter((t) => t.text).map((t) => (
         <div className={`extract ${t.scene ? "scened" : ""}`} key={t.title}>
           {t.scene && <Scene id={t.scene} />}
           <span><b className="jtitle">{t.title}</b>{t.text}</span>
         </div>
       ))}
+      {set.texts?.map((t) => t.visual && <WritingVisual key={t.title} visual={t.visual} big />)}
       <DrillSet
         key={key}
         id={key}
@@ -383,6 +396,7 @@ function ProduceStep({ unit, produce }: { unit: PreUnit; produce: PreProduce }) 
         <h2>{produce.title}</h2>
         <p>{produce.task}</p>
         {produce.pictures && <div className="prestory">{produce.pictures.map((id) => <Scene id={id} key={id} />)}</div>}
+        {produce.visual && <WritingVisual visual={produce.visual} big />}
         <ul className="tips">{produce.points.map((x) => <li key={x}>{x}</li>)}</ul>
         <h3 className="sub3">Useful phrases</h3>
         <ul className="prephrases">{produce.phrases.map((x) => <li key={x}>{x}</li>)}</ul>
@@ -438,6 +452,8 @@ export function PreUnitStepView({ unit, stepId }: { unit: PreUnit; stepId: strin
       {step.id === "grammar" && <GrammarIntro unit={unit} />}
       {step.set && <CheckedSet unit={unit} id={step.set} />}
       {(step.id === "speaking" || step.id === "writing") && <ProduceStep key={step.id} unit={unit} produce={unit[step.id]} />}
+
+      {step.id === "quiz" && unit.leadsTo && <div className="lvl-tips"><p><b>Ready for more?</b> This unit leads to <Link href={unit.leadsTo.href}>{unit.leadsTo.label}</Link>. It is harder, so finish the bridge units first if you like.</p></div>}
 
       <div className="next">
         <p>{next ? <b>Next: {next.name}.</b> : after ? <><b>Next unit:</b> {after.name}.</> : <><b>That is the last unit for now.</b> More units are on the way.</>}</p>

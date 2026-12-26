@@ -18,15 +18,15 @@ export async function generateMetadata({ params }: PageProps<"/pre-ielts/level/[
 export default async function PreLevelPage({ params }: PageProps<"/pre-ielts/level/[level]">) {
   const { level: id } = await params;
   const level = OPEN.find((l) => l.id === id);
-  if (!level || level.stage === 3) notFound();
-  const other = OPEN.filter((l) => l !== level);
+  if (!level) notFound();
+  const other = OPEN.filter((l) => Math.abs(l.stage - level.stage) === 1);
   return (
     <div className="home">
       <section className="intro">
         <p className="crumb"><Link href="/pre-ielts">Pre-IELTS</Link> · {level.name}</p>
-        <h1>{level.name}: {level.title}</h1>
+        <h1>{level.stage === 3 ? level.title : `${level.name}: ${level.title}`}</h1>
         <p>{level.about}</p>
-        {other.map((l) => <p key={l.id} className="note">Is this too {l.stage < level.stage ? "hard? Go back" : "easy? Go on"} to <Link href={preLevelHref(l.id)}>{l.name}: {l.title}</Link>.</p>)}
+        {other.map((l) => <p key={l.id} className="note">Is this too {l.stage < level.stage ? "hard? Go back" : "easy? Go on"} to <Link href={preLevelHref(l.id)}>{l.stage === 3 ? l.title : `${l.name}: ${l.title}`}</Link>.</p>)}
       </section>
       <section>
         <h2>Units</h2>
