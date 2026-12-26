@@ -30,7 +30,7 @@ export const PRE_SKILLS = [
 export const PRE_LEVELS: { id: string; stage: PreUnit["stage"]; name: string; title: string; choose: string; about: string }[] = [
   { id: "a2", stage: 1, name: "A2", title: "Everyday English", choose: "You can say simple things about yourself, but you often look for words.", about: "Everyday topics, short texts and clear pronunciation, one sound at a time." },
   { id: "b1", stage: 2, name: "B1", title: "Longer texts, bigger ideas", choose: "You can talk about your day and the past, and you want to say more.", about: "Longer articles and interviews, emails and stories of about 100 words, and speaking clearly in longer sentences." },
-  { id: "bridge", stage: 3, name: "Bridge", title: "Bridge to IELTS", choose: "B1 feels comfortable, and IELTS is your next step.", about: "Paragraphs, opinions and charts: the skills that the first IELTS lessons expect." },
+  { id: "bridge", stage: 3, name: "Bridge", title: "Bridge to IELTS", choose: "B1 feels comfortable, and IELTS is your next step.", about: "Paragraphs, opinions, charts, long passages, talks and speaking for a minute: the skills that the first IELTS lessons expect." },
 ];
 
 export const getPreLevel = (id: string) => PRE_LEVELS.find((l) => l.id === id);

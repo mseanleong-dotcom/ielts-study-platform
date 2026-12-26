@@ -27,7 +27,8 @@ describe.each(PRE_UNITS.map((u) => [u.slug, u] as const))("Pre-IELTS unit %s", (
       const set = preSet(unit, id);
       if (TYPED_TYPES.includes(set.type)) continue;
       const letters = set.items.map((it) => {
-        expect((it.options ?? set.options)?.map((o) => o.value), it.prompt).toContain(it.answers[0]);
+        if (set.type === "tfng") expect(["TRUE", "FALSE", "NOT GIVEN"]).toContain(it.answers[0]);
+        else expect((it.options ?? set.options)?.map((o) => o.value), it.prompt).toContain(it.answers[0]);
         return it.answers[0];
       });
       expect(new Set(letters).size, id).toBeGreaterThanOrEqual(3);
