@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { draw } from "./pictures";
 
 /**
  * Drawings that go with the reading texts. They set the scene but must not give away an answer.
@@ -64,6 +65,28 @@ const Notice = ({ x, y, w, h, fill = "#fff" }: { x: number; y: number; w: number
 
 const Ground = ({ y, fill = "#7CC48A" }: { y: number; fill?: string }) => <path d={`M0 ${y}h320v${220 - y}H0z`} fill={fill} {...s} />;
 const Back = ({ fill }: { fill: string }) => <rect width={320} height={220} fill={fill} />;
+
+/** A small picture from pictures.tsx, with its top left corner at x, y. */
+const Small = ({ id, x, y, size }: { id: string; x: number; y: number; size: number }) => <g transform={`translate(${x} ${y}) scale(${size / 120})`}>{draw(id)}</g>;
+
+/** Four small scenes in a square, each drawn in a box of 160 by 110. */
+const Four = ({ fills, children }: { fills: [string, string, string, string]; children: [ReactNode, ReactNode, ReactNode, ReactNode] }) => (
+  <>
+    {children.map((child, i) => (
+      <svg key={i} x={(i % 2) * 160} y={Math.floor(i / 2) * 110} width={160} height={110} viewBox="0 0 160 110"><rect width={160} height={110} fill={fills[i]} />{child}</svg>
+    ))}
+    <path d="M160 0v220M0 110h320" {...line} stroke="#fff" strokeWidth={6} />
+  </>
+);
+
+/** Shop front stripes, w wide, in steps of 20. */
+const Awning = ({ x, y, w, fill }: { x: number; y: number; w: number; fill: string }) => (
+  <g>{Array.from({ length: w / 20 }, (_, i) => <path key={i} d={`M${x + i * 20} ${y}h20v18c0 9-20 9-20 0z`} fill={i % 2 ? "#fff" : fill} {...s} />)}</g>
+);
+
+const Flower = ({ x, y, fill, stem = 34 }: { x: number; y: number; fill: string; stem?: number }) => (
+  <g transform={`translate(${x} ${y})`}><path d={`M0 0v${stem}`} {...line} stroke="#2E8B57" strokeWidth={4} />{[0, 72, 144, 216, 288].map((a) => <circle key={a} cx={0} cy={-7} r={5.5} fill={fill} {...s} strokeWidth={2} transform={`rotate(${a})`} />)}<circle r={4.5} fill="#FFD23F" {...s} strokeWidth={2} /></g>
+);
 
 const SCENES: Record<string, { label: string; art: ReactNode }> = {
   kitchen: {
@@ -1210,6 +1233,233 @@ const SCENES: Record<string, { label: string; art: ReactNode }> = {
         <path d="M184 168c18-10 34-10 50-2" {...line} stroke={SKIN[1]} strokeWidth={15} /><path d="M232 164c8-24 26-32 42-18" {...line} stroke={SKIN[1]} strokeWidth={10} /><circle cx={250} cy={168} r={15} fill={SKIN[1]} {...s} /><path d="M235 166c0-22 30-22 30-2z" fill="#FFD23F" {...s} /><path d="M160 184c12-8 20-8 30 0s20 8 30 0 20-8 30 0 20 8 30 0 20-8 40 0v36H160z" fill="#5E93E8" {...s} /><path d="M184 204c8-6 16-6 24 0s16 6 24 0 16-6 24 0" {...line} stroke="#fff" />
         <path d="M106 0v110M214 0v110M0 110h320M160 110v110" {...line} stroke="#fff" strokeWidth={6} />
       </>
+    ),
+  },
+  "food-events-one": {
+    label: "Four food events: a night market, a table with bread, a long table under trees and a museum with chocolate",
+    art: (
+      <Four fills={["#2C3A66", "#FFE9A8", "#CFE3FF", "#FFE3D1"]}>
+        <>
+          <path d="M0 14c40 16 120 16 160 0" {...line} stroke="#FFF1B8" />{[[24, 27], [56, 33], [104, 33], [136, 27]].map(([x, y]) => <path key={x} d={`M${x - 8} ${y}h16v12h-16z`} fill="#E0442E" {...s} strokeWidth={2} />)}
+          <path d="M34 62v44M126 62v44" {...line} stroke="#C68A5B" strokeWidth={5} /><Awning x={20} y={50} w={120} fill="#FF8A3D" /><path d="M24 86h112v24H24z" fill="#C68A5B" {...s} /><path d="M44 82h30l-6 10H50zM88 82h30l-6 10H94z" fill="#fff" {...s} strokeWidth={2} />
+        </>
+        <>
+          <path d="M0 84h160v26H0z" fill="#C68A5B" {...s} /><path d="M26 80c-8-32 62-32 54 0z" fill="#D9964E" {...s} /><path d="M40 62l6 12M54 60l4 13M68 64l2 11" {...line} strokeWidth={2.5} /><path d="M92 82c-4-10 40-34 50-22 4 8-34 26-50 22z" fill="#D9964E" {...s} /><path d="M104 70l6 6M116 63l6 6" {...line} strokeWidth={2.5} /><path d="M86 28h44M94 28v20M122 28v20" {...line} stroke="#8A5A36" /><path d="M94 48h28c0 0 0 8-14 8s-14-8-14-8z" fill="#fff" {...s} strokeWidth={2} />
+        </>
+        <>
+          <Ground y={62} /><Tree x={24} y={72} /><Tree x={138} y={72} /><path d="M34 78h94l14 14H18z" fill="#fff" {...s} /><path d="M26 92v18M134 92v18" {...line} strokeWidth={5} />{[52, 80, 108].map((x) => <path key={x} d={`M${x - 9} 80c0 10 18 10 18 0z`} fill="#FF8A3D" {...s} strokeWidth={2} />)}
+        </>
+        <>
+          <Small id="museum" x={6} y={10} size={92} /><path d="M106 34h42v56h-42z" fill="#7A4A2B" {...s} /><path d="M127 34v56M106 52h42M106 71h42" {...line} stroke="#4A2C1A" /><path d="M102 66h50v28h-50z" fill="#D9C8F0" {...s} />
+        </>
+      </Four>
+    ),
+  },
+  "food-events-two": {
+    label: "Four food events: a big cake, a fish in a pan, a cooking pot and a farmer's fruit stall in the early morning",
+    art: (
+      <Four fills={["#D9C8F0", "#CFE3FF", "#FFE9A8", "#FFE3D1"]}>
+        <>
+          <path d="M42 88V62h76v26z" fill="#FFB3A0" {...s} /><path d="M54 62V42h52v20z" fill="#fff" {...s} /><path d="M42 68c8 10 12 10 19 0 8 10 12 10 19 0 8 10 12 10 19 0 8 10 12 10 19 0" {...line} stroke="#fff" /><circle cx={80} cy={34} r={8} fill="#E0442E" {...s} /><path d="M80 26c2-8 6-10 10-10" {...line} /><path d="M28 90h104" {...line} strokeWidth={7} />
+        </>
+        <>
+          <ellipse cx={68} cy={64} rx={56} ry={30} fill="#5B6B92" {...s} /><ellipse cx={68} cy={60} rx={46} ry={22} fill="#3B4A73" {...s} /><path d="M122 62h34" {...line} strokeWidth={12} /><path d="M34 60c14-20 44-18 56 0l14-10v20l-14-10c-12 18-42 20-56 0z" fill="#8FB4FF" {...s} /><circle cx={48} cy={57} r={3} fill={INK} /><path d="M50 22c-6-8 6-10 0-18M70 22c-6-8 6-10 0-18" {...line} stroke="#fff" />
+        </>
+        <>
+          <path d="M40 48h80v38c0 8-6 12-14 12H54c-8 0-14-4-14-12z" fill="#E0442E" {...s} /><path d="M32 48h96M26 62h14M120 62h14" {...line} strokeWidth={7} /><path d="M60 38c-6-8 6-10 0-20M80 34c-6-8 6-10 0-20M100 38c-6-8 6-10 0-20" {...line} stroke="#8E9BBB" /><path d="M54 70c10 8 42 8 52 0" {...line} stroke="#fff" />
+        </>
+        <>
+          <Sun x={28} y={24} r={13} /><path d="M34 52v54M146 52v54" {...line} stroke="#8A5A36" strokeWidth={5} /><Awning x={30} y={36} w={120} fill="#2E8B57" /><path d="M30 82h120v28H30z" fill="#C68A5B" {...s} />{[["#E0442E", 46], ["#E0442E", 60], ["#FFD23F", 82], ["#FFD23F", 96], ["#7CC48A", 118], ["#7CC48A", 132]].map(([f, x]) => <circle key={x} cx={Number(x)} cy={76} r={8} fill={String(f)} {...s} strokeWidth={2} />)}
+        </>
+      </Four>
+    ),
+  },
+  "clothes-rail": {
+    label: "A girl next to a row of different clothes in a small shop",
+    art: (
+      <>
+        <Back fill="#FFE9A8" /><path d="M0 176h320v44H0z" fill="#C68A5B" {...s} /><Person x={62} y={144} skin={1} shirt="#7CC48A" hair="#2B1B14" style="curly" />
+        <path d="M122 44h184M130 44v140M298 44v140M118 184h24M286 184h24" {...line} strokeWidth={6} />
+        {([["jacket-plain", 132], ["dress", 178], ["jacket-stripes", 224]] as const).map(([id, x]) => <g key={id}><path d={`M${x + 40} 44c-4 8 0 10 0 14`} {...line} /><Small id={id} x={x - 4} y={52} size={84} /></g>)}
+        <Small id="boots" x={176} y={150} size={44} /><Small id="bag" x={228} y={148} size={46} />
+      </>
+    ),
+  },
+  "clothes-market": {
+    label: "Two people at a clothes stall. On the left, a girl with long brown hair in an orange top is holding a blue jacket. On the right, behind a table, there is a man with glasses in a green jumper. There are hats and brown boots on the table. A red dress, a yellow shirt and a pair of jeans are hanging behind them. They are both smiling",
+    art: (
+      <>
+        <Back fill="#CFE3FF" /><Awning x={0} y={0} w={320} fill="#E0442E" /><path d="M0 38h320" {...line} strokeWidth={5} />
+        <Small id="dress" x={92} y={40} size={72} /><path d="M176 46l12-4h22l12 4 12 18-13 8-5-6v36h-34V66l-5 6-13-8z" fill="#FFD23F" {...s} /><path d="M190 42c4 10 14 10 18 0" {...line} /><g transform="translate(262 40)"><path d="M0 0h36l6 66H26l-8-40-8 40H-6z" fill="#3D5A99" {...s} /><path d="M0 9h36" {...line} strokeWidth={2} /></g>
+        <Person x={238} y={112} skin={0} shirt="#2E8B57" hair="#2B2233" style="short" glasses />
+        <Person x={64} y={102} skin={1} shirt="#FF8A3D" hair="#6B3F22" style="long" />
+        <path d="M132 172h188v48H132z" fill="#C68A5B" {...s} /><path d="M132 186h188" {...line} strokeWidth={2} />
+        <g transform="translate(156 166) scale(.8)"><path d="M-26 8c0-8 52-8 52 0z" fill="#FFF1B8" {...s} /><path d="M-14 4c0-26 28-26 28 0z" fill="#FFF1B8" {...s} /><path d="M-14 1h28" {...line} stroke="#E0442E" strokeWidth={5} /></g><Small id="cap" x={174} y={145} size={36} /><Small id="boots" x={276} y={134} size={42} />
+        <g transform="translate(20.7 55) scale(.72)"><path d="M56 126h36l20 14 12 58-18 4-4-14v32H46v-32l-4 14-18-4 12-58z" fill="#5E93E8" {...s} /><path d="M56 126l18 18 18-18M74 144v76" {...line} /></g><path d="M32 150c-14 14-8 26 12 14M116 150c14 14 8 26-12 14" {...line} strokeWidth={20} /><path d="M32 150c-14 14-8 26 12 14M116 150c14 14 8 26-12 14" {...line} stroke="#FF8A3D" strokeWidth={14} /><circle cx={50} cy={160} r={9} fill={SKIN[1]} {...s} /><circle cx={98} cy={160} r={9} fill={SKIN[1]} {...s} />
+      </>
+    ),
+  },
+  "hockey-pitch": {
+    label: "Two hockey players with sticks and a ball on a green pitch, with a crowd behind them",
+    art: (
+      <>
+        <Back fill="#CFE3FF" /><path d="M0 44h320v56H0z" fill="#5B6B92" {...s} />{Array.from({ length: 26 }, (_, i) => <circle key={i} cx={10 + (i % 13) * 25} cy={i < 13 ? 60 : 82} r={8} fill={["#FFD23F", "#F7CFA8", "#E0442E", "#C68A5B", "#7CC48A"][(i * 3) % 5]} {...s} strokeWidth={2} />)}
+        <Ground y={100} /><path d="M0 122h320M160 100v120" {...line} stroke="#fff" />
+        {([[92, "#E0442E", 1, "#2B1B14", "long", 1], [232, "#FFD23F", 0, "#8A5A36", "bun", -1]] as const).map(([x, shirt, skin, hair, style, way]) => (
+          <g key={x} transform={`translate(${x} 100) scale(${0.62 * way} .62)`}><path d="M-10 74l-14 74M10 74l22 70" {...line} stroke={SKIN[skin]} strokeWidth={13} /><path d="M-26 70h52l4 34h-60z" fill="#3D5A99" {...s} /><Person x={0} y={0} shirt={shirt} skin={skin} hair={hair} style={style} /><path d="M30 60l42 84c6 10 20 6 18-6" {...line} stroke="#8A5A36" strokeWidth={9} /><circle cx={38} cy={76} r={9} fill={SKIN[skin]} {...s} /></g>
+        ))}
+        <circle cx={161} cy={194} r={7} fill="#fff" {...s} />
+      </>
+    ),
+  },
+  "glass-bottles": {
+    label: "Green, clear and brown bottles next to a recycling bin",
+    art: (
+      <>
+        <Back fill="#FFE9A8" /><path d="M0 178h320v42H0z" fill="#BFE3C5" {...s} />
+        <path d="M30 78h92l-10 118H40z" fill="#2E8B57" {...s} /><path d="M22 62h108v18H22z" fill="#7CC48A" {...s} /><path d="M58 122l12-18h14l8 14M96 124l6 14-8 14H78M66 152l-12-2-6-12 8-12M92 108l0 10-10 2M84 146l-8 6 8 8M50 128l8-6 6 8" {...line} stroke="#fff" />
+        {([[158, "#7CC48A"], [208, "#fff"], [258, "#C68A5B"]] as const).map(([x, fill]) => <g key={x}><path d={`M${x} 196v-66c0-12 12-14 12-28V76h16v26c0 14 12 16 12 28v66z`} fill={fill} {...s} /><path d={`M${x + 9} 68h22v12h-22z`} fill="#FFD23F" {...s} /><path d={`M${x + 8} 142h24v26h-24z`} fill={fill === "#fff" ? "#CFE3FF" : "#fff"} {...s} strokeWidth={2} /></g>)}
+      </>
+    ),
+  },
+  "fix-lift": {
+    label: "Closed lift doors with a notice, next to some stairs",
+    art: (
+      <>
+        <Back fill="#FFE3D1" /><path d="M0 194h320v26H0z" fill="#8E9BBB" {...s} /><path d="M38 34h128v160H38z" fill="#5B6B92" {...s} /><path d="M50 48h104v146H50z" fill="#D5D9E4" {...s} /><path d="M102 48v146" {...line} /><Notice x={72} y={82} w={60} h={52} fill="#FFF1B8" />
+        <path d="M180 94h14v30h-14z" fill="#fff" {...s} /><path d="M184 106l3-5 3 5M184 113l3 5 3-5" {...line} strokeWidth={2} /><path d="M208 194v-22h28v-26h28v-26h28V94h28v100z" fill="#C68A5B" {...s} /><path d="M208 122l84-78h28M222 158v-48M250 132V84M278 106V57" {...line} stroke="#8A5A36" strokeWidth={5} />
+      </>
+    ),
+  },
+  "fix-phone": {
+    label: "A phone with a message on it, on a kitchen table",
+    art: (
+      <>
+        <Back fill="#CFE3FF" /><path d="M0 150h320v70H0z" fill="#C68A5B" {...s} /><path d="M206 20h92v70h-92z" fill="#fff" {...s} /><path d="M252 20v70M206 55h92" {...line} />
+        <g transform="translate(116 18) rotate(4)"><rect width={96} height={176} rx={14} fill="#14295E" {...s} /><rect x={8} y={14} width={80} height={144} rx={4} fill="#fff" /><path d="M16 26h56v44H28l-12 10z" fill="#BFE3C5" {...s} strokeWidth={2} /><path d="M24 38h40M24 48h32M24 58h38" {...line} strokeWidth={2.5} /><path d="M80 98H36v28h32l12 9z" fill="#CFE3FF" {...s} strokeWidth={2} /><path d="M44 107h26M44 117h18" {...line} strokeWidth={2.5} /></g>
+        <path d="M34 146h48v36c0 8-48 8-48 0z" fill="#E0442E" {...s} /><path d="M82 154c18-4 18 24 0 20M48 136c-5-8 5-10 0-18M66 136c-5-8 5-10 0-18" {...line} />
+      </>
+    ),
+  },
+  "fix-bikes": {
+    label: "A bicycle and some tools in front of a small workshop",
+    art: (
+      <>
+        <Back fill="#CFE3FF" /><Ground y={172} fill="#D5D9E4" /><path d="M24 172V52h272v120z" fill="#FFF8E7" {...s} /><Awning x={20} y={34} w={280} fill="#5E93E8" /><path d="M44 82h64v90H44z" fill="#5B6B92" {...s} />
+        <g transform="translate(212 150)"><circle cx={-46} cy={16} r={34} fill="#fff" {...s} /><circle cx={50} cy={16} r={34} fill="#fff" {...s} /><path d="M-46 16l24-52h52L6 16h-52M6 16l-28-52M50 16L28-46h20M-32-38h22" {...line} stroke="#E0442E" strokeWidth={7} /><circle cx={6} cy={16} r={8} fill="#FFD23F" {...s} /></g>
+        <path d="M34 184h70v26H34zM54 184v-10h30v10" fill="#E0442E" {...s} /><path d="M34 196h70" {...line} /><g transform="translate(76 112) rotate(30)"><path d="M-5-14c-12-4-12-20-2-24v12h14v-12c10 4 10 20-2 24v44h-10z" fill="#C9CDD8" {...s} /></g>
+      </>
+    ),
+  },
+  "fix-parcel": {
+    label: "A delivery van in front of a house, with a card on the door",
+    art: (
+      <>
+        <Back fill="#CFE3FF" /><Cloud x={210} y={44} /><Ground y={150} /><path d="M20 158V74h116v84z" fill="#FFE9A8" {...s} /><path d="M8 80l70-54 70 54z" fill="#C2410C" {...s} /><path d="M34 92h28v26H34z" fill="#8FB4FF" {...s} /><path d="M84 158V96h34v62z" fill="#2E8B57" {...s} /><path d="M92 108h18v14H92z" fill="#fff" {...s} strokeWidth={2} />
+        <path d="M0 178h320v42H0z" fill="#8E9BBB" {...s} /><path d="M154 188v-86h96v86z" fill="#fff" {...s} /><path d="M250 122h34l24 30v36h-58z" fill="#FF8A3D" {...s} /><path d="M260 132h20l14 20h-34z" fill="#CFE3FF" {...s} /><path d="M184 124h36v34h-36zM202 124v34M184 136h36" fill="#C68A5B" {...s} />{[184, 280].map((x) => <g key={x}><circle cx={x} cy={190} r={17} fill="#3B3B3B" {...s} /><circle cx={x} cy={190} r={7} fill="#fff" /></g>)}
+      </>
+    ),
+  },
+  "fix-tap": {
+    label: "A note on a wall next to a bathroom tap and a sink",
+    art: (
+      <>
+        <Back fill="#CFE3FF" /><path d="M0 40h320M0 80h320M0 120h320M54 0v40M160 0v40M266 0v40M106 40v40M214 40v40M54 80v40M160 80v40M266 80v40" {...line} stroke="#fff" />
+        <path d="M40 132h140c0 40-20 58-70 58s-70-18-70-58z" fill="#fff" {...s} /><path d="M30 124h160v14H30z" fill="#fff" {...s} /><path d="M92 190h36v30H92z" fill="#D5D9E4" {...s} />
+        <path d="M98 124V84c0-30 46-30 46 0v6h-16v-6c0-8-14-8-14 0v40z" fill="#C9CDD8" {...s} /><path d="M80 96h18v12H80zM68 88h12v28H68z" fill="#C9CDD8" {...s} /><path d="M136 98c-8 12 8 12 0 0z" fill="#5E93E8" {...s} strokeWidth={2} />
+        <g transform="rotate(4 252 90)"><Notice x={212} y={42} w={82} h={100} fill="#FFF1B8" /></g><path d="M246 30h18v18h-18z" fill="#E0442E" {...s} />
+      </>
+    ),
+  },
+  "shops-one": {
+    label: "Four shops: books, musical instruments, sports shoes and presents",
+    art: (
+      <Four fills={["#FFE9A8", "#CFE3FF", "#D9C8F0", "#BFE3C5"]}>
+        <>
+          <path d="M14 36h132M14 72h132M14 108h132M14 10v98M146 10v98" {...line} stroke="#8A5A36" strokeWidth={6} />{Array.from({ length: 18 }, (_, i) => <path key={i} d={`M${20 + (i % 9) * 13} ${i < 9 ? 69 : 105}v-${22 + ((i * 7) % 9)}h11v${22 + ((i * 7) % 9)}z`} fill={["#E0442E", "#5E93E8", "#FFD23F", "#7CC48A", "#fff"][(i * 2) % 5]} {...s} strokeWidth={2} />)}<Small id="book" x={58} y={2} size={36} />
+        </>
+        <>
+          <Small id="guitar" x={4} y={8} size={94} /><ellipse cx={122} cy={62} rx={26} ry={9} fill="#fff" {...s} /><path d="M96 62v28c0 12 52 12 52 0V62c0 12-52 12-52 0z" fill="#E0442E" {...s} /><path d="M108 44l22 14M140 36l-16 22" {...line} stroke="#8A5A36" strokeWidth={5} />
+        </>
+        <>
+          <path d="M12 56h136M12 104h136" {...line} strokeWidth={6} /><Small id="trainers" x={18} y={4} size={56} /><Small id="trainers" x={88} y={4} size={56} /><Small id="trainers" x={52} y={52} size={56} />
+        </>
+        <>
+          <path d="M22 50h52v48H22z" fill="#E0442E" {...s} /><path d="M16 40h64v14H16zM48 40v58M48 40c-24-4-14-24 0 0 14-24 24-4 0 0" fill="#FFD23F" {...s} /><path d="M96 76h40l-6 24h-28z" fill="#C68A5B" {...s} /><Flower x={106} y={48} fill="#FF8A3D" stem={28} /><Flower x={126} y={40} fill="#D9C8F0" stem={36} />
+        </>
+      </Four>
+    ),
+  },
+  "shops-two": {
+    label: "Four more shops: phones and laptops, a food market, paints and pens, and used sports things",
+    art: (
+      <Four fills={["#CFE3FF", "#FFE3D1", "#FFE9A8", "#BFE3C5"]}>
+        <>
+          <path d="M18 78V32h72v46z" fill="#5B6B92" {...s} /><path d="M26 40h56v30H26z" fill="#fff" {...s} strokeWidth={2} /><path d="M8 78h92l6 12H2z" fill="#D5D9E4" {...s} /><rect x={114} y={24} width={34} height={66} rx={6} fill="#14295E" {...s} /><path d="M119 32h24v46h-24z" fill="#CFE3FF" {...s} strokeWidth={2} />
+        </>
+        <>
+          <path d="M24 40v66M136 40v66" {...line} stroke="#8A5A36" strokeWidth={5} /><Awning x={20} y={16} w={120} fill="#E0442E" /><path d="M20 78h120v32H20z" fill="#C68A5B" {...s} /><path d="M32 78l8-24 8 24zM50 78l8-24 8 24z" fill="#FF8A3D" {...s} /><path d="M40 54l-5-8M40 54l5-8M58 54l-5-8M58 54l5-8" {...line} stroke="#2E8B57" />{[82, 100, 118].map((x) => <circle key={x} cx={x + 2} cy={70} r={9} fill="#E0442E" {...s} />)}
+        </>
+        <>
+          <path d="M82 60c0-48-70-44-70 4 0 34 34 40 40 28 4-10-6-16 6-20 12-2 24 4 24-12z" fill="#C68A5B" {...s} />{[["#E0442E", 28, 48], ["#5E93E8", 44, 34], ["#FFD23F", 64, 40], ["#7CC48A", 26, 70]].map(([f, x, y]) => <circle key={x} cx={Number(x)} cy={Number(y)} r={7} fill={String(f)} {...s} strokeWidth={2} />)}{[["#E0442E", 100], ["#5E93E8", 118], ["#2E8B57", 136]].map(([f, x]) => <path key={x} d={`M${x} 96V36l6-14 6 14v60z`} fill={String(f)} {...s} />)}
+        </>
+        <>
+          <ellipse cx={42} cy={38} rx={22} ry={27} fill="#fff" {...s} /><path d="M34 14v48M42 12v52M50 14v48M22 30h40M20 40h44M24 50h36" {...line} strokeWidth={1.5} /><path d="M42 65v36" {...line} stroke="#E0442E" strokeWidth={8} /><Small id="ball" x={76} y={56} size={52} /><Small id="bike" x={84} y={0} size={62} />
+        </>
+      </Four>
+    ),
+  },
+  "present-ideas": {
+    label: "Five ideas for a present: flowers, a cake, a book, a watch and a photo album",
+    art: (
+      <>
+        <Back fill="#fff" /><path d="M0 0h106v110H0z" fill="#BFE3C5" /><path d="M106 0h108v110H106z" fill="#D9C8F0" /><path d="M214 0h106v110H214z" fill="#FFE9A8" /><path d="M0 110h160v110H0z" fill="#CFE3FF" /><path d="M160 110h160v110H160z" fill="#FFE3D1" />
+        <Flower x={32} y={36} fill="#E0442E" stem={32} /><Flower x={54} y={24} fill="#FF8A3D" stem={44} /><Flower x={76} y={36} fill="#D9C8F0" stem={32} /><path d="M26 62h56l-16 40H42z" fill="#fff" {...s} /><path d="M40 84h28" {...line} stroke="#E0442E" strokeWidth={5} />
+        <path d="M130 88V56h60v32z" fill="#FFB3A0" {...s} /><path d="M130 62c6 9 9 9 15 0 6 9 9 9 15 0 6 9 9 9 15 0 6 9 9 9 15 0" {...line} stroke="#fff" /><path d="M146 56V40M160 56V40M174 56V40" {...line} stroke="#5E93E8" strokeWidth={5} />{[146, 160, 174].map((x) => <circle key={x} cx={x} cy={32} r={4} fill="#FFD23F" {...s} strokeWidth={2} />)}<path d="M120 90h80" {...line} strokeWidth={6} />
+        <path d="M240 20h54v70h-54c-8 0-8-70 0-70z" fill="#3D5A99" {...s} /><path d="M240 90c-6 0-6-12 0-12h54v12z" fill="#fff" {...s} /><path d="M252 36h30M252 46h20" {...line} stroke="#FFD23F" />
+        <path d="M66 118h28v94H66z" fill="#A66A3F" {...s} /><circle cx={80} cy={165} r={28} fill="#FFD23F" {...s} /><circle cx={80} cy={165} r={20} fill="#fff" {...s} /><path d="M80 165v-12M80 165l9 5" {...line} />
+        <path d="M240 134c-18-8-42-8-58-2v66c16-6 40-6 58 2 18-8 42-8 58-2v-66c-16-6-40-6-58 2z" fill="#E0442E" {...s} /><path d="M240 138c-16-7-36-7-50-3v56c14-4 34-4 50 3 16-7 36-7 50-3v-56c-14-4-34-4-50 3zM240 138v56" fill="#fff" {...s} strokeWidth={2} />{[[198, 144, "#8FB4FF"], [214, 168, "#BFE3C5"], [252, 144, "#FFD23F"], [262, 168, "#D9C8F0"]].map(([x, y, f]) => <g key={x}><path d={`M${x} ${y}h20v16h-20z`} fill={String(f)} {...s} strokeWidth={2} /><circle cx={Number(x) + 10} cy={Number(y) + 8} r={4} fill={SKIN[1]} {...s} strokeWidth={1.5} /></g>)}
+        <path d="M106 0v110M214 0v110M0 110h320M160 110v110" {...line} stroke="#fff" strokeWidth={6} />
+      </>
+    ),
+  },
+  "trips-one": {
+    label: "Four trips: a train in the mountains, a city museum, tents on an island and a small boat on a river",
+    art: (
+      <Four fills={["#CFE3FF", "#FFE9A8", "#CFE3FF", "#BFE3C5"]}>
+        <>
+          <path d="M0 80L44 18l30 40 30-46 56 68z" fill="#8E9BBB" {...s} /><path d="M32 36l12-18 12 17-8 5-6-5zM92 30l12-18 14 17-9 5-7-6z" fill="#fff" {...s} strokeWidth={2} /><path d="M0 78h160v32H0z" fill="#7CC48A" {...s} /><path d="M14 92V70h96c18 0 28 10 30 22z" fill="#E0442E" {...s} /><path d="M24 75h18v9H24zM50 75h18v9H50zM76 75h18v9H76z" fill="#CFE3FF" {...s} strokeWidth={2} /><path d="M0 98h160" {...line} strokeWidth={5} />
+        </>
+        <>
+          <Small id="museum" x={34} y={8} size={94} /><path d="M10 104h140" {...line} />
+        </>
+        <>
+          <Sun x={136} y={22} r={11} /><path d="M0 74h160v36H0z" fill="#5E93E8" {...s} /><path d="M10 92c8-30 40-34 70-34s56 8 66 34c-30 14-106 14-136 0z" fill="#FFE9A8" {...s} /><path d="M30 86l20-32 20 32z" fill="#FF8A3D" {...s} /><path d="M44 86l6-14 6 14z" fill="#5B6B92" {...s} strokeWidth={2} /><path d="M80 88l16-26 16 26z" fill="#E0442E" {...s} /><path d="M91 88l5-11 5 11z" fill="#5B6B92" {...s} strokeWidth={2} /><path d="M128 84c-2-16 0-26 4-36" {...line} stroke="#8A5A36" strokeWidth={5} /><path d="M132 48c-14-8-22 0-24 6M132 48c-2-14-14-16-20-12M132 48c8-10 18-6 20 0M132 48c12-2 18 6 16 12" {...line} stroke="#2E8B57" strokeWidth={5} />
+        </>
+        <>
+          <Tree x={22} y={58} /><Tree x={132} y={58} /><path d="M0 60h160v50H0z" fill="#8FB4FF" {...s} /><path d="M46 70V48h60v22z" fill="#FFD23F" {...s} /><path d="M40 46h72" {...line} strokeWidth={5} /><path d="M54 54h12v9H54zM74 54h12v9H74z" fill="#fff" {...s} strokeWidth={2} /><path d="M26 70h108l-12 18H38z" fill="#C2410C" {...s} /><path d="M14 98c8-6 16-6 24 0s16 6 24 0 16-6 24 0 16 6 24 0 16-6 24 0" {...line} stroke="#fff" />
+        </>
+      </Four>
+    ),
+  },
+  "trips-two": {
+    label: "Four more trips: an elephant and a giraffe, skiing in the snow, a farm and a beach with a pool",
+    art: (
+      <Four fills={["#FFE3D1", "#CFE3FF", "#FFE9A8", "#CFE3FF"]}>
+        <>
+          <Sun x={82} y={22} r={11} /><path d="M0 88h160v22H0z" fill="#E8C26A" {...s} /><path d="M22 94V62c0-22 52-24 60 0v32H68V80H38v14z" fill="#8E9BBB" {...s} /><path d="M20 78c-14-2-10-34 6-32 20 0 20 32 4 34" {...line} strokeWidth={6} /><path d="M12 68c-8 6-2 18-6 26" {...line} strokeWidth={11} /><path d="M12 68c-8 6-2 18-6 26" {...line} stroke="#8E9BBB" strokeWidth={6} /><path d="M20 76c-14-2-10-32 6-30 18 0 18 30 4 32z" fill="#A9B4CF" {...s} /><circle cx={18} cy={58} r={2} fill={INK} />
+          <path d="M108 96V60h32v36h-8V74h-16v22zM132 62l4-44 12-2 6 8-10 6-2 32z" fill="#FFD23F" {...s} /><path d="M138 16V8M146 15V8" {...line} /><circle cx={120} cy={66} r={2.6} fill="#A66A3F" /><circle cx={130} cy={68} r={2.6} fill="#A66A3F" /><circle cx={138} cy={42} r={2.4} fill="#A66A3F" />
+        </>
+        <>
+          <path d="M0 46l70 20 90 36v8H0z" fill="#fff" {...s} /><path d="M112 66l14-28 14 28zM108 84l18-30 18 30z" fill="#2E8B57" {...s} /><g transform="translate(62 32) rotate(18)"><path d="M-26 40h64c6 0 8-4 8-6" {...line} stroke="#E0442E" strokeWidth={5} /><path d="M0 2l-8 18 10 6-4 13" {...line} stroke="#3D5A99" strokeWidth={9} /><path d="M2 0l18 8M20 8l-6 30" {...line} strokeWidth={4} /><circle cx={4} cy={-10} r={9} fill={SKIN[0]} {...s} /><path d="M-6-11c0-14 20-14 20 0z" fill="#FF8A3D" {...s} /></g>
+        </>
+        <>
+          <Small id="farm" x={2} y={6} size={98} /><path d="M104 98V80c0-12 34-12 34 0v18h-7V88h-20v10z" fill="#fff" {...s} /><path d="M134 72h16l4 10-10 6-10-4z" fill="#fff" {...s} /><path d="M112 78h10v6h-10z" fill={INK} /><circle cx={143} cy={78} r={1.8} fill={INK} />
+        </>
+        <>
+          <Sun x={26} y={20} r={11} /><path d="M0 46h160v26H0z" fill="#5E93E8" {...s} /><path d="M0 68h160v42H0z" fill="#FFE9A8" {...s} /><ellipse cx={108} cy={90} rx={42} ry={13} fill="#8FB4FF" {...s} /><path d="M42 98V44" {...line} strokeWidth={5} /><path d="M10 52c4-30 60-30 64 0z" fill="#E0442E" {...s} /><path d="M32 52c0-18 4-22 10-22s10 4 10 22z" fill="#fff" {...s} /><path d="M20 100h40l12-12" {...line} stroke="#2E8B57" strokeWidth={7} />
+        </>
+      </Four>
     ),
   },
 };

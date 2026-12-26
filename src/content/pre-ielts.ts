@@ -23,6 +23,13 @@ import { LEARN } from "./pre-units/ways-to-learn";
 import { STRANGE } from "./pre-units/a-strange-evening";
 import { THEN } from "./pre-units/then-and-now";
 import { INVITED } from "./pre-units/you-are-invited";
+import { MARKET } from "./pre-units/from-market-to-table";
+import { WEAR } from "./pre-units/what-i-wear-and-why";
+import { MATCH } from "./pre-units/the-big-match";
+import { MADE } from "./pre-units/how-its-made";
+import { FIXED } from "./pre-units/getting-things-fixed";
+import { SHOPPING } from "./pre-units/smart-shopping";
+import { TRAVEL } from "./pre-units/ready-to-travel";
 import { SOUNDS, wordSegment } from "./sounds";
 import type { DrillItem, Option, QuestionType, ScriptLine, VoiceSpec } from "./types";
 
@@ -533,7 +540,7 @@ const MY_DAY: PreUnit = {
   },
 };
 
-export const PRE_UNITS: PreUnit[] = [FAMILY, MY_DAY, RULES, ROOM, FOOD, HOBBIES, WAY, OUTFIT, SHOP, ACTIVE, HEALTH, WEATHER, TRIP, TRANSPORT, SCREENS, TOUCH, FEELINGS, INVITED, WORK, GREEN, FRIENDS, THEN, LEARN, LANGUAGES, STRANGE, CHOICES];
+export const PRE_UNITS: PreUnit[] = [FAMILY, MY_DAY, RULES, ROOM, FOOD, HOBBIES, WAY, OUTFIT, SHOP, ACTIVE, HEALTH, WEATHER, TRIP, TRANSPORT, SCREENS, TOUCH, FEELINGS, INVITED, WORK, GREEN, FRIENDS, THEN, LEARN, LANGUAGES, STRANGE, CHOICES, MARKET, WEAR, MATCH, MADE, FIXED, SHOPPING, TRAVEL];
 
 export const getPreUnit = (slug: string) => PRE_UNITS.find((u) => u.slug === slug);
 
