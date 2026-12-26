@@ -16,7 +16,7 @@ export const THEN: PreUnit = {
     { word: "countryside", meaning: "land with fields, trees and farms, away from towns", example: "The countryside is beautiful in spring." },
     { word: "neighbourhood", meaning: "the part of a town where you live", example: "This is a friendly neighbourhood with a lot of small shops." },
     { word: "balcony", meaning: "a place outside an upstairs window or door where you can stand or sit", example: "We grow flowers on our balcony." },
-    { word: "roof", meaning: "the top part that covers a building", example: "The cat is asleep on the roof." },
+    { word: "stairs", meaning: "the steps from one floor to another inside a building", example: "Please don't run down the stairs." },
     { word: "ceiling", meaning: "the top part of a room, above your head", example: "He painted stars on his bedroom ceiling." },
     { word: "garage", meaning: "a building for a car, next to a house", example: "Our garage is full of old bikes." },
     { word: "heating", meaning: "the system that makes a home warm", example: "It's cold in here. Is the heating on?" },
@@ -36,7 +36,7 @@ export const THEN: PreUnit = {
     how: "Say it as one short piece, like \"YOOSS-tuh\". You can't hear the d, and to is so weak that it has the relaxed sound /ə/. Make the next word strong: used to LIVE.",
     spellings: [
       { letters: "used to", words: ["[used to]", "[used to] live", "[used to] play"] },
-      { letters: "didn't", words: ["didn't [use to]"] },
+      { letters: "didn't", words: ["didn't [use to] play"] },
     ],
     watchOut: "\"Used\" has another meaning, too. In \"I used a pen\", it has the sound /z/: \"yoozd\". In \"I used to live here\", it has the sound /s/: \"yoosst\".",
     extra: {

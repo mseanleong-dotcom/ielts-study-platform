@@ -17,7 +17,7 @@ export const STRANGE: PreUnit = {
     { word: "torch", meaning: "a small light that you hold in your hand", example: "It was dark, so I got my torch." },
     { word: "frightened", meaning: "afraid", example: "The little dog was frightened of the storm." },
     { word: "scream", meaning: "to make a loud, high noise because you are afraid or excited", example: "She screamed when she saw the spider." },
-    { word: "knock", meaning: "to hit a door with your hand so that someone opens it", example: "Please knock before you come in." },
+    { word: "thief", meaning: "a person who takes things that are not theirs", example: "The thief ran away with my bike." },
     { word: "lock", meaning: "to close something with a key", example: "Did you lock the back door?" },
     { word: "appear", meaning: "to come to a place where people can see you", example: "A black cat appeared at the window." },
     { word: "disappear", meaning: "to go where nobody can see you", example: "The man disappeared round the corner." },
@@ -45,7 +45,7 @@ export const STRANGE: PreUnit = {
       rule: "When the next word starts with a vowel sound, the ending moves to it. This makes a story sound smooth, and the ending is easier to say.",
       groups: [
         { name: "/t/ + vowel", words: ["look[ed a]t", "pick[ed u]p", "lock[ed i]t"] },
-        { name: "/d/ + vowel", words: ["open[ed i]t", "turn[ed o]n"] },
+        { name: "/d/ + vowel", words: ["open[ed i]t", "turn[ed o]ff"] },
       ],
     },
     practice: {
@@ -127,7 +127,7 @@ export const STRANGE: PreUnit = {
         { speaker: "Presenter", text: "My guest today is Freya, who's fifteen. She's just written a book of scary stories. Freya, where do your ideas come from?" },
         { speaker: "Freya", text: "People think that I have bad dreams, but I don't! I get most of my ideas on the bus. I look at strangers and imagine their secrets.", pauseAfter: 1 },
         { speaker: "Presenter", text: "When did you start writing?" },
-        { speaker: "Freya", text: "When I was ten. We were staying in the mountains, and it snowed for a week. There was no television, so I wrote a story for my little cousins.", pauseAfter: 1 },
+        { speaker: "Freya", text: "When I was ten. We were staying in the mountains, and it snowed for a week. We had no internet, so I wrote a story for my little cousins.", pauseAfter: 1 },
         { speaker: "Presenter", text: "Did they like it?" },
         { speaker: "Freya", text: "They screamed! Then they asked for another one. My aunt was a bit angry, because nobody slept that night.", pauseAfter: 1 },
         { speaker: "Presenter", text: "What's the most difficult part of a story?" },
@@ -140,7 +140,7 @@ export const STRANGE: PreUnit = {
     },
     items: [
       { prompt: "Where does Freya get most of her ideas?", options: abc("from her dreams", "from people she sees", "from books"), answers: ["B"], hint: "What does she do on the bus?", why: "She looks at strangers on the bus and imagines their secrets." },
-      { prompt: "Why did Freya write her first story?", options: abc("There wasn't much to do.", "Her teacher asked her to.", "She wanted to win a prize."), answers: ["A"], hint: "What was the weather like? Was there a television?", why: "It snowed for a week and there was no television." },
+      { prompt: "Why did Freya write her first story?", options: abc("There wasn't much to do.", "Her teacher asked her to.", "She wanted to win a prize."), answers: ["A"], hint: "What was the weather like? Could she go online?", why: "It snowed for a week and they had no internet." },
       { prompt: "What happened after she read it to her cousins?", options: abc("They cried.", "They fell asleep.", "They wanted more."), answers: ["C"], hint: "They screamed. And then?", why: "They asked for another story." },
       { prompt: "What does Freya find hard?", options: abc("starting a story", "finishing a story", "choosing names"), answers: ["B"], hint: "What does she change ten times?", why: "The ending is the most difficult part for her." },
       { prompt: "Why does Joe read her stories first?", options: abc("He is honest.", "He is a writer, too.", "He likes everything."), answers: ["A"], hint: "How is he different from her parents?", why: "Her parents like everything, but Joe tells her the truth." },
@@ -179,7 +179,7 @@ export const STRANGE: PreUnit = {
     type: "multiple_choice",
     instructions: CHOOSE,
     items: [
-      { prompt: "Someone is ______ on the door. Can you see who it is?", options: abc("locking", "knocking", "appearing"), answers: ["B"], hint: "They are hitting the door with their hand.", why: "You knock on a door when you want someone to open it." },
+      { prompt: "The police caught the ______ who took the paintings.", options: abc("stranger", "thief", "shadow"), answers: ["B"], hint: "This person takes things that are not theirs.", why: "A thief is a person who takes other people's things." },
       { prompt: "Never give your address to a ______ online.", options: abc("stranger", "shadow", "torch"), answers: ["A"], hint: "You don't know this person.", why: "A stranger is a person you don't know." },
       { prompt: "I lost my keys, but ______, my sister was at home.", options: abc("suddenly", "in the end", "fortunately"), answers: ["C"], hint: "It was lucky.", why: "Fortunately shows that something is lucky." },
       { prompt: "The rabbit ran into the trees and ______.", options: abc("realised", "disappeared", "screamed"), answers: ["B"], hint: "Nobody could see it any more.", why: "To disappear is to go where nobody can see you." },
