@@ -12,6 +12,7 @@ const PRE_IELTS: Menu = {
   label: "Pre-IELTS",
   items: [
     { href: "/pre-ielts", label: "Pre-IELTS home" },
+    { href: "/pre-ielts/check", label: "Find your level" },
     { href: "/pre-ielts/practise/listening", label: "Listening" },
     { href: "/pre-ielts/practise/reading", label: "Reading" },
     { href: "/pre-ielts/practise/speaking", label: "Speaking" },
@@ -19,6 +20,7 @@ const PRE_IELTS: Menu = {
     { href: "/pre-ielts/practise/grammar", label: "Grammar" },
     { href: "/pre-ielts/practise/sounds", label: "Sounds" },
     { href: "/pre-ielts/sound-chart", label: "Sound chart" },
+    { href: "/pre-ielts/grammar", label: "Grammar revision" },
   ],
   match: (p) => p.startsWith("/pre-ielts"),
 };
