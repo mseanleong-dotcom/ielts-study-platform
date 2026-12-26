@@ -37,13 +37,18 @@ import { STEPS } from "./pre-units/small-steps-big-change";
 import { NEWS } from "./pre-units/in-the-news";
 import { TOGETHER } from "./pre-units/working-it-out-together";
 import { FUTURE } from "./pre-units/my-future-job";
+import { PARAGRAPH } from "./pre-units/from-sentences-to-a-paragraph";
+import { THINK } from "./pre-units/what-do-you-think";
+import { CHART } from "./pre-units/reading-a-simple-chart";
+import { TWO_CHARTS } from "./pre-units/two-charts-one-story";
 import { SOUNDS, wordSegment } from "./sounds";
 import type { DrillItem, Option, QuestionType, ScriptLine, VoiceSpec } from "./types";
+import type { Visual } from "./writing/types";
 
 /**
  * Pre-IELTS: a foundation path for teenagers, before the IELTS lessons.
  *
- * Stage 1 is A2, Stage 2 is B1. Topics, grammar and task types follow the Cambridge English
+ * Stage 1 is A2, Stage 2 is B1, and Stage 3 is the bridge to the first IELTS lessons. In Stages 1 and 2, topics, grammar and task types follow the Cambridge English
  * handbooks for A2 Key for Schools and B1 Preliminary for Schools. Every text, recording and
  * question is original: never copy a coursebook or a past paper. There is no score or band here,
  * and nothing feeds the IELTS placement, levels or advice.
@@ -60,7 +65,7 @@ export type PreSet = {
   type: QuestionType;
   instructions: string;
   /** Texts shown above the questions, each with its own heading. */
-  texts?: { title: string; text: string; scene?: string }[];
+  texts?: { title: string; /** Can be empty when there is a chart. */ text: string; scene?: string; visual?: Visual }[];
   recording?: PreRecording;
   options?: Option[];
   /** Show the shared options as a box above the questions. */
@@ -83,7 +88,7 @@ export type SoundPoint = { title: string; rule: string; groups: { name: string; 
 
 /**
  * Stage 1: one sound and its spellings, then a second pronunciation point.
- * Stage 2: a point about speaking clearly, with a title in place of the sound's symbol.
+ * Stages 2 and 3: a point about speaking clearly, with a title in place of the sound's symbol.
  * Words use the [marks] from sounds.ts.
  */
 export type PreSounds = ({ ipa: string; title?: undefined } | { title: string; ipa?: undefined }) & {
@@ -103,6 +108,8 @@ export type PreProduce = {
   task: string;
   /** Drawings to talk or write about, from scenes.tsx, in order. */
   pictures?: string[];
+  /** A chart to describe. */
+  visual?: Visual;
   points: string[];
   phrases: string[];
   model: string;
@@ -113,9 +120,19 @@ export type PreProduce = {
   minWords?: number;
 };
 
+/** Bridge units: a skill the IELTS lessons expect, in small steps. */
+export type PreFocus = {
+  title: string;
+  text: string;
+  visual?: Visual;
+  steps: { name: string; text: string; example: string }[];
+  /** The same steps put together. */
+  together?: string;
+};
+
 export type PreUnit = {
   slug: string;
-  stage: 1 | 2;
+  stage: 1 | 2 | 3;
   number: number;
   name: string;
   topic: string;
@@ -124,6 +141,7 @@ export type PreUnit = {
   goals: string[];
   aboutYou: string[];
   words: PreWord[];
+  focus?: PreFocus;
   realLife: { title: string; text: string };
   sounds: PreSounds;
   grammar: {
@@ -138,6 +156,8 @@ export type PreUnit = {
   speaking: PreProduce;
   writing: PreProduce;
   quiz: PreSet;
+  /** The IELTS lesson that this unit prepares for. */
+  leadsTo?: { href: string; label: string };
 };
 
 const FAMILY: PreUnit = {
@@ -547,7 +567,7 @@ const MY_DAY: PreUnit = {
   },
 };
 
-export const PRE_UNITS: PreUnit[] = [FAMILY, MY_DAY, RULES, ROOM, FOOD, HOBBIES, WAY, OUTFIT, SHOP, ACTIVE, HEALTH, WEATHER, TRIP, TRANSPORT, SCREENS, TOUCH, FEELINGS, INVITED, WORK, GREEN, FRIENDS, THEN, LEARN, LANGUAGES, STRANGE, CHOICES, MARKET, WEAR, MATCH, MADE, FIXED, SHOPPING, TRAVEL, CITY, WILD, STORM, STEPS, NEWS, TOGETHER, FUTURE];
+export const PRE_UNITS: PreUnit[] = [FAMILY, MY_DAY, RULES, ROOM, FOOD, HOBBIES, WAY, OUTFIT, SHOP, ACTIVE, HEALTH, WEATHER, TRIP, TRANSPORT, SCREENS, TOUCH, FEELINGS, INVITED, WORK, GREEN, FRIENDS, THEN, LEARN, LANGUAGES, STRANGE, CHOICES, MARKET, WEAR, MATCH, MADE, FIXED, SHOPPING, TRAVEL, CITY, WILD, STORM, STEPS, NEWS, TOGETHER, FUTURE, PARAGRAPH, THINK, CHART, TWO_CHARTS];
 
 export const getPreUnit = (slug: string) => PRE_UNITS.find((u) => u.slug === slug);
 

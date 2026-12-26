@@ -27,10 +27,10 @@ export const PRE_SKILLS = [
 ] as const;
 
 /** The levels students choose from. All of them are open, and each has its own progress. */
-export const PRE_LEVELS: { id: string; stage: PreUnit["stage"] | 3; name: string; title: string; choose: string; about: string }[] = [
+export const PRE_LEVELS: { id: string; stage: PreUnit["stage"]; name: string; title: string; choose: string; about: string }[] = [
   { id: "a2", stage: 1, name: "A2", title: "Everyday English", choose: "You can say simple things about yourself, but you often look for words.", about: "Everyday topics, short texts and clear pronunciation, one sound at a time." },
   { id: "b1", stage: 2, name: "B1", title: "Longer texts, bigger ideas", choose: "You can talk about your day and the past, and you want to say more.", about: "Longer articles and interviews, emails and stories of about 100 words, and speaking clearly in longer sentences." },
-  { id: "bridge", stage: 3, name: "Bridge", title: "Bridge to IELTS", choose: "B1 feels comfortable, and IELTS is your next step.", about: "Paragraphs, charts, long passages and speaking for a minute." },
+  { id: "bridge", stage: 3, name: "Bridge", title: "Bridge to IELTS", choose: "B1 feels comfortable, and IELTS is your next step.", about: "Paragraphs, opinions and charts: the skills that the first IELTS lessons expect." },
 ];
 
 export const getPreLevel = (id: string) => PRE_LEVELS.find((l) => l.id === id);
@@ -46,7 +46,8 @@ export const skillTitle = (unit: PreUnit, skill: (typeof PRE_SKILLS)[number]["id
 export const preStepHref = (unit: PreUnit, stepId: string) =>
   stepId === "words" ? `/pre-ielts/${unit.slug}` : `/pre-ielts/${unit.slug}/${stepId}`;
 
-export const nextPreUnit = (unit: PreUnit): PreUnit | undefined => PRE_UNITS[PRE_UNITS.indexOf(unit) + 1];
+/** Found by number: a unit that came from the server is a copy, so it can't be looked up in the list. */
+export const nextPreUnit = (unit: PreUnit): PreUnit | undefined => PRE_UNITS.find((u) => u.number === unit.number + 1);
 
 export type PreProgress = { done: number; first: number; total: number };
 

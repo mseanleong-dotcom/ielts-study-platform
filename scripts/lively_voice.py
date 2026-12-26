@@ -34,7 +34,7 @@ ONES = "zero one two three four five six seven eight nine ten eleven twelve thir
 TENS = "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()
 ORDINALS = {"1st": "first", "2nd": "second", "3rd": "third", "5th": "fifth", "9th": "ninth", "12th": "twelfth"}
 # Other ways that a recogniser writes the same words.
-SAME = {"ok": "okay", "onto": "ontoo", "dolby": "dalby",  "favourite": "favorite", "colour": "color", "centre": "center", "practise": "practice", "programme": "program", "grey": "gray", "mum": "mom", "theatre": "theater", "metres": "meters", "kilometres": "kilometers", "jon": "john", "neighbors": "neighbours", "may": "mei", "mae": "mei", "caf\u00e9": "cafe", "hi": "high", "to": "too", "two": "too", "by": "buy", "bye": "buy", "for": "four"}
+SAME = {"favour": "favor", "tyre": "tire", "ok": "okay", "onto": "ontoo", "dolby": "dalby",  "favourite": "favorite", "colour": "color", "centre": "center", "practise": "practice", "programme": "program", "grey": "gray", "mum": "mom", "theatre": "theater", "metres": "meters", "kilometres": "kilometers", "jon": "john", "neighbors": "neighbours", "may": "mei", "mae": "mei", "caf\u00e9": "cafe", "hi": "high", "to": "too", "two": "too", "by": "buy", "bye": "buy", "for": "four"}
 
 
 def number(m):
@@ -50,6 +50,7 @@ def plain(text):
     """A sentence without the differences that don't matter: capitals, stops, numbers in figures, British spelling."""
     text = text.lower().replace("\u2019", "'").replace("-", " ")
     text = re.sub(r"\b(\d\d?)[: .]?(\d\d)\b(?! dollars)", lambda m: m.group(0) if len(m.group(0)) < 4 else f"{m.group(1)} {m.group(2)}", text)
+    text = text.replace("%", " per cent").replace("percent", "per cent").replace("alright", "all right")
     text = re.sub(r"\$(\d+)", r"\1 dollars", text)
     text = re.sub(r"\u00a3(\d+)", r"\1 pounds", text)
     text = re.sub(r"\b\d+(st|nd|rd|th)\b", lambda m: ORDINALS.get(m.group(0), m.group(0)), text)

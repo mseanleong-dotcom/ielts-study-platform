@@ -3,12 +3,12 @@ import type { Visual } from "@/content/writing/types";
 import { describeVisual } from "@/content/writing/prompts";
 
 /** Task 1 charts, drawn from the prompt's data so the picture and the AI marker's data always agree. */
-export function WritingVisual({ visual }: { visual: Visual }) {
+export function WritingVisual({ visual, big }: { visual: Visual; /** Fewer, larger numbers and names, for Pre-IELTS students and phones. Line and bar charts only. */ big?: boolean }) {
   return (
-    <figure className="wvis">
+    <figure className={`wvis ${big ? "big" : ""}`}>
       <figcaption className="wvis-title">{visual.title}</figcaption>
-      {visual.kind === "line" && <LineChart v={visual} />}
-      {visual.kind === "bar" && <BarChart v={visual} />}
+      {visual.kind === "line" && <LineChart v={visual} big={big} />}
+      {visual.kind === "bar" && <BarChart v={visual} big={big} />}
       {visual.kind === "pie" && <PieCharts v={visual} />}
       {visual.kind === "table" && <DataTable v={visual} />}
       {visual.kind === "diagram" && (visual.id === "paper-recycling" ? <PaperRecycling /> : <HarbourMaps />)}
@@ -39,15 +39,17 @@ function Legend({ names }: { names: string[] }) {
 
 const W = 640;
 const H = 340;
+/** The width of a big chart. It is drawn smaller, so its text looks larger. */
+const BIG = 440;
 const M = { l: 52, r: 112, t: 16, b: 40 };
 
-function Axes({ yMax, unit, right = M.r, children }: { yMax: number; unit: string; right?: number; children: ReactNode }) {
+function Axes({ yMax, unit, right = M.r, width = W, children }: { yMax: number; unit: string; right?: number; width?: number; children: ReactNode }) {
   const y = (v: number) => M.t + (H - M.t - M.b) * (1 - v / yMax);
   return (
     <>
       {ticks(yMax).map((t) => (
         <g key={t}>
-          <line x1={M.l} x2={W - right} y1={y(t)} y2={y(t)} className="wv-grid" />
+          <line x1={M.l} x2={width - right} y1={y(t)} y2={y(t)} className="wv-grid" />
           <text x={M.l - 8} y={y(t) + 4} textAnchor="end" className="wv-tick">{fmt(t)}</text>
         </g>
       ))}
@@ -57,13 +59,17 @@ function Axes({ yMax, unit, right = M.r, children }: { yMax: number; unit: strin
   );
 }
 
-function LineChart({ v }: { v: Extract<Visual, { kind: "line" }> }) {
-  const x = (i: number) => M.l + 16 + ((W - M.l - M.r - 32) * i) / (v.xLabels.length - 1);
+function LineChart({ v, big }: { v: Extract<Visual, { kind: "line" }>; big?: boolean }) {
+  const width = big ? BIG : W;
+  // One line is named by the chart's title, so it needs no name beside it.
+  const single = big && v.series.length === 1;
+  const right = single ? 16 : big ? 84 : M.r;
+  const x = (i: number) => M.l + 16 + ((width - M.l - right - 32) * i) / (v.xLabels.length - 1);
   const y = (val: number) => M.t + (H - M.t - M.b) * (1 - val / v.yMax);
   return (
     <>
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Line graph. ${describeVisual(v)}`}>
-        <Axes yMax={v.yMax} unit={v.unit}>
+      <svg viewBox={`0 0 ${width} ${H}`} role="img" aria-label={`Line graph. ${describeVisual(v)}`}>
+        <Axes yMax={v.yMax} unit={v.unit} right={right} width={width}>
           {v.xLabels.map((l, i) => (
             <text key={l} x={x(i)} y={H - M.b + 22} textAnchor="middle" className="wv-tick">{l}</text>
           ))}
@@ -73,12 +79,12 @@ function LineChart({ v }: { v: Extract<Visual, { kind: "line" }> }) {
               {s.values.map((val, i) => (
                 <Marker key={i} shape={si} x={x(i)} y={y(val)} />
               ))}
-              <text x={x(s.values.length - 1) + 12} y={y(s.values[s.values.length - 1]) + 4} className="wv-end">{s.name}</text>
+              {!single && <text x={x(s.values.length - 1) + 12} y={y(s.values[s.values.length - 1]) + 4} className="wv-end">{s.name}</text>}
             </g>
           ))}
         </Axes>
       </svg>
-      <Legend names={v.series.map((s) => s.name)} />
+      {!single && <Legend names={v.series.map((s) => s.name)} />}
     </>
   );
 }
@@ -90,16 +96,17 @@ function Marker({ shape, x, y }: { shape: number; x: number; y: number }) {
   return <circle cx={x} cy={y} r={4.5} className="wv-dot" />;
 }
 
-function BarChart({ v }: { v: Extract<Visual, { kind: "bar" }> }) {
-  const right = 24;
-  const inner = W - M.l - right;
+function BarChart({ v, big }: { v: Extract<Visual, { kind: "bar" }>; big?: boolean }) {
+  const width = big ? BIG : W;
+  const right = big ? 8 : 24;
+  const inner = width - M.l - right;
   const groupW = inner / v.categories.length;
   const barW = Math.min(36, (groupW * 0.7) / v.series.length);
   const y = (val: number) => M.t + (H - M.t - M.b) * (1 - val / v.yMax);
   return (
     <>
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Bar chart. ${describeVisual(v)}`}>
-        <Axes yMax={v.yMax} unit={v.unit} right={right}>
+      <svg viewBox={`0 0 ${width} ${H}`} role="img" aria-label={`Bar chart. ${describeVisual(v)}`}>
+        <Axes yMax={v.yMax} unit={v.unit} right={right} width={width}>
           {v.categories.map((c, ci) => {
             const gx = M.l + groupW * ci + (groupW - barW * v.series.length) / 2;
             return (
@@ -116,7 +123,7 @@ function BarChart({ v }: { v: Extract<Visual, { kind: "bar" }> }) {
           })}
         </Axes>
       </svg>
-      <Legend names={v.series.map((s) => s.name)} />
+      {(!big || v.series.length > 1) && <Legend names={v.series.map((s) => s.name)} />}
     </>
   );
 }
@@ -137,15 +144,17 @@ function PieCharts({ v }: { v: Extract<Visual, { kind: "pie" }> }) {
                   const end = start + angle;
                   const large = angle > Math.PI ? 1 : 0;
                   const r = 100;
-                  const d = `M0 0 L${r * Math.cos(start)} ${r * Math.sin(start)} A${r} ${r} 0 ${large} 1 ${r * Math.cos(end)} ${r * Math.sin(end)} Z`;
-                  const mid = start + angle / 2;
+                  // Rounded, because the server and the browser can differ in the last decimal place.
+                  const at = (radius: number, a: number) => [Math.cos(a), Math.sin(a)].map((n) => Math.round(radius * n * 100) / 100);
+                  const d = `M0 0 L${at(r, start).join(" ")} A${r} ${r} 0 ${large} 1 ${at(r, end).join(" ")} Z`;
+                  const [lx, ly] = at(66, start + angle / 2);
                   start = end;
                   const ci = names.indexOf(s.name);
                   return (
                     <g key={s.name} className={`c${ci}`}>
                       <path d={d} className="wv-slice" />
                       {s.value >= 5 && (
-                        <text x={66 * Math.cos(mid)} y={66 * Math.sin(mid) + 5} textAnchor="middle" className="wv-pct">{s.value}{v.unit}</text>
+                        <text x={lx} y={ly + 5} textAnchor="middle" className="wv-pct">{s.value}{v.unit}</text>
                       )}
                     </g>
                   );
@@ -157,7 +166,7 @@ function PieCharts({ v }: { v: Extract<Visual, { kind: "pie" }> }) {
         })}
       </div>
       <Legend names={names} />
-      <p className="note">Slices under 5% are not labelled on the chart: {v.pies.map((p) => p.slices.filter((s) => s.value < 5).map((s) => `${s.name} ${s.value}${v.unit} (${p.label})`).join(", ")).filter(Boolean).join("; ")}.</p>
+      {v.pies.some((p) => p.slices.some((s) => s.value < 5)) && <p className="note">Slices under 5% are not labelled on the chart: {v.pies.map((p) => p.slices.filter((s) => s.value < 5).map((s) => `${s.name} ${s.value}${v.unit} (${p.label})`).join(", ")).filter(Boolean).join("; ")}.</p>}
     </>
   );
 }

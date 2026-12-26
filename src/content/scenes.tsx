@@ -1691,6 +1691,82 @@ const SCENES: Record<string, { label: string; art: ReactNode }> = {
       </>
     ),
   },
+  "teen-cook": {
+    label: "A teenage boy is frying rice at the cooker, and his older sister is showing him how",
+    art: (
+      <>
+        <Back fill="#FFE3D1" /><path d="M0 0h320v96H0z" fill="#FFF1B8" />
+        {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <path key={i} d={`M${i * 40} 96v46M0 119h320`} {...line} stroke="#fff" />)}
+        <path d="M18 14h84v46H18z" fill="#7CC48A" {...s} /><path d="M60 14v46M54 34v8M66 34v8" {...line} /><path d="M206 30h100M206 30v-6M306 30v-6" {...line} strokeWidth={5} />
+        <path d="M218 30v-16h14v16zM240 30V10h12v20zM262 30V16h16v14zM286 30V12h12v18z" fill="#FF8A3D" {...s} />
+        <Person x={118} y={92} skin={1} shirt="#5E93E8" hair="#2B1B14" style="short" /><Person x={216} y={88} skin={1} shirt="#D9C8F0" hair="#2B1B14" style="long" />
+        <path d="M0 162h320v58H0z" fill="#D5D9E4" {...s} /><path d="M112 176h112v44H112z" fill="#5B6B92" {...s} />{[130, 150, 186, 206].map((x) => <circle key={x} cx={x} cy={188} r={4.5} fill="#fff" />)}<path d="M126 198h84v22h-84z" fill="#FFD23F" {...s} />
+        <path d="M130 150h78c-2 20-14 25-39 25s-37-5-39-25z" fill="#14295E" {...s} /><path d="M132 153L92 144" {...line} strokeWidth={9} />
+        <path d="M136 150c4-10 14-10 19-4 6-8 18-8 24-1 6-6 18-4 22 5z" fill="#FFF8E7" {...s} />{[[150, 146], [172, 144], [190, 147]].map(([x, y], i) => <circle key={x} cx={x} cy={y} r={3} fill={["#7CC48A", "#E0442E", "#FFD23F"][i]} />)}
+        <path d="M158 134c-5-8 5-10 0-18M178 134c-5-8 5-10 0-18" {...line} stroke="#8E9BBB" />
+        <path d="M242 162c0-16 42-16 42 0zM242 162h42l-6 18h-30z" fill="#fff" {...s} /><ellipse cx={40} cy={176} rx={12} ry={9} fill="#FFF8E7" {...s} /><ellipse cx={64} cy={180} rx={12} ry={9} fill="#FFE3D1" {...s} />
+      </>
+    ),
+  },
+  "many-hobbies": {
+    label: "A girl is thinking about many different things: swimming, a cake, money, first aid and a dictionary",
+    art: (
+      <>
+        <Back fill="#CFE3FF" />
+        {([[56, 48], [160, 36], [264, 48], [44, 128], [276, 128]] as const).map(([x, y], i) => <g key={x}><ellipse cx={x} cy={y} rx={42} ry={32} fill="#fff" {...s} /><circle cx={x + [30, 0, -30, 48, -48][i]} cy={y + [36, 40, 36, 16, 16][i]} r={5} fill="#fff" {...s} strokeWidth={2.5} /></g>)}
+        <circle cx={48} cy={40} r={8} fill={SKIN[1]} {...s} strokeWidth={2} /><path d="M56 48l20-8M30 60c6-6 12-6 18 0s12 6 18 0 12-6 16 0" {...line} stroke="#3D5A99" strokeWidth={4} />
+        <path d="M140 50V34h40v16z" fill="#FFB3A0" {...s} /><path d="M140 36c0-10 40-10 40 0-5 7-10 5-13 0-4 7-9 7-13 0-4 6-9 6-14 0z" fill="#fff" {...s} strokeWidth={2} /><circle cx={160} cy={22} r={4.5} fill="#E0442E" {...s} strokeWidth={2} />
+        {[62, 54, 46].map((y) => <ellipse key={y} cx={256} cy={y} rx={14} ry={6} fill="#FFD23F" {...s} strokeWidth={2} />)}<ellipse cx={282} cy={60} rx={11} ry={6} fill="#FFD23F" {...s} strokeWidth={2} />
+        <path d="M22 114h44v30H22zM36 114v-7h16v7" fill="#E0442E" {...s} /><path d="M44 120v18M35 129h18" {...line} stroke="#fff" strokeWidth={5} />
+        <path d="M256 112h40v34h-40z" fill="#2E8B57" {...s} /><path d="M262 112v34" {...line} strokeWidth={2} /><text x={279} y={134} textAnchor="middle" fontSize={14} fontWeight={700} fill="#fff">A–Z</text>
+        <Person x={160} y={138} skin={0} shirt="#FF8A3D" hair="#8A5A36" style="long" />
+      </>
+    ),
+  },
+  "late-homework": {
+    label: "A student is doing homework at a desk at night, next to a tall pile of books. A basketball is on the floor",
+    art: (
+      <>
+        <Back fill="#5B6B92" /><path d="M196 16h100v86H196z" fill="#14295E" {...s} stroke="#fff" /><path d="M246 16v86" {...line} stroke="#fff" /><path d="M276 34a14 14 0 1 0 8 22 12 12 0 0 1-8-22z" fill="#FFD23F" />{[[214, 34], [228, 60], [210, 82], [262, 86]].map(([x, y]) => <circle key={x} cx={x} cy={y} r={2} fill="#fff" />)}
+        <circle cx={34} cy={42} r={20} fill="#fff" {...s} /><path d="M34 42V29M34 42l-9-5" {...line} />
+        <path d="M64 158l28-78 62 78z" fill="#FFE9A8" opacity={0.55} />
+        <Person x={146} y={100} skin={2} shirt="#7CC48A" hair="#2B1B14" style="curly" />
+        <path d="M0 162h320v16H0z" fill="#C68A5B" {...s} /><path d="M18 178v42M302 178v42" {...line} stroke="#8A5A36" strokeWidth={10} />
+        <path d="M58 162v-6h34v6zM75 156V96" {...line} strokeWidth={5} /><path d="M58 98l12-22h20l12 22z" fill="#FF6B1A" {...s} />
+        <path d="M118 162l8-14h44l8 14z" fill="#fff" {...s} /><path d="M134 154h26" {...line} strokeWidth={2} /><path d="M180 142l-12 14" {...line} strokeWidth={6} /><path d="M180 142l-12 14" {...line} stroke="#FFD23F" strokeWidth={3} />
+        {[[214, 148, "#E0442E"], [220, 134, "#FFD23F"], [212, 120, "#8FB4FF"], [218, 106, "#BFE3C5"]].map(([x, y, f]) => <path key={y} d={`M${x} ${y}h66v14h-66z`} fill={String(f)} {...s} />)}
+        <circle cx={250} cy={202} r={15} fill="#FF8A3D" {...s} /><path d="M235 202h30M250 187v30M240 191c7 7 7 15 0 22M260 191c-7 7-7 15 0 22" {...line} strokeWidth={2} />
+      </>
+    ),
+  },
+  "busy-library": {
+    label: "Teenagers are reading and talking on sofas in a library full of books",
+    art: (
+      <>
+        <Back fill="#FFF1B8" />
+        {[0, 1].map((r) => <g key={r}><path d={`M14 ${14 + r * 44}h292v40H14z`} fill="#C68A5B" {...s} />{Array.from({ length: 23 }, (_, i) => <path key={i} d={`M${20 + i * 12} ${52 + r * 44}v-${24 + ((i * 7 + r * 5) % 4) * 3}h9v${24 + ((i * 7 + r * 5) % 4) * 3}z`} fill={["#E0442E", "#5E93E8", "#7CC48A", "#FFD23F", "#D9C8F0"][(i * 3 + r) % 5]} {...s} strokeWidth={1.8} />)}</g>)}
+        <Ground y={186} fill="#D9C8F0" />
+        <path d="M18 190v-54c0-14 20-14 20 0v14h96v-14c0-14 20-14 20 0v54z" fill="#FF8A3D" {...s} /><path d="M172 190v-54c0-14 20-14 20 0v14h90v-14c0-14 20-14 20 0v54z" fill="#5E93E8" {...s} />
+        <g transform="translate(64 128) scale(.72)"><Person x={0} y={0} skin={0} shirt="#7CC48A" hair="#2B1B14" style="bun" /></g><g transform="translate(112 128) scale(.72)"><Person x={0} y={0} skin={2} shirt="#FFD23F" hair="#2B1B14" style="curly" /></g><g transform="translate(236 126) scale(.76)"><Person x={0} y={0} skin={1} shirt="#fff" hair="#6B3F22" style="short" glasses /></g>
+        <path d="M212 176l24 6 24-6v-22l-24 6-24-6z" fill="#E0442E" {...s} /><path d="M236 160v22" {...line} strokeWidth={2} />
+        <path d="M34 182h108v10H34z" fill="#FF8A3D" {...s} /><path d="M188 182h98v10h-98z" fill="#5E93E8" {...s} />
+      </>
+    ),
+  },
+  "bike-path": {
+    label: "Students are riding bikes and walking to school on a green path, away from the road",
+    art: (
+      <>
+        <Back fill="#CFE3FF" /><Sun x={40} y={34} /><Cloud x={84} y={48} />
+        <path d="M196 112V46h112v66z" fill="#FFE3D1" {...s} /><path d="M188 48l64-32 64 32z" fill="#E0442E" {...s} />{[208, 274].map((x) => <path key={x} d={`M${x} 60h22v20h-22z`} fill="#8FB4FF" {...s} />)}<path d="M240 112V74h24v38z" fill="#8A5A36" {...s} /><path d="M252 16V4h16v8h-16" fill="#FFD23F" {...s} />
+        <Ground y={108} /><path d="M0 116h320v22H0z" fill="#8E9BBB" {...s} /><path d="M10 127h30M70 127h30M130 127h30M190 127h30M250 127h30" {...line} stroke="#fff" />
+        <Tree x={30} y={150} /><Tree x={170} y={146} />
+        <path d="M0 160h320v44H0z" fill="#FFF1B8" {...s} />
+        <Rider x={92} y={176} skin={1} shirt="#FF6B1A" hair="#2B1B14" style="short" /><Rider x={214} y={176} skin={2} shirt="#D9C8F0" hair="#2B1B14" style="bun" />
+        <g transform="translate(130 26) scale(.9)"><Walker x={172} y={112} skin={0} shirt="#5E93E8" hair="#8A5A36" style="long" /></g>
+      </>
+    ),
+  },
 };
 
 export const hasScene = (id: string) => id in SCENES;

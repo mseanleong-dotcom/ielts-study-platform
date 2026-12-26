@@ -5,7 +5,7 @@ import { hasScene } from "./scenes";
 import { PRE_SETS, PRE_UNITS, preAudioSegments, preSet, soundWords } from "./pre-ielts";
 import { TYPED_TYPES } from "./types";
 import { CONSONANTS, SOUNDS, VOWELS, wordParts } from "./sounds";
-import { levelOf, levelUnits, PRE_LEVELS, preSummary, preUnitProgress } from "@/lib/pre-ielts";
+import { levelOf, levelUnits, nextPreUnit, PRE_LEVELS, preSummary, preUnitProgress } from "@/lib/pre-ielts";
 import type { ProgressState } from "@/lib/progress";
 
 describe.each(PRE_UNITS.map((u) => [u.slug, u] as const))("Pre-IELTS unit %s", (_slug, unit) => {
@@ -40,7 +40,7 @@ describe.each(PRE_UNITS.map((u) => [u.slug, u] as const))("Pre-IELTS unit %s", (
   });
 
   it("has a picture with every reading text", () => {
-    const scenes = [...(unit.reading.texts ?? []), ...unit.reading.items.filter((it) => it.extract)].map((t) => t.scene);
+    const scenes = [...(unit.reading.texts ?? []).filter((t) => t.text || !t.visual), ...unit.reading.items.filter((it) => it.extract)].map((t) => t.scene);
     expect(scenes.length).toBeGreaterThan(0);
     for (const s of [...scenes, ...(unit.speaking.pictures ?? []), ...(unit.writing.pictures ?? [])]) expect(s && hasScene(s), s).toBe(true);
   });
@@ -82,9 +82,13 @@ it("counts a unit as finished only when every question is right", () => {
 it("puts every unit in one level, numbered in order, with its own progress", () => {
   expect(PRE_LEVELS.flatMap((l) => levelUnits(l.stage))).toEqual(PRE_UNITS);
   expect(PRE_UNITS.map((u) => u.number)).toEqual(PRE_UNITS.map((_, i) => i + 1));
-  expect(PRE_UNITS.map((u) => levelOf(u).name)).toEqual(PRE_UNITS.map((u) => (u.stage === 1 ? "A2" : "B1")));
+  expect(PRE_UNITS.map((u) => levelOf(u).name)).toEqual(PRE_UNITS.map((u) => ["A2", "B1", "Bridge"][u.stage - 1]));
   const none: ProgressState = { lessons: {}, attempts: [], levels: {} };
   expect(preSummary(none, levelUnits(2)).units).toEqual({ done: 0, total: levelUnits(2).length });
+});
+
+it("goes on to the next unit, also from a copy of a unit", () => {
+  expect(PRE_UNITS.map((u) => nextPreUnit(structuredClone(u))?.number)).toEqual([...PRE_UNITS.slice(1).map((u) => u.number), undefined]);
 });
 
 it("charts the 44 sounds of English once each: 20 vowels and 24 consonants", () => {

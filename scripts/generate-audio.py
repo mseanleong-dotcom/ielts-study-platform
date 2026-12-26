@@ -59,7 +59,7 @@ def spoken(text):
 
 
 # The pronunciation dictionary says these words with the short a of "cat"; standard British English has a long one.
-LONG_A_WORDS = re.compile(r"\b(after\w*|class\w*|glass\w*|grass|danc\w*|last|past|fast|ask\w*|answer\w*|bath\w*|path|plant\w*|staff|password\w*|castles?|passports?|basketball|laugh\w*)\b", re.I)
+LONG_A_WORDS = re.compile(r"\b(after\w*|class\w*|glass\w*|grass|danc\w*|last|past|fast|ask\w*|answer\w*|bath\w*|path|plant\w*|staff|password\w*|castles?|passports?|basketball|laugh\w*|examples?|graphs?|paragraphs?|advantages?|disadvantages?)\b", re.I)
 
 
 # Words that the pronunciation dictionary gets wrong or unclear: the text, its sounds in the dictionary, the right sounds.
