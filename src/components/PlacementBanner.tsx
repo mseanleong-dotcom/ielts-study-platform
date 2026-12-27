@@ -3,11 +3,16 @@
 import Link from "next/link";
 import { FindLevelButton } from "./FindLevelButton";
 import { lessonForType } from "@/content/lessons";
-import { gapToTarget, weakestStart } from "@/lib/placement";
+import { measuredBand } from "@/lib/levels";
+import { gapToTarget, preIeltsAverage, weakestStart } from "@/lib/placement";
 import { lessonStatus, useProgress } from "@/lib/progress";
+import { useWriting } from "@/lib/writing-progress";
+import { PreIeltsSuggestion } from "./PreIeltsSuggestion";
 
 export function PlacementBanner() {
-  const { placement, placementSkipped, goal, lessons } = useProgress();
+  const progress = useProgress();
+  const writing = useWriting();
+  const { placement, placementSkipped, goal, lessons } = progress;
 
   if (!placement) {
     return (
@@ -28,6 +33,11 @@ export function PlacementBanner() {
     { skill: "Speaking", band: placement.speaking?.band },
   ])!;
   const gap = gapToTarget(latest.band, goal?.targetBand);
+  // The latest bands, so the suggestion goes away once later tests are high enough.
+  const current = (["reading", "listening", "writing", "speaking"] as const).map(
+    (skill) => measuredBand(skill, progress, writing.attempts.map((a) => a.band))?.band,
+  );
+  const low = preIeltsAverage(current) != null;
   const missing = [
     !placement.listening && { href: "/start/listening", label: "Listening (4 min)" },
     !placement.writing && { href: "/start/writing", label: "Writing (20 min)" },
@@ -49,11 +59,12 @@ export function PlacementBanner() {
         {goal && <span><b>{goal.targetBand.toFixed(1)}</b> target{gap ? `, ${gap.toFixed(1)} to go` : ""}</span>}
         {goal?.examDate && <span><b>{new Date(`${goal.examDate}T00:00`).toLocaleDateString()}</b> exam</span>}
       </div>
+      <PreIeltsSuggestion bands={current} />
       <div className="nextbtns">
         {next ? (
-          <Link className="btn primary" href={`/learn/${next.slug}`}>Next: {next.name}</Link>
+          <Link className={`btn ${low ? "" : "primary"}`} href={`/learn/${next.slug}`}>Next: {next.name}</Link>
         ) : (
-          <Link className="btn primary" href="/test/green-roofs">Take a practice passage</Link>
+          <Link className={`btn ${low ? "" : "primary"}`} href="/test/green-roofs">Take a practice passage</Link>
         )}
         <FindLevelButton href="/start" />
       </div>

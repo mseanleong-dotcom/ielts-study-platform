@@ -8,6 +8,16 @@ const attempt = (testId: string, submittedAt: string, band = 6): AttemptRecord =
 });
 
 describe("mergeProgress", () => {
+  it("keeps the newest round of a set that was started again", () => {
+    const old = { ok: { 0: "A" }, first: { 0: false }, tries: { 0: 3 } };
+    const fresh = { ok: {}, first: {}, tries: {}, round: 1 };
+    const state = (p: typeof old | typeof fresh): ProgressState => ({ lessons: {}, attempts: [], levels: { "x:core": p } });
+    expect(mergeProgress(state(old), state(fresh)).levels?.["x:core"]).toEqual(fresh);
+    expect(mergeProgress(state(fresh), state(old)).levels?.["x:core"]).toEqual(fresh);
+    const more = { ok: { 1: "B" }, first: { 1: true }, tries: { 1: 1 }, round: 1 };
+    expect(mergeProgress(state(more), state(fresh)).levels?.["x:core"]).toEqual(more);
+  });
+
   it("keeps the browser's progress when the account has none yet", () => {
     const local: ProgressState = { lessons: {}, attempts: [attempt("a", "2026-01-01T00:00:00Z")] };
     expect(mergeProgress(null, local)).toBe(local);

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { allQuestions, PLACEMENT_TEST } from "@/content/tests";
 import { scoreTest } from "./scoring";
-import { gapToTarget, needsWork, recommendLessonOrder, speakingPlacement, weakestStart, writingPlacement } from "./placement";
+import { gapToTarget, needsWork, recommendLessonOrder, speakingPlacement, weakestStart, writingPlacement, preIeltsAverage } from "./placement";
 import type { WritingFeedback } from "./writing-score";
 
 const PATH = ["matching_headings", "tfng", "sentence_completion"] as const;
@@ -91,5 +91,16 @@ describe("Writing and Speaking placement parts", () => {
   it("finds the weakest measured skill", () => {
     expect(weakestStart([{ skill: "Reading", band: 6.5 }, { skill: "Listening", band: undefined }, { skill: "Writing", band: 5.5 }])).toEqual({ skill: "Writing", band: 5.5 });
     expect(weakestStart([{ skill: "Reading", band: undefined }])).toBeUndefined();
+  });
+});
+
+describe("preIeltsAverage", () => {
+  it("suggests Pre-IELTS only when the average is below band 5", () => {
+    expect(preIeltsAverage([4, undefined])).toBe(4);
+    expect(preIeltsAverage([4, 5.5])).toBe(4.75);
+    expect(preIeltsAverage([4.5, 5.5])).toBeUndefined();
+    expect(preIeltsAverage([5])).toBeUndefined();
+    expect(preIeltsAverage([0, 0])).toBe(0);
+    expect(preIeltsAverage([undefined])).toBeUndefined();
   });
 });
