@@ -524,6 +524,11 @@ mark{background:var(--hl);color:inherit;padding:0 2px;border-radius:3px}
 .sayit{padding-left:1.3em;display:grid;gap:6px}
 .banner .row{margin-top:0}
 .banner .retake{flex-basis:100%;margin:0}
+.findlevel{flex-basis:100%}
+.findlevel .btn{min-height:60px;height:auto;padding:10px 28px;font-size:20px;font-weight:500;line-height:1.3;white-space:normal;text-align:center;background:var(--orange);border-color:var(--ink);color:var(--ink);box-shadow:3px 3px 0 var(--yellow)}
+.findlevel .btn:hover{background:#ff7f3a}
+.findlevel .btn b{font-weight:800;font-size:1.15em}
+@media (max-width:640px){.findlevel .btn{width:100%}}
 .onboard .warn{padding:10px 14px;border-radius:8px;border:1px solid color-mix(in srgb,var(--amber) 45%,var(--line));background:color-mix(in srgb,var(--amber) 9%,var(--bg))}
 button.pathcard{width:100%;text-align:left;font:inherit;cursor:pointer}
 
