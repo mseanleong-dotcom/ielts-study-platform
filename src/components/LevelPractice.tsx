@@ -1,15 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type ReactNode } from "react";
+import { createContext, useContext, useRef, useState, type ReactNode } from "react";
 import { LEVEL_INFO, LEVELS, levelKey, levelSegmentId, type BandSample, type Level, type LevelSet, type LevelTips } from "@/content/levels";
 import { Diagram } from "@/content/diagrams";
 import type { DrillItem, Option, QuestionType, ScriptLine, VoiceSpec } from "@/content/types";
 import { gapText } from "@/content/types";
 import { isCorrect } from "@/lib/scoring";
-import { EMPTY_LESSON, recordLevelCheck, useProgress, type LessonProgress } from "@/lib/progress";
+import { EMPTY_LESSON, recordLevelCheck, restartLevel, useProgress, type LessonProgress } from "@/lib/progress";
 import { useLessonLevel } from "@/lib/use-level";
-import type { SkillName } from "@/lib/levels";
+import { isMastered, isTooHard, type SkillName } from "@/lib/levels";
 import { AnswerInput } from "./AnswerInput";
 import { AudioClip } from "./Audio";
 
@@ -121,7 +121,7 @@ export function LevelSetPractice({ slug, level, set, type }: { slug: string; lev
   return (
     <>
       <DrillSet
-        key={key}
+        key={`${key}:${progress.round ?? 0}`}
         id={`lvl-${slug}-${level}`}
         type={type}
         items={set.items}
@@ -135,26 +135,58 @@ export function LevelSetPractice({ slug, level, set, type }: { slug: string; lev
         progress={progress}
         record={(i, v, ok) => recordLevelCheck(key, i, v, ok)}
       />
-      <SetStatus progress={progress} length={set.items.length} level={level} />
+      <SetStatus progress={progress} length={set.items.length} level={level} onRestart={() => restartLevel(key)} />
     </>
   );
 }
 
-/** Progress line under a set, and what happens next. */
-export function SetStatus({ progress, length, level }: { progress: LessonProgress; length: number; level: Level }) {
+/** Opens another level of the same lesson. Set by LevelSection. */
+const OpenLevel = createContext<(level: Level) => void>(() => undefined);
+
+/** Progress line under a set, and what happens next: up a level, down a level, or the same set again. */
+export function SetStatus({ progress, length, level, onRestart }: { progress: LessonProgress; length: number; level: Level; onRestart: () => void }) {
+  const open = useContext(OpenLevel);
   const done = Object.keys(progress.ok).length;
   const first = Object.values(progress.first).filter(Boolean).length;
+  const finished = done >= length;
+  const i = LEVELS.indexOf(level);
+  const again = <button type="button" className="btn" onClick={onRestart}>Start this set again</button>;
+
+  if (isMastered(progress, length)) {
+    const next = LEVELS[i + 1];
+    return (
+      <>
+        <p className="status ok">
+          {first} of {length} right first time. {next ? `${LEVEL_INFO[level].name} cleared: you can move up to ${LEVEL_INFO[next].name}.` : "Advanced cleared."}
+        </p>
+        {next && <div className="row start"><button type="button" className="btn" onClick={() => open(next)}>Go to {LEVEL_INFO[next].name}</button></div>}
+      </>
+    );
+  }
+  const below = LEVELS[i - 1];
+  if (below && isTooHard(progress, length)) {
+    return (
+      <div className="lvl-tips lvlmove" role="status">
+        <p>
+          <b>Is this level too hard?</b> That&apos;s fine. {LEVEL_INFO[below].name} practice will help you to build a strong
+          base, and you can come back here later.
+        </p>
+        <div className="row start">
+          <button type="button" className="btn primary" onClick={() => open(below)}>Go to {LEVEL_INFO[below].name}</button>
+          {again}
+        </div>
+      </div>
+    );
+  }
   if (!done) return <p className="status">{length} questions · not started</p>;
-  if (done < length) return <p className="status">{done} of {length} done</p>;
-  const next = LEVELS[LEVELS.indexOf(level) + 1];
-  const cleared = first / length >= 0.75;
+  if (!finished) return <p className="status">{done} of {length} done</p>;
   return (
-    <p className={`status ${cleared ? "ok" : ""}`}>
-      {first} of {length} right first time.{" "}
-      {cleared
-        ? next ? `${LEVEL_INFO[level].name} cleared: ${LEVEL_INFO[next].name} is now recommended.` : "Advanced cleared."
-        : "Aim for three quarters right first time to move up. Try the tips, then come back to this set later."}
-    </p>
+    <>
+      <p className="status">
+        {first} of {length} right first time. Aim for three quarters right first time to move up. Read the tips, then try the set again.
+      </p>
+      <div className="row start">{again}</div>
+    </>
   );
 }
 
@@ -175,8 +207,13 @@ export function LevelSection({
   const advice = useLessonLevel(slug, skill, foundation);
   const [chosen, setChosen] = useState<Level | null>(null);
   const active = chosen ?? advice.level;
+  const top = useRef<HTMLElement>(null);
+  function openLevel(level: Level) {
+    setChosen(level);
+    top.current?.scrollIntoView();
+  }
   return (
-    <section className="levels" aria-label="Practice by level">
+    <section ref={top} className="levels" aria-label="Practice by level">
       <h2>Practise at your level</h2>
       <p className="ins">{intro ?? "Every lesson has three levels. We recommend one for you, and you can open any of them."}</p>
       <p className="lvl-reason"><b>Recommended: {LEVEL_INFO[advice.level].name}.</b> {advice.reason}</p>
@@ -192,8 +229,9 @@ export function LevelSection({
           </button>
         ))}
       </div>
-      <div className="lpanel" role="tabpanel">
-        {children(active)}
+      {/* Once the student starts a set, stay on it: a new recommendation must not swap the questions they are looking at. */}
+      <div className="lpanel" role="tabpanel" onFocusCapture={() => setChosen(active)} onClickCapture={() => setChosen(active)}>
+        <OpenLevel value={openLevel}>{children(active)}</OpenLevel>
       </div>
     </section>
   );

@@ -6,11 +6,13 @@ import type { AttemptRecord, Goal, PlacementRecord, SpeakingAttempt } from "./pr
  * on any page. All three levels always stay open; this only decides where to start.
  *
  * 1. Starting level: from the student's latest measured band in that skill (a test,
- *    the placement test, or AI-marked Writing or Speaking), stretched up one level when
- *    their target is 7 or more and they are within half a band of the next level.
- *    With no measured band, a target of 7 or more starts at Core, otherwise Foundation.
+ *    the placement test, or AI-marked Writing or Speaking). A band between two levels
+ *    starts at the lower one, whatever the target. With no measured band, a target of 7
+ *    or more starts at Core, otherwise Foundation.
  * 2. Moving up: once a level's practice set is finished with at least 75% right first
  *    time, the next level is recommended.
+ * 3. Moving down: once more than half of a level's set has been wrong first time, the level
+ *    below is recommended until it is cleared.
  */
 
 const PLACEMENT_SPEAKING_ID = "placement-speaking";
@@ -29,12 +31,7 @@ export function bandLevel(band: number): Level {
 
 export function startingLevel(measured: number | undefined, target: number | undefined): Level {
   if (measured == null) return target != null && target >= 7 ? "core" : "foundation";
-  const level = bandLevel(measured);
-  if (target != null && target >= 7 && level !== "advanced") {
-    const nextAt = level === "foundation" ? 6 : 7;
-    if (measured >= nextAt - 0.5) return LEVELS[LEVELS.indexOf(level) + 1];
-  }
-  return level;
+  return bandLevel(measured);
 }
 
 /** Finished, with at least 75% right first time. */
@@ -45,10 +42,22 @@ export function isMastered(p: DrillProgress, length: number): boolean {
   return done >= length && first / length >= MASTERY;
 }
 
-/** The start level, moved up past every level the student has mastered from there. */
-export function recommendedLevel(start: Level, mastered: Partial<Record<Level, boolean>>): Level {
+/** More than half of the set was wrong first time. True as soon as that is certain, before the set is finished. */
+export function isTooHard(p: DrillProgress, length: number): boolean {
+  if (!p || length === 0) return false;
+  return Object.values(p.first).filter((ok) => !ok).length > length / 2;
+}
+
+export type LevelFlags = Partial<Record<Level, boolean>>;
+
+/**
+ * The start level, moved up past the highest level the student has mastered, then down
+ * past levels that were too hard, but never down to a level they have already mastered.
+ */
+export function recommendedLevel(start: Level, mastered: LevelFlags, tooHard: LevelFlags = {}): Level {
   let i = LEVELS.indexOf(start);
-  while (i < LEVELS.length - 1 && mastered[LEVELS[i]]) i++;
+  for (let j = i; j < LEVELS.length; j++) if (mastered[LEVELS[j]]) i = Math.min(j + 1, LEVELS.length - 1);
+  while (i > 0 && tooHard[LEVELS[i]] && !mastered[LEVELS[i - 1]]) i--;
   return LEVELS[i];
 }
 
@@ -81,16 +90,22 @@ export function measuredBand(
 export type LevelAdvice = { level: Level; reason: string; start: Level };
 
 /** The level to recommend for one lesson, and a one-line reason the student can read. */
-export function adviseLevel(measured: BandSource | undefined, goal: Goal | undefined, mastered: Partial<Record<Level, boolean>>): LevelAdvice {
+export function adviseLevel(measured: BandSource | undefined, goal: Goal | undefined, mastered: LevelFlags, tooHard: LevelFlags = {}): LevelAdvice {
   const target = goal?.targetBand;
   const start = startingLevel(measured?.band, target);
-  const level = recommendedLevel(start, mastered);
+  const level = recommendedLevel(start, mastered, tooHard);
   let reason: string;
-  if (level !== start) {
-    const below = LEVELS[LEVELS.indexOf(level) - 1];
+  const i = LEVELS.indexOf(level);
+  const below = LEVELS[i - 1];
+  const above = LEVELS[i + 1];
+  if (above && tooHard[above]) {
+    reason = `${LEVEL_INFO[above].name} practice was hard, so build up here first. Then go back to it.`;
+  } else if (below && tooHard[level] && mastered[below]) {
+    reason = `You cleared ${LEVEL_INFO[below].name} practice, so give this set another try.`;
+  } else if (i > LEVELS.indexOf(start)) {
     reason = `You cleared ${LEVEL_INFO[below].name} practice, so we moved you up.`;
   } else if (measured) {
-    reason = `Based on band ${measured.band.toFixed(1)} in ${measured.from}${target ? ` and your target of ${target.toFixed(1)}` : ""}.`;
+    reason = `Based on band ${measured.band.toFixed(1)} in ${measured.from}.`;
   } else if (target) {
     reason = `Based on your target of band ${target.toFixed(1)}. Take a test to fine-tune this.`;
   } else {

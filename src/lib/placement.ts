@@ -34,6 +34,17 @@ export function gapToTarget(band: number, target: number | undefined): number | 
   return Math.max(0, Math.round((target - band) * 2) / 2);
 }
 
+/** IELTS lessons start at about band 5 (Foundation). */
+export const IELTS_START = 5;
+
+/** The average of the measured bands when it is below the IELTS lessons, so Pre-IELTS is the better start. */
+export function preIeltsAverage(bands: (number | undefined)[]): number | undefined {
+  const measured = bands.filter((b) => b != null);
+  if (!measured.length) return undefined;
+  const average = measured.reduce((a, b) => a + b, 0) / measured.length;
+  return average < IELTS_START ? average : undefined;
+}
+
 /* Writing and Speaking parts ---------------------------------------------- */
 
 
