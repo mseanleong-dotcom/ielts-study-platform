@@ -152,16 +152,16 @@ export function PreCheckBanner() {
     return p.done < p.total;
   });
   return (
-    <div className="banner">
+    <div className="nextstep">
       <div className="figs"><span><b>{level.name}</b> your level from the placement test</span></div>
-      <div className="row start">
+      <div className="nextbtns">
         {next ? (
           <Link className="btn primary" href={`/pre-ielts/${next.slug}`}>{next === units[0] ? "Start with" : "Next:"} Unit {next.number}: {next.name}</Link>
         ) : (
           <Link className="btn primary" href={preLevelHref(level.id)}>See the {level.name} units</Link>
         )}
+        <FindLevelButton href="/pre-ielts/check" />
       </div>
-      <FindLevelButton href="/pre-ielts/check" />
     </div>
   );
 }
