@@ -147,13 +147,16 @@ export function PreCheckBanner() {
   }
   const level = getPreLevel(id)!;
   const units = levelUnits(level.stage);
-  const next = units.find((u) => {
+  const left = units.filter((u) => {
     const p = preUnitProgress(progress, u);
     return p.done < p.total;
   });
+  const next = left.at(0);
+  const finished = units.length - left.length;
   return (
     <div className="nextstep">
-      <div className="figs"><span><b>{level.name}</b> your level from the placement test</span></div>
+      <h2>{id === "bridge" ? "You are ready for the Bridge to IELTS" : `Your level is ${level.name}`}</h2>
+      <p>{finished ? `You have finished ${finished} of the ${units.length} units at this level.` : "Begin with the first unit at this level and build your English step by step."}</p>
       <div className="nextbtns">
         {next ? (
           <Link className="btn primary" href={`/pre-ielts/${next.slug}`}>{next === units[0] ? "Start with" : "Next:"} Unit {next.number}: {next.name}</Link>

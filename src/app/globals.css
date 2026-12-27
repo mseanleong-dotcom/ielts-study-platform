@@ -526,6 +526,7 @@ mark{background:var(--hl);color:inherit;padding:0 2px;border-radius:3px}
 .banner .retake{flex-basis:100%;margin:0}
 .nextstep{display:grid;gap:14px;margin-top:24px}
 .nextstep p{margin:0}
+.home .nextstep h2:not(.sm){margin:0;justify-self:start}
 .nextbtns{display:flex;flex-wrap:wrap;gap:14px 18px}
 .nextbtns .btn{min-height:60px;padding:10px 28px;font-size:20px;line-height:1.3;text-align:center}
 .nextbtns .findlevel{font-weight:500;background:var(--orange);color:var(--ink);box-shadow:3px 3px 0 var(--yellow)}
