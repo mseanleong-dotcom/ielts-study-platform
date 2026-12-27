@@ -7,7 +7,7 @@ import { PRE_GRAMMAR } from "@/content/pre-grammar";
 import { itemSegment, modelSegmentId, PRE_UNITS, preKey, preSet, setSegmentId, type PreProduce, type PreSetId, type PreUnit, type Timeline } from "@/content/pre-ielts";
 import { Scene } from "@/content/scenes";
 import { CONSONANTS, plainWord, VOWELS, wordParts, wordSegment, type Sound } from "@/content/sounds";
-import { levelOf, levelUnits, nextPreUnit, PRE_LEVELS, PRE_SKILLS, PRE_STEPS, preLevelHref, preSetProgress, preStepHref, preSummary, preUnitProgress, skillTitle } from "@/lib/pre-ielts";
+import { levelAdvice, levelOf, levelUnits, nextPreUnit, PRE_LEVELS, PRE_SKILLS, PRE_STEPS, preLevelHref, preSetProgress, preStepHref, preSummary, preUnitProgress, skillTitle } from "@/lib/pre-ielts";
 import { EMPTY_LESSON, recordLevelCheck, useProgress, type ProgressState } from "@/lib/progress";
 import { useCheckLevel } from "@/lib/pre-check";
 import { AudioClip } from "./Audio";
@@ -474,6 +474,22 @@ function ProduceStep({ unit, produce }: { unit: PreUnit; produce: PreProduce }) 
   );
 }
 
+/** After the first unit of a level: a way to change level if it was very easy or too hard. */
+function LevelMove({ unit }: { unit: PreUnit }) {
+  const advice = levelAdvice(useProgress(), unit);
+  if (!advice) return null;
+  return (
+    <div className="lvl-tips lvlmove">
+      <p>
+        {advice.move === "up"
+          ? <><b>Was that easy?</b> You got every quiz question right first time. If the rest of this unit was easy too, you can go up a level. If not, carry on here.</>
+          : <><b>Was that too hard?</b> That&apos;s fine. The level below will help you to build a strong base, and you can come back here later.</>}
+      </p>
+      <p><Link className="btn" href={advice.href}>{advice.label}</Link></p>
+    </div>
+  );
+}
+
 /** One step of a unit, with the step bar above and the next step below. */
 export function PreUnitStepView({ unit, stepId }: { unit: PreUnit; stepId: string }) {
   const progress = useProgress();
@@ -502,6 +518,7 @@ export function PreUnitStepView({ unit, stepId }: { unit: PreUnit; stepId: strin
       {step.set && <CheckedSet unit={unit} id={step.set} />}
       {(step.id === "speaking" || step.id === "writing") && <ProduceStep key={step.id} unit={unit} produce={unit[step.id]} />}
 
+      {step.id === "quiz" && <LevelMove unit={unit} />}
       {step.id === "quiz" && unit.leadsTo && <div className="lvl-tips"><p><b>Ready for more?</b> This unit leads to <Link href={unit.leadsTo.href}>{unit.leadsTo.label}</Link>. It is harder, so {after ? "finish the bridge units first if you like" : "take the placement test first if you like"}.</p></div>}
 
       <div className="next">

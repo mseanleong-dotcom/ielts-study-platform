@@ -9,7 +9,7 @@ export default function PreCheckPage() {
       <section className="intro">
         <p className="crumb"><Link href="/pre-ielts">Pre-IELTS</Link></p>
         <h1>Find your level</h1>
-        <p>Answer 10 short questions, and we suggest where to start: A2, B1 or the Bridge to IELTS. Don&apos;t guess. If you don&apos;t know, choose &quot;I&apos;m not sure&quot;.</p>
+        <p>Answer up to 20 questions on grammar, words, reading and listening, and we show you which unit to start with. It takes about 10 minutes. Don&apos;t guess. If you don&apos;t know, choose &quot;I&apos;m not sure&quot;.</p>
         <p className="note">There is no time limit. You can also skip this and <Link href="/pre-ielts">choose a level yourself</Link>.</p>
       </section>
       <PreCheck />

@@ -78,3 +78,23 @@ export function preSummary(progress: ProgressState, units: PreUnit[] = PRE_UNITS
     questions: { done: all.reduce((n, p) => n + p.done, 0), total: all.reduce((n, p) => n + p.total, 0) },
   };
 }
+
+export type LevelAdvice = { move: "up" | "back"; label: string; href: string };
+
+/**
+ * After the quiz of a level's first unit: go up a level if every answer was right first time,
+ * or back one if most weren't. Nothing until every question has been tried.
+ */
+export function levelAdvice(progress: ProgressState, unit: PreUnit): LevelAdvice | undefined {
+  if (levelUnits(unit.stage)[0].number !== unit.number) return;
+  const tried = Object.values(progress.levels?.[preKey(unit.slug, "quiz")]?.first ?? {});
+  const total = unit.quiz.items.length;
+  const right = tried.filter(Boolean).length;
+  if (tried.length < total) return;
+  const move = right === total ? "up" : right < total / 2 ? "back" : undefined;
+  const level = move && PRE_LEVELS.find((l) => l.stage === unit.stage + (move === "up" ? 1 : -1));
+  if (move === "up" && !level) return { move, label: "Take the IELTS placement test", href: "/start" };
+  if (!move || !level) return;
+  const to = levelUnits(level.stage)[0];
+  return { move, label: `Go to Unit ${to.number} (${level.name}): ${to.name}`, href: preStepHref(to, "words") };
+}

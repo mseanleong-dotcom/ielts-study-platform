@@ -18,7 +18,7 @@ export default function PreIeltsHome() {
       <section>
         <h2>Choose your level</h2>
         <PreLevelCards />
-        <p className="note">Not sure? <Link href="/pre-ielts/check">Answer 10 quick questions</Link>, and we suggest a level. You don&apos;t have to: every level is open, so you can change at any time, and your progress is kept in each one. Ready for IELTS now? Go to the <Link href="/ielts">IELTS lessons</Link>.</p>
+        <p className="note">Not sure? <Link href="/pre-ielts/check">Find your level</Link> with up to 20 questions, in about 10 minutes, and we show you where to start. You don&apos;t have to: every level is open, so you can change at any time, and your progress is kept in each one. Ready for IELTS now? Go to the <Link href="/ielts">IELTS lessons</Link>.</p>
       </section>
       <section>
         <h2>Practise by skill</h2>

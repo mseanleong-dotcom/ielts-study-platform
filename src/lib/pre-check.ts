@@ -1,36 +1,60 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { CHECK_ITEMS, type CheckItem } from "@/content/pre-check";
+import { CHECK_ITEMS, type CheckLevel, type CheckSkill } from "@/content/pre-check";
 import { getPreUnit, type PreUnit } from "@/content/pre-ielts";
+import { getPreLevel, levelUnits } from "./pre-ielts";
 
-export type CheckLevel = "a2" | "b1" | "bridge";
-export type CheckResult = { level: CheckLevel; right: Record<CheckItem["level"], number>; /** Units that teach what went wrong, in order. */ units: PreUnit[] };
+export type StartLevel = CheckLevel | "bridge";
+export type CheckResult = {
+  level: StartLevel;
+  /** The first unit of the level: the one place to begin. */
+  start: PreUnit;
+  right: Record<CheckLevel, number>;
+  /** How the student did at the hardest level they tried, by skill. */
+  good: CheckSkill[];
+  weak: CheckSkill[];
+  /** Units that teach what went wrong, up to the suggested level and without the first unit. */
+  later: PreUnit[];
+};
 
-/** Right answers needed, of five, to be ready for the level above. */
-export const PASS = 4;
+/** Right answers needed, of ten, to be sure of a level. With fewer, the student starts at that level. */
+export const PASS = 8;
+export const SKILL_NAMES: Record<CheckSkill, string> = { grammar: "grammar", words: "words", reading: "reading", listening: "listening" };
 
-/** Suggests the first level that isn't secure yet. Answers are letters, by question. */
+/** Question numbers (from 0) at one level. */
+export const checkPart = (level: CheckLevel) => CHECK_ITEMS.flatMap((it, i) => (it.level === level ? [i] : []));
+export const rightAt = (level: CheckLevel, answers: Record<number, string>) => checkPart(level).filter((i) => answers[i] === CHECK_ITEMS[i].answer).length;
+
+/** Any doubt about a level means starting there. Answers are letters, by question. */
 export function checkResult(answers: Record<number, string>): CheckResult {
-  const right = { a2: 0, b1: 0 };
-  const missed = new Set<string>();
-  CHECK_ITEMS.forEach((it, i) => {
-    if (answers[i] === it.answer) right[it.level] += 1;
-    else missed.add(it.unit);
-  });
+  const right = { a2: rightAt("a2", answers), b1: rightAt("b1", answers) };
+  const level: StartLevel = right.a2 < PASS ? "a2" : right.b1 < PASS ? "b1" : "bridge";
+  const { stage } = getPreLevel(level)!;
+  const start = levelUnits(stage)[0];
+  const hardest = checkPart(level === "a2" ? "a2" : "b1");
+  const share = (skill: CheckSkill) => {
+    const of = hardest.filter((i) => CHECK_ITEMS[i].skill === skill);
+    return of.filter((i) => answers[i] === CHECK_ITEMS[i].answer).length / of.length;
+  };
+  const skills = Object.keys(SKILL_NAMES) as CheckSkill[];
+  const missed = new Set(CHECK_ITEMS.flatMap((it, i) => (answers[i] === it.answer ? [] : [it.unit])));
   return {
-    level: right.a2 < PASS ? "a2" : right.b1 < PASS ? "b1" : "bridge",
+    level,
+    start,
     right,
-    units: [...missed].map((slug) => getPreUnit(slug)!).sort((a, b) => a.number - b.number),
+    good: skills.filter((s) => share(s) >= 0.75),
+    weak: skills.filter((s) => share(s) < 0.75),
+    later: [...missed].map((slug) => getPreUnit(slug)!).filter((u) => u.stage <= stage && u.slug !== start.slug).sort((a, b) => a.number - b.number),
   };
 }
 
 /** The last suggestion is kept on this device only. It isn't a score, so it stays out of the student's progress. */
-const KEY = "pre-ielts:check:v1";
+const KEY = "pre-ielts:check:v2";
 const listeners = new Set<() => void>();
-let saved: CheckLevel | null | undefined;
+let saved: StartLevel | null | undefined;
 
-function read(): CheckLevel | null {
+function read(): StartLevel | null {
   if (saved !== undefined) return saved;
   try {
     const v = localStorage.getItem(KEY);
@@ -41,7 +65,7 @@ function read(): CheckLevel | null {
   return saved;
 }
 
-export function saveCheckLevel(level: CheckLevel) {
+export function saveCheckLevel(level: StartLevel) {
   saved = level;
   try {
     localStorage.setItem(KEY, level);

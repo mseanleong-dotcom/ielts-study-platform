@@ -45,6 +45,7 @@ import { PASSAGES } from "./pre-units/longer-passages";
 import { NOT_SAID } from "./pre-units/true-false-or-not-said";
 import { TALK } from "./pre-units/listening-to-a-talk";
 import { MINUTE } from "./pre-units/speak-for-a-minute";
+import { checkSegments } from "./pre-check";
 import { SOUNDS, wordSegment } from "./sounds";
 import type { DrillItem, Option, QuestionType, ScriptLine, VoiceSpec } from "./types";
 import type { Visual } from "./writing/types";
@@ -612,5 +613,5 @@ export function preAudioSegments(): PreSegment[] {
   ]);
   const words = [...PRE_UNITS.flatMap((u) => [...u.words.map((w) => w.word), ...soundWords(u)]), ...SOUNDS.flatMap((s) => s.words)];
   // The same word can be in several places but has one recording.
-  return [...new Map([...units, ...words.map(wordSegment)].map((s) => [s.id, s])).values()];
+  return [...new Map([...units, ...checkSegments(), ...words.map(wordSegment)].map((s) => [s.id, s])).values()];
 }

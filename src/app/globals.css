@@ -863,3 +863,9 @@ details.ladder{scroll-margin-top:calc(var(--head) + 12px)}
 .checkres{padding:18px;border:2px solid var(--ink);border-radius:12px;background:var(--panel);margin:0 0 20px}
 .checkres h2{margin-top:0}
 .checkres:focus{outline:none}
+.checktop{scroll-margin-top:calc(var(--head) + 12px)}
+.checktop:focus{outline:none}
+.checkgo .btn{font-size:20px;padding:14px 22px;white-space:normal}
+.checklater{margin:0 0 14px}
+.checklater summary{cursor:pointer;font-weight:600;min-height:32px}
+.lvlmove .btn{padding:10px 20px;height:auto;white-space:normal}
