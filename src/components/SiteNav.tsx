@@ -12,7 +12,7 @@ const PRE_IELTS: Menu = {
   label: "Pre-IELTS",
   items: [
     { href: "/pre-ielts", label: "Pre-IELTS home" },
-    { href: "/pre-ielts/check", label: "Find your level" },
+    { href: "/pre-ielts/check", label: "Placement test: Find your level" },
     { href: "/pre-ielts/practise/listening", label: "Listening" },
     { href: "/pre-ielts/practise/reading", label: "Reading" },
     { href: "/pre-ielts/practise/speaking", label: "Speaking" },
