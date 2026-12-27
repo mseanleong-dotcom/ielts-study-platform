@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import type { Lesson } from "@/content/types";
-import { EMPTY_LESSON, lessonStatus, recordDrillCheck, syncLessonPractised, useProgress } from "@/lib/progress";
+import { EMPTY_LESSON, lessonStatus, recordDrillCheck, restartDrill, syncLessonPractised, useProgress } from "@/lib/progress";
 import { isSet, levelsFor } from "@/content/levels";
 import { DrillSet, LevelSection, LevelSetPractice, LevelTipsBox, SetStatus } from "./LevelPractice";
 import { Diagram } from "@/content/diagrams";
@@ -56,6 +56,7 @@ export function LessonView({ lesson, next }: { lesson: Lesson; next: Lesson }) {
               <>
                 {lv && <LevelTipsBox tips={lv} level="foundation" />}
                 <DrillSet
+                  key={progress.round ?? 0}
                   id={`drill-${lesson.slug}`}
                   type={lesson.type}
                   items={lesson.drill}
@@ -70,7 +71,7 @@ export function LessonView({ lesson, next }: { lesson: Lesson; next: Lesson }) {
                   record={(i, v, ok) => recordDrillCheck(lesson.type, i, v, ok)}
                   onComplete={(p) => void syncLessonPractised(lesson.type, Object.values(p.first).filter(Boolean).length / lesson.drill.length)}
                 />
-                <SetStatus progress={progress} length={lesson.drill.length} level="foundation" />
+                <SetStatus progress={progress} length={lesson.drill.length} level="foundation" onRestart={() => restartDrill(lesson.type)} />
               </>
             );
           }

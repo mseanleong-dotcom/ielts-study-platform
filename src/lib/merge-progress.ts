@@ -12,9 +12,12 @@ type Lesson = LessonProgress | WritingLessonProgress;
 export function mergeLesson(cloud: Lesson | undefined, local: Lesson | undefined): Lesson {
   if (!cloud) return local ?? { ok: {}, first: {}, tries: {} };
   if (!local) return cloud;
+  // A set the student started again replaces the older round instead of mixing with it.
+  const round = cloud.round ?? 0;
+  if (round !== (local.round ?? 0)) return round > (local.round ?? 0) ? cloud : local;
   const tries: Record<number, number> = { ...local.tries };
   for (const [k, v] of Object.entries(cloud.tries)) tries[+k] = Math.max(v, tries[+k] ?? 0);
-  return { ok: { ...local.ok, ...cloud.ok }, first: { ...local.first, ...cloud.first }, tries };
+  return { ok: { ...local.ok, ...cloud.ok }, first: { ...local.first, ...cloud.first }, tries, ...(round && { round }) };
 }
 
 function mergeLessons<T extends Lesson>(cloud: Partial<Record<string, T>> = {}, local: Partial<Record<string, T>> = {}) {

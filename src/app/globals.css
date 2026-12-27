@@ -869,3 +869,7 @@ details.ladder{scroll-margin-top:calc(var(--head) + 12px)}
 .checklater{margin:0 0 14px}
 .checklater summary{cursor:pointer;font-weight:600;min-height:32px}
 .lvlmove .btn,.banner .row.start .btn{padding:10px 20px;height:auto;white-space:normal}
+.lvlmove p{margin:0 0 10px}
+.pretip{flex-basis:100%;margin:12px 0;border:2px solid var(--yellow)}
+.banner .pretip p{color:inherit}
+.levels{scroll-margin-top:calc(var(--head) + 12px)}

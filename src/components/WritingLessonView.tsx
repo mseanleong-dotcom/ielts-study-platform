@@ -3,7 +3,7 @@
 import Link from "next/link";
 import type { WritingLesson } from "@/content/writing/types";
 import { getPrompt } from "@/content/writing/prompts";
-import { EMPTY_WRITING_LESSON, recordWritingDrill, useWriting, writingLessonStatus } from "@/lib/writing-progress";
+import { EMPTY_WRITING_LESSON, recordWritingDrill, restartWritingDrill, useWriting, writingLessonStatus } from "@/lib/writing-progress";
 import { WritingVisual } from "./WritingVisual";
 import { isSet, levelsFor, WRITING_BAND_SAMPLES } from "@/content/levels";
 import { BandSamples, DrillSet, LevelSection, LevelSetPractice, LevelTipsBox, SetStatus } from "./LevelPractice";
@@ -69,6 +69,7 @@ export function WritingLessonView({ lesson, next }: { lesson: WritingLesson; nex
               <>
                 {lv && <LevelTipsBox tips={lv} level="foundation" />}
                 <DrillSet
+                  key={progress.round ?? 0}
                   id={`wdrill-${lesson.slug}`}
                   type="multiple_choice"
                   items={drillItems}
@@ -76,7 +77,7 @@ export function WritingLessonView({ lesson, next }: { lesson: WritingLesson; nex
                   progress={progress}
                   record={(i, v, ok) => recordWritingDrill(lesson.slug, i, v, ok)}
                 />
-                <SetStatus progress={progress} length={lesson.drill.length} level="foundation" />
+                <SetStatus progress={progress} length={lesson.drill.length} level="foundation" onRestart={() => restartWritingDrill(lesson.slug)} />
               </>
             );
           }

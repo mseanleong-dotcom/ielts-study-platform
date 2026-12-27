@@ -13,6 +13,8 @@ export type LessonProgress = {
   /** Whether each drill item was right on the first try. */
   first: Record<number, boolean>;
   tries: Record<number, number>;
+  /** How many times the student has started the set again. */
+  round?: number;
 };
 
 export type AttemptRecord = {
@@ -130,6 +132,7 @@ export function recordDrillCheck(type: QuestionType, index: number, response: st
   const s = read();
   const prev = s.lessons[type] ?? EMPTY_LESSON;
   const next: LessonProgress = {
+    ...prev,
     ok: correct ? { ...prev.ok, [index]: response } : prev.ok,
     first: index in prev.first ? prev.first : { ...prev.first, [index]: correct },
     tries: { ...prev.tries, [index]: (prev.tries[index] ?? 0) + 1 },
@@ -138,11 +141,25 @@ export function recordDrillCheck(type: QuestionType, index: number, response: st
   return next;
 }
 
+/** A cleared set, one round on, so the student can try it again. */
+export const nextRound = (p: LessonProgress | undefined): LessonProgress => ({ ...EMPTY_LESSON, round: (p?.round ?? 0) + 1 });
+
+export function restartDrill(type: QuestionType) {
+  const s = read();
+  write({ ...s, lessons: { ...s.lessons, [type]: nextRound(s.lessons[type]) } });
+}
+
+export function restartLevel(key: string) {
+  const s = read();
+  write({ ...s, levels: { ...s.levels, [key]: nextRound(s.levels?.[key]) } });
+}
+
 /** Record one check in a lesson level's practice set. */
 export function recordLevelCheck(key: string, index: number, response: string, correct: boolean) {
   const s = read();
   const prev = s.levels?.[key] ?? EMPTY_LESSON;
   const next: LessonProgress = {
+    ...prev,
     ok: correct ? { ...prev.ok, [index]: response } : prev.ok,
     first: index in prev.first ? prev.first : { ...prev.first, [index]: correct },
     tries: { ...prev.tries, [index]: (prev.tries[index] ?? 0) + 1 },

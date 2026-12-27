@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import type { CriterionId, TaskNo } from "@/content/writing/types";
+import { nextRound } from "./progress";
 import { getSupabase } from "./supabase";
 import type { WritingFeedback } from "./writing-score";
 
@@ -11,7 +12,7 @@ import type { WritingFeedback } from "./writing-score";
  * Supabase when signed in.
  */
 
-export type WritingLessonProgress = { ok: Record<number, string>; first: Record<number, boolean>; tries: Record<number, number> };
+export type WritingLessonProgress = { ok: Record<number, string>; first: Record<number, boolean>; tries: Record<number, number>; round?: number };
 
 export type WritingAttempt = {
   promptId: string;
@@ -101,6 +102,7 @@ export function recordWritingDrill(slug: string, index: number, response: string
   const s = read();
   const prev = s.lessons[slug] ?? EMPTY_WRITING_LESSON;
   const next: WritingLessonProgress = {
+    ...prev,
     ok: correct ? { ...prev.ok, [index]: response } : prev.ok,
     first: index in prev.first ? prev.first : { ...prev.first, [index]: correct },
     tries: { ...prev.tries, [index]: (prev.tries[index] ?? 0) + 1 },
@@ -158,4 +160,9 @@ export async function recordWritingAttempt(f: WritingFeedback, answer: string, s
     feedback: f,
     submitted_at: record.submittedAt,
   });
+}
+
+export function restartWritingDrill(slug: string) {
+  const s = read();
+  write({ ...s, lessons: { ...s.lessons, [slug]: nextRound(s.lessons[slug]) } });
 }
