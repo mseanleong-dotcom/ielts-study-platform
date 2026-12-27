@@ -9,6 +9,7 @@ import { getPreLevel, levelUnits, preLevelHref, preUnitProgress } from "@/lib/pr
 import { useProgress } from "@/lib/progress";
 import { AnswerInput } from "./AnswerInput";
 import { AudioClip } from "./Audio";
+import { FindLevelButton } from "./FindLevelButton";
 
 type Answers = Record<number, string>;
 
@@ -160,7 +161,7 @@ export function PreCheckBanner() {
           <Link className="btn primary" href={preLevelHref(level.id)}>See the {level.name} units</Link>
         )}
       </div>
-      <p className="note retake"><Link href="/pre-ielts/check">Retake the placement test</Link> to find your level again.</p>
+      <FindLevelButton href="/pre-ielts/check" />
     </div>
   );
 }
