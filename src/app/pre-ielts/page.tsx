@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PreCheckBanner } from "@/components/PreCheck";
 import { PreLevelCards } from "@/components/PreIelts";
 import { PRE_SKILLS } from "@/lib/pre-ielts";
 
@@ -14,11 +15,12 @@ export default function PreIeltsHome() {
           point, and all four skills: reading, listening, speaking and writing. Then a short quiz checks what you know.
         </p>
         <p className="note">Topics and task types follow the A2 Key for Schools and B1 Preliminary for Schools exams. The Bridge units then lead to the first IELTS lessons. All texts and questions are our own, and this site is not connected with Cambridge. There is no score here: it is for learning.</p>
+        <PreCheckBanner />
       </section>
       <section>
         <h2>Choose your level</h2>
         <PreLevelCards />
-        <p className="note">Not sure? <Link href="/pre-ielts/check">Find your level</Link> with up to 20 questions, in about 10 minutes, and we show you where to start. You don&apos;t have to: every level is open, so you can change at any time, and your progress is kept in each one. Ready for IELTS now? Go to the <Link href="/ielts">IELTS lessons</Link>.</p>
+        <p className="note">Not sure? Take the <Link href="/pre-ielts/check">placement test</Link>. You don&apos;t have to: every level is open, so you can change at any time, and your progress is kept in each one. Ready for IELTS now? Go to the <Link href="/ielts">IELTS lessons</Link>.</p>
       </section>
       <section>
         <h2>Practise by skill</h2>

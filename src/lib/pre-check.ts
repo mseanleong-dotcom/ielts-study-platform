@@ -11,7 +11,7 @@ export type CheckResult = {
   /** The first unit of the level: the one place to begin. */
   start: PreUnit;
   right: Record<CheckLevel, number>;
-  /** How the student did at the hardest level they tried, by skill. */
+  /** How the student did by skill, at the level that decided the result. */
   good: CheckSkill[];
   weak: CheckSkill[];
   /** Units that teach what went wrong, up to the suggested level and without the first unit. */
@@ -32,9 +32,9 @@ export function checkResult(answers: Record<number, string>): CheckResult {
   const level: StartLevel = right.a2 < PASS ? "a2" : right.b1 < PASS ? "b1" : "bridge";
   const { stage } = getPreLevel(level)!;
   const start = levelUnits(stage)[0];
-  const hardest = checkPart(level === "a2" ? "a2" : "b1");
+  const deciding = checkPart(level === "a2" ? "a2" : "b1");
   const share = (skill: CheckSkill) => {
-    const of = hardest.filter((i) => CHECK_ITEMS[i].skill === skill);
+    const of = deciding.filter((i) => CHECK_ITEMS[i].skill === skill);
     return of.filter((i) => answers[i] === CHECK_ITEMS[i].answer).length / of.length;
   };
   const skills = Object.keys(SKILL_NAMES) as CheckSkill[];

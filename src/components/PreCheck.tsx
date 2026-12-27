@@ -4,8 +4,9 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { CHECK_ITEMS, checkSegmentId, NOT_SURE, type CheckLevel } from "@/content/pre-check";
 import { getPreUnit } from "@/content/pre-ielts";
-import { checkPart, checkResult, PASS, rightAt, saveCheckLevel, SKILL_NAMES } from "@/lib/pre-check";
-import { getPreLevel } from "@/lib/pre-ielts";
+import { checkPart, checkResult, saveCheckLevel, SKILL_NAMES, useCheckLevel } from "@/lib/pre-check";
+import { getPreLevel, levelUnits, preLevelHref, preUnitProgress } from "@/lib/pre-ielts";
+import { useProgress } from "@/lib/progress";
 import { AnswerInput } from "./AnswerInput";
 import { AudioClip } from "./Audio";
 
@@ -17,6 +18,7 @@ const REASON = {
   bridge: "You did well at both levels, so you can start to get ready for IELTS.",
 };
 
+const LEVELS: CheckLevel[] = ["a2", "b1"];
 const list = (names: string[]) => (names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`);
 
 function Questions({ items, answers, done, onAnswer }: { items: number[]; answers: Answers; done?: boolean; onAnswer?: (i: number, v: string) => void }) {
@@ -44,7 +46,6 @@ function Questions({ items, answers, done, onAnswer }: { items: number[]; answer
 function Result({ answers, onAgain }: { answers: Answers; onAgain: () => void }) {
   const r = checkResult(answers);
   const level = getPreLevel(r.level)!;
-  const parts: CheckLevel[] = r.level === "a2" ? ["a2"] : ["a2", "b1"];
   return (
     <>
       <section className="checkres">
@@ -55,7 +56,7 @@ function Result({ answers, onAgain }: { answers: Answers; onAgain: () => void })
           {r.good.length > 0 && <><b>Going well:</b> {list(r.good.map((s) => SKILL_NAMES[s]))}. </>}
           {r.weak.length > 0 && <><b>Needs work:</b> {list(r.weak.map((s) => SKILL_NAMES[s]))}.</>}
         </p>
-        <p className="note">You got {parts.map((l) => `${r.right[l]} of ${checkPart(l).length} right at ${l.toUpperCase()}`).join(", and ")}. This is a suggestion, not a test result, and every unit is open.</p>
+        <p className="note">You got {LEVELS.map((l) => `${r.right[l]} of ${checkPart(l).length} right at ${l.toUpperCase()}`).join(", and ")}. This is a suggestion, not a test result, and every unit is open.</p>
         {r.later.length > 0 && (
           <details className="checklater">
             <summary>Other units for later ({r.later.length})</summary>
@@ -66,15 +67,18 @@ function Result({ answers, onAgain }: { answers: Answers; onAgain: () => void })
         <div className="btns"><button type="button" className="btn sm" onClick={onAgain}>Do the questions again</button></div>
       </section>
       <h2>Your answers</h2>
-      <Questions items={parts.flatMap(checkPart)} answers={answers} done />
+      <Questions items={ALL} answers={answers} done />
     </>
   );
 }
 
-/** Up to twenty questions that suggest where to start. Students go on to the B1 part only if they are sure of A2. */
+const ALL = CHECK_ITEMS.map((_, i) => i);
+
+/** Twenty questions that suggest where to start. */
 export function PreCheck() {
   const [answers, setAnswers] = useState<Answers>({});
-  const [screen, setScreen] = useState<CheckLevel | "result">("a2");
+  const [done, setDone] = useState(false);
+  const [asked, setAsked] = useState(false);
   const top = useRef<HTMLDivElement>(null);
   const first = useRef(true);
 
@@ -85,36 +89,78 @@ export function PreCheck() {
     }
     top.current?.focus({ preventScroll: true });
     top.current?.scrollIntoView();
-  }, [screen]);
+  }, [done]);
 
-  function next() {
-    if (screen === "a2" && rightAt("a2", answers) >= PASS) return setScreen("b1");
+  const missing = ALL.filter((i) => !answers[i]);
+
+  function finish() {
+    if (missing.length) {
+      setAsked(true);
+      document.getElementById(`check-${missing[0]}-A`)?.focus();
+      return;
+    }
     saveCheckLevel(checkResult(answers).level);
-    setScreen("result");
+    setDone(true);
   }
   function again() {
     setAnswers({});
-    setScreen("a2");
+    setAsked(false);
+    setDone(false);
   }
 
-  const items = screen === "result" ? [] : checkPart(screen);
-  const answered = items.filter((i) => answers[i]).length;
-  const left = items.length - answered;
   return (
     <div className="levels checktop" ref={top} tabIndex={-1}>
-      {screen === "result" ? (
+      {done ? (
         <Result answers={answers} onAgain={again} />
       ) : (
         <>
-          <h2>{screen === "a2" ? "Part 1" : "Part 2"}</h2>
-          {screen === "b1" && <p>Well done! Here are 10 more questions. They are harder, so &quot;I&apos;m not sure&quot; is a good answer, too.</p>}
-          <Questions items={items} answers={answers} onAnswer={(i, v) => setAnswers((a) => ({ ...a, [i]: v }))} />
+          <Questions items={ALL} answers={answers} onAnswer={(i, v) => setAnswers((a) => ({ ...a, [i]: v }))} />
           <div className="next">
-            <p aria-live="polite">{left ? `${answered} of ${items.length} answered. Choose "I'm not sure" if you don't know.` : "All done!"}</p>
-            <button type="button" className="btn primary" disabled={left > 0} onClick={next}>{screen === "a2" ? "Continue" : "Show my level"}</button>
+            <p aria-live="polite">
+              {!missing.length ? "All 20 questions answered!"
+                : asked ? `Still to answer: ${missing.length === 1 ? "question" : "questions"} ${list(missing.map((i) => String(i + 1)))}.`
+                : `${ALL.length - missing.length} of ${ALL.length} questions answered. Choose "I'm not sure" if you don't know.`}
+            </p>
+            <button type="button" className="btn primary" onClick={finish}>Show my level</button>
           </div>
         </>
       )}
+    </div>
+  );
+}
+
+/** For the Pre-IELTS home page: the way in to the placement test, or the student's level and next unit. */
+export function PreCheckBanner() {
+  const id = useCheckLevel();
+  const progress = useProgress();
+  if (!id) {
+    return (
+      <div className="banner cta">
+        <div>
+          <b>Placement test: Find your level</b>
+          <p>New here? Answer 20 questions in about 10 minutes, and we show you which unit to start with.</p>
+        </div>
+        <Link className="btn primary" href="/pre-ielts/check">Take the placement test</Link>
+      </div>
+    );
+  }
+  const level = getPreLevel(id)!;
+  const units = levelUnits(level.stage);
+  const next = units.find((u) => {
+    const p = preUnitProgress(progress, u);
+    return p.done < p.total;
+  });
+  return (
+    <div className="banner">
+      <div className="figs"><span><b>{level.name}</b> your level from the placement test</span></div>
+      <div className="row start">
+        {next ? (
+          <Link className="btn primary" href={`/pre-ielts/${next.slug}`}>{next === units[0] ? "Start with" : "Next:"} Unit {next.number}: {next.name}</Link>
+        ) : (
+          <Link className="btn primary" href={preLevelHref(level.id)}>See the {level.name} units</Link>
+        )}
+      </div>
+      <p className="note retake"><Link href="/pre-ielts/check">Retake the placement test</Link> to find your level again.</p>
     </div>
   );
 }
