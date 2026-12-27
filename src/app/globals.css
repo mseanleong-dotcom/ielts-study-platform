@@ -531,6 +531,12 @@ mark{background:var(--hl);color:inherit;padding:0 2px;border-radius:3px}
 .nextbtns .findlevel:hover{background:#ff7f3a}
 .nextbtns .findlevel b{font-weight:800;font-size:1.15em}
 @media (max-width:640px){.nextbtns .btn{width:100%}}
+.intro .ordiv{display:flex;align-items:center;gap:16px;max-width:416px;margin-top:28px;font-weight:700;font-size:22px;line-height:1;color:var(--ink)}
+.ordiv::before,.ordiv::after{content:"";flex:1;height:2px;background:var(--line)}
+.intro .banner.cta+.ordiv{max-width:none}
+.home .intro:has(.ordiv)+section{margin-top:28px}
+.intro:has(.ordiv) .nextstep{gap:20px}
+@media (max-width:640px){.intro .ordiv{max-width:none}}
 .onboard .warn{padding:10px 14px;border-radius:8px;border:1px solid color-mix(in srgb,var(--amber) 45%,var(--line));background:color-mix(in srgb,var(--amber) 9%,var(--bg))}
 button.pathcard{width:100%;text-align:left;font:inherit;cursor:pointer}
 
