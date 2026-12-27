@@ -522,8 +522,6 @@ mark{background:var(--hl);color:inherit;padding:0 2px;border-radius:3px}
 .lvl-chip.core{color:var(--blue);border-color:color-mix(in srgb,var(--blue) 40%,var(--line))}
 .lvl-chip.advanced{color:var(--green);border-color:color-mix(in srgb,var(--green) 40%,var(--line))}
 .sayit{padding-left:1.3em;display:grid;gap:6px}
-.banner .row{margin-top:0}
-.banner .retake{flex-basis:100%;margin:0}
 .nextstep{display:grid;gap:14px;margin-top:24px}
 .nextstep p{margin:0}
 .home .nextstep h2:not(.sm){margin:0;justify-self:start}
@@ -877,8 +875,8 @@ details.ladder{scroll-margin-top:calc(var(--head) + 12px)}
 .checkgo .btn{font-size:20px;padding:14px 22px;white-space:normal}
 .checklater{margin:0 0 14px}
 .checklater summary{cursor:pointer;font-weight:600;min-height:32px}
-.lvlmove .btn,.banner .row.start .btn{padding:10px 20px;height:auto;white-space:normal}
+.lvlmove .btn{padding:10px 20px;height:auto;white-space:normal}
 .lvlmove p{margin:0 0 10px}
 .pretip{flex-basis:100%;margin:12px 0;border:2px solid var(--yellow)}
-.banner .pretip p{color:inherit}
+.nextstep .pretip{margin:0}
 .levels{scroll-margin-top:calc(var(--head) + 12px)}

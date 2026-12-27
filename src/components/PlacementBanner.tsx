@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { FindLevelButton } from "./FindLevelButton";
 import { lessonForType } from "@/content/lessons";
 import { measuredBand } from "@/lib/levels";
 import { gapToTarget, preIeltsAverage, weakestStart } from "@/lib/placement";
@@ -48,7 +49,8 @@ export function PlacementBanner() {
   });
   const next = nextType ? lessonForType(nextType) : undefined;
   return (
-    <div className="banner">
+    <div className="nextstep">
+      <h2>Your starting point</h2>
       <div className="figs">
         <span><b>{placement.band.toFixed(1)}</b> starting Reading band</span>
         {placement.listening && <span><b>{placement.listening.band.toFixed(1)}</b> starting Listening band</span>}
@@ -58,15 +60,16 @@ export function PlacementBanner() {
         {goal?.examDate && <span><b>{new Date(`${goal.examDate}T00:00`).toLocaleDateString()}</b> exam</span>}
       </div>
       <PreIeltsSuggestion bands={current} />
-      <div className="row start">
+      <div className="nextbtns">
         {next ? (
           <Link className={`btn ${low ? "" : "primary"}`} href={`/learn/${next.slug}`}>Next: {next.name}</Link>
         ) : (
           <Link className={`btn ${low ? "" : "primary"}`} href="/test/green-roofs">Take a practice passage</Link>
         )}
+        <FindLevelButton href="/start" />
       </div>
       {missing.length > 0 && (
-        <p className="note retake">
+        <p className="note">
           Add to your starting point:{" "}
           {missing.map((m, i) => (
             <span key={m.href}>
@@ -77,9 +80,6 @@ export function PlacementBanner() {
           {!placement.writing && !placement.speaking ? ". Writing and Speaking are marked by AI." : !placement.writing ? ". Writing is marked by AI." : !placement.speaking ? ". Speaking is marked by AI." : "."}
         </p>
       )}
-      <p className="note retake">
-        <Link href="/start">Retake the placement test</Link> to get new starting bands.
-      </p>
     </div>
   );
 }
