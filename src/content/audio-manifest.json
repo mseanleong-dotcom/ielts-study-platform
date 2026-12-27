@@ -2337,6 +2337,98 @@
   ],
   "voice": "[{\"Assistant\": \"bm_george\", \"Customer\": \"qwen_lily\"}, {\"Assistant\": {\"longA\": true, \"speed\": 0.88}, \"Customer\": {\"longA\": true, \"speed\": 0.88}}]"
  },
+ "pre-check-10": {
+  "src": "/audio/pre-check-10.mp3",
+  "hash": "aa86a6e4",
+  "duration": 14.13,
+  "lines": [
+   [
+    0.0,
+    9.62
+   ],
+   [
+    9.87,
+    13.63
+   ]
+  ],
+  "voice": "[{\"Dad\": \"bm_george\"}, {\"Dad\": {\"longA\": true, \"speed\": 0.88}}]"
+ },
+ "pre-check-19": {
+  "src": "/audio/pre-check-19.mp3",
+  "hash": "f87a075c",
+  "duration": 23.66,
+  "lines": [
+   [
+    0.0,
+    2.77
+   ],
+   [
+    3.22,
+    7.14
+   ],
+   [
+    7.59,
+    10.15
+   ],
+   [
+    10.6,
+    16.6
+   ],
+   [
+    17.05,
+    19.59
+   ],
+   [
+    20.04,
+    23.16
+   ]
+  ],
+  "voice": "[{\"Boy\": \"bm_george\", \"Girl\": \"qwen_lily\"}, {\"Boy\": {\"longA\": true, \"speed\": 0.88}, \"Girl\": {\"longA\": true, \"speed\": 0.88}}]"
+ },
+ "pre-check-20": {
+  "src": "/audio/pre-check-20.mp3",
+  "hash": "252f6cc9",
+  "duration": 21.59,
+  "lines": [
+   [
+    0.0,
+    12.42
+   ],
+   [
+    12.67,
+    21.09
+   ]
+  ],
+  "voice": "[{\"Guide\": \"bm_george\"}, {\"Guide\": {\"longA\": true, \"speed\": 0.88}}]"
+ },
+ "pre-check-9": {
+  "src": "/audio/pre-check-9.mp3",
+  "hash": "3edd34d0",
+  "duration": 18.85,
+  "lines": [
+   [
+    0.0,
+    2.48
+   ],
+   [
+    2.93,
+    6.73
+   ],
+   [
+    7.18,
+    9.82
+   ],
+   [
+    10.27,
+    13.47
+   ],
+   [
+    13.92,
+    18.35
+   ]
+  ],
+  "voice": "[{\"Girl\": \"qwen_lily\", \"Man\": \"bm_george\"}, {\"Girl\": {\"longA\": true, \"speed\": 0.88}, \"Man\": {\"longA\": true, \"speed\": 0.88}}]"
+ },
  "pre-city-on-the-move-listening": {
   "src": "/audio/pre-city-on-the-move-listening.mp3",
   "hash": "ae12173d",

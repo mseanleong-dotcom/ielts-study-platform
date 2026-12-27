@@ -3,7 +3,8 @@ import { CHECK_ITEMS, NOT_SURE } from "@/content/pre-check";
 import { PRE_GRAMMAR } from "@/content/pre-grammar";
 import { getPreUnit, PRE_UNITS } from "@/content/pre-ielts";
 import { checkResult } from "./pre-check";
-import { levelOf } from "./pre-ielts";
+import { levelAdvice, levelOf } from "./pre-ielts";
+import type { ProgressState } from "./progress";
 
 /** Answers with this many right at each level, and "I'm not sure" for the rest. */
 const answers = (a2: number, b1: number) => {
@@ -12,27 +13,70 @@ const answers = (a2: number, b1: number) => {
 };
 
 describe("starting check", () => {
-  it("has five questions per level, each leading to a unit at that level", () => {
-    for (const level of ["a2", "b1"]) expect(CHECK_ITEMS.filter((i) => i.level === level)).toHaveLength(5);
+  it("has ten questions per level across four skills, each leading to a unit at that level", () => {
+    for (const level of ["a2", "b1"]) {
+      const skills = CHECK_ITEMS.filter((i) => i.level === level).map((i) => i.skill);
+      expect(skills).toHaveLength(10);
+      expect(skills.filter((s) => s === "grammar")).toHaveLength(4);
+      for (const skill of ["words", "reading", "listening"]) expect(skills.filter((s) => s === skill)).toHaveLength(2);
+    }
     for (const it of CHECK_ITEMS) {
       expect(it.options.map((o) => o.value)).toContain(it.answer);
       expect(levelOf(getPreUnit(it.unit)!).id, it.unit).toBe(it.level);
+      expect(Boolean(it.recording)).toBe(it.skill === "listening");
     }
-    expect(new Set(CHECK_ITEMS.map((i) => i.answer)).size).toBe(3);
+    for (const letter of ["A", "B", "C"]) expect(CHECK_ITEMS.filter((i) => i.answer === letter).length).toBeGreaterThanOrEqual(5);
   });
 
-  it("suggests the first level that isn't secure", () => {
-    expect(checkResult({}).level).toBe("a2");
-    expect(checkResult(answers(3, 5)).level).toBe("a2");
-    expect(checkResult(answers(4, 0)).level).toBe("b1");
-    expect(checkResult(answers(5, 3)).level).toBe("b1");
-    expect(checkResult(answers(4, 4)).level).toBe("bridge");
+  it("starts at the lower level when there is any doubt", () => {
+    const start = (a2: number, b1: number) => checkResult(answers(a2, b1)).start.number;
+    expect(start(0, 0)).toBe(1);
+    expect(start(7, 10)).toBe(1);
+    expect(start(8, 0)).toBe(21);
+    expect(start(10, 7)).toBe(21);
+    expect(start(8, 8)).toBe(41);
   });
 
-  it("lists the units for the missed questions once each, in order", () => {
-    const numbers = checkResult({}).units.map((u) => u.number);
-    expect(numbers).toEqual([...new Set(numbers)].sort((a, b) => a - b));
-    expect(checkResult(answers(5, 5)).units).toEqual([]);
+  it("says what went well, and lists only units up to the suggested level", () => {
+    const none = checkResult({});
+    expect(none.good).toEqual([]);
+    expect(none.weak).toHaveLength(4);
+    expect(none.later.every((u) => u.stage === 1 && u.number !== 1)).toBe(true);
+    const b1 = checkResult(answers(10, 4));
+    expect(b1.good).toEqual(["grammar"]);
+    expect(b1.later.map((u) => u.number)).toEqual([32, 36, 37, 38]);
+    expect(checkResult(answers(10, 10)).later).toEqual([]);
+  });
+});
+
+describe("changing level after the first unit", () => {
+  const quiz = (slug: string, right: number, tried = 8): ProgressState => ({
+    lessons: {},
+    attempts: [],
+    levels: { [`pre-${slug}-quiz`]: { ok: {}, first: Object.fromEntries(Array.from({ length: tried }, (_, i) => [i, i < right])), tries: {} } },
+  });
+  const advice = (number: number, right: number, tried?: number) => {
+    const unit = PRE_UNITS[number - 1];
+    return levelAdvice(quiz(unit.slug, right, tried), unit);
+  };
+
+  it("offers the next level only for a perfect quiz", () => {
+    expect(advice(1, 8)?.href).toBe(`/pre-ielts/${PRE_UNITS[20].slug}`);
+    expect(advice(21, 8)?.href).toBe(`/pre-ielts/${PRE_UNITS[40].slug}`);
+    expect(advice(41, 8)?.href).toBe("/start");
+    expect(advice(1, 7)).toBeUndefined();
+  });
+
+  it("offers the level below when most answers were wrong at first", () => {
+    expect(advice(21, 3)?.href).toBe(`/pre-ielts/${PRE_UNITS[0].slug}`);
+    expect(advice(41, 3)?.href).toBe(`/pre-ielts/${PRE_UNITS[20].slug}`);
+    expect(advice(21, 4)).toBeUndefined();
+    expect(advice(1, 0)).toBeUndefined();
+  });
+
+  it("waits for the whole quiz, and stays out of other units", () => {
+    expect(advice(21, 3, 7)).toBeUndefined();
+    expect(advice(2, 8)).toBeUndefined();
   });
 });
 

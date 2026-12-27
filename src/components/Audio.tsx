@@ -65,6 +65,7 @@ export function AudioClip({
   speakers,
   evidence,
   label = "recording",
+  hideTranscript,
 }: {
   /** Audio segment id, for the recorded MP3. */
   id: string;
@@ -72,6 +73,8 @@ export function AudioClip({
   speakers: Record<string, VoiceSpec>;
   evidence?: string[];
   label?: string;
+  /** For a check: the words would give the answer away. */
+  hideTranscript?: boolean;
 }) {
   const segments = useMemo(() => [{ id, speakers, script }], [id, speakers, script]);
   const p = useRecording(segments);
@@ -97,9 +100,11 @@ export function AudioClip({
           </select>
         </label>
         <span className="meter clipmeter" aria-hidden="true"><i style={{ width: `${Math.round((p.state === "ended" ? 1 : p.progress) * 100)}%` }} /></span>
-        <button type="button" className="btn sm" aria-expanded={show} onClick={() => setShow((s) => !s)}>
-          {show ? "Hide transcript" : "Show transcript"}
-        </button>
+        {!hideTranscript && (
+          <button type="button" className="btn sm" aria-expanded={show} onClick={() => setShow((s) => !s)}>
+            {show ? "Hide transcript" : "Show transcript"}
+          </button>
+        )}
       </div>
       {!p.supported && <NoSpeech />}
       {p.failed && <AudioFailed />}
