@@ -522,15 +522,6 @@ mark{background:var(--hl);color:inherit;padding:0 2px;border-radius:3px}
 .lvl-chip.core{color:var(--blue);border-color:color-mix(in srgb,var(--blue) 40%,var(--line))}
 .lvl-chip.advanced{color:var(--green);border-color:color-mix(in srgb,var(--green) 40%,var(--line))}
 .sayit{padding-left:1.3em;display:grid;gap:6px}
-.nextstep{display:grid;gap:14px;margin-top:24px}
-.nextstep p{margin:0}
-.home .nextstep h2:not(.sm){margin:0;justify-self:start}
-.nextbtns{display:flex;flex-wrap:wrap;gap:14px 18px}
-.nextbtns .btn{min-height:60px;padding:10px 28px;font-size:20px;line-height:1.3;text-align:center}
-.nextbtns .findlevel{font-weight:500;background:var(--orange);color:var(--ink);box-shadow:3px 3px 0 var(--yellow)}
-.nextbtns .findlevel:hover{background:#ff7f3a}
-.nextbtns .findlevel b{font-weight:800;font-size:1.15em}
-@media (max-width:640px){.nextbtns .btn{width:100%}}
 .onboard .warn{padding:10px 14px;border-radius:8px;border:1px solid color-mix(in srgb,var(--amber) 45%,var(--line));background:color-mix(in srgb,var(--amber) 9%,var(--bg))}
 button.pathcard{width:100%;text-align:left;font:inherit;cursor:pointer}
 
@@ -878,7 +869,6 @@ details.ladder{scroll-margin-top:calc(var(--head) + 12px)}
 .lvlmove .btn{padding:10px 20px;height:auto;white-space:normal}
 .lvlmove p{margin:0 0 10px}
 .pretip{flex-basis:100%;margin:12px 0;border:2px solid var(--yellow)}
-.nextstep .pretip{margin:0}
 .levels{scroll-margin-top:calc(var(--head) + 12px)}
 
 /* The Pre-IELTS and IELTS home pages: one card with one main button, and plain headings so that nothing competes with it. */
@@ -888,6 +878,7 @@ details.ladder{scroll-margin-top:calc(var(--head) + 12px)}
 .clean .jtiles{grid-template-columns:repeat(auto-fit,minmax(min(100%,18em),1fr));gap:20px}
 .clean .jtiles.short{grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr))}
 .clean .note{margin-top:16px}
+.clean .muted+.jtiles{margin-top:18px}
 .startcard{padding:30px;border:2px solid var(--ink);border-radius:18px;background:var(--panel)}
 .startcard h2.sm{margin:0;font-size:clamp(24px,2.6vw,30px);line-height:1.2}
 .startcard p{margin:0;max-width:none;font-size:19px;line-height:1.45;color:var(--soft)}

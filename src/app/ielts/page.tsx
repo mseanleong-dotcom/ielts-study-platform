@@ -1,14 +1,29 @@
 import Link from "next/link";
 import { IeltsTiles } from "@/components/IeltsTiles";
-import { PlacementBanner } from "@/components/PlacementBanner";
+import { IeltsStart } from "@/components/IeltsStart";
 
 export const metadata = { title: "IELTS · Mr Seanie" };
 
 export default function IeltsHome() {
   return (
-    <div className="home">
+    <div className="home clean">
       <section className="intro">
         <h1>IELTS Academic</h1>
+        <p>Learn each part of the test step by step, then practise with full tests.</p>
+        <IeltsStart />
+      </section>
+
+      <section id="lessons">
+        <h2>Your learning path</h2>
+        <p className="muted">
+          Work through the four skills, then build your Vocabulary and Grammar. Each section starts with short lessons; when
+          you are ready, take a test or a formal mock there and get an estimated band. Open a card to see its lessons.
+        </p>
+        <IeltsTiles />
+      </section>
+      <p className="note">Your test results and band history are on <Link href="/profile">My progress</Link>.</p>
+      <section>
+        <h2>About the test</h2>
         <p>
           IELTS (International English Language Testing System) is an English test for study, work and migration, used by
           universities around the world. The Academic test is the one for university entry. It has four sections, and each gets a
@@ -21,19 +36,7 @@ export default function IeltsHome() {
           <div><b>Speaking</b><span>11 to 14 minutes · a face-to-face interview in 3 parts</span></div>
         </div>
         <p className="note">Most universities ask for an overall band of 6.0 to 7.0. <Link href="/criteria">See what each band looks like</Link>.</p>
-        <PlacementBanner />
       </section>
-
-      <section>
-        <h2>Your learning path</h2>
-        <p className="muted">
-          Work through the four skills, then build your Vocabulary and Grammar. Each section starts with short lessons; when
-          you are ready, take a test or a formal mock there and get an estimated band. Open a card to see its lessons.
-        </p>
-      </section>
-
-      <IeltsTiles />
-      <p className="note">Your test results and band history are on <Link href="/profile">My progress</Link>.</p>
     </div>
   );
 }
