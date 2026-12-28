@@ -5,11 +5,11 @@ import { useEffect, useRef, useState } from "react";
 import { CHECK_ITEMS, checkSegmentId, NOT_SURE, type CheckLevel } from "@/content/pre-check";
 import { getPreUnit } from "@/content/pre-ielts";
 import { checkPart, checkResult, saveCheckLevel, SKILL_NAMES, useCheckLevel } from "@/lib/pre-check";
-import { getPreLevel, levelUnits, preLevelHref, preUnitProgress } from "@/lib/pre-ielts";
+import { begunLevel, getPreLevel, levelUnits, PRE_LEVELS, preLevelHref, preUnitProgress } from "@/lib/pre-ielts";
 import { useProgress } from "@/lib/progress";
 import { AnswerInput } from "./AnswerInput";
 import { AudioClip } from "./Audio";
-import { FindLevelButton } from "./FindLevelButton";
+import { StartCard, StartChoice } from "./StartHere";
 
 type Answers = Record<number, string>;
 
@@ -130,38 +130,37 @@ export function PreCheck() {
   );
 }
 
-/** For the Pre-IELTS home page: the way in to the placement test, or the student's level and next unit. */
-export function PreCheckBanner() {
+/** For the Pre-IELTS home page: two ways to begin, or the student's level and next unit. */
+export function PreStart() {
   const id = useCheckLevel();
   const progress = useProgress();
-  if (!id) {
+  const level = id ? getPreLevel(id)! : begunLevel(progress);
+  if (!level) {
     return (
-      <div className="banner cta">
-        <div>
-          <b>Placement test: Find your level</b>
-          <p>New here? Answer 20 questions in about 10 minutes, and we show you which unit to start with.</p>
-        </div>
-        <Link className="btn primary" href="/pre-ielts/check">Take the placement test</Link>
-      </div>
+      <StartChoice
+        test={{ title: "Find your level", text: "Answer 20 questions in about 10 minutes, and we show you where to start.", href: "/pre-ielts/check", action: "Take the placement test" }}
+        choose={{ title: "Choose your level", text: "Do you know your level already? Pick A2, B1 or Bridge to IELTS and begin.", href: "#levels", action: "See the levels" }}
+      />
     );
   }
-  const level = getPreLevel(id)!;
   const units = levelUnits(level.stage);
-  const next = units.find((u) => {
+  const left = units.filter((u) => {
     const p = preUnitProgress(progress, u);
     return p.done < p.total;
   });
+  const next = left.at(0);
+  const up = PRE_LEVELS.find((l) => l.stage === level.stage + 1);
+  const finished = units.length - left.length;
   return (
-    <div className="nextstep">
-      <h2>{id === "bridge" ? "You are ready for the Bridge to IELTS" : `Your level is ${level.name}`}</h2>
-      <div className="nextbtns">
-        <FindLevelButton href="/pre-ielts/check" />
-        {next ? (
-          <Link className="btn primary" href={`/pre-ielts/${next.slug}`}>{next === units[0] ? "Start with" : "Next:"} Unit {next.number}: {next.name}</Link>
-        ) : (
-          <Link className="btn primary" href={preLevelHref(level.id)}>See the {level.name} units</Link>
-        )}
-      </div>
-    </div>
+    <StartCard
+      label={level.id === "bridge" ? "You are at the Bridge to IELTS" : id ? `Your level is ${level.name}` : `You are learning at ${level.name}`}
+      title={next ? `Next: Unit ${next.number}: ${next.name}` : `You have finished every ${level.name} unit`}
+      bar={finished / units.length}
+      text={`${finished} of ${units.length} units finished`}
+      href={next ? `/pre-ielts/${next.slug}` : up ? preLevelHref(up.id) : "/start"}
+      action={next ? `${preUnitProgress(progress, next).done ? "Go to" : "Start"} Unit ${next.number}` : up ? `Go on to ${up.name}` : "Find your IELTS level"}
+    >
+      <p>Not the right level? <Link href="/pre-ielts/check">Take the placement test{id && " again"}</Link></p>
+    </StartCard>
   );
 }

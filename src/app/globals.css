@@ -531,12 +531,6 @@ mark{background:var(--hl);color:inherit;padding:0 2px;border-radius:3px}
 .nextbtns .findlevel:hover{background:#ff7f3a}
 .nextbtns .findlevel b{font-weight:800;font-size:1.15em}
 @media (max-width:640px){.nextbtns .btn{width:100%}}
-.intro .ordiv{display:flex;align-items:center;gap:16px;max-width:416px;margin-top:28px;font-weight:700;font-size:22px;line-height:1;color:var(--ink)}
-.ordiv::before,.ordiv::after{content:"";flex:1;height:2px;background:var(--line)}
-.intro .banner.cta+.ordiv{max-width:none}
-.home .intro:has(.ordiv)+section{margin-top:28px}
-.intro:has(.ordiv) .nextstep{gap:20px}
-@media (max-width:640px){.intro .ordiv{max-width:none}}
 .onboard .warn{padding:10px 14px;border-radius:8px;border:1px solid color-mix(in srgb,var(--amber) 45%,var(--line));background:color-mix(in srgb,var(--amber) 9%,var(--bg))}
 button.pathcard{width:100%;text-align:left;font:inherit;cursor:pointer}
 
@@ -886,3 +880,35 @@ details.ladder{scroll-margin-top:calc(var(--head) + 12px)}
 .pretip{flex-basis:100%;margin:12px 0;border:2px solid var(--yellow)}
 .nextstep .pretip{margin:0}
 .levels{scroll-margin-top:calc(var(--head) + 12px)}
+
+/* The Pre-IELTS and IELTS home pages: one card with one main button, and plain headings so that nothing competes with it. */
+.clean .intro>p{margin-bottom:26px}
+.home.clean section{margin-top:44px;scroll-margin-top:calc(var(--head) + 12px)}
+.clean section>h2:not(.sm){margin:0 0 16px;padding:0;background:none}
+.clean .jtiles{grid-template-columns:repeat(auto-fit,minmax(min(100%,18em),1fr));gap:20px}
+.clean .note{margin-top:16px}
+.startcard{padding:30px;border:2px solid var(--ink);border-radius:18px;background:var(--panel)}
+.startcard h2.sm{margin:0;font-size:clamp(24px,2.6vw,30px);line-height:1.2}
+.startcard p{margin:0;max-width:none;font-size:19px;line-height:1.45;color:var(--soft)}
+.startcard .btn{min-height:60px;padding:8px 30px;font-size:21px;font-weight:700;line-height:1.25;text-align:center}
+.btn.go{background:var(--orange);box-shadow:3px 3px 0 var(--yellow)}
+.btn.go:hover{background:#ff7f3a}
+.startchoice{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:18px;align-items:stretch}
+.startchoice .startcard{display:flex;flex-direction:column;gap:12px}
+.startchoice .btn{margin-top:auto}
+.startchoice .startcard p{margin-bottom:12px}
+.startor{align-self:center;font-weight:700;font-size:22px}
+.startcard.one{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 50px;align-items:center}
+.startcard.one>div{display:grid;gap:14px;justify-items:start}
+.startlabel{padding:6px 16px 4px;border-radius:10px;background:var(--yellow);font-family:var(--font-display),var(--font-sans),sans-serif;font-size:clamp(22px,2.3vw,26px);line-height:1.2}
+.startbar{position:relative;width:100%;max-width:520px;height:12px;border-radius:9px;background:var(--line)}
+.startbar i{display:block;height:100%;border-radius:9px;background:var(--orange)}
+.startbar b{position:absolute;top:-5px;width:4px;height:22px;margin-left:-2px;border-radius:2px;background:var(--ink)}
+.startfoot{display:grid;gap:6px;margin-top:14px}
+.startfoot p{max-width:none;font-size:18px}
+@media (max-width:700px){
+.startcard{padding:22px 20px}
+.startchoice,.startcard.one{grid-template-columns:minmax(0,1fr)}
+.startchoice{gap:12px}
+.startor{justify-self:center}
+}

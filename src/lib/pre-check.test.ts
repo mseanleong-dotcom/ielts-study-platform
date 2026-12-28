@@ -3,7 +3,7 @@ import { CHECK_ITEMS, NOT_SURE } from "@/content/pre-check";
 import { PRE_GRAMMAR } from "@/content/pre-grammar";
 import { getPreUnit, PRE_UNITS } from "@/content/pre-ielts";
 import { checkResult } from "./pre-check";
-import { levelAdvice, levelOf } from "./pre-ielts";
+import { begunLevel, levelAdvice, levelOf } from "./pre-ielts";
 import type { ProgressState } from "./progress";
 
 /** Answers with this many right at each level, and "I'm not sure" for the rest. */
@@ -46,6 +46,18 @@ describe("starting check", () => {
     expect(b1.good).toEqual(["grammar"]);
     expect(b1.later.map((u) => u.number)).toEqual([32, 36, 37, 38]);
     expect(checkResult(answers(10, 10)).later).toEqual([]);
+  });
+});
+
+describe("level of a student who skipped the placement test", () => {
+  const begun = (...units: number[]) => begunLevel({
+    levels: Object.fromEntries(units.map((n) => [`pre-${PRE_UNITS[n - 1].slug}-quiz`, { ok: { 0: true }, first: { 0: true } }])),
+  } as unknown as ProgressState);
+
+  it("is the highest level begun, and nothing for a new student", () => {
+    expect(begun()).toBeUndefined();
+    expect(begun(1)?.id).toBe("a2");
+    expect(begun(1, 22)?.id).toBe("b1");
   });
 });
 
