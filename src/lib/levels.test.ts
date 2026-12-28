@@ -16,13 +16,11 @@ describe("levels", () => {
   });
 
   it("starts from the measured band, at the lower level when between two", () => {
-    expect(startingLevel(5, 6.5)).toBe("foundation");
-    expect(startingLevel(5.5, 7)).toBe("foundation");
-    expect(startingLevel(6.5, 7.5)).toBe("core");
-    expect(startingLevel(6, 6.5)).toBe("core");
-    expect(startingLevel(undefined, 7)).toBe("core");
-    expect(startingLevel(undefined, 6)).toBe("foundation");
-    expect(startingLevel(undefined, undefined)).toBe("foundation");
+    expect(startingLevel(5)).toBe("foundation");
+    expect(startingLevel(5.5)).toBe("foundation");
+    expect(startingLevel(6.5)).toBe("core");
+    expect(startingLevel(6)).toBe("core");
+    expect(startingLevel(undefined)).toBe("foundation");
   });
 
   it("needs a finished set with 75% right first time", () => {
@@ -55,8 +53,8 @@ describe("levels", () => {
     expect(recommendedLevel("core", { foundation: true }, { core: true })).toBe("core");
     expect(recommendedLevel("foundation", {}, { foundation: true })).toBe("foundation");
     const m = { band: 6, from: "x" };
-    expect(adviseLevel(m, undefined, {}, { core: true }).reason).toContain("Core practice was hard");
-    expect(adviseLevel(m, undefined, { foundation: true }, { core: true }).reason).toContain("cleared Foundation");
+    expect(adviseLevel(m, {}, { core: true }).reason).toContain("Core practice was hard");
+    expect(adviseLevel(m, { foundation: true }, { core: true }).reason).toContain("cleared Foundation");
   });
 
   it("uses the newest band for the skill, then the placement test", () => {
@@ -69,9 +67,10 @@ describe("levels", () => {
   });
 
   it("explains its advice", () => {
-    expect(adviseLevel({ band: 6, from: "your placement test" }, undefined, {}).reason).toContain("band 6.0");
-    expect(adviseLevel(undefined, { targetBand: 7 }, {}).level).toBe("core");
-    const up = adviseLevel({ band: 5, from: "x" }, undefined, { foundation: true });
+    expect(adviseLevel({ band: 6, from: "your placement test" }, {}).reason).toContain("band 6.0");
+    expect(adviseLevel(undefined, {}).level).toBe("foundation");
+    expect(adviseLevel(undefined, {}).reason).toContain("placement test");
+    const up = adviseLevel({ band: 5, from: "x" }, { foundation: true });
     expect(up.level).toBe("core");
     expect(up.reason).toContain("cleared Foundation");
   });

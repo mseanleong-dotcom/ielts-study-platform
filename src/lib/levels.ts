@@ -1,5 +1,5 @@
 import { LEVELS, LEVEL_INFO, type Level } from "@/content/levels/types";
-import type { AttemptRecord, Goal, PlacementRecord, SpeakingAttempt } from "./progress";
+import type { AttemptRecord, PlacementRecord, SpeakingAttempt } from "./progress";
 
 /**
  * Which level of a lesson to recommend. Pure functions, so they can be tested and used
@@ -7,8 +7,8 @@ import type { AttemptRecord, Goal, PlacementRecord, SpeakingAttempt } from "./pr
  *
  * 1. Starting level: from the student's latest measured band in that skill (a test,
  *    the placement test, or AI-marked Writing or Speaking). A band between two levels
- *    starts at the lower one, whatever the target. With no measured band, a target of 7
- *    or more starts at Core, otherwise Foundation.
+ *    starts at the lower one, and a student with no measured band starts at Foundation.
+ *    The target band never changes the level.
  * 2. Moving up: once a level's practice set is finished with at least 75% right first
  *    time, the next level is recommended.
  * 3. Moving down: once more than half of a level's set has been wrong first time, the level
@@ -29,8 +29,8 @@ export function bandLevel(band: number): Level {
   return "advanced";
 }
 
-export function startingLevel(measured: number | undefined, target: number | undefined): Level {
-  if (measured == null) return target != null && target >= 7 ? "core" : "foundation";
+export function startingLevel(measured: number | undefined): Level {
+  if (measured == null) return "foundation";
   return bandLevel(measured);
 }
 
@@ -90,9 +90,8 @@ export function measuredBand(
 export type LevelAdvice = { level: Level; reason: string; start: Level };
 
 /** The level to recommend for one lesson, and a one-line reason the student can read. */
-export function adviseLevel(measured: BandSource | undefined, goal: Goal | undefined, mastered: LevelFlags, tooHard: LevelFlags = {}): LevelAdvice {
-  const target = goal?.targetBand;
-  const start = startingLevel(measured?.band, target);
+export function adviseLevel(measured: BandSource | undefined, mastered: LevelFlags, tooHard: LevelFlags = {}): LevelAdvice {
+  const start = startingLevel(measured?.band);
   const level = recommendedLevel(start, mastered, tooHard);
   let reason: string;
   const i = LEVELS.indexOf(level);
@@ -106,10 +105,8 @@ export function adviseLevel(measured: BandSource | undefined, goal: Goal | undef
     reason = `You cleared ${LEVEL_INFO[below].name} practice, so we moved you up.`;
   } else if (measured) {
     reason = `Based on band ${measured.band.toFixed(1)} in ${measured.from}.`;
-  } else if (target) {
-    reason = `Based on your target of band ${target.toFixed(1)}. Take a test to fine-tune this.`;
   } else {
-    reason = "A good place to start. Take the placement test or set a target band to tailor this.";
+    reason = "A good place to start. Take the placement test to find the right level for you.";
   }
   if (level === "advanced" && mastered.advanced) reason = "You have cleared every level of this lesson. Keep Advanced practice going before your exam.";
   return { level, reason, start };

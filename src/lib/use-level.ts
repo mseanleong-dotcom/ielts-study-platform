@@ -27,5 +27,5 @@ export function useLessonLevel(slug: string, skill: SkillName, foundation?: { pr
     }
   }
   const measured = measuredBand(skill, progress, writing.attempts.map((a) => a.band));
-  return { ...adviseLevel(measured, progress.goal, mastered, tooHard), mastered };
+  return { ...adviseLevel(measured, mastered, tooHard), mastered };
 }

@@ -2,7 +2,7 @@ import type { DrillItem, Option, ScriptLine, VoiceSpec } from "../types";
 
 /**
  * Every lesson is layered by band. All three levels stay open; the student's placement
- * result, target band and practice scores pick the one we recommend (src/lib/levels.ts).
+ * result and practice scores pick the one we recommend (src/lib/levels.ts).
  */
 export type Level = "foundation" | "core" | "advanced";
 
