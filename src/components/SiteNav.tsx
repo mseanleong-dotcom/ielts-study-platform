@@ -30,6 +30,7 @@ const IELTS: Menu = {
   label: "IELTS",
   items: [
     { href: "/ielts", label: "IELTS home" },
+    { href: "/start", label: "Find your level" },
     { href: "/reading", label: "Reading" },
     { href: "/listening", label: "Listening" },
     { href: "/writing", label: "Writing" },
