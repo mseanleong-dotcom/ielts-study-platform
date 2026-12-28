@@ -31,12 +31,14 @@ type Props = {
   text?: ReactNode;
   href: string;
   action: string;
+  /** The placement test: a quieter button under the main one. */
+  test: { href: string; label: string };
   /** Small links under the card. */
   children?: ReactNode;
 };
 
 /** The top of a home page for a student with a level: where they are, and one button for what comes next. */
-export function StartCard({ label, title, bar, mark, text, href, action, children }: Props) {
+export function StartCard({ label, title, bar, mark, text, href, action, test, children }: Props) {
   return (
     <div>
       <div className="startcard one">
@@ -51,7 +53,10 @@ export function StartCard({ label, title, bar, mark, text, href, action, childre
           )}
           {text && <p>{text}</p>}
         </div>
-        <Link className="btn go" href={href}>{action}</Link>
+        <div className="startbtns">
+          <Link className="btn go" href={href}>{action}</Link>
+          <Link className="btn again" href={test.href}>{test.label}</Link>
+        </div>
       </div>
       {children && <div className="startfoot">{children}</div>}
     </div>

@@ -892,6 +892,8 @@ details.ladder{scroll-margin-top:calc(var(--head) + 12px)}
 .startor{align-self:center;font-weight:700;font-size:22px}
 .startcard.one{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 50px;align-items:center}
 .startcard.one>div{display:grid;gap:14px;justify-items:start}
+.startcard.one>.startbtns{gap:16px;justify-items:stretch}
+.startcard .btn.again{min-height:50px;padding:6px 24px;font-size:18px;font-weight:600}
 .startlabel{padding:6px 16px 4px;border-radius:10px;background:var(--yellow);font-family:var(--font-display),var(--font-sans),sans-serif;font-size:clamp(22px,2.3vw,26px);line-height:1.2}
 .startbar{position:relative;width:100%;max-width:520px;height:12px;border-radius:9px;background:var(--line)}
 .startbar i{display:block;height:100%;border-radius:9px;background:var(--orange)}
