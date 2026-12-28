@@ -159,8 +159,7 @@ export function PreStart() {
       text={`${finished} of ${units.length} units finished`}
       href={next ? `/pre-ielts/${next.slug}` : up ? preLevelHref(up.id) : "/start"}
       action={next ? `${preUnitProgress(progress, next).done ? "Go to" : "Start"} Unit ${next.number}` : up ? `Go on to ${up.name}` : "Find your IELTS level"}
-    >
-      <p>Not the right level? <Link href="/pre-ielts/check">Take the placement test{id && " again"}</Link></p>
-    </StartCard>
+      test={{ href: "/pre-ielts/check", label: `Take the placement test${id ? " again" : ""}` }}
+    />
   );
 }

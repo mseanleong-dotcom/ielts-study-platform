@@ -63,6 +63,7 @@ export function IeltsStart() {
       text={low ? <>{facts}<br />The IELTS lessons start at about band {IELTS_START}. Pre-IELTS builds the English you need first, step by step.</> : facts}
       href={low ? "/pre-ielts/check" : next.href}
       action={low ? "Find my Pre-IELTS level" : lesson ? "Start the lesson" : "Start the passage"}
+      test={{ href: "/start", label: "Take the placement test again" }}
     >
       {low && <p>Want to look at IELTS now? <Link href={next.href}>Start with {next.name}</Link></p>}
       {missing.length > 0 && (
@@ -71,7 +72,6 @@ export function IeltsStart() {
           {missing.map((m, i) => <span key={m.href}>{i > 0 && " · "}<Link href={m.href}>{m.label}</Link></span>)}
         </p>
       )}
-      <p><Link href="/start">Take the placement test again</Link></p>
     </StartCard>
   );
 }
