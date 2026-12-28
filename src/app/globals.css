@@ -886,6 +886,7 @@ details.ladder{scroll-margin-top:calc(var(--head) + 12px)}
 .home.clean section{margin-top:44px;scroll-margin-top:calc(var(--head) + 12px)}
 .clean section>h2:not(.sm){margin:0 0 16px;padding:0;background:none}
 .clean .jtiles{grid-template-columns:repeat(auto-fit,minmax(min(100%,18em),1fr));gap:20px}
+.clean .jtiles.short{grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr))}
 .clean .note{margin-top:16px}
 .startcard{padding:30px;border:2px solid var(--ink);border-radius:18px;background:var(--panel)}
 .startcard h2.sm{margin:0;font-size:clamp(24px,2.6vw,30px);line-height:1.2}
