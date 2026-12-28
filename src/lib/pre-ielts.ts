@@ -79,6 +79,10 @@ export function preSummary(progress: ProgressState, units: PreUnit[] = PRE_UNITS
   };
 }
 
+/** The highest level that the student has begun, for students who skip the placement test. */
+export const begunLevel = (progress: ProgressState) =>
+  PRE_LEVELS.findLast((l) => levelUnits(l.stage).some((u) => preUnitProgress(progress, u).done > 0));
+
 export type LevelAdvice = { move: "up" | "back"; label: string; href: string };
 
 /**
