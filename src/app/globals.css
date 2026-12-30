@@ -676,7 +676,8 @@ details.ladder{scroll-margin-top:calc(var(--head) + 12px)}
 .topnav .dd{position:relative}
 .ddmenu{display:none;position:absolute;top:calc(100% + 4px);left:0;z-index:50;min-width:230px;list-style:none;margin:0;padding:6px;background:var(--panel);border:2px solid var(--ink);border-radius:10px;box-shadow:0 8px 24px rgb(0 0 0/.12)}
 .dd.open .ddmenu{display:block}
-@media (hover:hover) and (min-width:761px){.dd:hover .ddmenu{display:block}}
+/* Fills the 4px strip between a button and its list, so the mouse never leaves the menu on the way down */
+@media (min-width:761px){.dd.open .ddmenu::before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px}}
 .ddmenu a{display:block;padding:8px 12px;border-radius:6px;color:var(--ink);text-decoration:none;font-size:17px}
 .ddmenu a:hover,.ddmenu a[aria-current=page]{background:var(--yellow-soft)}
 .ddmenu a[aria-current=page]{font-weight:700}

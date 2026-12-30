@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
 
 type Item = { href: string; label: string };
 type Menu = { id: string; label: string; items: Item[]; match: (path: string) => boolean };
@@ -56,12 +56,48 @@ const JAE: Menu = {
   match: (p) => p.startsWith("/jae"),
 };
 
+/** How long a list stays open after the mouse leaves it, so a small slip does not close it. */
+const CLOSE_DELAY = 350;
+/** With a list already open, how long the mouse must rest on another button before the lists swap (it may only be crossing it). */
+const SWITCH_DELAY = 200;
+
 /** The top bar: Home, three dropdown menus and My progress. On small screens it folds into one Menu button. */
 export function SiteNav() {
   const path = usePathname() ?? "/";
   const [open, setOpen] = useState<string | null>(null);
   const [mobile, setMobile] = useState(false);
   const ref = useRef<HTMLElement>(null);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  /** The list the mouse opened by hovering: the first click on its button keeps it open instead of closing it. */
+  const hovered = useRef<string | null>(null);
+
+  /** Hover only applies to a mouse on the wide layout; touch and the folded phone menu use taps. */
+  const canHover = (e: PointerEvent) => e.pointerType === "mouse" && window.matchMedia("(min-width:761px)").matches;
+
+  function onEnter(e: PointerEvent, id: string) {
+    if (!canHover(e)) return;
+    clearTimeout(timer.current);
+    if (open === id) return;
+    const show = () => {
+      hovered.current = id;
+      setOpen(id);
+    };
+    if (open) timer.current = setTimeout(show, SWITCH_DELAY);
+    else show();
+  }
+
+  function onLeave(e: PointerEvent) {
+    if (!canHover(e)) return;
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setOpen(null), CLOSE_DELAY);
+  }
+
+  function onButton(id: string) {
+    clearTimeout(timer.current);
+    const keep = open !== id || hovered.current === id;
+    hovered.current = null;
+    setOpen(keep ? id : null);
+  }
 
   useEffect(() => {
     function onDown(e: MouseEvent) {
@@ -76,12 +112,14 @@ export function SiteNav() {
     document.addEventListener("mousedown", onDown);
     document.addEventListener("keydown", onKey);
     return () => {
+      clearTimeout(timer.current);
       document.removeEventListener("mousedown", onDown);
       document.removeEventListener("keydown", onKey);
     };
   }, []);
 
   const close = () => {
+    clearTimeout(timer.current);
     setOpen(null);
     setMobile(false);
   };
@@ -94,8 +132,8 @@ export function SiteNav() {
       <ul id="topnav-list">
         <li><Link href="/" className={path === "/" ? "on" : ""} aria-current={path === "/" ? "page" : undefined} onClick={close}>Home</Link></li>
         {[PRE_IELTS, IELTS, JAE].map((m) => (
-          <li key={m.id} className={`dd ${open === m.id ? "open" : ""}`}>
-            <button type="button" className={m.match(path) ? "on" : ""} aria-expanded={open === m.id} aria-controls={`menu-${m.id}`} onClick={() => setOpen((o) => (o === m.id ? null : m.id))}>
+          <li key={m.id} className={`dd ${open === m.id ? "open" : ""}`} onPointerEnter={(e) => onEnter(e, m.id)} onPointerLeave={onLeave}>
+            <button type="button" className={m.match(path) ? "on" : ""} aria-expanded={open === m.id} aria-controls={`menu-${m.id}`} onClick={() => onButton(m.id)}>
               {m.label}<span className="caret" aria-hidden>▾</span>
             </button>
             <ul id={`menu-${m.id}`} className="ddmenu">
