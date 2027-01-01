@@ -17,6 +17,7 @@ const PRE_IELTS: Menu = {
     { href: "/pre-ielts/practise/reading", label: "Reading" },
     { href: "/pre-ielts/practise/speaking", label: "Speaking" },
     { href: "/pre-ielts/practise/writing", label: "Writing" },
+    { href: "/pre-ielts/vocabulary", label: "Vocabulary" },
     { href: "/pre-ielts/practise/grammar", label: "Grammar" },
     { href: "/pre-ielts/practise/sounds", label: "Sounds" },
     { href: "/pre-ielts/sound-chart", label: "Sound chart" },

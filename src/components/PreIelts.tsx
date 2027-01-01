@@ -5,14 +5,15 @@ import { useState } from "react";
 import { PRE_GRAMMAR } from "@/content/pre-grammar";
 import { itemSegment, modelSegmentId, PRE_UNITS, preKey, preSet, setSegmentId, type PreProduce, type PreSetId, type PreUnit, type Timeline } from "@/content/pre-ielts";
 import { Scene } from "@/content/scenes";
-import { hasRecording, SayButton, useWordPlayer } from "./WordPlayer";
+import { hasRecording, useWordPlayer } from "./WordPlayer";
 import { CONSONANTS, plainWord, VOWELS, wordParts, type Sound } from "@/content/sounds";
-import { levelAdvice, levelOf, levelUnits, nextPreUnit, PRE_LEVELS, PRE_SKILLS, PRE_STEPS, preLevelHref, preSetProgress, preStepHref, preSummary, preUnitProgress, skillTitle } from "@/lib/pre-ielts";
+import { levelAdvice, levelOf, levelUnits, nextPreUnit, PRE_LEVELS, PRE_SKILLS, PRE_STEPS, preLevelHref, preVocabHref, preSetProgress, preStepHref, preSummary, preUnitProgress, skillTitle } from "@/lib/pre-ielts";
 import { EMPTY_LESSON, recordLevelCheck, useProgress, type ProgressState } from "@/lib/progress";
 import { useCheckLevel } from "@/lib/pre-check";
 import { AudioClip } from "./Audio";
 import { StepBar } from "./Jae";
 import { DrillSet } from "./LevelPractice";
+import { WordCards } from "./PreWords";
 import { WritingVisual } from "./WritingVisual";
 
 function unitStatus(progress: ProgressState, unit: PreUnit) {
@@ -191,7 +192,6 @@ export function SoundChart() {
 }
 
 function WordsStep({ unit }: { unit: PreUnit }) {
-  const player = useWordPlayer();
   return (
     <>
       <section>
@@ -207,20 +207,8 @@ function WordsStep({ unit }: { unit: PreUnit }) {
       <section>
         <h2>Words</h2>
         <p className="ins">Listen to each word and say it. Then read the example.</p>
-        <ul className="prewords">
-          {unit.words.map((w) => (
-            <li key={w.word}>
-              {hasRecording(w.word) && (
-                <SayButton label={`Listen to ${w.word}`} on={player.playing === w.word} onClick={() => void player.play(w.word)} />
-              )}
-              <div>
-                <b>{w.word}</b>
-                <span>{w.meaning}</span>
-                <i>{w.example}</i>
-              </div>
-            </li>
-          ))}
-        </ul>
+        <WordCards unit={unit} />
+        <p><Link href={preVocabHref(levelOf(unit).id)}>Revise all the {levelOf(unit).name} words, and practise their spelling</Link></p>
       </section>
       {unit.focus && (
         <section>
