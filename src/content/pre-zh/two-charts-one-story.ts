@@ -1,7 +1,9 @@
 import type { ZhNotes } from ".";
 
-/** Unit 44. Bridge units have Chinese for the instructions only. */
+/** Unit 44. Bridge units have Chinese for the instructions and the grammar title only. */
 export const TWO_CHARTS_ONE_STORY_ZH: ZhNotes = {
+  "Comparing numbers: fewer, twice as many, whereas":
+    "比較數字：fewer、twice as many 和 whereas",
   "Read the report and look at the two charts. Together, they tell one story. Then choose the right answer for each question.":
     "閱讀報告，並看看兩個圖表。兩者合起來說出同一件事。然後為每條問題選出正確答案。",
   "Look at the two pie charts. Then listen to Ella and Omar, who are preparing a presentation about them. Choose the right answer for each question.":

@@ -24,7 +24,7 @@ export const THE_BIG_MATCH_ZH: ZhNotes = {
 
   // Grammar
   "So … that, and such … that":
-    "so … that 和 such … that",
+    "so … that 和 such … that：太……，所以……",
   "Use so with an adjective or an adverb. The part after that is the result.":
     "so 後面用形容詞或副詞，that 後面說出結果。意思是「太……了，所以……」。",
   "Use such when there is a noun. With one thing, put a or an after such.":

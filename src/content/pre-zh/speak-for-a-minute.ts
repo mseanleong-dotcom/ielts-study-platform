@@ -1,7 +1,9 @@
 import type { ZhNotes } from ".";
 
-/** Unit 48. Bridge units have Chinese for the instructions only. */
+/** Unit 48. Bridge units have Chinese for the instructions and the grammar title only. */
 export const SPEAK_FOR_A_MINUTE_ZH: ZhNotes = {
+  "One story, four tenses: past, used to, present and future":
+    "一個故事，四種時態：過去式、used to、現在式和將來式",
   "Read the article about a student who was afraid of speaking. Then choose the right answer for each question.":
     "閱讀這篇關於一個害怕說話的學生的文章，然後為每條問題選出正確答案。",
   "Mina's card says: \"Describe a person who taught you something. Say who the person is, what you learned, and why it was important.\" Listen to her talk, and to her teacher after it. Choose the right answer for each question.":

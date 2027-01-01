@@ -155,8 +155,8 @@ export function zhNeeded(unit: PreUnit): string[] {
   const { sounds: s, grammar: g } = unit;
   const sets = [s.practice, g.practice, unit.reading, unit.listening, unit.quiz];
   const tasks = [unit.speaking.task, unit.writing.task, ...unit.writing.points];
-  // Bridge units have Chinese for the instructions only: rules and answers stay in English, as in IELTS.
-  if (unit.stage === 3) return [...sets.map((x) => x.instructions), ...tasks];
+  // Bridge units have Chinese for the instructions and the grammar title only: rules and answers stay in English, as in IELTS.
+  if (unit.stage === 3) return [g.title, ...sets.map((x) => x.instructions), ...tasks];
   return [
     s.how, s.watchOut, s.extra.rule, ...(s.more ? [s.more.rule] : []),
     g.title, ...g.points.flatMap((p) => [p.rule, ...(p.timelines ?? []).map((t) => t.note)]), ...g.mistakes.map((m) => m.why),

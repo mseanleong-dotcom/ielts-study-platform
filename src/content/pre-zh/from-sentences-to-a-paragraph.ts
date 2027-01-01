@@ -1,7 +1,9 @@
 import type { ZhNotes } from ".";
 
-/** Unit 41. Bridge units have Chinese for the instructions only. */
+/** Unit 41. Bridge units have Chinese for the instructions and the grammar title only. */
 export const FROM_SENTENCES_TO_A_PARAGRAPH_ZH: ZhNotes = {
+  "Joining your ideas: this, such as and as a result":
+    "連接你的意思：this、such as 和 as a result",
   "Two students answered the same question: \"What is one useful thing that teenagers should learn?\" Read their paragraphs. Then choose the right answer for each question.":
     "兩個學生回答了同一條問題（上面引號裏的英文）。閱讀他們寫的段落，然後為每條問題選出正確答案。",
   "Listen to Tess talking to her teacher, Mr Bell, about her paragraph. Choose the right answer for each question.":
