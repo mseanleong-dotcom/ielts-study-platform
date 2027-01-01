@@ -2,19 +2,19 @@
 
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
-import { ACADEMIC_SETS, academicQuizKey } from "@/content/academic-words";
-import { SPELLING_SETS, spellingItems, spellingKey } from "@/content/spelling";
+import { ACADEMIC_SETS, academicQuizKey, type AcademicSet } from "@/content/academic-words";
+import { SPELLING_SETS, spellingItems, spellingKey, type SpellingSet } from "@/content/spelling";
 import type { DrillItem } from "@/content/types";
 import { EMPTY_LESSON, lessonStatus, recordLevelCheck, restartLevel, useProgress } from "@/lib/progress";
 import { DrillSet, type DrillSetProps } from "./LevelPractice";
-import { SayButton, useWordPlayer } from "./WordPlayer";
+import { hasRecording, SayButton, useWordPlayer } from "./WordPlayer";
 
-type SetInfo = { key: string; name: string; length: number };
+export type SetInfo = { key: string; name: string; length: number };
 
 const ACADEMIC_INFO: SetInfo[] = ACADEMIC_SETS.map((s) => ({ key: academicQuizKey(s.slug), name: s.name, length: s.quiz.length }));
 const SPELLING_INFO: SetInfo[] = SPELLING_SETS.map((s) => ({ key: spellingKey(s.slug), name: s.name, length: s.words.length }));
 
-function PartCard({ href, step, name, chip, what, sets }: { href: string; step: string; name: string; chip: string; what: string; sets: SetInfo[] }) {
+export function PartCard({ href, step, name, chip, what, sets }: { href: string; step: string; name: string; chip: string; what: string; sets: SetInfo[] }) {
   const levels = useProgress().levels;
   const done = sets.filter((s) => lessonStatus(levels?.[s.key], s.length).practised).length;
   return (
@@ -67,11 +67,12 @@ function SetTabs({ sets, active, onChoose }: { sets: SetInfo[]; active: number; 
 }
 
 /** One checked set, its result, and the way on. */
-function PracticeSet({ info, items, next, onNext, ...drill }: {
+export function PracticeSet({ info, items, next, onNext, ...drill }: {
   info: SetInfo;
   items: DrillItem[];
-  next: SetInfo;
-  onNext: () => void;
+  /** The set to go on to, when the page does not have its own way on. */
+  next?: SetInfo;
+  onNext?: () => void;
 } & Pick<DrillSetProps, "type" | "instructions" | "itemLead" | "retryText">) {
   const progress = useProgress().levels?.[info.key] ?? EMPTY_LESSON;
   const done = Object.keys(progress.ok).length;
@@ -92,13 +93,13 @@ function PracticeSet({ info, items, next, onNext, ...drill }: {
       </p>
       <div className="row start">
         {Object.keys(progress.tries).length > 0 && <button type="button" className="btn" onClick={() => restartLevel(info.key)}>Start this set again</button>}
-        <button type="button" className="btn primary" onClick={onNext}>Next set: {next.name}</button>
+        {next && <button type="button" className="btn primary" onClick={onNext}>Next set: {next.name}</button>}
       </div>
     </>
   );
 }
 
-function Page({ title, blurb, sets, children }: { title: string; blurb: string; sets: SetInfo[]; children: (active: number, next: number, go: (i: number) => void) => ReactNode }) {
+function Page({ crumb, title, blurb, sets, children }: { crumb: ReactNode; title: string; blurb: string; sets: SetInfo[]; children: (active: number, next: number, go: (i: number) => void) => ReactNode }) {
   const [active, setActive] = useState(0);
   const next = (active + 1) % sets.length;
   function go(i: number) {
@@ -107,7 +108,7 @@ function Page({ title, blurb, sets, children }: { title: string; blurb: string; 
   }
   return (
     <article className="lesson vocab">
-      <p className="crumb"><Link href="/ielts">IELTS</Link> · <Link href="/vocabulary">Vocabulary</Link></p>
+      <p className="crumb">{crumb}</p>
       <h1>{title}</h1>
       <p className="muted">{blurb}</p>
       <div id="sets"><SetTabs sets={sets} active={active} onChoose={setActive} /></div>
@@ -116,16 +117,15 @@ function Page({ title, blurb, sets, children }: { title: string; blurb: string; 
   );
 }
 
+const IELTS_CRUMB = <><Link href="/ielts">IELTS</Link> · <Link href="/vocabulary">Vocabulary</Link></>;
+
 /** Academic words: meanings, phrases and word families, then a quiz, one set at a time. */
-export function AcademicWordsView() {
+export function AcademicSets({ sets, info, hear, ...page }: { crumb: ReactNode; title: string; blurb: string; sets: AcademicSet[]; info: SetInfo[]; /** Show a button to hear each word. */ hear?: boolean }) {
+  const player = useWordPlayer();
   return (
-    <Page
-      title="Academic words"
-      blurb="These words are not about one topic. They appear in Reading passages, in lectures and in good essays on any subject. Learn each one in a phrase, and use only the words you are sure of."
-      sets={ACADEMIC_INFO}
-    >
+    <Page {...page} sets={info}>
       {(active, next, go) => {
-        const set = ACADEMIC_SETS[active];
+        const set = sets[active];
         return (
           <>
             <section>
@@ -133,7 +133,8 @@ export function AcademicWordsView() {
               <p className="ins">{set.blurb}</p>
               <ul className="vcoll">
                 {set.words.map((w) => (
-                  <li key={w.word}>
+                  <li key={w.word} className={hear ? "hears" : undefined}>
+                    {hear && hasRecording(w.word) && <SayButton label={`Listen to ${w.word}`} on={player.playing === w.word} onClick={() => void player.play(w.word)} />}
                     <b>{w.word}</b>
                     <span className="vtag">{w.pos}</span>
                     <span className="awmean">{w.meaning}</span>
@@ -146,11 +147,11 @@ export function AcademicWordsView() {
             <section className="levels">
               <h2>Quick quiz</h2>
               <PracticeSet
-                info={ACADEMIC_INFO[active]}
+                info={info[active]}
                 items={set.quiz}
                 type="multiple_choice"
                 instructions="Choose the best answer, then check it. Use the hint if you are stuck."
-                next={ACADEMIC_INFO[next]}
+                next={info[next]}
                 onNext={() => go(next)}
               />
             </section>
@@ -161,23 +162,19 @@ export function AcademicWordsView() {
   );
 }
 
-/** Listening spelling: hear a word, type it, check it. */
-export function SpellingView() {
+/** Spelling practice: hear a word, type it, check it. */
+export function SpellingSets({ sets, info, ...page }: { crumb: ReactNode; title: string; blurb: string; sets: SpellingSet[]; info: SetInfo[] }) {
   const player = useWordPlayer();
   return (
-    <Page
-      title="Listening spelling"
-      blurb="In the Listening test, a word spelt wrongly is marked wrong. Press the yellow button to hear a word, then type it. Play it as many times as you like."
-      sets={SPELLING_INFO}
-    >
+    <Page {...page} sets={info}>
       {(active, next, go) => {
-        const set = SPELLING_SETS[active];
+        const set = sets[active];
         return (
           <section className="levels">
             <h2>{set.name}</h2>
             <p className="ins">{set.blurb} British and American spellings are both accepted, and capital letters do not change your result here.</p>
             <PracticeSet
-              info={SPELLING_INFO[active]}
+              info={info[active]}
               items={spellingItems(set)}
               type="l_short_answer"
               instructions="Listen, type the word, then check it. After two tries you will see the answer and a way to remember it."
@@ -186,12 +183,38 @@ export function SpellingView() {
                 const word = set.words[i].word;
                 return <SayButton label={`Play word ${i + 1}`} on={player.playing === word} onClick={() => void player.play(word)} />;
               }}
-              next={SPELLING_INFO[next]}
+              next={info[next]}
               onNext={() => go(next)}
             />
           </section>
         );
       }}
     </Page>
+  );
+}
+
+/** The IELTS academic words. */
+export function AcademicWordsView() {
+  return (
+    <AcademicSets
+      crumb={IELTS_CRUMB}
+      title="Academic words"
+      blurb="These words are not about one topic. They appear in Reading passages, in lectures and in good essays on any subject. Learn each one in a phrase, and use only the words you are sure of."
+      sets={ACADEMIC_SETS}
+      info={ACADEMIC_INFO}
+    />
+  );
+}
+
+/** The IELTS Listening spelling. */
+export function SpellingView() {
+  return (
+    <SpellingSets
+      crumb={IELTS_CRUMB}
+      title="Listening spelling"
+      blurb="In the Listening test, a word spelt wrongly is marked wrong. Press the yellow button to hear a word, then type it. Play it as many times as you like."
+      sets={SPELLING_SETS}
+      info={SPELLING_INFO}
+    />
   );
 }

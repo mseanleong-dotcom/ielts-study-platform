@@ -27,6 +27,10 @@ export default function PreIeltsHome() {
               <span className="muted">{s.blurb}</span>
             </Link>
           ))}
+          <Link href="/pre-ielts/vocabulary" className="jtile">
+            <b>Vocabulary</b>
+            <span className="muted">The words of every level in one place, with spelling practice.</span>
+          </Link>
           <Link href="/pre-ielts/sound-chart" className="jtile">
             <b>Sound chart</b>
             <span className="muted">All 44 sounds of English, with words to tap and hear.</span>
