@@ -21,6 +21,10 @@ export default function Welcome() {
           <h1>{BRAND.welcome}</h1>
           <p>{BRAND.tagline}</p>
           <div className="welcome-choices">
+            <Link href="/pre-ielts" className="choice pre">
+              <b>Pre-IELTS</b>
+              <span>Build your English first, before IELTS</span>
+            </Link>
             <Link href="/ielts" className="choice ielts">
               <b>IELTS</b>
               <span>International English test for university</span>

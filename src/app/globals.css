@@ -731,11 +731,12 @@ details.ladder{scroll-margin-top:calc(var(--head) + 12px)}
 .welcome-mascot img{width:clamp(150px,22vw,280px);height:auto}
 .bubble{position:relative;display:inline-block;margin-bottom:8px;padding:6px 16px;border:3px solid var(--ink);border-radius:14px;background:var(--panel);font-family:var(--font-display),sans-serif;font-size:22px;color:var(--ink)}
 .bubble::after{content:"";position:absolute;left:18px;bottom:-12px;width:16px;height:16px;background:var(--panel);border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:skewY(30deg) rotate(45deg)}
-.welcome-choices{display:grid;grid-template-columns:repeat(2,minmax(0,250px));gap:16px;margin-top:10px;justify-content:center}
-.choice{display:grid;gap:4px;padding:20px;border-radius:18px;border:3px solid var(--ink);text-decoration:none;box-shadow:5px 5px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.welcome-choices{display:grid;grid-template-columns:repeat(3,minmax(0,250px));gap:16px;width:100%;margin-top:10px;justify-content:center}
+.choice{display:grid;align-content:start;gap:4px;padding:20px 14px;border-radius:18px;border:3px solid var(--ink);text-decoration:none;box-shadow:5px 5px 0 var(--ink);transition:transform .15s,box-shadow .15s}
 .choice:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
 .choice b{font-family:var(--font-display),sans-serif;font-weight:400;font-size:38px;line-height:1.1}
 .choice span{font-size:16px}
+.choice.pre{background:var(--panel);color:var(--ink)}
 .choice.ielts{background:var(--ink);color:#fff}
 .choice.ielts b{color:var(--yellow)}
 .choice.jae{background:var(--orange);color:var(--ink)}
@@ -754,7 +755,8 @@ details.ladder{scroll-margin-top:calc(var(--head) + 12px)}
 @media (max-width:760px){.site{gap:10px;flex-wrap:nowrap}.brand img{height:48px}}
 @media (max-width:760px){.site .who .email{display:none}}
 @media (max-width:420px){.site .guest{display:none}}
-@media (max-width:520px){.welcome-choices{grid-template-columns:minmax(0,1fr);width:100%}}
+/* Three buttons need about 200px each, so they stack as soon as the row gets tighter than that. */
+@media (max-width:1000px){.welcome-choices{grid-template-columns:minmax(0,420px);grid-auto-rows:1fr}}
 @media (prefers-reduced-motion:reduce){.choice{transition:none}.choice:hover{transform:none}}
 .ielts-facts{margin-top:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,11em),1fr))}
 
