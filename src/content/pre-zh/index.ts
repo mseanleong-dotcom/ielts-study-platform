@@ -2,6 +2,7 @@ import type { PreUnit } from "../pre-ielts";
 import { CHOOSE } from "../pre-units/kit";
 import { FAMILY_ZH } from "./meet-my-family";
 import { MY_DAY_ZH } from "./my-day";
+import { FRIENDS_AND_FEELINGS_ZH } from "./friends-and-feelings";
 import { RULES_AT_SCHOOL_ZH } from "./rules-at-school";
 import { MY_ROOM_ZH } from "./my-room";
 import { WHAT_SHALL_WE_EAT_ZH } from "./what-shall-we-eat";
@@ -36,6 +37,7 @@ export const SHARED_ZH = {
   "Think about these questions, or ask a friend. Use any words you know.": "想一想這些問題，或者問問朋友。用你已經懂得的英文回答就可以了。",
   "Listen to each word and say it. Then read the example.": "聆聽每個生字，跟着讀出來，然後閱讀例句。",
   "Tap each word. Listen, say it, and look at the yellow letters: they all make the same sound.": "按一下每個生字，聆聽並跟着讀，同時留意黃色的字母：它們的讀音都相同。",
+  "Tap each one. Listen and say it, and look at the yellow letters.": "逐個按一下，聆聽並跟着讀，同時留意黃色的字母。",
   "Listen where there is a recording. Choose the best answer, then check it.": "如有錄音，請先聆聽。選出最合適的答案，然後按「Check」核對。",
   [CHOOSE]: "選出最合適的答案，然後按「Check」核對。如有需要，可按「Hint」看提示。",
   "Play each recording, then choose the right picture. You can listen as many times as you like.": "播放每段錄音，然後選出正確的圖片。你可以重複聆聽，次數不限。",
@@ -76,6 +78,7 @@ export const PRE_ZH: Record<string, ZhNotes> = {
   "you-are-invited": YOU_ARE_INVITED_ZH,
   "people-at-work": PEOPLE_AT_WORK_ZH,
   "our-green-weekend": OUR_GREEN_WEEKEND_ZH,
+  "friends-and-feelings": FRIENDS_AND_FEELINGS_ZH,
 };
 
 /** The English in a unit that needs Chinese when the unit has Chinese help. */
