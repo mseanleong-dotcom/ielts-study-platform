@@ -34,9 +34,9 @@ export function IeltsTiles() {
       href: "/vocabulary",
       step: "5",
       name: "Vocabulary",
-      blurb: "Topic word banks with Band 5 to 9 upgrades, collocations and a quiz.",
-      status: `${vocab.topics.done} of ${vocab.topics.total} topics done`,
-      ok: vocab.topics.done === vocab.topics.total,
+      blurb: "Topic word banks for Band 5 to 9, academic words and Listening spelling.",
+      status: `${vocab.sets.done} of ${vocab.sets.total} quizzes done`,
+      ok: vocab.sets.done === vocab.sets.total,
     },
     {
       href: "/grammar",

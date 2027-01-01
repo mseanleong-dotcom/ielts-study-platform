@@ -23,6 +23,7 @@ This is stage 1 (foundations) of the [product plan](https://claude.ai/artifact/D
 | AI feedback: shared Claude client and band rounding; Writing marking route | `src/lib/ai`, `src/lib/writing-feedback.ts`, `src/app/api/feedback/writing` |
 | Student profile: name, about me, target band, exam date, a photo shown in a site-chosen frame | `src/app/profile`, `src/components/Profile*.tsx`, `src/lib/profile.ts`, `supabase/migrations/0008_student_profiles.sql` |
 | Photo frames (swap in your own designs here) | `src/content/frames.ts`, `public/frames/` |
+| Academic words, and Listening spelling (words to hear and type) | `src/content/academic-words.ts`, `src/content/spelling.ts`, `src/components/WordSets.tsx` |
 | Personal progress dashboard: band history per skill, lessons completed, vocabulary | `src/components/ProgressDashboard.tsx`, `src/lib/dashboard.ts` |
 | Pre-IELTS path for teens (A2 to B1): units, steps and pictures. Original content; no score | `src/content/pre-ielts.ts`, `src/content/sounds.ts`, `src/content/pictures.tsx`, `src/content/scenes.tsx`, `src/components/PreIelts.tsx`, `src/app/pre-ielts` |
 | Database schema with row-level security | `supabase/migrations/0001_init.sql` |

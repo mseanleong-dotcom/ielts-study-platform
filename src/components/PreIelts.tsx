@@ -1,12 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-import { recordingFor } from "@/content/audio";
+import { useState } from "react";
 import { PRE_GRAMMAR } from "@/content/pre-grammar";
 import { itemSegment, modelSegmentId, PRE_UNITS, preKey, preSet, setSegmentId, type PreProduce, type PreSetId, type PreUnit, type Timeline } from "@/content/pre-ielts";
 import { Scene } from "@/content/scenes";
-import { CONSONANTS, plainWord, VOWELS, wordParts, wordSegment, type Sound } from "@/content/sounds";
+import { hasRecording, SayButton, useWordPlayer } from "./WordPlayer";
+import { CONSONANTS, plainWord, VOWELS, wordParts, type Sound } from "@/content/sounds";
 import { levelAdvice, levelOf, levelUnits, nextPreUnit, PRE_LEVELS, PRE_SKILLS, PRE_STEPS, preLevelHref, preSetProgress, preStepHref, preSummary, preUnitProgress, skillTitle } from "@/lib/pre-ielts";
 import { EMPTY_LESSON, recordLevelCheck, useProgress, type ProgressState } from "@/lib/progress";
 import { useCheckLevel } from "@/lib/pre-check";
@@ -96,33 +96,6 @@ export function PreSkillUnits({ skill }: { skill: (typeof PRE_SKILLS)[number]["i
       </ol>
     </section>
   ));
-}
-
-const hasRecording = (word: string) => Boolean(recordingFor(wordSegment(word)));
-
-/** Plays one word at a time. */
-function useWordPlayer() {
-  const audio = useRef<HTMLAudioElement | null>(null);
-  const [playing, setPlaying] = useState<string | null>(null);
-  useEffect(() => () => audio.current?.pause(), []);
-
-  async function play(word: string) {
-    const rec = recordingFor(wordSegment(word));
-    if (!rec) return;
-    audio.current?.pause();
-    const a = new Audio(rec.src);
-    audio.current = a;
-    // A newer word may have started by the time this one ends.
-    const done = () => audio.current === a && setPlaying(null);
-    a.onended = done;
-    setPlaying(word);
-    try {
-      await a.play();
-    } catch {
-      done();
-    }
-  }
-  return { playing, play };
 }
 
 /** A word with the letters that make the sound picked out. */
@@ -238,9 +211,7 @@ function WordsStep({ unit }: { unit: PreUnit }) {
           {unit.words.map((w) => (
             <li key={w.word}>
               {hasRecording(w.word) && (
-                <button type="button" className={`say ${player.playing === w.word ? "on" : ""}`} aria-label={`Listen to ${w.word}`} onClick={() => void player.play(w.word)}>
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" /><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
-                </button>
+                <SayButton label={`Listen to ${w.word}`} on={player.playing === w.word} onClick={() => void player.play(w.word)} />
               )}
               <div>
                 <b>{w.word}</b>

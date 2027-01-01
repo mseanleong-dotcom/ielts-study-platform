@@ -1,0 +1,197 @@
+"use client";
+
+import Link from "next/link";
+import { useState, type ReactNode } from "react";
+import { ACADEMIC_SETS, academicQuizKey } from "@/content/academic-words";
+import { SPELLING_SETS, spellingItems, spellingKey } from "@/content/spelling";
+import type { DrillItem } from "@/content/types";
+import { EMPTY_LESSON, lessonStatus, recordLevelCheck, restartLevel, useProgress } from "@/lib/progress";
+import { DrillSet, type DrillSetProps } from "./LevelPractice";
+import { SayButton, useWordPlayer } from "./WordPlayer";
+
+type SetInfo = { key: string; name: string; length: number };
+
+const ACADEMIC_INFO: SetInfo[] = ACADEMIC_SETS.map((s) => ({ key: academicQuizKey(s.slug), name: s.name, length: s.quiz.length }));
+const SPELLING_INFO: SetInfo[] = SPELLING_SETS.map((s) => ({ key: spellingKey(s.slug), name: s.name, length: s.words.length }));
+
+function PartCard({ href, step, name, chip, what, sets }: { href: string; step: string; name: string; chip: string; what: string; sets: SetInfo[] }) {
+  const levels = useProgress().levels;
+  const done = sets.filter((s) => lessonStatus(levels?.[s.key], s.length).practised).length;
+  return (
+    <li>
+      <Link href={href} className="pathcard">
+        <span className="step">{step}</span>
+        <span>
+          <span className="nm">{name}<span className="lvl-chip">{chip}</span></span>
+          <span className={`st ${done === sets.length ? "ok" : ""}`}>{what} · {done} of {sets.length} sets done</span>
+        </span>
+      </Link>
+    </li>
+  );
+}
+
+const academicCount = ACADEMIC_SETS.reduce((n, s) => n + s.words.length, 0);
+const spellingCount = SPELLING_SETS.reduce((n, s) => n + s.words.length, 0);
+
+const spellingCard = (
+  <PartCard href="/vocabulary/listening-spelling" step="✎" name="Listening spelling" chip="Listening" what={`Hear and type ${spellingCount} words`} sets={SPELLING_INFO} />
+);
+
+/** The two parts of the Vocabulary section that are not tied to a topic. */
+export function VocabParts() {
+  return (
+    <ul className="path">
+      <PartCard href="/vocabulary/academic-words" step="A" name="Academic words" chip="All papers" what={`${academicCount} words with phrases and quizzes`} sets={ACADEMIC_INFO} />
+      {spellingCard}
+    </ul>
+  );
+}
+
+/** The link to spelling practice on the Listening page. */
+export function SpellingCard() {
+  return <ul className="path">{spellingCard}</ul>;
+}
+
+function SetTabs({ sets, active, onChoose }: { sets: SetInfo[]; active: number; onChoose: (i: number) => void }) {
+  const levels = useProgress().levels;
+  return (
+    <div className="settabs" role="group" aria-label="Choose a set">
+      {sets.map((s, i) => (
+        <button key={s.key} type="button" className="btn sm" aria-pressed={i === active} onClick={() => onChoose(i)}>
+          {s.name}
+          {lessonStatus(levels?.[s.key], s.length).practised && <span aria-label="done"> ✓</span>}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/** One checked set, its result, and the way on. */
+function PracticeSet({ info, items, next, onNext, ...drill }: {
+  info: SetInfo;
+  items: DrillItem[];
+  next: SetInfo;
+  onNext: () => void;
+} & Pick<DrillSetProps, "type" | "instructions" | "itemLead" | "retryText">) {
+  const progress = useProgress().levels?.[info.key] ?? EMPTY_LESSON;
+  const done = Object.keys(progress.ok).length;
+  const first = Object.values(progress.first).filter(Boolean).length;
+  const finished = done >= items.length;
+  return (
+    <>
+      <DrillSet
+        {...drill}
+        key={`${info.key}:${progress.round ?? 0}`}
+        id={info.key}
+        items={items}
+        progress={progress}
+        record={(i, v, ok) => recordLevelCheck(info.key, i, v, ok)}
+      />
+      <p className={`status ${finished && first / items.length >= 0.75 ? "ok" : ""}`}>
+        {!done ? `${items.length} questions · not started` : finished ? `${first} of ${items.length} right first time.` : `${done} of ${items.length} done`}
+      </p>
+      <div className="row start">
+        {Object.keys(progress.tries).length > 0 && <button type="button" className="btn" onClick={() => restartLevel(info.key)}>Start this set again</button>}
+        <button type="button" className="btn primary" onClick={onNext}>Next set: {next.name}</button>
+      </div>
+    </>
+  );
+}
+
+function Page({ title, blurb, sets, children }: { title: string; blurb: string; sets: SetInfo[]; children: (active: number, next: number, go: (i: number) => void) => ReactNode }) {
+  const [active, setActive] = useState(0);
+  const next = (active + 1) % sets.length;
+  function go(i: number) {
+    setActive(i);
+    document.getElementById("sets")?.scrollIntoView();
+  }
+  return (
+    <article className="lesson vocab">
+      <p className="crumb"><Link href="/ielts">IELTS</Link> · <Link href="/vocabulary">Vocabulary</Link></p>
+      <h1>{title}</h1>
+      <p className="muted">{blurb}</p>
+      <div id="sets"><SetTabs sets={sets} active={active} onChoose={setActive} /></div>
+      {children(active, next, go)}
+    </article>
+  );
+}
+
+/** Academic words: meanings, phrases and word families, then a quiz, one set at a time. */
+export function AcademicWordsView() {
+  return (
+    <Page
+      title="Academic words"
+      blurb="These words are not about one topic. They appear in Reading passages, in lectures and in good essays on any subject. Learn each one in a phrase, and use only the words you are sure of."
+      sets={ACADEMIC_INFO}
+    >
+      {(active, next, go) => {
+        const set = ACADEMIC_SETS[active];
+        return (
+          <>
+            <section>
+              <h2>{set.name}</h2>
+              <p className="ins">{set.blurb}</p>
+              <ul className="vcoll">
+                {set.words.map((w) => (
+                  <li key={w.word}>
+                    <b>{w.word}</b>
+                    <span className="vtag">{w.pos}</span>
+                    <span className="awmean">{w.meaning}</span>
+                    <span className="muted">{w.phrases.map((p) => `“${p}”`).join(" · ")}</span>
+                    <span className="muted"><b>Word family:</b> {w.family}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+            <section className="levels">
+              <h2>Quick quiz</h2>
+              <PracticeSet
+                info={ACADEMIC_INFO[active]}
+                items={set.quiz}
+                type="multiple_choice"
+                instructions="Choose the best answer, then check it. Use the hint if you are stuck."
+                next={ACADEMIC_INFO[next]}
+                onNext={() => go(next)}
+              />
+            </section>
+          </>
+        );
+      }}
+    </Page>
+  );
+}
+
+/** Listening spelling: hear a word, type it, check it. */
+export function SpellingView() {
+  const player = useWordPlayer();
+  return (
+    <Page
+      title="Listening spelling"
+      blurb="In the Listening test, a word spelt wrongly is marked wrong. Press the yellow button to hear a word, then type it. Play it as many times as you like."
+      sets={SPELLING_INFO}
+    >
+      {(active, next, go) => {
+        const set = SPELLING_SETS[active];
+        return (
+          <section className="levels">
+            <h2>{set.name}</h2>
+            <p className="ins">{set.blurb} British and American spellings are both accepted, and capital letters do not change your result here.</p>
+            <PracticeSet
+              info={SPELLING_INFO[active]}
+              items={spellingItems(set)}
+              type="l_short_answer"
+              instructions="Listen, type the word, then check it. After two tries you will see the answer and a way to remember it."
+              retryText="Not quite. Listen again, or use the hint."
+              itemLead={(i) => {
+                const word = set.words[i].word;
+                return <SayButton label={`Play word ${i + 1}`} on={player.playing === word} onClick={() => void player.play(word)} />;
+              }}
+              next={SPELLING_INFO[next]}
+              onNext={() => go(next)}
+            />
+          </section>
+        );
+      }}
+    </Page>
+  );
+}

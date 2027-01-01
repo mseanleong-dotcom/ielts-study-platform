@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LessonList, RecentResults } from "@/components/LessonList";
+import { SpellingCard } from "@/components/WordSets";
 import { ListeningTestList } from "@/components/TestLists";
 
 export const metadata = { title: "Listening · Mr Seanie" };
@@ -25,6 +26,11 @@ export default function ListeningHome() {
         <h2>Listening lessons</h2>
         <p className="muted">Recordings are read aloud, so turn your sound on. Each lesson lets you replay and read the transcript.</p>
         <LessonList skill="listening" />
+      </section>
+      <section>
+        <h2>Spelling practice</h2>
+        <p className="muted">A word spelt wrongly is marked wrong. Hear everyday words such as days, places and jobs, and type them.</p>
+        <SpellingCard />
       </section>
       <section>
         <h2>Listening tests</h2>
