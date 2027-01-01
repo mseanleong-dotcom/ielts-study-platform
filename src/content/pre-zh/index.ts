@@ -22,6 +22,14 @@ import { SMALL_STEPS_BIG_CHANGE_ZH } from "./small-steps-big-change";
 import { IN_THE_NEWS_ZH } from "./in-the-news";
 import { WORKING_IT_OUT_TOGETHER_ZH } from "./working-it-out-together";
 import { MY_FUTURE_JOB_ZH } from "./my-future-job";
+import { FROM_SENTENCES_TO_A_PARAGRAPH_ZH } from "./from-sentences-to-a-paragraph";
+import { WHAT_DO_YOU_THINK_ZH } from "./what-do-you-think";
+import { READING_A_SIMPLE_CHART_ZH } from "./reading-a-simple-chart";
+import { TWO_CHARTS_ONE_STORY_ZH } from "./two-charts-one-story";
+import { LONGER_PASSAGES_ZH } from "./longer-passages";
+import { TRUE_FALSE_OR_NOT_SAID_ZH } from "./true-false-or-not-said";
+import { LISTENING_TO_A_TALK_ZH } from "./listening-to-a-talk";
+import { SPEAK_FOR_A_MINUTE_ZH } from "./speak-for-a-minute";
 import { RULES_AT_SCHOOL_ZH } from "./rules-at-school";
 import { MY_ROOM_ZH } from "./my-room";
 import { WHAT_SHALL_WE_EAT_ZH } from "./what-shall-we-eat";
@@ -130,16 +138,27 @@ export const PRE_ZH: Record<string, ZhNotes> = {
   "in-the-news": IN_THE_NEWS_ZH,
   "working-it-out-together": WORKING_IT_OUT_TOGETHER_ZH,
   "my-future-job": MY_FUTURE_JOB_ZH,
+  "from-sentences-to-a-paragraph": FROM_SENTENCES_TO_A_PARAGRAPH_ZH,
+  "what-do-you-think": WHAT_DO_YOU_THINK_ZH,
+  "reading-a-simple-chart": READING_A_SIMPLE_CHART_ZH,
+  "two-charts-one-story": TWO_CHARTS_ONE_STORY_ZH,
+  "longer-passages": LONGER_PASSAGES_ZH,
+  "true-false-or-not-said": TRUE_FALSE_OR_NOT_SAID_ZH,
+  "listening-to-a-talk": LISTENING_TO_A_TALK_ZH,
+  "speak-for-a-minute": SPEAK_FOR_A_MINUTE_ZH,
 };
 
 /** The English in a unit that needs Chinese when the unit has Chinese help. */
 export function zhNeeded(unit: PreUnit): string[] {
   const { sounds: s, grammar: g } = unit;
   const sets = [s.practice, g.practice, unit.reading, unit.listening, unit.quiz];
+  const tasks = [unit.speaking.task, unit.writing.task, ...unit.writing.points];
+  // Bridge units have Chinese for the instructions only: rules and answers stay in English, as in IELTS.
+  if (unit.stage === 3) return [...sets.map((x) => x.instructions), ...tasks];
   return [
     s.how, s.watchOut, s.extra.rule, ...(s.more ? [s.more.rule] : []),
     g.title, ...g.points.flatMap((p) => [p.rule, ...(p.timelines ?? []).map((t) => t.note)]), ...g.mistakes.map((m) => m.why),
     ...sets.flatMap((x) => [x.instructions, ...x.items.map((it) => it.why)]),
-    unit.speaking.task, unit.writing.task, ...unit.writing.points,
+    ...tasks,
   ];
 }
