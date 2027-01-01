@@ -117,4 +117,60 @@ export const WHEN_THE_STORM_CAME_ZH: ZhNotes = {
     "going to 後面用動詞原形。",
   "Was going to tells you about a plan. Usually, it didn't happen.":
     "was going to 說的是計劃，通常沒有發生。",
+  "When the storm came":
+    "風暴來臨時",
+  "Talk about the weather, and about plans that had to change.":
+    "談論天氣，以及被迫改變的計劃。",
+  "Lovely day, isn't it?":
+    "天氣真好，對嗎？",
+  "Groups of consonants: blow and below":
+    "連在一起的子音：blow 和 below",
+  "Groups at the end":
+    "詞尾連在一起的子音",
+  "A plan in the past":
+    "過去的計劃",
+  "Compare it with the past simple":
+    "和簡單過去式比較",
+  "Give the reason":
+    "說明原因",
+  "The trip that didn't happen":
+    "沒有去成的旅行",
+  "Talk about a plan that changed":
+    "談論改變了的計劃",
+  "use 14 words about weather and danger":
+    "運用 14 個關於天氣和危險的生字",
+  "say groups of consonants, like the start of \"blow\"":
+    "讀出連在一起的子音，例如 blow 的開頭",
+  "use was going to for plans that changed":
+    "用 was going to 說改變了的計劃",
+  "understand a story about a cancelled trip":
+    "看懂一個關於旅行取消的故事",
+  "talk about a plan that changed, and write a 100-word story":
+    "談論改變了的計劃，並寫一個 100 字的故事",
+  "British people often talk about the weather with people they don't know. It's a friendly way to begin a conversation. If someone says, \"Lovely day, isn't it?\", you don't have to give a long answer. Just agree: \"Yes, it's beautiful!\" or \"Yes, much better than yesterday.\"":
+    "英國人常常和不認識的人談論天氣，這是友善地展開對話的方法。如果有人說 Lovely day, isn't it?，你不用回答很多，表示同意就可以了：Yes, it's beautiful! 或 Yes, much better than yesterday.",
+  "He uses were going to for the plan, and the past simple for what happened.":
+    "說計劃用 were going to，說真正發生的事用簡單過去式。",
+  "But then shows the moment when the plan changed.":
+    "but then 表示計劃改變的那一刻。",
+  "He says how he felt at the beginning and at the end.":
+    "他說出開始時和結束時的感受。",
+  "The story begins with the sentence from the task.":
+    "故事以題目指定的句子開頭。",
+  "Suddenly, while and as soon as make the story exciting.":
+    "suddenly、while 和 as soon as 令故事更刺激。",
+  "Were going to appears again near the end, for a plan that changed.":
+    "接近結尾時再次用了 were going to，說明另一個改變了的計劃。",
+  "I explained the plan with was or were going to.":
+    "我用 was 或 were going to 說明了計劃。",
+  "I said what changed it.":
+    "我說明了計劃改變的原因。",
+  "I said what happened instead.":
+    "我說明了結果發生了甚麼事。",
+  "I began with the sentence.":
+    "我以指定的句子開頭。",
+  "My story has a beginning, a middle and an end.":
+    "我的故事有開頭、中段和結尾。",
+  "I used was or were going to.":
+    "我用了 was 或 were going to。",
 };

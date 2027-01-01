@@ -121,4 +121,62 @@ export const I_DONT_FEEL_WELL_ZH: ZhNotes = {
     "don't need to 表示沒有必要。",
   "We say lie down.":
     "躺下用 lie down。",
+  "I don't feel well":
+    "我不舒服",
+  "Health and medicine":
+    "健康與醫療",
+  "Say what is wrong, and say what you need to do.":
+    "說出哪裏不舒服，以及需要做甚麼。",
+  "What's the matter?":
+    "怎麼了？",
+  "One sound, four spellings: /k/":
+    "一個音，四種串法：/k/",
+  "Need to":
+    "need to（需要）",
+  "Don't need to":
+    "don't need to（不需要）",
+  "Needn't":
+    "needn't（不必）",
+  "Needn't or mustn't?":
+    "needn't 還是 mustn't？",
+  "An advice page":
+    "健康建議",
+  "A visit to the school nurse":
+    "看校護",
+  "Talk to a friend who feels ill":
+    "和不舒服的朋友談話",
+  "Write a message about missing class":
+    "寫訊息說明缺課原因",
+  "say and spell the sound in \"head\"":
+    "讀出並拼寫 head 裏的音",
+  "use need to, don't need to and needn't":
+    "運用 need to、don't need to 和 needn't",
+  "choose the missing words in an advice page":
+    "為健康建議選出缺少的字",
+  "understand a visit to the school nurse":
+    "聽懂學生看校護的對話",
+  "talk about health, and write a message about missing class":
+    "談論健康，並寫訊息說明缺課原因",
+  "When someone looks ill, ask: \"What's the matter?\" or \"Are you OK?\" You can answer: \"I don't feel well\" or \"I have a headache.\" Then your friend can say something kind: \"Oh no! I hope you feel better soon.\" You can write \"Get well soon!\" on a card.":
+    "看到別人好像不舒服，可以問：What's the matter? 或 Are you OK? 對方可以回答：I don't feel well 或 I have a headache. 然後你可以說句關心的話：Oh no! I hope you feel better soon. 慰問卡上可以寫 Get well soon!",
+  "Ruth asks questions before she gives advice.":
+    "Ruth 先提問，然後才提出建議。",
+  "They use need to, don't need to and needn't.":
+    "他們用了 need to、don't need to 和 needn't。",
+  "Ruth finishes with kind words.":
+    "Ruth 最後說了關心的話。",
+  "Pablo writes about all three points.":
+    "Pablo 寫齊了全部三點。",
+  "He asks politely with could you.":
+    "他用 could you 有禮貌地請求。",
+  "I asked what the matter was.":
+    "我問了對方怎麼了。",
+  "I named the problem: a headache, a cold, my foot hurts.":
+    "我說出了問題：a headache、a cold、my foot hurts。",
+  "I used need to or needn't.":
+    "我用了 need to 或 needn't。",
+  "I said something kind.":
+    "我說了關心的話。",
+  "I used need to + verb.":
+    "我用了 need to + 動詞。",
 };

@@ -117,4 +117,66 @@ export const A_TRIP_TO_REMEMBER_ZH: ZhNotes = {
     "中途發生的短事情，用簡單過去式。",
   "Were + -ing for the long thing, and the past simple for the short thing.":
     "較長的事情用 were + -ing，短的事情用簡單過去式。",
+  "A trip to remember":
+    "難忘的旅程",
+  "Talk about trips, and tell a story about the past.":
+    "談論旅行，並說一個過去的故事。",
+  "Travel, trip or journey?":
+    "travel、trip 還是 journey？",
+  "A sound for tourists: /ʊə/":
+    "tourist 裏的音：/ʊə/",
+  "Letters you do not say":
+    "不發音的字母",
+  "Past continuous: in the middle of something":
+    "過去進行式：事情正在進行",
+  "Two things together":
+    "兩件事一起發生",
+  "One thing after another":
+    "一件事接着另一件事",
+  "When and while":
+    "when 和 while",
+  "A travel blog":
+    "旅遊網誌",
+  "A boat tour":
+    "乘船觀光",
+  "Talk about a trip":
+    "談論一次旅行",
+  "use 14 words about travel":
+    "運用 14 個關於旅行的生字",
+  "say and spell the sound in \"map\", and find silent letters":
+    "讀出並拼寫 map 裏的音，以及找出不發音的字母",
+  "use the past simple and the past continuous together":
+    "一起運用簡單過去式和過去進行式",
+  "fill the gaps in a travel blog with one word":
+    "在旅遊網誌的每個空格填寫一個字",
+  "complete notes about a tour":
+    "完成關於觀光團的筆記",
+  "talk about a trip, and write a story from three pictures":
+    "談論一次旅行，並看三張圖片寫故事",
+  "These words are easy to mix up. A trip is a visit, there and back: a school trip. A journey is the time when you are moving: a long journey by bus. Travel is usually a verb: I love travelling. So we don't say \"I had a nice travel\". We say \"I had a nice trip\"!":
+    "這幾個字很容易混淆。trip 是去了再回來的旅程：a school trip。journey 是在路上移動的那段時間：a long journey by bus。travel 通常是動詞：I love travelling. 所以不說 I had a nice travel，要說 I had a nice trip！",
+  "The student uses the past simple for the main events: went, took, slept.":
+    "主要事件，這個學生用了簡單過去式：went、took、slept。",
+  "The student uses the past continuous for the long thing: we were sleeping when …":
+    "持續較長的事，這個學生用了過去進行式：we were sleeping when …",
+  "The last answer is a story with a surprise.":
+    "最後的答案是一個有驚喜的故事。",
+  "The story starts with the long thing: She was reading.":
+    "故事以持續較長的事開始：She was reading.",
+  "Then the short things happen: the wind took, it flew, a dog swam.":
+    "接着發生短的動作：the wind took、it flew、a dog swam。",
+  "The last sentence says how Emma felt.":
+    "最後一句說出 Emma 的感受。",
+  "I used was or were + -ing one time.":
+    "我用了一次 was 或 were + -ing。",
+  "I said how I travelled.":
+    "我說明了乘坐甚麼交通工具。",
+  "I told a short story.":
+    "我說了一個小故事。",
+  "I used the past simple for the main events.":
+    "主要事件，我用了簡單過去式。",
+  "I used was + -ing with when.":
+    "我用了 was + -ing，並配合 when。",
+  "I said how the story finished.":
+    "我說明了故事怎樣結束。",
 };

@@ -113,4 +113,68 @@ export const HOW_DO_YOU_FEEL_ZH: ZhNotes = {
     "說明事物令人有甚麼感受，用 -ing：an amazing goal。",
   "Because comes before the reason: my cat was sick.":
     "because 放在原因前面：my cat was sick。",
+  "How do you feel?":
+    "你感覺怎樣？",
+  "Feelings, opinions and experiences":
+    "感受、意見與經歷",
+  "Say how you feel and why, and talk about a time you felt proud.":
+    "說出你的感受和原因，並談論一次感到自豪的經歷。",
+  "\"How are you?\" \"Not bad!\"":
+    "How are you? 可以回答 Not bad!",
+  "The strong part of feeling words":
+    "感受生字的重讀部分",
+  "-ed: how a person feels":
+    "-ed：人的感受",
+  "-ing: what makes the feeling":
+    "-ing：令人有這種感受的東西",
+  "Learn them in pairs":
+    "一對一對地學",
+  "Because and so":
+    "because 和 so",
+  "Three diary pages":
+    "三篇日記",
+  "How do they feel?":
+    "他們感覺怎樣？",
+  "Talk about a time you felt proud":
+    "談論一次感到自豪的經歷",
+  "Write a diary page":
+    "寫一篇日記",
+  "use 14 words about feelings":
+    "運用 14 個關於感受的生字",
+  "say and spell the sound in \"hear\", and find the strong part of a word":
+    "讀出並拼寫 hear 裏的音，以及找出字裏要重讀的部分",
+  "use -ed and -ing adjectives, because and so":
+    "運用 -ed 和 -ing 形容詞、because 和 so",
+  "match questions to three diary pages":
+    "為三篇日記配對問題",
+  "understand how people feel in short recordings":
+    "從短錄音聽懂別人的感受",
+  "talk about a time you felt proud, and write about your day":
+    "談論一次感到自豪的經歷，並寫寫你的一天",
+  "When English speakers ask \"How are you?\", they often just mean hello. They do not want a long story! Say \"Fine, thanks. And you?\" or \"Not bad, thanks.\" Not bad is a nice answer: it means \"quite good\". If a friend asks \"Are you OK?\" and looks at you with a kind face, then you can tell the long story.":
+    "說英文的人問 How are you? 時，往往只是打招呼，不是想聽很長的故事！可以回答 Fine, thanks. And you? 或 Not bad, thanks. Not bad 是很好的答案，意思是「不錯」。如果朋友問 Are you OK? 並關心地看着你，你就可以詳細說出來。",
+  "The student says when it was in the first sentence.":
+    "這個學生在第一句就說明時間。",
+  "She uses at first and in the end to tell the story.":
+    "她用 at first 和 in the end 來說故事。",
+  "She uses different feelings: excited, tired, proud.":
+    "她用了不同的感受：excited、tired、proud。",
+  "The first sentence says what kind of day it was.":
+    "第一句說出那是怎樣的一天。",
+  "It has two feelings: nervous and proud.":
+    "當中有兩種感受：nervous 和 proud。",
+  "It uses because for the reason and so for the result.":
+    "原因用 because，結果用 so。",
+  "I said when it was.":
+    "我說明了時間。",
+  "I used two or more feeling words.":
+    "我用了兩個或以上關於感受的字。",
+  "I used because to give a reason.":
+    "我用 because 說明原因。",
+  "I used because or so.":
+    "我用了 because 或 so。",
+  "I used -ed and -ing adjectives in the right way.":
+    "我正確運用了 -ed 和 -ing 形容詞。",
+  "I checked my verbs. Are they in the past?":
+    "我檢查了動詞：它們是過去式嗎？",
 };

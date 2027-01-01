@@ -113,4 +113,66 @@ export const READY_TO_TRAVEL_ZH: ZhNotes = {
     "abroad 前面不加 to 或 in。",
   "Use will when you decide at the moment of speaking.":
     "說話那一刻才決定的事，用 will。",
+  "Ready to travel":
+    "準備出發",
+  "Plan a trip, and talk about the future in four different ways.":
+    "計劃旅程，並用四種方法談論將來。",
+  "The first floor":
+    "first floor 是哪一層？",
+  "Going to in fast speech":
+    "說話快時的 going to",
+  "The small sound of will":
+    "will 的輕音",
+  "Going to: plans, and things we can see coming":
+    "going to：計劃，以及看得出將會發生的事",
+  "Present continuous: arrangements":
+    "現在進行式：已安排好的事",
+  "Will: decisions now, offers and predictions":
+    "will：現在才決定、主動幫忙和預測",
+  "Present simple: timetables":
+    "簡單現在式：時間表",
+  "The right trip for everyone":
+    "適合每個人的行程",
+  "Talk about your travel plans":
+    "談論你的旅行計劃",
+  "use 14 words about travelling abroad":
+    "運用 14 個關於到外國旅行的生字",
+  "understand \"going to\" in fast speech":
+    "聽懂說話快時的 going to",
+  "choose the right future form":
+    "選出正確的將來形式",
+  "match travellers to trips":
+    "為旅客配對行程",
+  "choose the right picture for short recordings":
+    "為短錄音選出正確的圖片",
+  "talk about your travel plans, and reply to an email":
+    "談論你的旅行計劃，並回覆電郵",
+  "Be careful with hotel lifts! In Britain, the floor at street level is the ground floor, and the first floor is one floor up. In the United States, the first floor is at street level. If your room is on the second floor, ask yourself: which country am I in?":
+    "乘搭酒店升降機時要小心！在英國，地面那層是 ground floor，再上一層是 first floor。在美國，地面那層就是 first floor。如果你的房間在 second floor，先問問自己：我在哪個國家？",
+  "She uses the present continuous for things that are booked: we're flying, we're staying.":
+    "已經訂好的事，她用了現在進行式：we're flying、we're staying。",
+  "She uses going to for plans, and will for what she thinks.":
+    "說計劃用 going to，說自己的看法用 will。",
+  "Leaves is in the present simple, because it is a timetable.":
+    "leaves 是簡單現在式，因為說的是時間表。",
+  "Mei answers all of Zoe's questions.":
+    "Mei 回答了 Zoe 的全部問題。",
+  "She uses three future forms: we're visiting, I'm going to teach, I'll lend.":
+    "她用了三種將來形式：we're visiting、I'm going to teach、I'll lend。",
+  "She gives a reason for her advice about packing.":
+    "她為收拾行李的建議說明了原因。",
+  "I said where, when and who with.":
+    "我說明了地點、時間和同行的人。",
+  "I used the present continuous for arrangements.":
+    "說已安排好的事，我用了現在進行式。",
+  "I used going to for my plans.":
+    "說我的計劃，我用了 going to。",
+  "I used will for what I think.":
+    "說我的看法，我用了 will。",
+  "I answered all of Zoe's questions.":
+    "我回答了 Zoe 的全部問題。",
+  "I used going to and the present continuous for plans.":
+    "說計劃時，我用了 going to 和現在進行式。",
+  "I used will for offers or predictions.":
+    "主動幫忙或預測時，我用了 will。",
 };

@@ -1,5 +1,6 @@
 import type { PreUnit } from "../pre-ielts";
 import { CHOOSE } from "../pre-units/kit";
+import { PAGE_ZH } from "./pages";
 import { FAMILY_ZH } from "./meet-my-family";
 import { MY_DAY_ZH } from "./my-day";
 import { FRIENDS_AND_FEELINGS_ZH } from "./friends-and-feelings";
@@ -53,12 +54,13 @@ import { OUR_GREEN_WEEKEND_ZH } from "./our-green-weekend";
  * Chinese help for Pre-IELTS, by the exact English it explains.
  *
  * Chinese says what to do and explains rules. English stays the language students learn and are tested in, so these
- * stay in English only: texts, recordings, examples, questions, options, hints, word meanings and model answers.
+ * stay in English only: texts, recordings, examples, questions, options, hints, word meanings, useful phrases and model answers.
+ * Titles, instructions and explanations all have Chinese.
  * Write standard written Chinese (書面語) with Hong Kong and Macau wording, and keep English words in English.
  */
 export type ZhNotes = Record<string, string>;
 
-/** Instructions that are the same in many units. */
+/** Instructions and notes that are the same in many units. */
 export const SHARED_ZH = {
   "There are 8 steps. You do not have to finish them in one day: two or three short visits work well.": "這個單元有 8 個步驟，不必在一天內完成，分兩三次短時間學習，效果也很好。",
   "Think about these questions, or ask a friend. Use any words you know.": "想一想這些問題，或者問問朋友。用你已經懂得的英文回答就可以了。",
@@ -96,9 +98,86 @@ export const SHARED_ZH = {
   "give your article a title": "為文章寫一個標題",
   "Learn the grammar step by step, in the order of the units. Do the unit's words first if the topic is new.": "按單元的次序，逐步學習文法。如果題目對你來說是新的，先學習該單元的生字。",
   "Revise one grammar topic at a time. Open a point to see the rules, examples and common mistakes, then practise it in its unit.": "每次溫習一個文法題目。按開一項，看看規則、例子和常見錯誤，然後到所屬單元練習。",
+  "Questions": "問句",
+  "Answer questions about yourself": "回答關於自己的問題",
+  "He gives a reason with because.": "他用 because 說明原因。",
+  "I answered in sentences, not single words.": "我用完整的句子回答，不是只說一個字。",
+  "I wrote about all three points.": "我寫齊了全部三點。",
+  "I wrote 25 words or more.": "我寫了最少 25 個字。",
+  "My question ends with a question mark.": "我的問句以問號結尾。",
+  "I started with Hi and finished with my name.": "我以 Hi 開頭，以自己的名字結尾。",
+  "He starts with Hi and ends with his name.": "他以 Hi 開頭，以自己的名字結尾。",
+  "I gave a reason with because.": "我用 because 說明原因。",
+  "I checked my capital letters and full stops.": "我檢查了大寫字母和句號。",
+  "House and home": "房屋與家居",
+  "Which floor?": "哪一層樓？",
+  "Negatives and questions": "否定句和問句",
+  "I said where things are.": "我說明了東西在哪裏。",
+  "Food and drink": "飲食",
+  "fill the gaps in an email with one word": "在電郵的每個空格填寫一個字",
+  "Clothes": "衣服",
+  "Should and shouldn't": "should 和 shouldn't",
+  "use 14 words about sport": "運用 14 個關於運動的生字",
+  "I gave a reason.": "我說明了原因。",
+  "use 14 words about health": "運用 14 個關於健康的生字",
+  "Weather": "天氣",
+  "Time words": "表示時間的字",
+  "Write a story from three pictures": "看三張圖片寫故事",
+  "I wrote about all three pictures.": "三張圖片的內容我都寫了。",
+  "I wrote 35 words or more.": "我寫了最少 35 個字。",
+  "I used the past simple.": "我用了簡單過去式。",
+  "Travel and holidays": "旅行與假期",
+  "Entertainment and media": "娛樂與媒體",
+  "I said two or three sentences each time.": "我每次都說了兩三句。",
+  "I wrote 30 words or more.": "我寫了最少 30 個字。",
+  "Work and jobs": "工作與職業",
+  "What do you do?": "What do you do? 是甚麼意思？",
+  "Where for places": "說地方用 where",
+  "The natural world": "大自然",
+  "I said how the people felt.": "我說出了人物的感受。",
+  "The strong part of long words": "長的字要重讀哪裏",
+  "Six short conversations": "六段短對話",
+  "understand the main idea of short conversations": "聽懂短對話的主要意思",
+  "I started and finished like a friend.": "我的開頭和結尾都像寫給朋友。",
+  "Choose the right picture": "選出正確的圖片",
+  "Describe a photo for one minute": "用一分鐘描述照片",
+  "I spoke for about one minute.": "我說了大約一分鐘。",
+  "I gave my article a title.": "我為文章寫了標題。",
+  "I answered all three questions.": "我回答了全部三條問題。",
+  "I wrote about 80 words.": "我寫了大約 80 個字。",
+  "I used three or more words from this unit.": "我用了這個單元的三個或以上的生字。",
+  "I answered every question in the email.": "我回答了電郵裏的每條問題。",
+  "I wrote about 100 words.": "我寫了大約 100 個字。",
+  "put missing sentences back into an article": "把缺少的句子放回文章裏",
+  "I asked my partner questions.": "我向同伴提問。",
+  "Write a story": "寫一個故事",
+  "I said how I felt.": "我說出了自己的感受。",
+  "I started with the right sentence.": "我以指定的句子開頭。",
+  "I used two or more words from this unit.": "我用了這個單元的兩個或以上的生字。",
+  "My story has a clear ending.": "我的故事有清楚的結局。",
+  "Choose the missing words": "選出缺少的字",
+  "Choose the best idea": "選出最好的主意",
+  "Reply to a friend's email": "回覆朋友的電郵",
+  "Each paragraph answers one question from the notice.": "每段回答告示裏的一條問題。",
+  "I gave reasons for my advice.": "我為建議說明了原因。",
+  "find the main idea in six short conversations": "找出六段短對話的主要意思",
+  "discuss ideas and choose one, and write a 100-word email": "討論主意並選出一個，再寫一封 100 字的電郵",
+  "I talked about all five ideas.": "我談論了全部五個主意。",
+  "I chose one idea at the end.": "我最後選了一個主意。",
+  "My article has a title.": "我的文章有標題。",
+  "fill the gaps in an article": "填寫文章的空格",
+  "The first sentence answers the question.": "第一句回答了問題。",
+  "I gave a reason and an example.": "我寫了原因和例子。",
+  "I wrote about 120 words.": "我寫了大約 120 個字。",
+  "I wrote one Overall sentence without numbers.": "我寫了一句沒有數字的 Overall 句子。",
+  "I wrote about 90 words.": "我寫了大約 90 個字。",
+  "I wrote about 110 words.": "我寫了大約 110 個字。",
+  "Read the meaning and choose the word. Try not to look at the list above. Use the hint if you are stuck.": "閱讀意思，然後選出正確的字。盡量不要看上面的生字表。如有需要，可按「Hint」看提示。",
+  "Listen, type the word, then check it. After two tries you will see the answer and a way to remember it.": "聆聽後輸入英文字，然後按「Check」核對。試兩次之後，就會看到答案和記住它的方法。",
+  "Not quite. Listen again, or use the hint.": "還未答對。再聽一次，或按「Hint」看提示。",
 } satisfies ZhNotes;
 
-/** Units that have Chinese help so far. */
+/** The Chinese of each unit. */
 export const PRE_ZH: Record<string, ZhNotes> = {
   "meet-my-family": FAMILY_ZH,
   "my-day": MY_DAY_ZH,
@@ -150,17 +229,32 @@ export const PRE_ZH: Record<string, ZhNotes> = {
   "speak-for-a-minute": SPEAK_FOR_A_MINUTE_ZH,
 };
 
-/** The English in a unit that needs Chinese when the unit has Chinese help. */
-export function zhNeeded(unit: PreUnit): string[] {
-  const { sounds: s, grammar: g } = unit;
-  const sets = [s.practice, g.practice, unit.reading, unit.listening, unit.quiz];
-  const tasks = [unit.speaking.task, unit.writing.task, ...unit.writing.points];
-  // Bridge units have Chinese for the instructions and the grammar title only: rules and answers stay in English, as in IELTS.
-  if (unit.stage === 3) return [g.title, ...sets.map((x) => x.instructions), ...tasks];
+/** The notes for one page: those of a unit, and those that any page can use. */
+export const zhNotes = (slug?: string): ZhNotes => ({ ...SHARED_ZH, ...PAGE_ZH, ...(slug ? PRE_ZH[slug] : {}) });
+
+/** Titles of a unit. Their Chinese always shows, at every level. */
+export function zhHeadings(unit: PreUnit): string[] {
+  const { sounds: s, grammar: g, focus: f } = unit;
   return [
+    unit.name, unit.topic, unit.summary, unit.realLife.title,
+    ...(s.title ? [s.title] : []), s.extra.title, ...(s.more ? [s.more.title] : []),
+    g.title, ...g.points.map((p) => p.name),
+    unit.reading.title, unit.listening.title, unit.speaking.title, unit.writing.title,
+    ...(f ? [f.title, ...f.steps.map((x) => x.name)] : []),
+  ];
+}
+
+/** The English in a unit that needs Chinese. */
+export function zhNeeded(unit: PreUnit): string[] {
+  const { sounds: s, grammar: g, speaking, writing, focus: f } = unit;
+  const sets = [s.practice, g.practice, unit.reading, unit.listening, unit.quiz];
+  return [
+    ...zhHeadings(unit),
+    ...unit.goals, unit.realLife.text, ...(f ? [f.text, ...f.steps.map((x) => x.text)] : []),
     s.how, s.watchOut, s.extra.rule, ...(s.more ? [s.more.rule] : []),
-    g.title, ...g.points.flatMap((p) => [p.rule, ...(p.timelines ?? []).map((t) => t.note)]), ...g.mistakes.map((m) => m.why),
+    ...g.points.flatMap((p) => [p.rule, ...(p.timelines ?? []).map((t) => t.note)]), ...g.mistakes.map((m) => m.why),
     ...sets.flatMap((x) => [x.instructions, ...x.items.map((it) => it.why)]),
-    ...tasks,
+    speaking.task, writing.task, ...writing.points,
+    ...speaking.modelNotes, ...writing.modelNotes, ...speaking.checklist, ...writing.checklist,
   ];
 }

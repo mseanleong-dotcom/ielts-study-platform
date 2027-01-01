@@ -115,4 +115,64 @@ export const A_STRANGE_EVENING_ZH: ZhNotes = {
     "until 說明動作在甚麼時候停止。",
   "Use the past simple for the short action in the middle.":
     "中途發生的短動作用簡單過去式。",
+  "A strange evening":
+    "奇怪的晚上",
+  "Experiences and stories":
+    "經歷與故事",
+  "Read, listen to and tell stories about surprising things.":
+    "閱讀、聆聽和講述令人驚訝的故事。",
+  "Once upon a time":
+    "很久很久以前",
+  "Past endings in a story":
+    "故事裏的過去式詞尾",
+  "Join -ed to the next word":
+    "把 -ed 和下一個字連起來讀",
+  "While + past continuous":
+    "while + 過去進行式",
+  "Two long actions together":
+    "兩個較長的動作同時進行",
+  "As soon as: straight after":
+    "as soon as：緊接着",
+  "Until: up to that time":
+    "until：直到那時",
+  "The light in the empty house":
+    "空屋裏的燈光",
+  "An interview with a young writer":
+    "訪問年輕作家",
+  "Tell a story about a strange evening":
+    "講述一個奇怪晚上的故事",
+  "use 14 words for telling a story":
+    "運用 14 個說故事用的生字",
+  "say -ed endings, and join them to the next word":
+    "讀出 -ed 詞尾，並和下一個字連起來",
+  "join past actions with while, until and as soon as":
+    "用 while、until 和 as soon as 連接過去的動作",
+  "put missing sentences back into a story":
+    "把缺少的句子放回故事裏",
+  "understand an interview with a young writer":
+    "聽懂年輕作家的訪問",
+  "tell a story out loud, and write a 100-word story":
+    "大聲說一個故事，並寫一個 100 字的故事",
+  "English stories for children often start with \"Once upon a time\" and finish with \"They all lived happily ever after\". Teenagers don't use these words in their own stories, except as a joke. Good first sentences go straight to the action: \"The lights went out at nine o'clock.\"":
+    "英文的兒童故事常常以 Once upon a time（很久很久以前）開頭，以 They all lived happily ever after（從此過着幸福快樂的生活）結尾。青少年寫自己的故事時不會這樣寫，除非是開玩笑。好的第一句會直接進入情節：The lights went out at nine o'clock.",
+  "He starts with when, where and what he was doing.":
+    "他開頭說明時間、地點和自己正在做甚麼。",
+  "He uses while, as soon as and until to join the actions.":
+    "他用 while、as soon as 和 until 連接動作。",
+  "He says how he felt, and he ends with a surprise.":
+    "他說出自己的感受，並以驚喜結尾。",
+  "The story continues with the same person: Lena and she.":
+    "故事繼續說同一個人：Lena 和 she。",
+  "While, as soon as and until join the actions.":
+    "while、as soon as 和 until 把動作連接起來。",
+  "The ending is a small surprise, and it goes back to the watch.":
+    "結局有一個小驚喜，並再次提到手錶。",
+  "I said when it was and what I was doing.":
+    "我說明了時間和我正在做甚麼。",
+  "I used while or as soon as.":
+    "我用了 while 或 as soon as。",
+  "I used the past simple and the past continuous.":
+    "我用了簡單過去式和過去進行式。",
+  "I used while, until or as soon as.":
+    "我用了 while、until 或 as soon as。",
 };

@@ -115,4 +115,60 @@ export const STAYING_IN_TOUCH_ZH: ZhNotes = {
     "buy 的過去分詞是 bought。",
   "We say make a mistake, not do a mistake.":
     "犯錯用 make a mistake，不能說 do a mistake。",
+  "Staying in touch":
+    "保持聯絡",
+  "Language and technology":
+    "語言與科技",
+  "Talk about phones, messages and learning languages, and say what you have just done.":
+    "談論電話、訊息和學習語言，並說出你剛剛做了甚麼。",
+  "Short messages":
+    "簡短的訊息",
+  "The sound in phone: /f/":
+    "phone 裏的音：/f/",
+  "Short or long? /ɒ/ and /ɔː/":
+    "短音還是長音？/ɒ/ 和 /ɔː/",
+  "Just: a very short time ago":
+    "just：剛剛",
+  "Already: it is done, maybe early":
+    "already：已經做了，可能比預期早",
+  "Yet: up to now":
+    "yet：直到現在",
+  "An email from a new friend":
+    "新朋友的電郵",
+  "A new language app":
+    "新的語言應用程式",
+  "Talk about phones and languages":
+    "談論電話和語言",
+  "Write a message to a pen friend":
+    "寫訊息給筆友",
+  "use 14 words about technology and language":
+    "運用 14 個關於科技和語言的生字",
+  "say and spell the sounds in \"message\" and \"phone\"":
+    "讀出並拼寫 message 和 phone 裏的音",
+  "use just, already and yet":
+    "運用 just、already 和 yet",
+  "complete notes about a language app":
+    "完成關於語言應用程式的筆記",
+  "talk about your phone, and write to a pen friend":
+    "談論你的電話，並寫訊息給筆友",
+  "In messages to friends, English speakers often write in a short way: \"u\" for you, \"thx\" for thanks, and \"c u l8r\" for see you later (say the 8!). It is fun with friends, but don't use it in an exam, in an email to a teacher or in your homework.":
+    "說英文的人寫訊息給朋友時，常常用縮寫：u 代表 you，thx 代表 thanks，c u l8r 代表 see you later（8 要讀出來！）。和朋友這樣寫很有趣，但考試、寫電郵給老師或做功課時不要用。",
+  "One answer has already, just and yet.":
+    "其中一個答案同時用了 already、just 和 yet。",
+  "The student adds a second fact with also or and.":
+    "這個學生用 also 或 and 多說一項資料。",
+  "She says how she learns words, with an example.":
+    "她說明怎樣學生字，並舉出例子。",
+  "Jun answers all three points.":
+    "Jun 回答了全部三點。",
+  "He uses already and yet in one sentence.":
+    "他在一句裏用了 already 和 yet。",
+  "His question is about Elena's language.":
+    "他問了關於 Elena 語言的問題。",
+  "I used already or just.":
+    "我用了 already 或 just。",
+  "I used yet with haven't.":
+    "我用了 yet，並配合 haven't。",
+  "I talked about languages.":
+    "我談論了語言。",
 };

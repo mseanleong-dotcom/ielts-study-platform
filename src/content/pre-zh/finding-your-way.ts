@@ -111,4 +111,68 @@ export const FINDING_YOUR_WAY_ZH: ZhNotes = {
     "經過一座建築物，用 walk past。",
   "Use don't + verb.":
     "叫人不要做，用 don't + 動詞。",
+  "Finding your way":
+    "找對方向",
+  "Places and buildings":
+    "地方與建築物",
+  "Read signs in town, and tell someone how to get there.":
+    "看懂街上的告示，並告訴別人怎樣去某個地方。",
+  "How do I ask?":
+    "怎樣問路？",
+  "Feel the air: /p/ and /b/":
+    "感受呼出的氣：/p/ 和 /b/",
+  "Prepositions of place":
+    "表示位置的介詞",
+  "In, on and at":
+    "in、on 和 at",
+  "Prepositions of movement":
+    "表示移動方向的介詞",
+  "Imperatives":
+    "祈使句",
+  "Signs and notices in town":
+    "市內的告示",
+  "Which way?":
+    "走哪條路？",
+  "Give directions to a visitor":
+    "為遊客指路",
+  "Tell a friend how to find you":
+    "告訴朋友怎樣找到你",
+  "use 14 words about places in a town":
+    "運用 14 個關於市內地方的生字",
+  "say and spell the sound in \"park\"":
+    "讀出並拼寫 park 裏的音",
+  "say where things are, and give instructions":
+    "說明東西在哪裏，並給予指示",
+  "understand signs and notices around town":
+    "看懂市內的告示",
+  "follow directions in a recording":
+    "聽錄音，跟着指示找路",
+  "give directions to a visitor":
+    "為遊客指路",
+  "When you stop someone in the street, start with \"Excuse me\". Then ask: \"Excuse me, how do I get to the museum?\" or \"Is there a bank near here?\" If you don't understand, say: \"Sorry, could you say that again, please?\" And always finish with \"Thank you\"!":
+    "在街上問路，先說 Excuse me，然後問：Excuse me, how do I get to the museum? 或 Is there a bank near here? 如果聽不明白，就說：Sorry, could you say that again, please? 最後一定要說 Thank you！",
+  "Every instruction starts with a verb: go, turn, walk.":
+    "每個指示都以動詞開頭：go、turn、walk。",
+  "The student gives one step at a time.":
+    "這個學生每次只說一個步驟。",
+  "The student says exactly where the museum is.":
+    "這個學生準確說出博物館的位置。",
+  "Tina writes about all three points.":
+    "Tina 寫齊了全部三點。",
+  "She uses the verb on its own: get off, go, turn.":
+    "她直接用動詞：get off、go、turn。",
+  "She names two places near her home.":
+    "她說出家附近的兩個地方。",
+  "I started my instructions with verbs.":
+    "我的指示以動詞開頭。",
+  "I used left, right or straight on.":
+    "我用了 left、right 或 straight on。",
+  "I named two places on the way.":
+    "我說出了途中的兩個地方。",
+  "I used next to, opposite, between or on the corner.":
+    "我用了 next to、opposite、between 或 on the corner。",
+  "My instructions start with verbs.":
+    "我的指示以動詞開頭。",
+  "I used next to, opposite, near or between.":
+    "我用了 next to、opposite、near 或 between。",
 };

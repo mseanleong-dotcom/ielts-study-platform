@@ -115,4 +115,58 @@ export const THEN_AND_NOW_ZH: ZhNotes = {
     "否定式是 didn't use to。",
   "Use the past simple for one action.":
     "一次完成的動作用簡單過去式。",
+  "Then and now":
+    "從前與現在",
+  "Talk about homes, and how life was different in the past.":
+    "談論家居，以及以前的生活有甚麼不同。",
+  "Used to: quick and quiet":
+    "used to：又快又輕",
+  "More small words that go weak":
+    "更多讀得輕的小字",
+  "Used to + verb":
+    "used to + 動詞",
+  "One time? Past simple":
+    "只發生過一次？用簡單過去式",
+  "Now":
+    "現在",
+  "Find a home for everyone":
+    "為每個人找一個家",
+  "Write an article about a home":
+    "寫一篇關於一個家的文章",
+  "use 14 words about homes and places to live":
+    "運用 14 個關於家居和住處的生字",
+  "say used to quickly and quietly":
+    "把 used to 讀得又快又輕",
+  "use used to for the past":
+    "用 used to 說過去的事",
+  "match people with the right home":
+    "為人們配對合適的房子",
+  "choose the right picture when you listen":
+    "聽錄音，選出正確的圖片",
+  "describe a photo for one minute, and write an article about a home":
+    "用一分鐘描述照片，並寫一篇關於一個家的文章",
+  "In Britain, you walk in from the street on the ground floor. The first floor is one floor up. In the United States, and in many other places, the first floor is the one at street level. So before you meet a friend on the \"first floor\", ask which one they mean!":
+    "在英國，從街上走進去的那層是 ground floor，再上一層才是 first floor。在美國和很多其他地方，地面那層就是 first floor。所以和朋友約在 first floor 見面之前，先問清楚是哪一層！",
+  "He starts with the whole photo, and then moves to the people and the small things.":
+    "他先說整張照片，然後說人物和細小的東西。",
+  "He says where things are: in the middle, on the right, by the wall.":
+    "他說明東西在哪裏：in the middle、on the right、by the wall。",
+  "He uses because and so to explain what he thinks.":
+    "他用 because 和 so 解釋自己的想法。",
+  "The title makes the reader interested.":
+    "標題引起讀者的興趣。",
+  "There are three short paragraphs: the place, the past, and now.":
+    "文章有三個短段落：那個地方、過去和現在。",
+  "Used to shows habits. The past simple describes the house.":
+    "used to 說明習慣，簡單過去式描述房子。",
+  "I said where things are in the photo.":
+    "我說明了東西在照片的哪個位置。",
+  "I used the present continuous for what people are doing.":
+    "說人們正在做甚麼，我用了現在進行式。",
+  "I used used to.":
+    "我用了 used to。",
+  "I gave a reason with because or so.":
+    "我用 because 或 so 說明原因。",
+  "I used used to for past habits.":
+    "說過去的習慣，我用了 used to。",
 };

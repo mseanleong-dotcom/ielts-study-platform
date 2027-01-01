@@ -103,4 +103,66 @@ export const THE_BIG_MATCH_ZH: ZhNotes = {
     "kit 是做某種運動所需的衣服和用品。",
   "Use such an before a vowel sound.":
     "在母音前面用 such an。",
+  "The big match":
+    "大比賽",
+  "Sport and free time":
+    "運動與空閒時間",
+  "Talk about teams, matches and results, and tell an exciting sports story.":
+    "談論球隊、比賽和賽果，並說一個刺激的運動故事。",
+  "Three nil":
+    "三比零",
+  "Short and long: spot and sport":
+    "短音和長音：spot 和 sport",
+  "Many spellings for the long sound":
+    "長音的多種串法",
+  "So + adjective or adverb + that":
+    "so + 形容詞或副詞 + that",
+  "Such + a + adjective + noun + that":
+    "such + a + 形容詞 + 名詞 + that",
+  "Such without a":
+    "不加 a 的 such",
+  "So many and so much":
+    "so many 和 so much",
+  "The team that never gave up":
+    "永不放棄的球隊",
+  "An interview with a team captain":
+    "訪問球隊隊長",
+  "Talk about an exciting match or competition":
+    "談論一場刺激的比賽",
+  "Write a sports story":
+    "寫一個運動故事",
+  "hear the difference between \"spot\" and \"sport\"":
+    "聽出 spot 和 sport 的分別",
+  "show results with so … that and such … that":
+    "用 so … that 和 such … that 說明結果",
+  "complete a text with one word in each gap":
+    "在文章的每個空格填寫一個字",
+  "understand an interview with a team captain":
+    "聽懂球隊隊長的訪問",
+  "talk about an exciting match, and write a 100-word story":
+    "談論一場刺激的比賽，並寫一個 100 字的故事",
+  "In football, British people don't usually say \"zero\" for the score. They say \"nil\": \"We won three nil.\" If both teams have the same score, they say \"all\": \"It was two all.\" In tennis, the word for zero is \"love\"!":
+    "說足球比數時，英國人通常不說 zero，而是說 nil：We won three nil. 兩隊分數相同，就說 all：It was two all. 在網球裏，零分是 love！",
+  "She says what the match was, when it was and why she was there.":
+    "她說明那是甚麼比賽、在甚麼時候，以及她為甚麼在場。",
+  "So … that and such … that make the story more exciting.":
+    "so … that 和 such … that 令故事更刺激。",
+  "She keeps the most exciting moment for the end.":
+    "她把最刺激的一刻留到最後。",
+  "The story starts with the sentence and explains it.":
+    "故事以指定的句子開頭，並加以解釋。",
+  "So … that and such … that show the results.":
+    "so … that 和 such … that 說明結果。",
+  "The ending is short and funny.":
+    "結局簡短有趣。",
+  "I said what the match was, and where.":
+    "我說明了那是甚麼比賽，以及在哪裏舉行。",
+  "I used so … that or such … that.":
+    "我用了 so … that 或 such … that。",
+  "I used the past simple for the story.":
+    "說故事時，我用了簡單過去式。",
+  "I said how it finished and how I felt.":
+    "我說明了比賽怎樣結束，以及我的感受。",
+  "I used so … that and such … that.":
+    "我用了 so … that 和 such … that。",
 };

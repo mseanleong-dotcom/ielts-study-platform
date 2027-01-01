@@ -115,4 +115,72 @@ export const CITY_ON_THE_MOVE_ZH: ZhNotes = {
     "先說東西，再說動詞：the shop closes。",
   "Without did, the verb shows the past: you bought.":
     "沒有了 did，就由動詞表示過去：you bought。",
+  "City on the move":
+    "流動的城市",
+  "Transport, places and buildings":
+    "交通、地方與建築物",
+  "Get around a busy city, and ask for information politely.":
+    "在繁忙的城市裏四處去，並有禮貌地查詢資料。",
+  "The Tube and the subway":
+    "the Tube 和 the subway",
+  "The strong first word: bus stop":
+    "重讀第一個字：bus stop",
+  "When the second word is strong, too":
+    "第二個字也要重讀的時候",
+  "Why we use them":
+    "為甚麼用間接問句",
+  "The order changes":
+    "次序會改變",
+  "No do, does or did":
+    "不用 do、does 或 did",
+  "Yes or no questions: if":
+    "答案是 yes 或 no 的問題：用 if",
+  "A new bus route":
+    "新的巴士路線",
+  "Compare two pictures of a city":
+    "比較兩張城市圖片",
+  "Write an email to ask for information":
+    "寫電郵查詢資料",
+  "use 14 words about transport and city places":
+    "運用 14 個關於交通和城市地方的生字",
+  "find the strong word in names like \"bus stop\"":
+    "找出 bus stop 這類名稱要重讀哪個字",
+  "ask polite, indirect questions":
+    "用間接問句有禮貌地提問",
+  "choose the right words for an article":
+    "為文章選出正確的字",
+  "complete notes about a new bus route":
+    "完成關於新巴士路線的筆記",
+  "compare two pictures of a city, and write a 100-word email":
+    "比較兩張城市圖片，並寫一封 100 字的電郵",
+  "Cities have different names for trains under the ground. London has the Underground, but everyone calls it the Tube. New York has the subway, and Paris has the Metro. Be careful with subway in Britain: there, it can be a path under a road for people who are walking!":
+    "不同城市的地下鐵路有不同名稱。倫敦的叫 the Underground，但人人都叫它 the Tube。紐約的叫 the subway，巴黎的叫 the Metro。在英國要小心 subway 這個字，它可以指行人隧道！",
+  "He starts with something that is the same in both pictures.":
+    "他先說兩張圖片的相同之處。",
+  "He uses in the first picture and in the second picture, so it is easy to follow.":
+    "他用了 in the first picture 和 in the second picture，所以很容易跟得上。",
+  "He uses an indirect question: I'd like to know where the bus stops.":
+    "他用了間接問句：I'd like to know where the bus stops.",
+  "Leo doesn't know the person's name, so he begins with Dear Sir or Madam and ends with Yours faithfully.":
+    "Leo 不知道對方的姓名，所以用 Dear Sir or Madam 開頭，用 Yours faithfully 結尾。",
+  "He uses four indirect questions, and the order is right in all of them.":
+    "他用了四個間接問句，次序全部正確。",
+  "He gives details that help the person to answer.":
+    "他提供了細節，方便對方回答。",
+  "I said what is the same.":
+    "我說出了相同的地方。",
+  "I said two or three things that are different.":
+    "我說出了兩三個不同的地方。",
+  "I used words to compare, such as more, cleaner or not as … as.":
+    "我用了比較的字，例如 more、cleaner 或 not as … as。",
+  "I gave my opinion with a reason.":
+    "我說出了意見和原因。",
+  "I said who I am and when I'm coming.":
+    "我說明了我是誰，以及幾時到。",
+  "I used three or more indirect questions.":
+    "我用了三個或以上的間接問句。",
+  "I checked the order of the words after the question word.":
+    "我檢查了疑問詞後面的次序。",
+  "I began and finished politely.":
+    "我的開頭和結尾都有禮貌。",
 };

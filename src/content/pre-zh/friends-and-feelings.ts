@@ -117,4 +117,66 @@ export const FRIENDS_AND_FEELINGS_ZH: ZhNotes = {
     "預期會發生、但還未發生的事，在否定句裏用 yet。",
   "Use the past simple with ago: we met.":
     "ago 要和簡單過去式一起用：we met。",
+  "Friends and feelings":
+    "朋友與感受",
+  "People and feelings":
+    "人物與感受",
+  "Describe the people you know, and say how long you have known them.":
+    "描述你認識的人，並說出認識了多久。",
+  "Sorry!":
+    "對不起！",
+  "Weak endings":
+    "讀得輕的詞尾",
+  "It started before and is still true":
+    "以前開始，現在仍然如此",
+  "For or since?":
+    "for 還是 since？",
+  "Not yet":
+    "還沒有",
+  "Or past simple?":
+    "還是用簡單過去式？",
+  "Five short messages":
+    "五則短訊息",
+  "Write an email about a friend":
+    "寫電郵介紹一位朋友",
+  "use 14 words about personality and feelings":
+    "運用 14 個關於性格和感受的生字",
+  "find the strong part of long feeling words":
+    "找出較長的感受生字要重讀哪個部分",
+  "use the present perfect with for, since and yet":
+    "用現在完成式配合 for、since 和 yet",
+  "choose the meaning of short messages":
+    "選出短訊息的意思",
+  "answer questions about yourself, and write an email about a friend":
+    "回答關於自己的問題，並寫電郵介紹一位朋友",
+  "British people say sorry a lot. They say it when they walk into you, when you walk into them, and when they didn't hear you: \"Sorry?\" For something more serious, add really or so, and say why: \"I'm really sorry I'm late. I missed the bus.\" A kind answer is \"Don't worry about it\" or \"That's all right\".":
+    "英國人常常說 sorry。他們碰到你會說，你碰到他們也會說，聽不清楚你的話時也會說：Sorry? 如果事情較嚴重，可以加上 really 或 so，並說明原因：I'm really sorry I'm late. I missed the bus. 友善的回應是 Don't worry about it 或 That's all right。",
+  "Every answer has two parts: a fact, and then a reason or an example.":
+    "每個答案都有兩部分：先說事實，再說原因或例子。",
+  "She uses for with eight years, and since with I was born.":
+    "eight years 前面用 for，I was born 前面用 since。",
+  "She uses personality words: honest, funny, shy.":
+    "她用了關於性格的字：honest、funny、shy。",
+  "Leo answers every question in Robin's email.":
+    "Leo 回答了 Robin 電郵裏的每條問題。",
+  "He uses the present perfect for how long, and the past simple for how they met.":
+    "說認識多久用現在完成式，說怎樣認識用簡單過去式。",
+  "He gives advice with Why don't you …?":
+    "他用 Why don't you …? 提出建議。",
+  "I gave a reason or an example every time.":
+    "我每次都說出原因或例子。",
+  "I used for or since.":
+    "我用了 for 或 since。",
+  "I used two or more personality words.":
+    "我用了兩個或以上關於性格的字。",
+  "I made the right part of long words strong.":
+    "長的字，我重讀了正確的部分。",
+  "I answered all of Robin's questions.":
+    "我回答了 Robin 的全部問題。",
+  "I wrote about 70 words.":
+    "我寫了大約 70 個字。",
+  "I used the present perfect with for or since.":
+    "我用了現在完成式，並配合 for 或 since。",
+  "I used the past simple to say how we met.":
+    "我用簡單過去式說明我們怎樣認識。",
 };

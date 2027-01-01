@@ -119,4 +119,66 @@ export const YOU_ARE_INVITED_ZH: ZhNotes = {
     "說話時才決定的事，用 will。",
   "Use shall I to offer something.":
     "主動提出幫忙，用 shall I。",
+  "You're invited!":
+    "誠邀你參加！",
+  "Parties and social life":
+    "派對與社交",
+  "Invite people, answer invitations, and make plans for a party.":
+    "邀請別人，回覆邀請，並計劃派對。",
+  "How to say no nicely":
+    "怎樣有禮貌地拒絕",
+  "Teeth or lips? /v/ and /w/":
+    "用牙齒還是嘴唇？/v/ 和 /w/",
+  "Going to: a plan you already have":
+    "going to：已經有的計劃",
+  "Will: you decide now":
+    "will：現在才決定",
+  "Will: what you think":
+    "will：你的看法",
+  "Shall I …? Shall we …?":
+    "Shall I …? 和 Shall we …?",
+  "Party messages":
+    "派對訊息",
+  "A surprise for Grace":
+    "給 Grace 的驚喜",
+  "Plan a party with a friend":
+    "和朋友計劃派對",
+  "Answer an invitation":
+    "回覆邀請",
+  "use 14 words about parties and invitations":
+    "運用 14 個關於派對和邀請的生字",
+  "say and spell the sound in \"boy\"":
+    "讀出並拼寫 boy 裏的音",
+  "use going to, will and shall":
+    "運用 going to、will 和 shall",
+  "understand party messages":
+    "看懂關於派對的訊息",
+  "follow friends who are planning a surprise party":
+    "聽懂朋友怎樣計劃驚喜派對",
+  "plan a party with a friend, and answer an invitation":
+    "和朋友計劃派對，並回覆邀請",
+  "If you can't go to a party, don't just say no. English speakers do three things. First, they say thank you: \"Thanks for the invitation!\" Then they say sorry and give a reason: \"I'm sorry, but I can't come, because it's my dad's birthday.\" Last, they say something kind: \"Have a great time!\"":
+    "如果不能參加派對，不要只說 no。說英文的人會做三件事。首先道謝：Thanks for the invitation! 然後說抱歉，並說明原因：I'm sorry, but I can't come, because it's my dad's birthday. 最後說句友善的話：Have a great time!",
+  "They use shall we and how about to give ideas.":
+    "他們用 shall we 和 how about 提出主意。",
+  "Jack uses will when he decides: I'll bring some fruit.":
+    "Jack 決定時用了 will：I'll bring some fruit.",
+  "Mei says no in a kind way: It's a bit expensive.":
+    "Mei 婉轉地拒絕：It's a bit expensive.",
+  "Leo says thank you first.":
+    "Leo 先道謝。",
+  "He uses shall I to offer something.":
+    "他用 shall I 主動提出幫忙。",
+  "I gave two or more ideas with shall we or how about.":
+    "我用 shall we 或 how about 提出了兩個或以上的主意。",
+  "I used I'll to offer something.":
+    "我用 I'll 主動提出幫忙。",
+  "I answered my friend's ideas.":
+    "我回應了朋友的主意。",
+  "We decided on a time and a place.":
+    "我們決定了時間和地點。",
+  "I said thank you.":
+    "我道謝了。",
+  "I used I'll or shall I.":
+    "我用了 I'll 或 shall I。",
 };

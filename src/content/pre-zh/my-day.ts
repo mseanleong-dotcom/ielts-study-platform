@@ -115,4 +115,58 @@ export const MY_DAY_ZH: ZhNotes = {
     "距離九時還有十五分鐘，就是 quarter to nine。",
   "You are late when you arrive after the right time.":
     "過了應到的時間才到，就是 late。",
+  "My day, hour by hour":
+    "我的一天，逐小時看",
+  "Daily life":
+    "日常生活",
+  "Talk about what you usually do and what you are doing now.":
+    "談論你平時做甚麼，以及現在正在做甚麼。",
+  "Two ways to tell the time":
+    "兩種說時間的方法",
+  "The strong part of a word":
+    "字裏要重讀的部分",
+  "Present simple: what you usually do":
+    "簡單現在式：平時做的事",
+  "Present continuous: what is happening now":
+    "現在進行式：正在發生的事",
+  "Look for time words":
+    "留意表示時間的字",
+  "Verbs that stay simple":
+    "只用簡單式的動詞",
+  "Short messages and signs":
+    "簡短訊息和告示",
+  "Five short conversations":
+    "五段短對話",
+  "Talk about your day":
+    "談論你的一天",
+  "Write a message to a friend":
+    "寫訊息給朋友",
+  "use 14 words about daily life and time":
+    "運用 14 個關於日常生活和時間的生字",
+  "say and spell the sound in \"day\"":
+    "讀出並拼寫 day 裏的音",
+  "choose between the present simple and present continuous":
+    "分辨何時用簡單現在式，何時用現在進行式",
+  "understand short messages and signs":
+    "看懂簡短的訊息和告示",
+  "talk about your day, and write a message to a friend":
+    "談論你的一天，並寫訊息給朋友",
+  "Ferry and flight times often use the 24-hour clock. When you speak, use 12 hours. 07:15 is \"quarter past seven\", 18:30 is \"half past six in the evening\", and 20:45 is \"quarter to nine at night\".":
+    "船和飛機的時間常用 24 小時制，說話時則用 12 小時制。07:15 是 quarter past seven，18:30 是 half past six in the evening，20:45 是 quarter to nine at night。",
+  "The student uses always, usually, sometimes and never.":
+    "這個學生用了 always、usually、sometimes 和 never。",
+  "She uses the present simple for habits.":
+    "她用簡單現在式說習慣。",
+  "She adds one more fact to every answer.":
+    "她每次回答都多說一項資料。",
+  "Jason answers all three points.":
+    "Jason 回答了全部三點。",
+  "He uses the present simple for habits: get up, play.":
+    "他用簡單現在式說習慣：get up、play。",
+  "I used usually, sometimes or never.":
+    "我用了 usually、sometimes 或 never。",
+  "I said the times clearly.":
+    "我清楚地說出時間。",
+  "I used the present simple for things I usually do.":
+    "平時做的事，我用了簡單現在式。",
 };
