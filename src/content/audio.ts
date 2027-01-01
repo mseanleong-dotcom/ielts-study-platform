@@ -2,6 +2,7 @@ import type { ScriptLine, VoiceSpec } from "./types";
 import { LISTENING_LESSONS } from "./listening-lessons";
 import { LISTENING_TESTS, PLACEMENT_LISTENING } from "./listening-tests";
 import { preAudioSegments } from "./pre-ielts";
+import { spellingAudioSegments } from "./spelling";
 import manifest from "./audio-manifest.json";
 import { isSet, LEVELS, levelSegmentId, LISTENING_LEVELS } from "./levels";
 import { EXAMINER, lessonSteps, mockSteps, PLACEMENT_SPEAKING, placementSpeakingSteps, SPEAKING_LESSONS, SPEAKING_TESTS, speakingSegmentId, testSteps, type SpeakingLesson } from "./speaking";
@@ -61,7 +62,10 @@ export function allAudioSegments(): AudioSegment[] {
     }
   for (const t of [...LISTENING_TESTS, PLACEMENT_LISTENING])
     t.parts.forEach((p, i) => out.push({ id: testSegmentId(t.id, i), speakers: p.speakers, script: p.script }));
-  return [...out, ...preAudioSegments(), ...speakingAudioSegments()];
+  // A spelling word can also be a Pre-IELTS word: both play the same recording.
+  const pre = preAudioSegments();
+  const known = new Set(pre.map((s) => s.id));
+  return [...out, ...pre, ...spellingAudioSegments().filter((s) => !known.has(s.id)), ...speakingAudioSegments()];
 }
 
 const MALE = ["bm_george", "bm_lewis", "bm_daniel", "bm_fable"];

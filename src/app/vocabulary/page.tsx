@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { VocabParts } from "@/components/WordSets";
 import { VocabFocus, VocabTopicList } from "@/components/Vocabulary";
 import { PARAPHRASE_METHODS, VOCAB_BAND_INFO, VOCAB_BANDS, VOCAB_TRAPS } from "@/content/vocabulary";
 
@@ -33,6 +34,12 @@ export default function VocabularyHome() {
         <h2>Topics</h2>
         <p className="muted">Start with Describing trends and data if you are preparing Writing Task 1. The other topics cover Task 2 and Speaking.</p>
         <VocabTopicList />
+      </section>
+
+      <section>
+        <h2>Words for every topic</h2>
+        <p className="muted">Academic words help in all four papers. Spelling practice is for Listening, where a misspelt answer loses the mark.</p>
+        <VocabParts />
       </section>
 
       <section>

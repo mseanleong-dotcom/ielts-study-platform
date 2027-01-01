@@ -30,6 +30,10 @@ export type DrillSetProps = {
   audio?: { id: string; script: ScriptLine[]; speakers: Record<string, VoiceSpec> };
   /** A recording for one question only. */
   itemAudio?: (index: number) => { id: string; script: ScriptLine[]; speakers: Record<string, VoiceSpec> } | undefined;
+  /** A control before one question's text, such as a button that plays a word. */
+  itemLead?: (index: number) => ReactNode;
+  /** What to say after a first wrong answer. */
+  retryText?: string;
   /** A drawing beside one question's text. */
   itemScene?: (index: number) => ReactNode;
   wordLimit?: number;
@@ -56,7 +60,7 @@ export function DrillSet(props: DrillSetProps) {
     let fb: Feedback;
     if (ok) fb = { kind: "ok", text: `Correct. ${item.why}` };
     else if ((p.tries[i] ?? 0) >= 2) fb = { kind: "no", text: `Not this time. The answer is ${item.answers[0]}. ${item.why}` };
-    else fb = { kind: "no", text: "Not quite. Look again, or use the hint." };
+    else fb = { kind: "no", text: props.retryText ?? "Not quite. Look again, or use the hint." };
     setFeedback((f) => ({ ...f, [i]: fb }));
     if (Object.keys(p.ok).length === items.length) props.onComplete?.(p);
   }
@@ -75,6 +79,7 @@ export function DrillSet(props: DrillSetProps) {
       {items.map((item, i) => {
         const clip = props.itemAudio?.(i);
         const scene = props.itemScene?.(i);
+        const lead = props.itemLead?.(i);
         const fb = feedback[i] ?? (progress.ok[i] ? { kind: "ok" as const, text: `Correct. ${item.why}` } : undefined);
         return (
           <div className="q" key={i}>
@@ -82,7 +87,8 @@ export function DrillSet(props: DrillSetProps) {
             {type === "matching_headings" ? (
               <div className="extract tight">{item.prompt}</div>
             ) : (
-              <span className="t">
+              <span className={lead ? "t led" : "t"}>
+                {lead}
                 {item.extract && (scene ? <span className="extract qtext scened">{scene}<span>{item.extract}</span></span> : <span className="extract qtext">{item.extract}</span>)}
                 {item.prompt}
                 {gapText(type, item.tail)}

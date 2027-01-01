@@ -907,3 +907,11 @@ details.ladder{scroll-margin-top:calc(var(--head) + 12px)}
 .startchoice{gap:12px}
 .startor{justify-self:center}
 }
+
+/* Academic words and Listening spelling */
+#sets{scroll-margin-top:calc(var(--head) + 12px)}
+.settabs{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 8px}
+.settabs .btn[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--blue-ink)}
+.vcoll .awmean{flex-basis:100%}
+.q .t.led{display:flex;align-items:center;gap:12px;padding-top:0}
+.q .t.led+.ctl input{max-width:22em}

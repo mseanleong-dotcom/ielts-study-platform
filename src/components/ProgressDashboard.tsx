@@ -47,7 +47,7 @@ export function ProgressDashboard() {
         </div>
         <div className="tile">
           <span className="cap">Vocabulary quizzes</span>
-          <b>{vocab.topics.done}<small> of {vocab.topics.total}</small></b>
+          <b>{vocab.sets.done}<small> of {vocab.sets.total}</small></b>
           <span className="note">{vocab.questions.done} of {vocab.questions.total} questions right</span>
         </div>
       </div>
@@ -90,8 +90,8 @@ export function ProgressDashboard() {
         })}
         <div className="type">
           <Link href="/vocabulary">Vocabulary</Link>
-          <span className="meter" role="img" aria-label={`${vocab.topics.done} of ${vocab.topics.total} topics`}><i style={{ width: `${pct(vocab.topics.done, vocab.topics.total)}%` }} /></span>
-          <span className="num">{vocab.topics.done} of {vocab.topics.total}</span>
+          <span className="meter" role="img" aria-label={`${vocab.sets.done} of ${vocab.sets.total} quizzes`}><i style={{ width: `${pct(vocab.sets.done, vocab.sets.total)}%` }} /></span>
+          <span className="num">{vocab.sets.done} of {vocab.sets.total}</span>
         </div>
         <div className="type">
           <Link href="/grammar">Grammar</Link>

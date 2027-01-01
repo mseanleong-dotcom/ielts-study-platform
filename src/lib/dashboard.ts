@@ -1,5 +1,7 @@
 import { LESSONS, LISTENING_LESSONS } from "@/content/lessons";
 import { SPEAKING_LESSONS } from "@/content/speaking";
+import { ACADEMIC_SETS, academicQuizKey } from "@/content/academic-words";
+import { SPELLING_SETS, spellingKey } from "@/content/spelling";
 import { VOCAB_TOPICS, vocabQuizKey } from "@/content/vocabulary";
 import { GRAMMAR_LEVELS, grammarQuizKey } from "@/content/grammar";
 import { TEMPLATE_LEVELS, templateQuizKey } from "@/content/templates";
@@ -63,27 +65,34 @@ export function lessonsCompleted(progress: ProgressState, writing: WritingState)
   };
 }
 
+/** Every checked set in the Vocabulary section: topic quizzes, academic word quizzes and spelling sets. */
+const VOCAB_SETS: { key: string; length: number }[] = [
+  ...VOCAB_TOPICS.map((t) => ({ key: vocabQuizKey(t.slug), length: t.quiz.length })),
+  ...ACADEMIC_SETS.map((s) => ({ key: academicQuizKey(s.slug), length: s.quiz.length })),
+  ...SPELLING_SETS.map((s) => ({ key: spellingKey(s.slug), length: s.words.length })),
+];
+
 export type VocabSummary = {
-  topics: Count;
-  /** Quiz questions answered correctly, across every topic. */
+  sets: Count;
+  /** Questions answered correctly, across every set. */
   questions: Count;
   started: number;
 };
 
 export function vocabularySummary(progress: ProgressState): VocabSummary {
-  let topicsDone = 0;
+  let setsDone = 0;
   let started = 0;
   let right = 0;
   let total = 0;
-  for (const t of VOCAB_TOPICS) {
-    const p = progress.levels?.[vocabQuizKey(t.slug)];
+  for (const t of VOCAB_SETS) {
+    const p = progress.levels?.[t.key];
     const ok = p ? Object.keys(p.ok).length : 0;
-    if (ok >= t.quiz.length) topicsDone++;
+    if (ok >= t.length) setsDone++;
     if (ok > 0) started++;
-    right += Math.min(ok, t.quiz.length);
-    total += t.quiz.length;
+    right += Math.min(ok, t.length);
+    total += t.length;
   }
-  return { topics: { done: topicsDone, total: VOCAB_TOPICS.length }, questions: { done: right, total }, started };
+  return { sets: { done: setsDone, total: VOCAB_SETS.length }, questions: { done: right, total }, started };
 }
 
 /** Grammar bands whose quiz is fully answered, and questions right across every band. */

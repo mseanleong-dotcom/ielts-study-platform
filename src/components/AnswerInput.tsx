@@ -86,6 +86,8 @@ export function AnswerInput({
       aria-label={label}
       autoComplete="off"
       spellCheck={false}
+      autoCorrect="off"
+      autoCapitalize="none"
       value={value}
       disabled={disabled}
       onChange={(e) => onChange(e.target.value)}

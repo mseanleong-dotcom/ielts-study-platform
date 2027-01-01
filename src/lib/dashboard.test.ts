@@ -62,7 +62,7 @@ describe("lessonsCompleted and vocabularySummary", () => {
     const t = VOCAB_TOPICS[0];
     const ok = Object.fromEntries(t.quiz.map((_, i) => [i, "x"]));
     const v = vocabularySummary({ lessons: {}, attempts: [], levels: { [vocabQuizKey(t.slug)]: { ok, first: {}, tries: {} } } });
-    expect(v.topics.done).toBe(1);
+    expect(v.sets.done).toBe(1);
     expect(v.questions.done).toBe(t.quiz.length);
   });
 });
