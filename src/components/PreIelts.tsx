@@ -11,6 +11,7 @@ import { levelAdvice, levelOf, levelUnits, nextPreUnit, PRE_LEVELS, PRE_SKILLS, 
 import { EMPTY_LESSON, recordLevelCheck, useProgress, type ProgressState } from "@/lib/progress";
 import { useCheckLevel } from "@/lib/pre-check";
 import { AudioClip } from "./Audio";
+import { ChineseHelp, ChineseSwitch, Ins, Zh } from "./Chinese";
 import { StepBar } from "./Jae";
 import { DrillSet } from "./LevelPractice";
 import { WordCards } from "./PreWords";
@@ -130,7 +131,7 @@ function SoundsIntro({ unit }: { unit: PreUnit }) {
             <h2>{s.title}</h2>
             <div className="sndhead long">
               <span className="ipa"><MarkedWord word={s.keyWord} /></span>
-              <p>{s.how}</p>
+              <p>{s.how}<Zh en={s.how} /></p>
             </div>
             <p className="ins">Tap each one. Listen and say it, and look at the yellow letters.</p>
           </>
@@ -139,9 +140,9 @@ function SoundsIntro({ unit }: { unit: PreUnit }) {
             <h2>One sound, many spellings</h2>
             <div className="sndhead">
               <span className="ipa">/{s.ipa}/</span>
-              <p>The sound in <b><MarkedWord word={s.keyWord} /></b>. {s.how}</p>
+              <p>The sound in <b><MarkedWord word={s.keyWord} /></b>. {s.how}<Zh en={s.how} /></p>
             </div>
-            <p className="ins">Tap each word. Listen, say it, and look at the yellow letters: they all make the same sound.</p>
+            <Ins text="Tap each word. Listen, say it, and look at the yellow letters: they all make the same sound." />
           </>
         )}
         <div className="sndrows">
@@ -149,13 +150,13 @@ function SoundsIntro({ unit }: { unit: PreUnit }) {
             <div key={g.letters}><b>{g.letters}</b><WordChips words={g.words} player={player} /></div>
           ))}
         </div>
-        <p className="trap"><b>Watch out:</b> {s.watchOut}</p>
+        <p className="trap"><b>Watch out:</b> {s.watchOut}<Zh en={s.watchOut} /></p>
         <p><Link href="/pre-ielts/sound-chart">See all 44 sounds of English</Link></p>
       </section>
       {[s.extra, ...(s.more ? [s.more] : [])].map((x) => (
         <section key={x.title}>
           <h2>{x.title}</h2>
-          <p>{x.rule}</p>
+          <p>{x.rule}<Zh en={x.rule} /></p>
           <div className="sndrows wide">
             {x.groups.map((g) => (
               <div key={g.name}><b>{g.name}</b><WordChips words={g.words} player={player} /></div>
@@ -191,22 +192,24 @@ export function SoundChart() {
   );
 }
 
+const STEPS_NOTE = `There are ${PRE_STEPS.length} steps. You do not have to finish them in one day: two or three short visits work well.`;
+
 function WordsStep({ unit }: { unit: PreUnit }) {
   return (
     <>
       <section>
         <h2>In this unit</h2>
         <ul className="tips">{unit.goals.map((g) => <li key={g}>{g}</li>)}</ul>
-        <p className="note">There are {PRE_STEPS.length} steps. You do not have to finish them in one day: two or three short visits work well.</p>
+        <p className="note">{STEPS_NOTE}<Zh en={STEPS_NOTE} /></p>
       </section>
       <section>
         <h2>About you</h2>
-        <p className="ins">Think about these questions, or ask a friend. Use any words you know.</p>
+        <Ins text="Think about these questions, or ask a friend. Use any words you know." />
         <ul className="tips">{unit.aboutYou.map((q) => <li key={q}>{q}</li>)}</ul>
       </section>
       <section>
         <h2>Words</h2>
-        <p className="ins">Listen to each word and say it. Then read the example.</p>
+        <Ins text="Listen to each word and say it. Then read the example." />
         <WordCards unit={unit} />
         <p><Link href={preVocabHref(levelOf(unit).id)}>Revise all the {levelOf(unit).name} words, and practise their spelling</Link></p>
       </section>
@@ -254,7 +257,7 @@ function TimelineFigure({ t }: { t: Timeline }) {
           </g>
         ))}
       </svg>
-      <figcaption>{t.note}</figcaption>
+      <figcaption>{t.note}<Zh en={t.note} /></figcaption>
     </figure>
   );
 }
@@ -265,7 +268,7 @@ function GrammarPoints({ unit }: { unit: PreUnit }) {
       {unit.grammar.points.map((p) => (
         <div key={p.name}>
           <b>{p.name}</b>
-          <span>{p.rule}</span>
+          <span>{p.rule}<Zh en={p.rule} /></span>
           {p.timelines?.map((t) => <TimelineFigure key={t.sentence} t={t} />)}
           <ul className="egs">{p.examples.map((e) => <li key={e}>{e}</li>)}</ul>
         </div>
@@ -281,7 +284,7 @@ function GrammarMistakes({ unit }: { unit: PreUnit }) {
         <li key={m.wrong}>
           <p><span className="sr-only">Wrong: </span><del>{m.wrong}</del></p>
           <p><span className="sr-only">Right: </span><ins>{m.right}</ins></p>
-          <p className="muted">{m.why}</p>
+          <p className="muted">{m.why}<Zh en={m.why} /></p>
         </li>
       ))}
     </ul>
@@ -293,6 +296,7 @@ function GrammarIntro({ unit }: { unit: PreUnit }) {
     <>
       <section>
         <h2>{unit.grammar.title}</h2>
+        <Zh en={unit.grammar.title} />
         <GrammarPoints unit={unit} />
       </section>
       <section>
@@ -382,6 +386,7 @@ function CheckedSet({ unit, id }: { unit: PreUnit; id: PreSetId }) {
         type={set.type}
         items={set.items}
         instructions={set.instructions}
+        note={(en) => <Zh en={en} />}
         options={set.options}
         showOptions={set.showOptions}
         audio={set.recording && { id: setSegmentId(unit.slug, id), ...set.recording }}
@@ -417,17 +422,17 @@ function ProduceStep({ unit, produce }: { unit: PreUnit; produce: PreProduce }) 
     <>
       <section>
         <h2>{produce.title}</h2>
-        <p>{produce.task}</p>
+        <p>{produce.task}<Zh en={produce.task} /></p>
         {produce.pictures && <div className="prestory">{produce.pictures.map((id) => <Scene id={id} key={id} />)}</div>}
         {produce.visual && <WritingVisual visual={produce.visual} big />}
-        <ul className="tips">{produce.points.map((x) => <li key={x}>{x}</li>)}</ul>
+        <ul className="tips">{produce.points.map((x) => <li key={x}>{x}<Zh en={x} /></li>)}</ul>
         <h3 className="sub3">Useful phrases</h3>
         <ul className="prephrases">{produce.phrases.map((x) => <li key={x}>{x}</li>)}</ul>
         {produce.minWords && <MessageBox min={produce.minWords} />}
       </section>
       <section>
         <h2>Model answer</h2>
-        <p className="ins">Try the task yourself first. Then compare.</p>
+        <Ins text="Try the task yourself first. Then compare." />
         <button type="button" className="btn" aria-expanded={shown} onClick={() => setShown((s) => !s)}>{shown ? "Hide the model answer" : "Show the model answer"}</button>
         {shown && (
           <div className="premodel">
@@ -448,6 +453,11 @@ function ProduceStep({ unit, produce }: { unit: PreUnit; produce: PreProduce }) 
   );
 }
 
+const MOVE_TEXT = {
+  up: "You got every quiz question right first time. If the rest of this unit was easy too, you can go up a level. If not, carry on here.",
+  back: "That's fine. The level below will help you to build a strong base, and you can come back here later.",
+};
+
 /** After the first unit of a level: a way to change level if it was very easy or too hard. */
 function LevelMove({ unit }: { unit: PreUnit }) {
   const advice = levelAdvice(useProgress(), unit);
@@ -455,9 +465,7 @@ function LevelMove({ unit }: { unit: PreUnit }) {
   return (
     <div className="lvl-tips lvlmove">
       <p>
-        {advice.move === "up"
-          ? <><b>Was that easy?</b> You got every quiz question right first time. If the rest of this unit was easy too, you can go up a level. If not, carry on here.</>
-          : <><b>Was that too hard?</b> That&apos;s fine. The level below will help you to build a strong base, and you can come back here later.</>}
+        <b>{advice.move === "up" ? "Was that easy?" : "Was that too hard?"}</b> {MOVE_TEXT[advice.move]}<Zh en={MOVE_TEXT[advice.move]} />
       </p>
       <p><Link className="btn" href={advice.href}>{advice.label}</Link></p>
     </div>
@@ -475,10 +483,14 @@ export function PreUnitStepView({ unit, stepId }: { unit: PreUnit; stepId: strin
   const after = nextPreUnit(unit);
   const s = unitStatus(progress, unit);
   return (
+    <ChineseHelp slug={unit.slug}>
     <article className="lesson jae">
       <p className="crumb"><Link href="/pre-ielts">Pre-IELTS</Link> · <Link href={preLevelHref(levelOf(unit).id)}>{levelOf(unit).name}</Link> · Unit {unit.number}</p>
       <h1>{unit.name}</h1>
-      <p className={`status ${s.ok ? "ok" : ""}`}>{s.label}</p>
+      <div className="unitbar">
+        <p className={`status ${s.ok ? "ok" : ""}`}>{s.label}</p>
+        <ChineseSwitch slug={unit.slug} />
+      </div>
       <StepBar
         items={steps.map((st) => {
           const p = st.set && preSetProgress(progress, unit, st.set);
@@ -507,5 +519,6 @@ export function PreUnitStepView({ unit, stepId }: { unit: PreUnit; stepId: strin
         )}
       </div>
     </article>
+    </ChineseHelp>
   );
 }
