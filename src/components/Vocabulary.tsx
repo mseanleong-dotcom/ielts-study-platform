@@ -31,7 +31,7 @@ export function VocabFocus() {
 export function VocabTopicList() {
   const progress = useProgress();
   return (
-    <ol className="path">
+    <ol className="path even">
       {VOCAB_TOPICS.map((t, i) => {
         const s = lessonStatus(progress.levels?.[vocabQuizKey(t.slug)], t.quiz.length);
         return (

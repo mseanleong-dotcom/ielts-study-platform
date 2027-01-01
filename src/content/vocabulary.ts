@@ -305,7 +305,7 @@ const TOPICS: VocabTopic[] = [
   {
     slug: "education",
     name: "Education",
-    use: "Writing Task 2 and Speaking",
+    use: "All papers",
     blurb: "Schools, universities, skills and learning: one of the most common essay and Part 3 topics.",
     upgrades: [
       {
@@ -496,7 +496,7 @@ const TOPICS: VocabTopic[] = [
   {
     slug: "environment",
     name: "Environment",
-    use: "Writing Task 2 and Speaking",
+    use: "All papers",
     blurb: "Climate, pollution, energy and waste: the language to explain causes, effects and solutions.",
     upgrades: [
       {
@@ -682,7 +682,7 @@ const TOPICS: VocabTopic[] = [
   {
     slug: "technology",
     name: "Technology",
-    use: "Writing Task 2 and Speaking",
+    use: "All papers",
     blurb: "The internet, social media, automation and AI: words to discuss benefits and risks precisely.",
     upgrades: [
       {
@@ -866,7 +866,7 @@ const TOPICS: VocabTopic[] = [
   {
     slug: "health",
     name: "Health",
-    use: "Writing Task 2 and Speaking",
+    use: "All papers",
     blurb: "Diet, exercise, healthcare and ageing: language for causes, prevention and public health policy.",
     upgrades: [
       {
@@ -1051,7 +1051,7 @@ const TOPICS: VocabTopic[] = [
   {
     slug: "work",
     name: "Work and the economy",
-    use: "Writing Task 2 and Speaking",
+    use: "All papers",
     blurb: "Jobs, careers, salaries and business: language for employment, the workplace and economic change.",
     upgrades: [
       {
@@ -1238,7 +1238,7 @@ const TOPICS: VocabTopic[] = [
   {
     slug: "cities",
     name: "Cities and transport",
-    use: "Writing Task 2 and Speaking",
+    use: "All papers",
     blurb: "Housing, traffic, public transport and urban growth: common in Task 2 and in Part 1 questions about your hometown.",
     upgrades: [
       {
@@ -1422,7 +1422,7 @@ const TOPICS: VocabTopic[] = [
   {
     slug: "society",
     name: "Family and society",
-    use: "Writing Task 2 and Speaking",
+    use: "All papers",
     blurb: "Families, ageing, generations and community life: frequent in Task 2 and Speaking Part 3.",
     upgrades: [
       {
@@ -1607,7 +1607,7 @@ const TOPICS: VocabTopic[] = [
   {
     slug: "crime",
     name: "Crime and the law",
-    use: "Writing Task 2 and Speaking",
+    use: "All papers",
     blurb: "Crime, punishment, policing and prevention: a classic Task 2 topic with very precise vocabulary.",
     upgrades: [
       {

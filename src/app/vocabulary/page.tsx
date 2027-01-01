@@ -32,7 +32,7 @@ export default function VocabularyHome() {
 
       <section>
         <h2>Topics</h2>
-        <p className="muted">Start with Describing trends and data if you are preparing Writing Task 1. The other topics cover Task 2 and Speaking.</p>
+        <p className="muted">Choose a topic to learn useful words and phrases for all four papers. Describing trends and data is especially useful for Writing Task 1.</p>
         <VocabTopicList />
       </section>
 
