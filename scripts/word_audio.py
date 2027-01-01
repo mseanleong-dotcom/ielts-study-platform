@@ -174,7 +174,6 @@ SAY = {
     # The adjective. The verb ends like "rate".
     "separate": "s\u02c8\u025bp\u0259\u0279\u0259t",
     "bathroom": "b\u02c8\u0251\u02d0\u03b8\u0279u\u02d0m",
-    "experiment": "\u026aksp\u02c8\u025b\u0279\u026am\u0259nt",
     "employment": "\u026ampl\u02c8\u0254\u026am\u0259nt",
     "employee": "\u02cc\u025bmpl\u0254\u026a\u02c8i\u02d0",
     "autumn": "\u02c8\u0254\u02d0t\u0259m",

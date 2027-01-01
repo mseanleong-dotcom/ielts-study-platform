@@ -8555,6 +8555,17 @@
    ]
   ]
  },
+ "word-agriculture": {
+  "src": "/audio/word-agriculture.mp3",
+  "hash": "0aae5a70",
+  "duration": 1.21,
+  "lines": [
+   [
+    0.0,
+    1.1
+   ]
+  ]
+ },
  "word-air-conditioning": {
   "src": "/audio/word-air-conditioning.mp3",
   "hash": "f40ee17a",
@@ -8574,6 +8585,17 @@
    [
     0.0,
     0.97
+   ]
+  ]
+ },
+ "word-allergy": {
+  "src": "/audio/word-allergy.mp3",
+  "hash": "8d63c2eb",
+  "duration": 0.78,
+  "lines": [
+   [
+    0.0,
+    0.68
    ]
   ]
  },
@@ -8786,6 +8808,17 @@
    ]
   ]
  },
+ "word-architect": {
+  "src": "/audio/word-architect.mp3",
+  "hash": "c0b9380a",
+  "duration": 1.07,
+  "lines": [
+   [
+    0.0,
+    0.97
+   ]
+  ]
+ },
  "word-aren-t": {
   "src": "/audio/word-aren-t.mp3",
   "hash": "ba7c0fb6",
@@ -8940,6 +8973,17 @@
    ]
   ]
  },
+ "word-august": {
+  "src": "/audio/word-august.mp3",
+  "hash": "97822cf0",
+  "duration": 0.83,
+  "lines": [
+   [
+    0.0,
+    0.73
+   ]
+  ]
+ },
  "word-aunt": {
   "src": "/audio/word-aunt.mp3",
   "hash": "9fbf1d3f",
@@ -8948,6 +8992,17 @@
    [
     0.0,
     0.52
+   ]
+  ]
+ },
+ "word-available": {
+  "src": "/audio/word-available.mp3",
+  "hash": "55a9f452",
+  "duration": 0.96,
+  "lines": [
+   [
+    0.0,
+    0.86
    ]
   ]
  },
@@ -9171,6 +9226,17 @@
    ]
   ]
  },
+ "word-beautiful": {
+  "src": "/audio/word-beautiful.mp3",
+  "hash": "0ca526fa",
+  "duration": 0.96,
+  "lines": [
+   [
+    0.0,
+    0.86
+   ]
+  ]
+ },
  "word-because": {
   "src": "/audio/word-because.mp3",
   "hash": "69d26b6f",
@@ -9234,6 +9300,17 @@
    [
     0.0,
     0.72
+   ]
+  ]
+ },
+ "word-believe": {
+  "src": "/audio/word-believe.mp3",
+  "hash": "b858e84b",
+  "duration": 0.86,
+  "lines": [
+   [
+    0.0,
+    0.77
    ]
   ]
  },
@@ -9941,6 +10018,17 @@
    ]
   ]
  },
+ "word-cathedral": {
+  "src": "/audio/word-cathedral.mp3",
+  "hash": "483301b7",
+  "duration": 0.92,
+  "lines": [
+   [
+    0.0,
+    0.82
+   ]
+  ]
+ },
  "word-caught": {
   "src": "/audio/word-caught.mp3",
   "hash": "b9c887b7",
@@ -10169,6 +10257,17 @@
    [
     0.0,
     0.64
+   ]
+  ]
+ },
+ "word-chemical": {
+  "src": "/audio/word-chemical.mp3",
+  "hash": "a5be4363",
+  "duration": 1.02,
+  "lines": [
+   [
+    0.0,
+    0.92
    ]
   ]
  },
@@ -10700,6 +10799,17 @@
    ]
   ]
  },
+ "word-corridor": {
+  "src": "/audio/word-corridor.mp3",
+  "hash": "deea95c9",
+  "duration": 1.2,
+  "lines": [
+   [
+    0.0,
+    1.09
+   ]
+  ]
+ },
  "word-cost": {
   "src": "/audio/word-cost.mp3",
   "hash": "10f67200",
@@ -10975,6 +11085,17 @@
    ]
   ]
  },
+ "word-cycling": {
+  "src": "/audio/word-cycling.mp3",
+  "hash": "b215df24",
+  "duration": 1.18,
+  "lines": [
+   [
+    0.0,
+    1.07
+   ]
+  ]
+ },
  "word-damage": {
   "src": "/audio/word-damage.mp3",
   "hash": "83605b64",
@@ -10983,6 +11104,17 @@
    [
     0.0,
     0.74
+   ]
+  ]
+ },
+ "word-dangerous": {
+  "src": "/audio/word-dangerous.mp3",
+  "hash": "683ad823",
+  "duration": 1.02,
+  "lines": [
+   [
+    0.0,
+    0.92
    ]
   ]
  },
@@ -11162,6 +11294,17 @@
    ]
   ]
  },
+ "word-deposit": {
+  "src": "/audio/word-deposit.mp3",
+  "hash": "4a65f7f9",
+  "duration": 0.81,
+  "lines": [
+   [
+    0.0,
+    0.71
+   ]
+  ]
+ },
  "word-describe": {
   "src": "/audio/word-describe.mp3",
   "hash": "428b2de8",
@@ -11170,6 +11313,17 @@
    [
     0.0,
     0.94
+   ]
+  ]
+ },
+ "word-description": {
+  "src": "/audio/word-description.mp3",
+  "hash": "24a9a609",
+  "duration": 1.08,
+  "lines": [
+   [
+    0.0,
+    0.98
    ]
   ]
  },
@@ -11646,6 +11800,17 @@
    ]
   ]
  },
+ "word-earthquake": {
+  "src": "/audio/word-earthquake.mp3",
+  "hash": "b1d1568c",
+  "duration": 0.83,
+  "lines": [
+   [
+    0.0,
+    0.73
+   ]
+  ]
+ },
  "word-easy": {
   "src": "/audio/word-easy.mp3",
   "hash": "4ff6dbd9",
@@ -11665,6 +11830,17 @@
    [
     0.0,
     0.78
+   ]
+  ]
+ },
+ "word-economics": {
+  "src": "/audio/word-economics.mp3",
+  "hash": "64663831",
+  "duration": 1.08,
+  "lines": [
+   [
+    0.0,
+    0.98
    ]
   ]
  },
@@ -11830,6 +12006,17 @@
    [
     0.0,
     0.8
+   ]
+  ]
+ },
+ "word-engineering": {
+  "src": "/audio/word-engineering.mp3",
+  "hash": "bdcf283a",
+  "duration": 1.37,
+  "lines": [
+   [
+    0.0,
+    1.27
    ]
   ]
  },
@@ -12042,6 +12229,17 @@
    ]
   ]
  },
+ "word-exhibition": {
+  "src": "/audio/word-exhibition.mp3",
+  "hash": "842e30e0",
+  "duration": 1.14,
+  "lines": [
+   [
+    0.0,
+    1.03
+   ]
+  ]
+ },
  "word-exit": {
   "src": "/audio/word-exit.mp3",
   "hash": "e5d386eb",
@@ -12127,6 +12325,17 @@
    [
     0.0,
     0.92
+   ]
+  ]
+ },
+ "word-faculty": {
+  "src": "/audio/word-faculty.mp3",
+  "hash": "0ce0dfef",
+  "duration": 1.08,
+  "lines": [
+   [
+    0.0,
+    0.98
    ]
   ]
  },
@@ -12834,6 +13043,17 @@
    ]
   ]
  },
+ "word-gallery": {
+  "src": "/audio/word-gallery.mp3",
+  "hash": "f0e84d09",
+  "duration": 0.82,
+  "lines": [
+   [
+    0.0,
+    0.72
+   ]
+  ]
+ },
  "word-game": {
   "src": "/audio/word-game.mp3",
   "hash": "20a968c5",
@@ -12886,6 +13106,17 @@
    [
     0.0,
     0.92
+   ]
+  ]
+ },
+ "word-geography": {
+  "src": "/audio/word-geography.mp3",
+  "hash": "e344f45d",
+  "duration": 1.04,
+  "lines": [
+   [
+    0.0,
+    0.94
    ]
   ]
  },
@@ -13395,6 +13626,17 @@
    ]
   ]
  },
+ "word-height": {
+  "src": "/audio/word-height.mp3",
+  "hash": "21034ce2",
+  "duration": 0.79,
+  "lines": [
+   [
+    0.0,
+    0.69
+   ]
+  ]
+ },
  "word-helped": {
   "src": "/audio/word-helped.mp3",
   "hash": "86ac7d21",
@@ -13876,6 +14118,17 @@
    [
     0.0,
     1.15
+   ]
+  ]
+ },
+ "word-instrument": {
+  "src": "/audio/word-instrument.mp3",
+  "hash": "fdd56a60",
+  "duration": 1.0,
+  "lines": [
+   [
+    0.0,
+    0.9
    ]
   ]
  },
@@ -14440,6 +14693,17 @@
    ]
   ]
  },
+ "word-librarian": {
+  "src": "/audio/word-librarian.mp3",
+  "hash": "80c6d487",
+  "duration": 1.1,
+  "lines": [
+   [
+    0.0,
+    1.0
+   ]
+  ]
+ },
  "word-library": {
   "src": "/audio/word-library.mp3",
   "hash": "93b12f26",
@@ -14547,6 +14811,17 @@
    [
     0.0,
     0.76
+   ]
+  ]
+ },
+ "word-literature": {
+  "src": "/audio/word-literature.mp3",
+  "hash": "e5164496",
+  "duration": 1.17,
+  "lines": [
+   [
+    0.0,
+    1.07
    ]
   ]
  },
@@ -14935,6 +15210,17 @@
    ]
   ]
  },
+ "word-membership": {
+  "src": "/audio/word-membership.mp3",
+  "hash": "a4cd145f",
+  "duration": 1.05,
+  "lines": [
+   [
+    0.0,
+    0.95
+   ]
+  ]
+ },
  "word-memory": {
   "src": "/audio/word-memory.mp3",
   "hash": "c63ad21e",
@@ -15210,6 +15496,17 @@
    ]
   ]
  },
+ "word-nationality": {
+  "src": "/audio/word-nationality.mp3",
+  "hash": "66daa975",
+  "duration": 1.12,
+  "lines": [
+   [
+    0.0,
+    1.02
+   ]
+  ]
+ },
  "word-natural": {
   "src": "/audio/word-natural.mp3",
   "hash": "c62b01d4",
@@ -15463,6 +15760,17 @@
    ]
   ]
  },
+ "word-occupation": {
+  "src": "/audio/word-occupation.mp3",
+  "hash": "7629b7ee",
+  "duration": 1.04,
+  "lines": [
+   [
+    0.0,
+    0.94
+   ]
+  ]
+ },
  "word-of-course": {
   "src": "/audio/word-of-course.mp3",
   "hash": "3fd39179",
@@ -15606,6 +15914,17 @@
    ]
   ]
  },
+ "word-orchestra": {
+  "src": "/audio/word-orchestra.mp3",
+  "hash": "87d41a6a",
+  "duration": 0.82,
+  "lines": [
+   [
+    0.0,
+    0.72
+   ]
+  ]
+ },
  "word-order": {
   "src": "/audio/word-order.mp3",
   "hash": "aad0ab3b",
@@ -15636,6 +15955,17 @@
    [
     0.0,
     0.86
+   ]
+  ]
+ },
+ "word-oxygen": {
+  "src": "/audio/word-oxygen.mp3",
+  "hash": "a3a505cf",
+  "duration": 1.18,
+  "lines": [
+   [
+    0.0,
+    1.08
    ]
   ]
  },
@@ -15944,6 +16274,28 @@
    [
     0.0,
     0.8
+   ]
+  ]
+ },
+ "word-pharmacy": {
+  "src": "/audio/word-pharmacy.mp3",
+  "hash": "5996f89c",
+  "duration": 0.99,
+  "lines": [
+   [
+    0.0,
+    0.9
+   ]
+  ]
+ },
+ "word-philosophy": {
+  "src": "/audio/word-philosophy.mp3",
+  "hash": "215d1afa",
+  "duration": 1.15,
+  "lines": [
+   [
+    0.0,
+    1.05
    ]
   ]
  },
@@ -16354,6 +16706,17 @@
    ]
   ]
  },
+ "word-postcode": {
+  "src": "/audio/word-postcode.mp3",
+  "hash": "c74541a2",
+  "duration": 1.03,
+  "lines": [
+   [
+    0.0,
+    0.93
+   ]
+  ]
+ },
  "word-poster": {
   "src": "/audio/word-poster.mp3",
   "hash": "93906358",
@@ -16497,6 +16860,17 @@
    ]
   ]
  },
+ "word-professional": {
+  "src": "/audio/word-professional.mp3",
+  "hash": "b5076b36",
+  "duration": 1.0,
+  "lines": [
+   [
+    0.0,
+    0.9
+   ]
+  ]
+ },
  "word-professor": {
   "src": "/audio/word-professor.mp3",
   "hash": "5e8f2f00",
@@ -16615,6 +16989,17 @@
    [
     0.0,
     0.77
+   ]
+  ]
+ },
+ "word-psychology": {
+  "src": "/audio/word-psychology.mp3",
+  "hash": "e8d57cc8",
+  "duration": 1.52,
+  "lines": [
+   [
+    0.0,
+    1.42
    ]
   ]
  },
@@ -16981,6 +17366,17 @@
    ]
   ]
  },
+ "word-receptionist": {
+  "src": "/audio/word-receptionist.mp3",
+  "hash": "b34c3922",
+  "duration": 1.09,
+  "lines": [
+   [
+    0.0,
+    0.99
+   ]
+  ]
+ },
  "word-recipe": {
   "src": "/audio/word-recipe.mp3",
   "hash": "dbce703d",
@@ -17069,6 +17465,17 @@
    ]
   ]
  },
+ "word-reference": {
+  "src": "/audio/word-reference.mp3",
+  "hash": "adea6154",
+  "duration": 0.92,
+  "lines": [
+   [
+    0.0,
+    0.82
+   ]
+  ]
+ },
  "word-refund": {
   "src": "/audio/word-refund.mp3",
   "hash": "8c8b8a8d",
@@ -17077,6 +17484,17 @@
    [
     0.0,
     0.89
+   ]
+  ]
+ },
+ "word-registration": {
+  "src": "/audio/word-registration.mp3",
+  "hash": "fbe21228",
+  "duration": 1.71,
+  "lines": [
+   [
+    0.0,
+    1.6
    ]
   ]
  },
@@ -17253,6 +17671,17 @@
    [
     0.0,
     0.89
+   ]
+  ]
+ },
+ "word-rhythm": {
+  "src": "/audio/word-rhythm.mp3",
+  "hash": "19379107",
+  "duration": 0.68,
+  "lines": [
+   [
+    0.0,
+    0.58
    ]
   ]
  },
@@ -17487,6 +17916,17 @@
    ]
   ]
  },
+ "word-sandwich": {
+  "src": "/audio/word-sandwich.mp3",
+  "hash": "95d65918",
+  "duration": 1.02,
+  "lines": [
+   [
+    0.0,
+    0.92
+   ]
+  ]
+ },
  "word-saturday": {
   "src": "/audio/word-saturday.mp3",
   "hash": "d1d181da",
@@ -17586,6 +18026,17 @@
    ]
   ]
  },
+ "word-scientist": {
+  "src": "/audio/word-scientist.mp3",
+  "hash": "9a366369",
+  "duration": 1.06,
+  "lines": [
+   [
+    0.0,
+    0.96
+   ]
+  ]
+ },
  "word-scissors": {
   "src": "/audio/word-scissors.mp3",
   "hash": "1ff022b2",
@@ -17671,6 +18122,17 @@
    [
     0.0,
     1.14
+   ]
+  ]
+ },
+ "word-secretary": {
+  "src": "/audio/word-secretary.mp3",
+  "hash": "03657515",
+  "duration": 0.96,
+  "lines": [
+   [
+    0.0,
+    0.86
    ]
   ]
  },
@@ -18001,6 +18463,17 @@
    [
     0.0,
     0.69
+   ]
+  ]
+ },
+ "word-signature": {
+  "src": "/audio/word-signature.mp3",
+  "hash": "5ce34445",
+  "duration": 0.92,
+  "lines": [
+   [
+    0.0,
+    0.82
    ]
   ]
  },
@@ -18598,6 +19071,17 @@
    ]
   ]
  },
+ "word-statistics": {
+  "src": "/audio/word-statistics.mp3",
+  "hash": "25372e4e",
+  "duration": 0.92,
+  "lines": [
+   [
+    0.0,
+    0.82
+   ]
+  ]
+ },
  "word-steady": {
   "src": "/audio/word-steady.mp3",
   "hash": "4d58d011",
@@ -18928,6 +19412,17 @@
    ]
   ]
  },
+ "word-swimming": {
+  "src": "/audio/word-swimming.mp3",
+  "hash": "51c6239c",
+  "duration": 0.95,
+  "lines": [
+   [
+    0.0,
+    0.85
+   ]
+  ]
+ },
  "word-symbol": {
   "src": "/audio/word-symbol.mp3",
   "hash": "63202f3b",
@@ -19046,6 +19541,17 @@
    [
     0.0,
     0.68
+   ]
+  ]
+ },
+ "word-technology": {
+  "src": "/audio/word-technology.mp3",
+  "hash": "a59c5415",
+  "duration": 1.31,
+  "lines": [
+   [
+    0.0,
+    1.21
    ]
   ]
  },
@@ -19541,6 +20047,17 @@
    [
     0.0,
     0.7
+   ]
+  ]
+ },
+ "word-tomorrow": {
+  "src": "/audio/word-tomorrow.mp3",
+  "hash": "d4bd8e82",
+  "duration": 1.01,
+  "lines": [
+   [
+    0.0,
+    0.91
    ]
   ]
  },
@@ -20289,6 +20806,17 @@
    [
     0.0,
     0.83
+   ]
+  ]
+ },
+ "word-volcano": {
+  "src": "/audio/word-volcano.mp3",
+  "hash": "e7b171f9",
+  "duration": 1.02,
+  "lines": [
+   [
+    0.0,
+    0.92
    ]
   ]
  },

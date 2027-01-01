@@ -49,10 +49,12 @@ describe("Pre-IELTS spelling", () => {
 
 describe("first academic words", () => {
   const words = PRE_ACADEMIC.flatMap((s) => s.words.map((w) => w.word));
-  it("are new, and easier than the IELTS ones", () => {
+  // The IELTS list follows the Academic Word List, so students meet these six again there.
+  const again = new Set(["create", "research", "data", "population", "individual", "culture"]);
+  it("are new, and all but six are easier than the IELTS ones", () => {
     expect(new Set(words).size).toBe(words.length);
     const harder = new Set(ACADEMIC_SETS.flatMap((s) => s.words.map((w) => w.word)));
-    for (const w of words) expect(unitWords.has(w) || harder.has(w), w).toBe(false);
+    for (const w of words) expect(unitWords.has(w) || (harder.has(w) && !again.has(w)), w).toBe(false);
   });
   it("have phrases that show the word, and a sound quiz", () => {
     for (const s of PRE_ACADEMIC) {
