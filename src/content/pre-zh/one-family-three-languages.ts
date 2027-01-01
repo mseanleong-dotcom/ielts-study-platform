@@ -111,4 +111,72 @@ export const ONE_FAMILY_THREE_LANGUAGES_ZH: ZhNotes = {
     "hope 後面用 to + 動詞。",
   "To stop doing something means that you don't do it any more.":
     "stop doing something 表示不再做某件事。",
+  "One family, three languages":
+    "一個家庭，三種語言",
+  "Language":
+    "語言",
+  "Talk about learning languages, and share ideas with a partner.":
+    "談論學習語言，並和同伴分享意見。",
+  "Is that a real friend?":
+    "它們真的是「朋友」嗎？",
+  "The strong part of language names":
+    "語言名稱要重讀哪裏",
+  "Words with -tion":
+    "以 -tion 結尾的字",
+  "Verbs with -ing":
+    "後面用 -ing 的動詞",
+  "Verbs with to":
+    "後面用 to 的動詞",
+  "-ing after small words, or at the start":
+    "在小字後面或句子開頭用 -ing",
+  "Two forms, two meanings":
+    "兩種形式，兩種意思",
+  "Three languages at one table":
+    "同一張餐桌，三種語言",
+  "An interview with a young interpreter":
+    "訪問年輕傳譯員",
+  "Discuss ideas with a partner":
+    "和同伴討論主意",
+  "Write an article about languages":
+    "寫一篇關於語言的文章",
+  "use 14 words about languages":
+    "運用 14 個關於語言的生字",
+  "find the strong part of language names and -tion words":
+    "找出語言名稱和 -tion 字要重讀哪裏",
+  "choose verb + -ing or verb + to":
+    "分辨何時用動詞 + -ing，何時用動詞 + to",
+  "understand an interview":
+    "聽懂訪問",
+  "discuss ideas with a partner, and write a 100-word article":
+    "和同伴討論主意，並寫一篇 100 字的文章",
+  "Some words look the same in two languages, but mean different things. In German, Gift means poison! In Spanish, sopa looks like soap, but it means soup. Teachers call these words \"false friends\". When a word looks too easy, look it up.":
+    "有些字在兩種語言裏看起來一樣，意思卻不同。德文的 Gift 是毒藥！西班牙文的 sopa 看起來像 soap（肥皂），其實是湯。老師把這些字叫做 false friends（假朋友）。如果一個字看起來太容易，就查一查字典。",
+  "They talk about every idea before they choose.":
+    "他們先討論每個主意，然後才選擇。",
+  "They ask each other questions: What do you think about …? How about …?":
+    "他們互相提問：What do you think about …? 和 How about …?",
+  "They answer what the other person says before they give a new idea.":
+    "他們先回應對方，然後才提出新主意。",
+  "It starts with a question and a funny example, so you want to read more.":
+    "文章以問題和有趣的例子開頭，令人想讀下去。",
+  "Each paragraph answers one part of the notice.":
+    "每段回答告示裏的一個部分。",
+  "It uses verbs with -ing and with to: enjoy watching, keep talking, wanted to travel.":
+    "文章用了後面加 -ing 和加 to 的動詞：enjoy watching、keep talking、wanted to travel。",
+  "I talked about all four ideas.":
+    "我談論了全部四個主意。",
+  "I agreed and disagreed politely.":
+    "我有禮貌地表示同意和不同意。",
+  "I used verb + -ing after enjoy or about.":
+    "enjoy 或 about 後面，我用了動詞 + -ing。",
+  "We chose one idea and said why.":
+    "我們選了一個主意，並說明原因。",
+  "I gave my article an interesting title.":
+    "我為文章寫了有趣的標題。",
+  "I answered every question in the notice.":
+    "我回答了告示裏的每條問題。",
+  "I used three or more verbs with -ing or to.":
+    "我用了三個或以上後面加 -ing 或 to 的動詞。",
+  "I gave clear advice at the end.":
+    "我在結尾提出了清楚的建議。",
 };

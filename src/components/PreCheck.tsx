@@ -2,13 +2,16 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { CHECK_ITEMS, checkSegmentId, NOT_SURE, type CheckLevel } from "@/content/pre-check";
+import { CHECK_ITEMS, checkSegmentId, NOT_SURE, type CheckLevel, type CheckSkill } from "@/content/pre-check";
 import { getPreUnit } from "@/content/pre-ielts";
+import { zhNotes } from "@/content/pre-zh";
 import { checkPart, checkResult, saveCheckLevel, SKILL_NAMES, useCheckLevel } from "@/lib/pre-check";
 import { begunLevel, getPreLevel, levelUnits, PRE_LEVELS, preLevelHref, preUnitProgress } from "@/lib/pre-ielts";
 import { useProgress } from "@/lib/progress";
 import { AnswerInput } from "./AnswerInput";
 import { AudioClip } from "./Audio";
+import { Zh, ZhGroup } from "./Chinese";
+import { ChineseHelp } from "./ChineseHelp";
 import { StartCard, StartChoice } from "./StartHere";
 
 type Answers = Record<number, string>;
@@ -18,6 +21,14 @@ const REASON = {
   b1: "Your everyday English is strong, and B1 is the right place to grow.",
   bridge: "You did well at both levels, so you can start to get ready for IELTS.",
 };
+
+const REASON_ZH = {
+  a2: "有些日常英文仍需練習，所以由第一個單元開始，一步一步打好基礎。",
+  b1: "你的日常英文很好，B1 是適合你繼續進步的程度。",
+  bridge: "你在兩個程度都做得很好，可以開始為 IELTS 作準備。",
+};
+
+const SKILLS_ZH: Record<CheckSkill, string> = { grammar: "文法", words: "生字", reading: "閱讀", listening: "聆聽" };
 
 const LEVELS: CheckLevel[] = ["a2", "b1"];
 const list = (names: string[]) => (names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`);
@@ -38,7 +49,7 @@ function Questions({ items, answers, done, onAnswer }: { items: number[]; answer
         <div className="ctl">
           <AnswerInput id={`check-${i}`} type="multiple_choice" options={[...it.options, NOT_SURE]} label={`Question ${i + 1}`} value={answers[i] ?? ""} disabled={done} onChange={(v) => onAnswer?.(i, v)} />
         </div>
-        {done && <p className={`fb ${ok ? "ok" : "no"}`}>{ok ? "Correct." : `The answer is ${it.answer}.`} {it.why}{!ok && <> See <Link href={`/pre-ielts/${unit.slug}`}>Unit {unit.number}</Link>.</>}</p>}
+        {done && <p className={`fb ${ok ? "ok" : "no"}`}>{ok ? "Correct." : `The answer is ${it.answer}.`} {it.why}{!ok && <> See <Link href={`/pre-ielts/${unit.slug}`}>Unit {unit.number}</Link>.</>}<Zh en={it.why} /></p>}
       </div>
     );
   });
@@ -50,24 +61,27 @@ function Result({ answers, onAgain }: { answers: Answers; onAgain: () => void })
   return (
     <>
       <section className="checkres">
-        <h2>{r.level === "bridge" ? "You are ready for the Bridge to IELTS" : `Your level is ${level.name}`}</h2>
-        <p>{REASON[r.level]}</p>
+        <ZhGroup>
+        <h2>{r.level === "bridge" ? "You are ready for the Bridge to IELTS" : `Your level is ${level.name}`}</h2><Zh zh={r.level === "bridge" ? "你可以開始學習 Bridge，銜接 IELTS" : `你的程度是 ${level.name}`} head />
+        <p>{REASON[r.level]}<Zh zh={REASON_ZH[r.level]} /></p>
+        </ZhGroup>
         <p className="checkgo"><Link className="btn primary" href={`/pre-ielts/${r.start.slug}`}>Start with Unit {r.start.number}: {r.start.name}</Link></p>
         <p>
           {r.good.length > 0 && <><b>Going well:</b> {list(r.good.map((s) => SKILL_NAMES[s]))}. </>}
           {r.weak.length > 0 && <><b>Needs work:</b> {list(r.weak.map((s) => SKILL_NAMES[s]))}.</>}
+          <Zh zh={[r.good.length && `做得好：${r.good.map((s) => SKILLS_ZH[s]).join("、")}。`, r.weak.length && `需要多練習：${r.weak.map((s) => SKILLS_ZH[s]).join("、")}。`].filter(Boolean).join("")} />
         </p>
-        <p className="note">You got {LEVELS.map((l) => `${r.right[l]} of ${checkPart(l).length} right at ${l.toUpperCase()}`).join(", and ")}. This is a suggestion, not a test result, and every unit is open.</p>
+        <p className="note">You got {LEVELS.map((l) => `${r.right[l]} of ${checkPart(l).length} right at ${l.toUpperCase()}`).join(", and ")}. This is a suggestion, not a test result, and every unit is open.<Zh zh="這只是建議，不是考試成績，而且所有單元都可以使用。" /></p>
         {r.later.length > 0 && (
           <details className="checklater">
             <summary>Other units for later ({r.later.length})</summary>
-            <p>These teach the questions that you missed.</p>
-            <ul className="tips">{r.later.map((u) => <li key={u.slug}><Link href={`/pre-ielts/${u.slug}`}>Unit {u.number}: {u.name}</Link></li>)}</ul>
+            <p>These teach the questions that you missed.<Zh zh="這些是之後可以學習的其他單元，會教你答錯了的題目。" /></p>
+            <ul className="tips">{r.later.map((u) => <li key={u.slug}><Link href={`/pre-ielts/${u.slug}`}>Unit {u.number}: {u.name}</Link><ChineseHelp slug={u.slug}><Zh en={u.name} /></ChineseHelp></li>)}</ul>
           </details>
         )}
         <div className="btns"><button type="button" className="btn sm" onClick={onAgain}>Do the questions again</button></div>
       </section>
-      <h2>Your answers</h2>
+      <h2>Your answers</h2><Zh zh="你的答案" />
       <Questions items={ALL} answers={answers} done />
     </>
   );
@@ -138,8 +152,8 @@ export function PreStart() {
   if (!level) {
     return (
       <StartChoice
-        test={{ title: "Find your level", text: "Answer 20 questions in about 10 minutes, and we show you where to start.", href: "/pre-ielts/check", action: "Take the placement test" }}
-        choose={{ title: "Choose your level", text: "Do you know your level already? Pick A2, B1 or Bridge to IELTS and begin.", href: "#levels", action: "See the levels" }}
+        test={{ title: "Find your level", text: "Answer 20 questions in about 10 minutes, and we show you where to start.", href: "/pre-ielts/check", action: "Take the placement test", zh: { title: "找出你的程度", text: "用大約 10 分鐘回答 20 條問題，我們會告訴你從哪裏開始。" } }}
+        choose={{ title: "Choose your level", text: "Do you know your level already? Pick A2, B1 or Bridge to IELTS and begin.", href: "#levels", action: "See the levels", zh: { title: "選擇你的程度", text: "已經知道自己的程度？選擇 A2、B1 或 Bridge to IELTS，馬上開始。" } }}
       />
     );
   }
@@ -155,6 +169,10 @@ export function PreStart() {
     <StartCard
       label={level.id === "bridge" ? "You are at the Bridge to IELTS" : id ? `Your level is ${level.name}` : `You are learning at ${level.name}`}
       title={next ? `Next: Unit ${next.number}: ${next.name}` : `You have finished every ${level.name} unit`}
+      zh={{
+        label: level.id === "bridge" ? "你正在銜接 IELTS" : id ? `你的程度是 ${level.name}` : `你正在學習 ${level.name}`,
+        title: next ? `下一步：${zhNotes(next.slug)[next.name]}` : `你已經完成 ${level.name} 的所有單元`,
+      }}
       bar={finished / units.length}
       text={`${finished} of ${units.length} units finished`}
       href={next ? `/pre-ielts/${next.slug}` : up ? preLevelHref(up.id) : "/start"}

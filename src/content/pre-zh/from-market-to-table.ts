@@ -111,4 +111,64 @@ export const FROM_MARKET_TO_TABLE_ZH: ZhNotes = {
     "enough 放在形容詞後面：old enough。",
   "Plenty of means more than enough.":
     "plenty of 表示十分充足。",
+  "From market to table":
+    "從市場到餐桌",
+  "Talk about cooking and food events, and say how much is enough.":
+    "談論煮食和美食活動，並說明多少才足夠。",
+  "Is it hot?":
+    "是熱還是辣？",
+  "Joining words: a bit of, a lot of":
+    "把字連起來讀：a bit of、a lot of",
+  "And between two foods":
+    "兩種食物之間的 and",
+  "Too: more than you want":
+    "too：超過你想要的",
+  "Enough: the right amount":
+    "enough：剛好足夠",
+  "Too … to, and enough to":
+    "too … to 和 enough to",
+  "A few, a little, several, plenty of":
+    "a few、a little、several 和 plenty of",
+  "Food events for everyone":
+    "適合每個人的美食活動",
+  "A cooking class for teenagers":
+    "青少年烹飪班",
+  "Explain how to make a dish":
+    "解釋怎樣做一道菜",
+  "Write an article about food":
+    "寫一篇關於食物的文章",
+  "use 14 words about cooking and taste":
+    "運用 14 個關於煮食和味道的生字",
+  "join small words together, as in \"a bit of\"":
+    "把小字連起來讀，例如 a bit of",
+  "use too, enough and quantity words":
+    "運用 too、enough 和表示數量的字",
+  "match people to food events":
+    "為人們配對美食活動",
+  "complete notes about a cooking class":
+    "完成關於烹飪班的筆記",
+  "explain how to make a dish, and write a 100-word article":
+    "解釋怎樣做一道菜，並寫一篇 100 字的文章",
+  "\"Be careful, it's hot!\" can mean two things in English. The food may have a high temperature, or it may be spicy. If you aren't sure, ask: \"Do you mean spicy hot?\" To be polite about food that you don't like, say, \"It's not really for me, thanks.\"":
+    "Be careful, it's hot! 在英文裏有兩個意思：食物可能很熱，也可能很辣。如果不肯定，可以問：Do you mean spicy hot? 遇到不喜歡的食物，想有禮貌地說，可以說：It's not really for me, thanks.",
+  "She says what the dish is and when her family eats it.":
+    "她說明那是甚麼菜，以及家人甚麼時候吃。",
+  "First, then, after that and finally put the steps in order.":
+    "first、then、after that 和 finally 把步驟順序排好。",
+  "She uses a few, a little, enough and too much correctly.":
+    "她正確運用了 a few、a little、enough 和 too much。",
+  "The title makes the reader want to know more.":
+    "標題令讀者想知道更多。",
+  "She uses enough, too and a little to describe the food and the price.":
+    "她用 enough、too 和 a little 描述食物和價錢。",
+  "I named the ingredients.":
+    "我說出了材料的名稱。",
+  "I put the steps in order with first, then and after that.":
+    "我用 first、then 和 after that 把步驟順序排好。",
+  "I used too, enough, a few or a little.":
+    "我用了 too、enough、a few 或 a little。",
+  "I gave some advice.":
+    "我提出了一些建議。",
+  "I used too or enough.":
+    "我用了 too 或 enough。",
 };

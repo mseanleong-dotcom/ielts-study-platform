@@ -113,4 +113,68 @@ export const GETTING_THINGS_FIXED_ZH: ZhNotes = {
     "結構是 have + 東西 + 過去分詞。",
   "Them goes in the middle: pick them up.":
     "them 要放在中間：pick them up。",
+  "Getting things fixed":
+    "找人修理東西",
+  "Services":
+    "服務",
+  "Explain a problem, ask for help and arrange for someone to fix it.":
+    "解釋問題，請人幫忙，並安排別人修理。",
+  "Could you possibly help me?":
+    "可以請你幫幫我嗎？",
+  "Joining three words: pick it up":
+    "把三個字連起來讀：pick it up",
+  "After a vowel sound":
+    "在母音後面",
+  "Another person does it for you":
+    "別人替你做",
+  "Who did the work?":
+    "是誰做的？",
+  "Past and future":
+    "過去和將來",
+  "Get something done":
+    "get something done",
+  "Five notices and messages":
+    "五則告示和訊息",
+  "Explain a problem and ask for help":
+    "解釋問題並請人幫忙",
+  "Write an email to a shop":
+    "寫電郵給商店",
+  "use 14 words about problems at home and services":
+    "運用 14 個關於家居問題和服務的生字",
+  "join three words together, as in \"pick it up\"":
+    "把三個字連起來讀，例如 pick it up",
+  "use have something done":
+    "運用 have something done",
+  "understand short notices and messages":
+    "看懂簡短的告示和訊息",
+  "explain a problem on the phone, and write an email to a shop":
+    "在電話裏解釋問題，並寫電郵給商店",
+  "In English, it's normal to be polite, even when you are angry about a broken phone. Start with \"I'm afraid there's a problem with …\", and not with \"You sold me a bad phone!\" Then ask, \"Could you possibly …?\" Polite customers often get better help.":
+    "在英文裏，就算因為電話壞了而生氣，也要保持禮貌。用 I'm afraid there's a problem with … 開頭，不要說 You sold me a bad phone! 然後問 Could you possibly …? 有禮貌的顧客往往得到更好的幫助。",
+  "She gives her name, address and reason at the beginning.":
+    "她一開始就說出姓名、地址和致電原因。",
+  "She explains the problem in order: what happened, and what she has tried.":
+    "她順序解釋問題：發生了甚麼事，以及試過甚麼方法。",
+  "She is polite: I'm afraid …, Could you possibly …?":
+    "她很有禮貌：I'm afraid …、Could you possibly …?",
+  "This is a formal email, so it starts with Dear Sir or Madam and finishes with Yours faithfully.":
+    "這是正式的電郵，所以用 Dear Sir or Madam 開頭，用 Yours faithfully 結尾。",
+  "First and second make the two problems clear.":
+    "first 和 second 清楚說明兩個問題。",
+  "He is polite, but he says exactly what he wants.":
+    "他很有禮貌，但準確說出自己想要甚麼。",
+  "I said who I am and where I live.":
+    "我說明了我是誰和住在哪裏。",
+  "I explained the problem clearly.":
+    "我清楚解釋了問題。",
+  "I said what I have already tried.":
+    "我說明了已經試過甚麼方法。",
+  "I asked for help politely.":
+    "我有禮貌地請人幫忙。",
+  "I said what I bought and when.":
+    "我說明了買了甚麼，以及幾時買的。",
+  "I said what I want the shop to do.":
+    "我說明了想商店怎樣做。",
+  "My email is polite and formal.":
+    "我的電郵有禮貌，而且正式。",
 };

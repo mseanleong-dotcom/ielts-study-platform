@@ -107,4 +107,58 @@ export const STAY_ACTIVE_ZH: ZhNotes = {
     "slow 加上 -ly，就成為副詞 slowly。",
   "Hard is the adjective and the adverb. Hardly has a different meaning: almost not.":
     "hard 既是形容詞，也是副詞。hardly 的意思完全不同，是「幾乎不」。",
+  "Stay active":
+    "保持活力",
+  "Sport":
+    "運動",
+  "Talk about sport, give advice, and say how people do things.":
+    "談論運動，提出建議，並說明別人怎樣做事。",
+  "Two–nil!":
+    "二比零！",
+  "Right or light? /r/ and /l/":
+    "right 還是 light？/r/ 和 /l/",
+  "Should or must?":
+    "should 還是 must？",
+  "Adverbs: how?":
+    "副詞：怎樣做？",
+  "Special adverbs":
+    "特別的副詞",
+  "A young runner":
+    "年輕跑手",
+  "Five friends, five sports":
+    "五個朋友，五種運動",
+  "Talk about sport":
+    "談論運動",
+  "Write a note with advice":
+    "寫便條提出建議",
+  "say and spell the sound in \"sport\"":
+    "讀出並拼寫 sport 裏的音",
+  "give advice with should, and use adverbs":
+    "用 should 提出建議，並運用副詞",
+  "understand a longer article about a young runner":
+    "看懂一篇較長的文章，內容關於一位年輕跑手",
+  "match friends to their sports":
+    "為朋友配對他們的運動",
+  "talk about sport, and write a note with advice":
+    "談論運動，並寫便條提出建議",
+  "How do you say a football score? For 2–0, say \"two–nil\". For 1–1, say \"one all\". In tennis, zero has a funny name: it is \"love\"! And when you watch your friends play, you can shout \"Well done!\", \"Good try!\" or \"Come on!\"":
+    "足球比數怎樣說？2–0 說 two–nil，1–1 說 one all。網球的零分有個有趣的名稱：love！看朋友比賽時，可以大叫 Well done!、Good try! 或 Come on!",
+  "The student uses should and shouldn't for advice.":
+    "這個學生用 should 和 shouldn't 提出建議。",
+  "The student says how people play: well, hard.":
+    "這個學生說明別人做運動做得怎樣：well、hard。",
+  "Every answer has a reason or one more fact.":
+    "每個答案都有原因或多一項資料。",
+  "Olivia writes about all three points.":
+    "Olivia 寫齊了全部三點。",
+  "She uses should and shouldn't + verb.":
+    "她用了 should 和 shouldn't + 動詞。",
+  "She gives a reason with because.":
+    "她用 because 說明原因。",
+  "I used should or shouldn't.":
+    "我用了 should 或 shouldn't。",
+  "I used well, fast, hard or a word with -ly.":
+    "我用了 well、fast、hard 或以 -ly 結尾的字。",
+  "I used should and shouldn't without to.":
+    "should 和 shouldn't 後面，我沒有加 to。",
 };

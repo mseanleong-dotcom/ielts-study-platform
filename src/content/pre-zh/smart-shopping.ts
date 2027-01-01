@@ -111,4 +111,60 @@ export const SMART_SHOPPING_ZH: ZhNotes = {
     "exchange 是退回一樣東西，換取另一樣。",
   "Unless means if … not.":
     "unless 等於 if … not。",
+  "Smart shopping":
+    "精明購物",
+  "Shopping":
+    "購物",
+  "Compare shops and prices, and talk about saving money.":
+    "比較商店和價錢，並談論怎樣省錢。",
+  "Just looking, thanks":
+    "只是看看，謝謝",
+  "Thirteen or thirty?":
+    "是 thirteen 還是 thirty？",
+  "How to say prices":
+    "怎樣說價錢",
+  "If + present, present: always true":
+    "if + 現在式，現在式：永遠是這樣",
+  "If + present, will: possible in the future":
+    "if + 現在式，will：將來有可能",
+  "Unless means if … not":
+    "unless 等於 if … not",
+  "The order can change":
+    "次序可以改變",
+  "The right shop for everyone":
+    "適合每個人的商店",
+  "An interview about saving money":
+    "關於省錢的訪問",
+  "use 14 words about money and shopping":
+    "運用 14 個關於金錢和購物的生字",
+  "hear the difference between \"thirteen\" and \"thirty\"":
+    "聽出 thirteen 和 thirty 的分別",
+  "use if and unless":
+    "運用 if 和 unless",
+  "match shoppers to shops":
+    "為顧客配對商店",
+  "understand an interview about saving money":
+    "聽懂關於省錢的訪問",
+  "In a shop in Britain, an assistant may ask, \"Are you all right there?\" It isn't a question about your health! It means \"Do you need any help?\" If you don't, smile and say, \"I'm just looking, thanks.\" And always join the end of the queue. British people take queues very seriously.":
+    "在英國的商店，店員可能會問：Are you all right there? 這不是問你的身體狀況，而是問你需不需要幫忙。如果不需要，就微笑說：I'm just looking, thanks. 還有，一定要在隊尾排隊。英國人非常重視排隊。",
+  "They talk about all five ideas before they choose.":
+    "他們先談論全部五個主意，然後才選擇。",
+  "They answer each other: That's true, You're right, I agree.":
+    "他們互相回應：That's true、You're right、I agree。",
+  "They use if and unless to talk about results.":
+    "他們用 if 和 unless 談論結果。",
+  "Kai answers all three questions in the same order as Harry's email.":
+    "Kai 按照 Harry 電郵的次序回答了全部三條問題。",
+  "If and unless give clear advice.":
+    "if 和 unless 清楚地提出建議。",
+  "The first and last lines are friendly.":
+    "第一行和最後一行都很友善。",
+  "I gave a reason for each opinion.":
+    "我為每個意見說明了原因。",
+  "I used if or unless.":
+    "我用了 if 或 unless。",
+  "I answered all of Harry's questions.":
+    "我回答了 Harry 的全部問題。",
+  "I used if and unless.":
+    "我用了 if 和 unless。",
 };

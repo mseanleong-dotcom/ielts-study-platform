@@ -109,4 +109,62 @@ export const WHAT_SHALL_WE_EAT_ZH: ZhNotes = {
     "rice 不可數，所以用 some，而且不加 -s。",
   "Use how much with money. You can count coins and dollars.":
     "money 用 how much。coins 和 dollars 可以數，要用 how many。",
+  "What shall we eat?":
+    "我們吃甚麼好？",
+  "Talk about food, and say how much or how many you need.":
+    "談論食物，並說明需要多少。",
+  "Desert or dessert?":
+    "desert 還是 dessert？",
+  "The short sound in \"chips\": /ɪ/":
+    "chips 裏的短音：/ɪ/",
+  "Finish the word: /m/ and /n/":
+    "把字讀完整：/m/ 和 /n/",
+  "Can you count it?":
+    "可以數嗎？",
+  "Some and any":
+    "some 和 any",
+  "How much and how many":
+    "how much 和 how many",
+  "A lot of, not much, not many":
+    "a lot of、not much 和 not many",
+  "An email about a birthday dinner":
+    "關於生日晚餐的電郵",
+  "Choosing a restaurant":
+    "選擇餐廳",
+  "Talk about food you like":
+    "談論你喜歡的食物",
+  "Write an invitation":
+    "寫一封邀請信",
+  "use 14 words about food and restaurants":
+    "運用 14 個關於食物和餐廳的生字",
+  "say and spell the sounds in \"cheese\" and \"chips\"":
+    "讀出並拼寫 cheese 和 chips 裏的音",
+  "use some, any, much and many":
+    "運用 some、any、much 和 many",
+  "understand a family choosing a restaurant":
+    "聽懂一家人選擇餐廳的對話",
+  "talk about food, and write an invitation":
+    "談論食物，並寫一封邀請信",
+  "These two words look nearly the same. A desert is a hot, dry place with a lot of sand: DEsert. A dessert is sweet food after a meal: desSERT. Here is an easy way to remember. Dessert has two s's, because everyone wants a second slice!":
+    "這兩個字看起來差不多。desert 是又熱又乾、有很多沙的沙漠，重讀開頭：DEsert。dessert 是飯後的甜品，重讀結尾：desSERT。有一個簡單的記法：dessert 有兩個 s，因為人人都想多吃一份！",
+  "The student uses some, any and a lot of.":
+    "這個學生用了 some、any 和 a lot of。",
+  "She counts bottles, not water.":
+    "她數的是瓶子，不是水。",
+  "She adds a reason or one more fact to every answer.":
+    "她每次回答都加上原因或多一項資料。",
+  "Nina writes about all three points.":
+    "Nina 寫齊了全部三點。",
+  "She uses \"Would you like to …?\" to invite Sam.":
+    "她用 Would you like to …? 邀請 Sam。",
+  "She uses some with sandwiches and any after don't have.":
+    "sandwiches 前面用 some，don't have 後面用 any。",
+  "I used some, any or a lot of.":
+    "我用了 some、any 或 a lot of。",
+  "I did not put -s on rice, water or bread.":
+    "我沒有在 rice、water 或 bread 後面加 -s。",
+  "I said the day, the time and the place.":
+    "我說明了日期、時間和地點。",
+  "I used some or any.":
+    "我用了 some 或 any。",
 };

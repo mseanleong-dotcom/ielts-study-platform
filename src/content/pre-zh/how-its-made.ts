@@ -117,4 +117,64 @@ export const HOW_ITS_MADE_ZH: ZhNotes = {
     "說明是誰做的，用 by。",
   "After must, use be + past participle: be left.":
     "must 後面用 be + 過去分詞：be left。",
+  "How it's made":
+    "它是怎樣製造的",
+  "Technology":
+    "科技",
+  "Explain how things are made, and talk about inventions.":
+    "解釋東西怎樣製造，並談論發明。",
+  "Made in, made of, made by":
+    "made in、made of 和 made by",
+  "Quick and quiet: was and were":
+    "又快又輕：was 和 were",
+  "When they are strong":
+    "甚麼時候要重讀",
+  "Why we use it":
+    "為甚麼用被動句",
+  "Present simple passive: am, is, are":
+    "簡單現在式被動句：am、is、are",
+  "Past simple passive: was, were":
+    "簡單過去式被動句：was、were",
+  "Must, can and should + be":
+    "must、can 和 should + be",
+  "A visit to a pencil factory":
+    "參觀鉛筆工廠",
+  "Explain how something is made":
+    "解釋東西怎樣製造",
+  "Write an article about an invention":
+    "寫一篇關於發明的文章",
+  "use 14 words about machines and materials":
+    "運用 14 個關於機器和物料的生字",
+  "say was and were quickly and quietly":
+    "把 was 和 were 讀得又快又輕",
+  "use the passive in the present and the past":
+    "運用現在式和過去式的被動句",
+  "choose the best word for each gap in an article":
+    "為文章的每個空格選出最合適的字",
+  "complete notes about a factory visit":
+    "完成參觀工廠的筆記",
+  "explain how something is made, and write a 100-word article":
+    "解釋東西怎樣製造，並寫一篇 100 字的文章",
+  "Look at the back of your phone or the label in your shirt. \"Made in\" tells you the country. \"Made of\" tells you the material: \"It's made of cotton.\" \"Made by\" tells you the person or the company: \"It was made by my grandfather.\" One small word changes the meaning!":
+    "看看電話的背面或襯衫的標籤。made in 說明國家。made of 說明物料：It's made of cotton. made by 說明是哪個人或哪間公司做的：It was made by my grandfather. 一個小字就改變了意思！",
+  "He uses the present passive for each step: are cut, is poured, is pressed.":
+    "他用現在式被動句說明每個步驟：are cut、is poured、is pressed。",
+  "First, after that, then and finally put the steps in order.":
+    "first、after that、then 和 finally 把步驟順序排好。",
+  "He uses the past passive for history: was invented.":
+    "說歷史時，他用了過去式被動句：was invented。",
+  "The writer chooses something surprising, so the reader wants to go on.":
+    "作者選了令人意想不到的東西，所以讀者想讀下去。",
+  "The passive is used for facts: zips are used everywhere.":
+    "說事實時用了被動句：zips are used everywhere。",
+  "I said what it is made of or from.":
+    "我說明了它用甚麼物料製造。",
+  "I put the steps in order.":
+    "我把步驟順序排好。",
+  "I used the passive three times or more.":
+    "我用了三次或以上被動句。",
+  "I added something surprising.":
+    "我加入了令人驚訝的資料。",
+  "I used the passive.":
+    "我用了被動句。",
 };

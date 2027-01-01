@@ -113,4 +113,62 @@ export const OUR_GREEN_WEEKEND_ZH: ZhNotes = {
     "用 was + 過去分詞。",
   "Use will for the result: we'll miss.":
     "說結果用 will：we'll miss。",
+  "Our green weekend":
+    "我們的環保週末",
+  "Talk about nature and how to look after it, and tell a story from pictures.":
+    "談論大自然和怎樣愛護它，並看圖片說故事。",
+  "Reduce, reuse, recycle":
+    "減少使用、重複使用、循環再造",
+  "The sound in yellow: /j/":
+    "yellow 裏的音：/j/",
+  "Join your words":
+    "把字連起來讀",
+  "If + present, will":
+    "if + 現在式，will",
+  "If + present, present":
+    "if + 現在式，現在式",
+  "Passive: is made, are used":
+    "被動句：is made、are used",
+  "Passive in the past: was found, were cleaned":
+    "過去的被動句：was found、were cleaned",
+  "A beach clean-up":
+    "清潔沙灘",
+  "Green plans and opinions":
+    "環保計劃和意見",
+  "Talk about helping nature":
+    "談論怎樣幫助大自然",
+  "use 14 words about nature":
+    "運用 14 個關於大自然的生字",
+  "say and spell the sounds in \"green\" and \"yellow\", and join words together":
+    "讀出並拼寫 green 和 yellow 裏的音，並把字連起來讀",
+  "use if for things that may happen, and make easy passives":
+    "用 if 說可能發生的事，並寫出簡單的被動句",
+  "understand a longer article about a beach clean-up":
+    "看懂一篇較長的文章，內容關於清潔沙灘",
+  "understand plans and opinions":
+    "聽懂計劃和意見",
+  "talk about helping nature, and write a story from three pictures":
+    "談論怎樣幫助大自然，並看三張圖片寫故事",
+  "Many English schools teach the \"three Rs\" for the environment. Reduce means use less: turn off the lights. Reuse means use it again: fill your old water bottle. Recycle means make it into something new. The best one is the first one. If you don't buy it, you don't need to throw it away!":
+    "很多英國學校會教環保的 three Rs。reduce 是減少使用：關燈。reuse 是重複使用：把舊水瓶再注滿。recycle 是循環再造，變成新的東西。最好的是第一個：如果不買，就不用丟掉！",
+  "The student gives a reason or an example every time.":
+    "這個學生每次都說出原因或例子。",
+  "She uses if + present, will: If we use …, it'll go …":
+    "她用了 if + 現在式，will：If we use …, it'll go …",
+  "She gives her opinion with I think and should.":
+    "她用 I think 和 should 說出意見。",
+  "The first sentence says when, who and where.":
+    "第一句說明時間、人物和地點。",
+  "First, then and two years later show the order.":
+    "first、then 和 two years later 說明次序。",
+  "The last sentence says how the children felt.":
+    "最後一句說出孩子的感受。",
+  "I used if and will.":
+    "我用了 if 和 will。",
+  "I gave an example from my life.":
+    "我舉出了生活中的例子。",
+  "I gave an opinion.":
+    "我說出了意見。",
+  "I used first, then or later.":
+    "我用了 first、then 或 later。",
 };

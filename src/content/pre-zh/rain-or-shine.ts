@@ -115,4 +115,62 @@ export const RAIN_OR_SHINE_ZH: ZhNotes = {
     "問句用 did + it + 動詞原形。",
   "Use was with one thing.":
     "the sun 是單數，所以用 was。",
+  "Rain or shine":
+    "無論晴天雨天",
+  "Talk about the weather, and say what happened in the past.":
+    "談論天氣，並說出過去發生的事。",
+  "Nice day, isn't it?":
+    "今天天氣真好，對嗎？",
+  "Three ways to say -ed":
+    "-ed 的三種讀音",
+  "What finished before now":
+    "現在之前已完結的事",
+  "Irregular verbs":
+    "不規則動詞",
+  "Was and were":
+    "was 和 were",
+  "A typhoon day":
+    "颱風天",
+  "What will the weather be like?":
+    "天氣會怎樣？",
+  "Talk about the weather":
+    "談論天氣",
+  "use 14 words about the weather":
+    "運用 14 個關於天氣的生字",
+  "say and spell the sound in \"cloud\", and say -ed endings":
+    "讀出並拼寫 cloud 裏的音，以及讀出 -ed 詞尾",
+  "use the past simple":
+    "運用簡單過去式",
+  "understand a longer article about a typhoon day":
+    "看懂一篇較長的文章，內容關於颱風天",
+  "understand weather forecasts":
+    "聽懂天氣預報",
+  "talk about the weather, and write a story from three pictures":
+    "談論天氣，並看三張圖片寫故事",
+  "People often start a conversation with the weather, even with someone they don't know: \"Nice day, isn't it?\" or \"It's really hot today!\" A good answer is short and friendly: \"Yes, it's lovely!\" And if it is raining a lot, you can say \"It's pouring!\"":
+    "人們常常用天氣來開始對話，就算和不認識的人也一樣：Nice day, isn't it? 或 It's really hot today! 回答要簡短友善：Yes, it's lovely! 如果雨下得很大，可以說 It's pouring!",
+  "The student uses the past simple for last weekend: was, went, swam.":
+    "說上個週末的事，這個學生用了簡單過去式：was、went、swam。",
+  "The student uses many weather words.":
+    "這個學生用了很多關於天氣的字。",
+  "The last answer is a short story.":
+    "最後的答案是一個小故事。",
+  "The story has a start, a middle and an end.":
+    "故事有開頭、中段和結尾。",
+  "Every verb is in the past: went, had, started, took, ran.":
+    "每個動詞都用過去式：went、had、started、took、ran。",
+  "Suddenly and in the end help the reader to follow the story.":
+    "suddenly 和 in the end 幫助讀者跟上故事。",
+  "I used three weather words.":
+    "我用了三個關於天氣的字。",
+  "I used the past simple for things that finished.":
+    "說已完結的事，我用了簡單過去式。",
+  "I said -ed endings carefully.":
+    "我小心讀出 -ed 詞尾。",
+  "I told a short story for the last question.":
+    "回答最後一題時，我說了一個小故事。",
+  "I used suddenly, then or in the end.":
+    "我用了 suddenly、then 或 in the end。",
+  "I checked my irregular verbs: went, had, took, ran.":
+    "我檢查了不規則動詞：went、had、took、ran。",
 };

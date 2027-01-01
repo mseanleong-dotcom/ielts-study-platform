@@ -111,4 +111,66 @@ export const FREE_TIME_FUN_ZH: ZhNotes = {
     "去做這些活動，用 go + -ing：go camping、go swimming、go shopping。",
   "Use really before like. Very does not go before a verb.":
     "like 前面用 really。very 不能放在動詞前面。",
+  "Free-time fun":
+    "空閒時間的樂趣",
+  "Hobbies and leisure":
+    "嗜好與消閒",
+  "Talk about what you like doing and what you want to try.":
+    "談論你喜歡做的事，以及想嘗試的事。",
+  "Play, do or go?":
+    "用 play、do 還是 go？",
+  "Sing it: /ŋ/":
+    "像唱歌一樣：/ŋ/",
+  "Like, love, enjoy, hate + -ing":
+    "like、love、enjoy、hate + -ing",
+  "Want, would like, need + to":
+    "want、would like、need + to",
+  "Like or would like?":
+    "like 還是 would like？",
+  "Spelling -ing":
+    "-ing 的串法",
+  "An unusual hobby":
+    "特別的嗜好",
+  "Which club?":
+    "參加哪個學會？",
+  "Talk about hobbies with a partner":
+    "和同伴談論嗜好",
+  "Write a message about a club":
+    "寫一個關於學會的訊息",
+  "use 14 words about hobbies":
+    "運用 14 個關於嗜好的生字",
+  "say and spell the sound in \"hobby\"":
+    "讀出並拼寫 hobby 裏的音",
+  "use like + -ing and want + to":
+    "運用 like + -ing 和 want + to",
+  "understand an article about an unusual hobby":
+    "看懂一篇關於特別嗜好的文章",
+  "match friends to the clubs they choose":
+    "為朋友配對他們選擇的學會",
+  "talk about hobbies, and write a message about a club":
+    "談論嗜好，並寫一個關於學會的訊息",
+  "In English, we use three verbs with hobbies. Use play with games, balls and music: play chess, play tennis, play the guitar. Use go with many -ing words: go swimming, go camping. Use do with other activities: do judo, do yoga. So we don't say \"play swimming\"!":
+    "英文用三個動詞配合不同的嗜好。遊戲、球類和音樂用 play：play chess、play tennis、play the guitar。很多 -ing 字用 go：go swimming、go camping。其他活動用 do：do judo、do yoga。所以不會說 play swimming！",
+  "Ada and Ryan ask each other questions.":
+    "Ada 和 Ryan 互相提問。",
+  "They give a reason for each opinion.":
+    "他們為每個意見說明原因。",
+  "They use like + -ing and want + to correctly.":
+    "他們正確運用了 like + -ing 和 want + to。",
+  "Zoe writes about all three points.":
+    "Zoe 寫齊了全部三點。",
+  "She uses want + to and enjoy + -ing.":
+    "她用了 want + to 和 enjoy + -ing。",
+  "She invites Eva with \"Would you like to …?\"":
+    "她用 Would you like to …? 邀請 Eva。",
+  "I asked my partner a question, or answered all four questions.":
+    "我向同伴提問，或回答了全部四條問題。",
+  "I gave reasons with because.":
+    "我用 because 說明原因。",
+  "I used -ing after like, love, enjoy and prefer.":
+    "like、love、enjoy 和 prefer 後面，我用了 -ing。",
+  "I used to after want and would like.":
+    "want 和 would like 後面，我用了 to。",
+  "I used want to and enjoy or like + -ing.":
+    "我用了 want to，以及 enjoy 或 like + -ing。",
 };

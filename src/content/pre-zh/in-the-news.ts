@@ -117,4 +117,72 @@ export const IN_THE_NEWS_ZH: ZhNotes = {
     "後面有人，所以用 tell。",
   "The person goes before the verb: I was.":
     "人放在動詞前面：I was。",
+  "In the news":
+    "新聞報道",
+  "Talk about news, radio and TV, and report what people say.":
+    "談論新聞、電台和電視，並轉述別人的話。",
+  "Is it really true?":
+    "是真的嗎？",
+  "One word, two ways: record":
+    "一個字，兩種讀法：record",
+  "Words that don't change":
+    "讀法不變的字",
+  "Go back one step":
+    "退後一步",
+  "Say and tell":
+    "say 和 tell",
+  "Other words change, too":
+    "其他字也會改變",
+  "Questions and orders":
+    "問題和命令",
+  "The youngest reporter in town":
+    "鎮上最年輕的記者",
+  "An interview with a radio host":
+    "訪問電台主持人",
+  "Report an interview":
+    "轉述訪問內容",
+  "Write a news article":
+    "寫一篇新聞報道",
+  "use 14 words about news and media":
+    "運用 14 個關於新聞和媒體的生字",
+  "say \"record\" as a noun and as a verb":
+    "分別讀出名詞和動詞的 record",
+  "use reported speech with say, tell and ask":
+    "用 say、tell 和 ask 轉述別人的話",
+  "understand an article about a student reporter":
+    "看懂一篇關於學生記者的文章",
+  "understand an interview with a radio host":
+    "聽懂電台主持人的訪問",
+  "report an interview, and write a 100-word article":
+    "轉述訪問內容，並寫一篇 100 字的文章",
+  "Not everything online is true, and some stories are made to trick you. Before you share a story, ask three questions. Who wrote it? When was it published? Can I find the same news in another place? If the answer to the last one is no, don't share it.":
+    "網上的東西不全是真的，有些故事是故意騙人的。分享之前，先問三條問題：是誰寫的？甚麼時候發表？在其他地方能找到同樣的新聞嗎？如果最後一條的答案是「不能」，就不要分享。",
+  "She uses asked for questions, told before a person, and said when there is no person.":
+    "轉述問題用 asked，後面有人用 told，後面沒有人用 said。",
+  "The verbs go back one step: loved, couldn't, was going to.":
+    "動詞退後一步：loved、couldn't、was going to。",
+  "At the end, she uses told her to and told me to for orders.":
+    "結尾時，她用 told her to 和 told me to 轉述命令。",
+  "The headline is short and makes you want to read more.":
+    "標題簡短，令人想讀下去。",
+  "The first sentence says who, what, where and when.":
+    "第一句說明人物、事件、地點和時間。",
+  "It uses one person's exact words, and also reported speech.":
+    "文章引用了一個人的原話，也用了間接引述。",
+  "I said who I talked to.":
+    "我說明了和誰談過話。",
+  "I reported at least three answers.":
+    "我轉述了最少三個答案。",
+  "I used said, told and asked.":
+    "我用了 said、told 和 asked。",
+  "I put the verbs in the past.":
+    "我把動詞改成過去式。",
+  "My article has a headline.":
+    "我的文章有新聞標題。",
+  "I said what happened, where and when.":
+    "我說明了事件、地點和時間。",
+  "I reported what two people said.":
+    "我轉述了兩個人的話。",
+  "I checked the verbs in reported speech.":
+    "我檢查了間接引述的動詞。",
 };

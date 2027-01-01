@@ -111,4 +111,74 @@ export const WAYS_TO_LEARN_ZH: ZhNotes = {
     "ought 後面要有 to。should 和 must 後面則不加 to。",
   "The phrase is If I were you, I'd (I would) …":
     "固定說法是 If I were you, I'd (I would) …",
+  "Ways to learn":
+    "學習的方法",
+  "Education":
+    "教育",
+  "Talk about how you study best, and give good advice.":
+    "談論你怎樣學習最有效，並提出好建議。",
+  "The tomato clock":
+    "番茄鐘",
+  "Silent letters":
+    "不發音的字母",
+  "The letters gh":
+    "字母 gh",
+  "Should and ought to: a good idea":
+    "should 和 ought to：好主意",
+  "Must and have to: necessary":
+    "must 和 have to：必須",
+  "Mustn't or don't have to?":
+    "mustn't 還是 don't have to？",
+  "If I were you, …":
+    "If I were you, …（如果我是你……）",
+  "The student who stopped studying at night":
+    "不再在晚上溫習的學生",
+  "A course for the summer":
+    "暑期課程",
+  "Give a friend some advice":
+    "給朋友一些建議",
+  "Reply to an email":
+    "回覆電郵",
+  "use 14 words about studying and exams":
+    "運用 14 個關於學習和考試的生字",
+  "find the silent letters in common words":
+    "找出常用字裏不發音的字母",
+  "give advice, and say what is or isn't necessary":
+    "提出建議，並說明有沒有必要",
+  "understand the opinions in a longer article":
+    "看懂較長文章裏的意見",
+  "complete notes about a course":
+    "完成關於課程的筆記",
+  "give advice out loud, and write a 100-word email":
+    "大聲提出建議，並寫一封 100 字的電郵",
+  "In the 1980s, an Italian student called Francesco Cirillo couldn't concentrate. He took a kitchen clock that looked like a tomato, and he tried to study until it rang. It worked! Many students now do the same: they work for 25 minutes, and then have a five-minute break. They call it the Pomodoro method. Pomodoro is Italian for tomato.":
+    "1980 年代，意大利學生 Francesco Cirillo 無法專心。他拿了一個番茄形狀的廚房計時器，嘗試一直溫習到鐘響，結果成功了！現在很多學生也這樣做：溫習 25 分鐘，然後休息五分鐘。這叫番茄工作法（Pomodoro method），pomodoro 是意大利文的番茄。",
+  "He gives two ideas each time.":
+    "他每次都提出兩個主意。",
+  "He uses different ways to give advice: have you tried, you should, if I were you, you ought to.":
+    "他用不同方法提出建議：have you tried、you should、if I were you、you ought to。",
+  "He explains why: that way, you won't get too tired.":
+    "他解釋原因：that way, you won't get too tired。",
+  "Hannah answers all of the teacher's questions, one in each paragraph.":
+    "Hannah 回答了老師的全部問題，每段回答一條。",
+  "She gives a reason for every choice.":
+    "她為每個選擇說明原因。",
+  "She writes to a teacher, so she starts with Dear and finishes with Best wishes.":
+    "她寫電郵給老師，所以用 Dear 開頭，用 Best wishes 結尾。",
+  "I gave two ideas each time.":
+    "我每次都提出兩個主意。",
+  "I used should or ought to.":
+    "我用了 should 或 ought to。",
+  "I used If I were you.":
+    "我用了 If I were you。",
+  "I said why my ideas are good.":
+    "我說明了我的主意為甚麼好。",
+  "I didn't say the l in should.":
+    "我沒有讀出 should 的 l。",
+  "I gave reasons with because or so.":
+    "我用 because 或 so 說明原因。",
+  "I used should and don't have to.":
+    "我用了 should 和 don't have to。",
+  "I started and finished politely.":
+    "我的開頭和結尾都有禮貌。",
 };

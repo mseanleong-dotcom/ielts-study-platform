@@ -115,4 +115,60 @@ export const SMALL_STEPS_BIG_CHANGE_ZH: ZhNotes = {
     "not 要放在 may 後面。",
   "Could means that something is possible.":
     "could 表示有可能。",
+  "Small steps, big change":
+    "小步伐，大改變",
+  "Environment":
+    "環境",
+  "Talk about problems on our planet, and ideas that could help.":
+    "談論地球的問題，以及可能有用的辦法。",
+  "The three Rs":
+    "環保三部曲：three Rs",
+  "Endings that help you":
+    "能幫助你的詞尾",
+  "It is possible":
+    "有可能的事",
+  "Now or in the future":
+    "現在或將來",
+  "Negatives: may not and might not":
+    "否定式：may not 和 might not",
+  "Ideas and requests":
+    "建議和請求",
+  "The school with no bins":
+    "沒有垃圾桶的學校",
+  "A school project about water":
+    "關於水的學校專題研習",
+  "Reply to a teacher's email":
+    "回覆老師的電郵",
+  "use 14 words about the environment":
+    "運用 14 個關於環境的生字",
+  "find the strong part of long words":
+    "找出長的字要重讀哪個部分",
+  "use may, might and could for things that are possible":
+    "用 may、might 和 could 說可能的事",
+  "complete notes about a school project":
+    "完成關於學校專題研習的筆記",
+  "In English, people talk about the three Rs: reduce, reuse, recycle. The order is important. First, buy and use less. Then use things again, like bottles and bags. Recycling comes last, because it still needs energy. Which of the three do you do most?":
+    "說英文的人會談論 three Rs：reduce（減少使用）、reuse（重複使用）、recycle（循環再造）。次序很重要。首先要少買少用，然後重複使用瓶子和袋子等東西。循環再造排在最後，因為它仍然需要能源。三樣之中，你最常做哪一樣？",
+  "They talk about all five ideas and find a problem with each one.":
+    "他們談論了全部五個主意，並找出每個主意的問題。",
+  "They use might, may and could, because they aren't sure.":
+    "他們不肯定，所以用了 might、may 和 could。",
+  "They finish with a clear decision.":
+    "他們最後作出清楚的決定。",
+  "Jasmine answers the three questions in order.":
+    "Jasmine 順序回答了三條問題。",
+  "She uses could for ideas, and might and may for things that are only possible.":
+    "提出主意用 could，只是有可能的事用 might 和 may。",
+  "The email is polite, but not too formal.":
+    "電郵有禮貌，但不會太正式。",
+  "I used may, might or could three times.":
+    "我用了三次 may、might 或 could。",
+  "I answered my partner's ideas.":
+    "我回應了同伴的主意。",
+  "I gave reasons.":
+    "我說明了原因。",
+  "I gave a reason for each idea.":
+    "我為每個主意說明了原因。",
+  "I used may, might and could.":
+    "我用了 may、might 和 could。",
 };

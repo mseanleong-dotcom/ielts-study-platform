@@ -111,4 +111,62 @@ export const THE_RIGHT_OUTFIT_ZH: ZhNotes = {
     "hot 要重複最後的字母：hotter。",
   "Bad, worse, the worst.":
     "bad 的變化是 bad、worse、the worst。",
+  "The right outfit":
+    "合適的衣着",
+  "Talk about clothes, and compare them.":
+    "談論衣服，並作比較。",
+  "Clothes, cloth or cloths?":
+    "clothes、cloth 還是 cloths？",
+  "Be quiet! /ʃ/":
+    "安靜！/ʃ/",
+  "Compare two things":
+    "比較兩樣東西",
+  "Compare three things or more":
+    "比較三樣或以上的東西",
+  "Spelling":
+    "串法",
+  "Three special words":
+    "三個特別的字",
+  "Three teenagers go shopping":
+    "三個青少年去購物",
+  "What is it about?":
+    "錄音在說甚麼？",
+  "Compare the clothes with a partner":
+    "和同伴比較衣服",
+  "Write about your new clothes":
+    "寫寫你的新衣服",
+  "use 14 words about clothes":
+    "運用 14 個關於衣服的生字",
+  "say and spell the sounds in \"skirt\" and \"shoe\"":
+    "讀出並拼寫 skirt 和 shoe 裏的音",
+  "compare two things or more":
+    "比較兩樣或以上的東西",
+  "match questions to three shoppers":
+    "為三個購物的人配對問題",
+  "understand the main idea of short recordings":
+    "聽懂短錄音的主要意思",
+  "compare pictures, and write about new clothes":
+    "比較圖片，並寫寫新衣服",
+  "The word clothes is always plural, so we say \"My clothes are wet\", not \"My clothes is wet\". It is hard to say, but here is a secret: many people say it just like the verb \"close\". For one thing, use its name: a shirt, a jacket. And for two legs, use a pair of: a pair of jeans!":
+    "clothes（衣服）一定是眾數，所以說 My clothes are wet，不說 My clothes is wet。這個字很難讀，但有個秘訣：很多人把它讀得和動詞 close 一樣。說一件衣服，就用它的名稱：a shirt、a jacket。有兩條褲管的，用 a pair of：a pair of jeans！",
+  "Lena and Jay ask each other questions.":
+    "Lena 和 Jay 互相提問。",
+  "They use -er, more, the best and the most.":
+    "他們用了 -er、more、the best 和 the most。",
+  "They say if they agree, and they give reasons.":
+    "他們說出是否同意，並說明原因。",
+  "Matt writes about all three points.":
+    "Matt 寫齊了全部三點。",
+  "He compares the new jacket with the old one: warmer, bigger.":
+    "他比較新舊兩件外套：warmer、bigger。",
+  "He uses the cheapest to compare it with all the others.":
+    "他用 the cheapest，把它和其他所有的作比較。",
+  "I compared two things with than.":
+    "我用 than 比較了兩樣東西。",
+  "I used the most or -est.":
+    "我用了 the most 或 -est。",
+  "I asked a question, or answered all four.":
+    "我提出了問題，或回答了全部四條。",
+  "I used -er or more with than.":
+    "我用了 -er 或 more，再加 than。",
 };

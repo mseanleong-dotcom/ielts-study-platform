@@ -119,4 +119,70 @@ export const CAN_I_HELP_YOU_ZH: ZhNotes = {
     "「May I …, please?」非常有禮貌。",
   "Could + verb: could I pay.":
     "could 後面用動詞原形：could I pay。",
+  "Can I help you?":
+    "有甚麼可以幫你？",
+  "Shopping and services":
+    "購物與服務",
+  "Buy things, and ask for help politely.":
+    "購物，並有禮貌地請人幫忙。",
+  "Just looking!":
+    "只是看看！",
+  "A polite voice goes up and down":
+    "有禮貌的聲音有高有低",
+  "Could you …?":
+    "Could you …?（請你……好嗎？）",
+  "Could I …? and may I …?":
+    "Could I …? 和 May I …?（我可以……嗎？）",
+  "I'd like and would you like":
+    "I'd like 和 would you like",
+  "The verb never changes":
+    "動詞永遠不變",
+  "Shop and post office notices":
+    "商店和郵局的告示",
+  "An order for a birthday cake":
+    "訂購生日蛋糕",
+  "Act out a conversation in a shop":
+    "扮演商店裏的對話",
+  "Write to a shop":
+    "寫訊息給商店",
+  "use 14 words about shops and money":
+    "運用 14 個關於商店和金錢的生字",
+  "say and spell the sound in \"price\"":
+    "讀出並拼寫 price 裏的音",
+  "ask politely with could, would and may":
+    "用 could、would 和 may 有禮貌地提問",
+  "understand notices in shops and post offices":
+    "看懂商店和郵局的告示",
+  "complete notes about an order":
+    "完成訂單的筆記",
+  "act out a conversation in a shop, and write to a shop":
+    "扮演商店裏的對話，並寫訊息給商店",
+  "In a shop, the assistant often asks: \"Can I help you?\" If you want something, say: \"Yes, please. I'm looking for a gift for my mum.\" If you don't need help, say: \"No, thanks. I'm just looking.\" It is friendly and polite, and everyone says it!":
+    "在商店裏，店員常常問：Can I help you? 如果想買東西，就說：Yes, please. I'm looking for a gift for my mum. 如果不需要幫忙，就說：No, thanks. I'm just looking. 這樣說友善又有禮貌，人人都會這樣說！",
+  "Both people are polite: could I, would you like, please, thank you.":
+    "兩個人都很有禮貌：could I、would you like、please、thank you。",
+  "The customer says who the present is for.":
+    "顧客說明禮物是送給誰的。",
+  "The customer asks about the price before paying.":
+    "顧客付錢前先問價錢。",
+  "Isaac writes about all three points.":
+    "Isaac 寫齊了全部三點。",
+  "He describes the umbrella, so it is easy to find.":
+    "他描述雨傘的樣子，所以很容易找到。",
+  "He asks politely with \"Could you …, please?\"":
+    "他用 Could you …, please? 有禮貌地請求。",
+  "I used could I or I'd like, not I want.":
+    "我用了 could I 或 I'd like，沒有用 I want。",
+  "I asked about the price.":
+    "我問了價錢。",
+  "I said please and thank you.":
+    "我說了 please 和 thank you。",
+  "My voice went up and down.":
+    "我的聲音有高有低。",
+  "I asked a polite question with could.":
+    "我用 could 有禮貌地提問。",
+  "I described the thing that I left.":
+    "我描述了遺留下來的東西。",
+  "I started with Hello and finished with my name.":
+    "我以 Hello 開頭，以自己的名字結尾。",
 };

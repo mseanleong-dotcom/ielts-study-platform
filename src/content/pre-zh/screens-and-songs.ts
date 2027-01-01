@@ -119,4 +119,60 @@ export const SCREENS_AND_SONGS_ZH: ZhNotes = {
     "問別人有沒有去過某處，用 Have you ever been to …?",
   "Use the past simple with yesterday.":
     "yesterday 要和簡單過去式一起用。",
+  "Screens and songs":
+    "影視與歌曲",
+  "Talk about films, shows and music, and say what you have seen and done.":
+    "談論電影、節目和音樂，並說出你看過和做過甚麼。",
+  "Watch, see or look at?":
+    "watch、see 還是 look at？",
+  "The sound in television: /ʒ/":
+    "television 裏的音：/ʒ/",
+  "Short or long? /ɪ/ and /iː/":
+    "短音還是長音？/ɪ/ 和 /iː/",
+  "Present perfect: at some time before now":
+    "現在完成式：現在之前的某個時間",
+  "Past simple: we know when":
+    "簡單過去式：知道是甚麼時候",
+  "Ever and never":
+    "ever 和 never",
+  "Past participles":
+    "過去分詞",
+  "A film review":
+    "影評",
+  "Did you like it?":
+    "你喜歡嗎？",
+  "Talk about what you watch":
+    "談論你看的節目",
+  "Write about a film or show":
+    "寫一部電影或一個節目",
+  "use 14 words about films, music and TV":
+    "運用 14 個關於電影、音樂和電視的生字",
+  "say and spell the sounds in \"music\" and \"television\"":
+    "讀出並拼寫 music 和 television 裏的音",
+  "choose between the present perfect and the past simple":
+    "分辨何時用現在完成式，何時用簡單過去式",
+  "pick the missing words in a film review":
+    "為影評選出缺少的字",
+  "understand two friends talking about a film":
+    "聽懂兩個朋友談論電影",
+  "say what you like watching and why, and write about it":
+    "說出你喜歡看甚麼和原因，並寫下來",
+  "You watch things that move or change: watch TV, watch a match. You look at things that stay still: look at a photo. For films, both \"see\" and \"watch\" are fine, but we usually see a film at the cinema and watch a film at home. And music? You listen to it. Don't forget to!":
+    "會動或會變的東西用 watch：watch TV、watch a match。靜止的東西用 look at：look at a photo。看電影時，see 和 watch 都可以，但通常說在戲院 see a film，在家裏 watch a film。音樂呢？要用 listen to，不要忘記 to！",
+  "The student uses the present perfect when the time is not important: I've seen one of them five times.":
+    "時間不重要時，這個學生用了現在完成式：I've seen one of them five times.",
+  "He changes to the past simple when he says when: I went … last year.":
+    "說明時間時，他改用簡單過去式：I went … last year.",
+  "Zoe starts with a question: Have you ever seen …?":
+    "Zoe 以問題開頭：Have you ever seen …?",
+  "She says what it is about in one sentence.":
+    "她用一句話說明內容。",
+  "She gives two reasons with because.":
+    "她用 because 說出兩個原因。",
+  "I used I've seen, I've been or I've never.":
+    "我用了 I've seen、I've been 或 I've never。",
+  "I used the past simple when I said when.":
+    "說明時間時，我用了簡單過去式。",
+  "I used the present perfect one time.":
+    "我用了一次現在完成式。",
 };

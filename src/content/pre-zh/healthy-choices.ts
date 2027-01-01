@@ -113,4 +113,60 @@ export const HEALTHY_CHOICES_ZH: ZhNotes = {
     "另一部分用 would 或 wouldn't + 動詞。",
   "Use the past simple after if: saw.":
     "if 後面用簡單過去式：saw。",
+  "Healthy choices":
+    "健康的選擇",
+  "Health and exercise":
+    "健康與運動",
+  "Talk about staying healthy, and imagine what you would do.":
+    "談論怎樣保持健康，並想像你會怎樣做。",
+  "How are you?":
+    "你好嗎？",
+  "Would and 'd in fast speech":
+    "說話快時的 would 和 'd",
+  "One spelling, three sounds: ea":
+    "一種串法，三個音：ea",
+  "If + past, would":
+    "if + 過去式，would",
+  "If I were …":
+    "If I were …（如果我是……）",
+  "Real or not real?":
+    "真的可能還是想像？",
+  "Six more short conversations":
+    "另外六段短對話",
+  "say 'd and wouldn't in fast speech":
+    "在說話快時讀出 'd 和 wouldn't",
+  "use the second conditional for things that are not real":
+    "用第二條件句說並非事實的事",
+  "choose the right words for gaps in an article":
+    "為文章的空格選出正確的字",
+  "choose the best idea with a partner, and write a 100-word email":
+    "和同伴選出最好的主意，並寫一封 100 字的電郵",
+  "In English, \"How are you?\" is usually just a way to say hello. The answer is short: \"Fine, thanks. And you?\" People don't expect a list of your problems! If a friend really wants to know, they'll ask again in a different way: \"Are you OK? You look a bit tired.\" Then you can tell the truth.":
+    "在英文裏，How are you? 通常只是打招呼，回答要簡短：Fine, thanks. And you? 別人並不期望聽到你所有的問題！如果朋友真的想知道，會換個方式再問：Are you OK? You look a bit tired. 那時你就可以說真話。",
+  "They use if + past, would to imagine each idea.":
+    "他們用 if + 過去式，would 想像每個主意的結果。",
+  "They say one good thing and one problem.":
+    "他們說出一個好處和一個問題。",
+  "They finish with a decision.":
+    "他們最後作出決定。",
+  "Lily answers all of Max's questions.":
+    "Lily 回答了 Max 的全部問題。",
+  "She gives advice with If I were you, I'd … and you could …":
+    "她用 If I were you, I'd … 和 you could … 提出建議。",
+  "She is friendly: she says sorry that he's tired, and she makes a joke.":
+    "她很友善：對他感到疲倦表示關心，還說了笑話。",
+  "I talked about all five pictures.":
+    "我談論了全部五張圖片。",
+  "I used If …, … would.":
+    "我用了 If …, … would。",
+  "I said good things and problems.":
+    "我說出了好處和問題。",
+  "I asked my partner what they think.":
+    "我問了同伴的想法。",
+  "We chose one idea together.":
+    "我們一起選了一個主意。",
+  "I used If I were you, I'd …":
+    "我用了 If I were you, I'd …",
+  "I used three or more health words.":
+    "我用了三個或以上關於健康的字。",
 };

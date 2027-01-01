@@ -107,4 +107,64 @@ export const MY_FUTURE_JOB_ZH: ZhNotes = {
     "salary 是工作得到的薪金。",
   "Use although to join two different ideas in one sentence.":
     "用 although 把兩個相反的意思連成一句。",
+  "My future job":
+    "我將來的職業",
+  "Talk about jobs, and explain what you would like to do and why.":
+    "談論職業，並解釋你想做甚麼和原因。",
+  "Word families: photograph and photographer":
+    "同一家族的字：photograph 和 photographer",
+  "Families that don't move":
+    "重讀位置不變的家族",
+  "Although: a surprising difference":
+    "although：出人意料的對比",
+  "However: a new sentence":
+    "however：開始新句子",
+  "So that: the reason you do something":
+    "so that：做某件事的目的",
+  "Because and because of":
+    "because 和 because of",
+  "A job in the sky":
+    "在空中的工作",
+  "A careers talk":
+    "職業講座",
+  "Discuss jobs and give reasons":
+    "討論職業並說明原因",
+  "Write an article about a job":
+    "寫一篇關於職業的文章",
+  "use 14 words about work":
+    "運用 14 個關於工作的生字",
+  "say word families like \"photograph\" and \"photographer\"":
+    "讀出同一家族的字，例如 photograph 和 photographer",
+  "join ideas with although, however, so that and because of":
+    "用 although、however、so that 和 because of 連接意思",
+  "complete notes about a careers talk":
+    "完成職業講座的筆記",
+  "discuss jobs and give reasons, and write a 100-word article":
+    "討論職業並說明原因，再寫一篇 100 字的文章",
+  "When an English speaker asks, \"What do you do?\", they aren't asking about this moment. They mean \"What is your job?\" If you are still at school, you can say, \"I'm a student\" or \"I'm still at school.\" To ask about this moment, people say, \"What are you doing?\"":
+    "說英文的人問 What do you do? 時，不是問你這一刻在做甚麼，而是問你做甚麼工作。如果你還在上學，可以說 I'm a student 或 I'm still at school. 想問這一刻在做甚麼，就說 What are you doing?",
+  "They say something good and something difficult about every job.":
+    "他們為每份工作說出一個優點和一個困難。",
+  "They join their ideas with although, however, because of and so that.":
+    "他們用 although、however、because of 和 so that 連接意思。",
+  "They use would and 'd, because they are imagining.":
+    "他們在想像，所以用了 would 和 'd。",
+  "The title is short and a little surprising.":
+    "標題簡短，有點出人意料。",
+  "Although, however and so that join the ideas.":
+    "although、however 和 so that 把意思連接起來。",
+  "The last lines speak to the reader and make you smile.":
+    "最後幾行直接對讀者說話，令人會心微笑。",
+  "I talked about all five jobs.":
+    "我談論了全部五份工作。",
+  "I gave good and bad points.":
+    "我說出了優點和缺點。",
+  "I used although, however or so that.":
+    "我用了 although、however 或 so that。",
+  "I chose one job and gave a reason.":
+    "我選了一份工作，並說明原因。",
+  "I answered all the questions in the notice.":
+    "我回答了告示裏的全部問題。",
+  "I used although, however and so that.":
+    "我用了 although、however 和 so that。",
 };

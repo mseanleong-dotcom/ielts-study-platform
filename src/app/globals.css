@@ -928,7 +928,29 @@ details.ladder{scroll-margin-top:calc(var(--head) + 12px)}
 .zh{display:block;margin-top:4px;font:400 16px/1.65 "PingFang HK","PingFang TC","Noto Sans HK","Noto Sans TC","Microsoft JhengHei",sans-serif;color:var(--note)}
 .crit4 .zh{color:var(--note)}
 .zh .nb{white-space:nowrap;color:inherit}
-h2+.zh{margin:-4px 0 12px}
+.startcard .zh{font-size:17px}
+/* A heading keeps its 中 button beside it, level with its last line. */
+h1:has(+.zhtap){display:inline}
+h1+.zhtap{vertical-align:clamp(5px,1vw,12px);margin-left:4px}
+h1+.zhtap~.unitbar{margin-top:6px}
+h1+.zhtap+.zh{margin-top:8px;font-size:20px}
+.zhhead{margin-bottom:12px}
+main :is(.home,.lesson) :is(h2,h3):has(+.zhtap):not(.sm){display:inline-block;vertical-align:bottom;max-width:calc(100% - 42px);margin-right:4px;margin-bottom:12px}
+main :is(h2,h3)+.zhtap{vertical-align:bottom;margin-bottom:20px}
+main .clean section>h2+.zhtap{margin-bottom:16px}
+main :is(.home,.lesson) .sub3:has(+.zhtap):not(.sm),main .sub3+.zhtap{margin-bottom:6px}
+main :is(h2,h3)+.zhtap+.zh{margin:-4px 0 12px}
+main .startcard h2:has(+.zhtap){display:inline}
+main .startcard h2+.zhtap{vertical-align:3px;margin:0 0 0 4px}
+.intro p:has(.zh)+p{margin-top:12px}
+main .startcard .zhtap+.zh{margin:6px 0 0}
+.zhcard{position:relative}
+.zhcard>.jtile{height:100%}
+.zhcard>.zhtap{position:absolute;top:14px;right:14px}
+.zhcard:has(>.zhtap) :is(.pathcard,summary){padding-right:56px}
+.zhcard:has(>.zhtap) .jtile>:first-child{padding-right:36px}
+.zhhead{display:flex;flex-wrap:wrap;align-items:start;justify-content:space-between;gap:0 24px}
+.zhhead .zhswitch{margin-bottom:8px}
 .unitbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin-bottom:10px}
 .zhswitch{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0;border:0;background:none;color:var(--ink);font:inherit;font-size:16px;cursor:pointer}
 .zhswitch i{width:44px;height:26px;border-radius:13px;background:var(--soft);position:relative}
@@ -939,7 +961,3 @@ h2+.zh{margin:-4px 0 12px}
 .zhtap::after{content:"";position:absolute;inset:-8px}
 .zhtap span{color:inherit}
 .zhtap[aria-expanded=true]{background:var(--yellow)}
-h2+.zhtap{vertical-align:middle;margin:0 0 12px}
-h2+.zhtap+.zh{margin:-4px 0 12px}
-.gzh{margin:0 0 12px}
-.gzh:empty{display:none}

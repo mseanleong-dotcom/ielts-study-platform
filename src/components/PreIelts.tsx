@@ -11,7 +11,8 @@ import { levelAdvice, levelOf, levelUnits, nextPreUnit, PRE_LEVELS, PRE_SKILLS, 
 import { EMPTY_LESSON, recordLevelCheck, useProgress, type ProgressState } from "@/lib/progress";
 import { useCheckLevel } from "@/lib/pre-check";
 import { AudioClip } from "./Audio";
-import { ChineseHelp, ChineseSwitch, Ins, Zh } from "./Chinese";
+import { ChineseSwitch, Ins, PageTitle, Zh, ZhCard, ZhGroup } from "./Chinese";
+import { ChineseHelp } from "./ChineseHelp";
 import { StepBar } from "./Jae";
 import { DrillSet } from "./LevelPractice";
 import { WordCards } from "./PreWords";
@@ -35,13 +36,13 @@ export function PreLevelCards() {
         const inside = (
           <>
             <span className="lvlrow"><span className="lvlname">{l.name}</span>{suggested === l.id && <span className="lvlpick">Suggested for you</span>}</span>
-            <b>{l.title}</b>
-            <span className="muted">{l.about}</span>
-            <span><b className="pick">Choose this if:</b> {l.choose}</span>
+            <span><b>{l.title}</b><Zh en={l.title} /></span>
+            <span className="muted">{l.about}<Zh en={l.about} /></span>
+            <span><b className="pick">Choose this if:</b> {l.choose}<Zh en={l.choose} lead="適合你，如果：" /></span>
             <span className={`st ${total && done === total ? "ok" : ""}`}>{total ? `${done} of ${total} units finished` : "Coming later"}</span>
           </>
         );
-        return units.length ? <Link key={l.id} href={preLevelHref(l.id)} className="jtile level">{inside}</Link> : <div key={l.id} className="jtile level later">{inside}</div>;
+        return <ZhCard key={l.id}>{units.length ? <Link href={preLevelHref(l.id)} className="jtile level">{inside}</Link> : <div className="jtile level later">{inside}</div>}</ZhCard>;
       })}
     </div>
   );
@@ -55,16 +56,17 @@ export function PreUnitList({ stage }: { stage: PreUnit["stage"] }) {
       {levelUnits(stage).map((u) => {
         const s = unitStatus(progress, u);
         return (
-          <li key={u.slug}>
+          <ChineseHelp key={u.slug} slug={u.slug}><ZhCard as="li">
             <Link href={`/pre-ielts/${u.slug}`} className="pathcard">
               <span className="step">{s.ok ? "✓" : u.number}</span>
               <span>
                 <span className="nm">{u.name}<span className="lvl-chip">{u.topic}</span></span>
-                <span className="jsum">{u.summary}</span>
+                <Zh en={u.name} />
+                <span className="jsum">{u.summary}<Zh en={u.summary} /></span>
                 <span className={`st ${s.ok ? "ok" : ""}`}>{PRE_STEPS.length} steps · {s.label}</span>
               </span>
             </Link>
-          </li>
+          </ZhCard></ChineseHelp>
         );
       })}
     </ol>
@@ -76,25 +78,24 @@ export function PreSkillUnits({ skill }: { skill: (typeof PRE_SKILLS)[number]["i
   const progress = useProgress();
   return PRE_LEVELS.filter((l) => levelUnits(l.stage).length).map((l) => (
     <section key={l.id}>
-      <h2>{l.name}</h2>
+      <h2>{l.name}</h2><Zh en={l.title} />
       <ol className="path level">
         {levelUnits(l.stage).map((u) => {
           const set = PRE_STEPS.find((s) => s.id === skill)?.set;
           const p = set && preSetProgress(progress, u, set);
           const done = Boolean(p && p.done >= p.total);
           return (
-            <li key={u.slug}>
+            <ChineseHelp key={u.slug} slug={u.slug}><ZhCard as="li">
               <Link href={preStepHref(u, skill)} className="pathcard">
                 <span className="step">{done ? "✓" : u.number}</span>
                 <span>
                   <span className="nm">{skillTitle(u, skill)}</span>
-                  {/* A card is a link, so it can't hold a 中 button: the Chinese title always shows here, at every level. */}
-                  {skill === "grammar" && <ChineseHelp slug={u.slug} tap={false}><Zh en={u.grammar.title} /></ChineseHelp>}
+                  {skill === "sounds" && !u.sounds.title ? <Zh zh={`${plainWord(u.sounds.keyWord)} 裏的音：/${u.sounds.ipa}/`} /> : <Zh en={skillTitle(u, skill)} />}
                   <span className="jsum">Unit {u.number}: {u.name}</span>
                   <span className={`st ${done ? "ok" : ""}`}>{p ? `${p.done} of ${p.total} questions done` : "Not marked · with a model answer"}</span>
                 </span>
               </Link>
-            </li>
+            </ZhCard></ChineseHelp>
           );
         })}
       </ol>
@@ -130,7 +131,7 @@ function SoundsIntro({ unit }: { unit: PreUnit }) {
       <section>
         {s.title ? (
           <>
-            <h2>{s.title}</h2>
+            <h2>{s.title}</h2><Zh en={s.title} />
             <div className="sndhead long">
               <span className="ipa"><MarkedWord word={s.keyWord} /></span>
               <p>{s.how}<Zh en={s.how} /></p>
@@ -139,7 +140,7 @@ function SoundsIntro({ unit }: { unit: PreUnit }) {
           </>
         ) : (
           <>
-            <h2>One sound, many spellings</h2>
+            <h2>One sound, many spellings</h2><Zh zh="一個音，多種拼法" />
             <div className="sndhead">
               <span className="ipa">/{s.ipa}/</span>
               <p>The sound in <b><MarkedWord word={s.keyWord} /></b>. {s.how}<Zh en={s.how} /></p>
@@ -157,8 +158,8 @@ function SoundsIntro({ unit }: { unit: PreUnit }) {
       </section>
       {[s.extra, ...(s.more ? [s.more] : [])].map((x) => (
         <section key={x.title}>
-          <h2>{x.title}</h2>
-          <p>{x.rule}<Zh en={x.rule} /></p>
+          <ZhGroup><h2>{x.title}</h2><Zh en={x.title} head />
+          <p>{x.rule}<Zh en={x.rule} /></p></ZhGroup>
           <div className="sndrows wide">
             {x.groups.map((g) => (
               <div key={g.name}><b>{g.name}</b><WordChips words={g.words} player={player} /></div>
@@ -184,9 +185,9 @@ function SoundCard({ sound }: { sound: Sound }) {
 export function SoundChart() {
   return (
     <>
-      {[{ name: "Vowel sounds", sounds: VOWELS }, { name: "Consonant sounds", sounds: CONSONANTS }].map((g) => (
+      {[{ name: "Vowel sounds", zh: "母音", sounds: VOWELS }, { name: "Consonant sounds", zh: "子音", sounds: CONSONANTS }].map((g) => (
         <section key={g.name}>
-          <h2>{g.name} ({g.sounds.length})</h2>
+          <h2>{g.name} ({g.sounds.length})</h2><Zh zh={`${g.zh}（${g.sounds.length} 個）`} />
           <ul className="sndchart">{g.sounds.map((s) => <SoundCard key={s.id} sound={s} />)}</ul>
         </section>
       ))}
@@ -200,35 +201,35 @@ function WordsStep({ unit }: { unit: PreUnit }) {
   return (
     <>
       <section>
-        <h2>In this unit</h2>
-        <ul className="tips">{unit.goals.map((g) => <li key={g}>{g}</li>)}</ul>
-        <p className="note">{STEPS_NOTE}<Zh en={STEPS_NOTE} /></p>
+        <ZhGroup><h2>In this unit</h2><Zh zh="這個單元會學到" head />
+        <ul className="tips">{unit.goals.map((g) => <li key={g}>{g}<Zh en={g} /></li>)}</ul>
+        <p className="note">{STEPS_NOTE}<Zh en={STEPS_NOTE} /></p></ZhGroup>
       </section>
       <section>
-        <h2>About you</h2>
-        <Ins text="Think about these questions, or ask a friend. Use any words you know." />
+        <ZhGroup><h2>About you</h2><Zh zh="關於你" head />
+        <Ins text="Think about these questions, or ask a friend. Use any words you know." /></ZhGroup>
         <ul className="tips">{unit.aboutYou.map((q) => <li key={q}>{q}</li>)}</ul>
       </section>
       <section>
-        <h2>Words</h2>
-        <Ins text="Listen to each word and say it. Then read the example." />
+        <ZhGroup><h2>Words</h2><Zh zh="生字" head />
+        <Ins text="Listen to each word and say it. Then read the example." /></ZhGroup>
         <WordCards unit={unit} />
         <p><Link href={preVocabHref(levelOf(unit).id)}>Revise all the {levelOf(unit).name} words, and practise their spelling</Link></p>
       </section>
       {unit.focus && (
         <section>
-          <h2>{unit.focus.title}</h2>
-          <p>{unit.focus.text}</p>
+          <ZhGroup><h2>{unit.focus.title}</h2><Zh en={unit.focus.title} head />
+          <p>{unit.focus.text}<Zh en={unit.focus.text} /></p>
           {unit.focus.visual && <WritingVisual visual={unit.focus.visual} big />}
           <ol className="prefocus">
-            {unit.focus.steps.map((s) => <li key={s.name}><b>{s.name}</b><span>{s.text}</span><i>{s.example}</i></li>)}
-          </ol>
-          {unit.focus.together && <><h3 className="sub3">Now put it together</h3><div className="extract">{unit.focus.together}</div></>}
+            {unit.focus.steps.map((s) => <li key={s.name}><span><b>{s.name}</b><Zh en={s.name} /></span><span>{s.text}<Zh en={s.text} /></span><i>{s.example}</i></li>)}
+          </ol></ZhGroup>
+          {unit.focus.together && <><h3 className="sub3">Now put it together</h3><Zh zh="現在合起來" /><div className="extract">{unit.focus.together}</div></>}
         </section>
       )}
       <section>
-        <h2>Real life: {unit.realLife.title}</h2>
-        <div className="lvl-tips"><p>{unit.realLife.text}</p></div>
+        <ZhGroup><h2>Real life: {unit.realLife.title}</h2><Zh en={unit.realLife.title} lead="生活英文：" head />
+        <div className="lvl-tips"><p>{unit.realLife.text}<Zh en={unit.realLife.text} /></p></div></ZhGroup>
       </section>
     </>
   );
@@ -269,8 +270,8 @@ function GrammarPoints({ unit }: { unit: PreUnit }) {
     <div className="crit4 two">
       {unit.grammar.points.map((p) => (
         <div key={p.name}>
-          <b>{p.name}</b>
-          <span>{p.rule}<Zh en={p.rule} /></span>
+          <ZhGroup><div><b>{p.name}</b><Zh en={p.name} head /></div>
+          <span>{p.rule}<Zh en={p.rule} /></span></ZhGroup>
           {p.timelines?.map((t) => <TimelineFigure key={t.sentence} t={t} />)}
           <ul className="egs">{p.examples.map((e) => <li key={e}>{e}</li>)}</ul>
         </div>
@@ -297,12 +298,11 @@ function GrammarIntro({ unit }: { unit: PreUnit }) {
   return (
     <>
       <section>
-        <h2>{unit.grammar.title}</h2>
-        <Zh en={unit.grammar.title} />
+        <h2>{unit.grammar.title}</h2><Zh en={unit.grammar.title} />
         <GrammarPoints unit={unit} />
       </section>
       <section>
-        <h2>Common mistakes</h2>
+        <h2>Common mistakes</h2><Zh zh="常見錯誤" />
         <GrammarMistakes unit={unit} />
       </section>
       <p><Link href="/pre-ielts/grammar/topics">See all the grammar in one place</Link></p>
@@ -320,15 +320,12 @@ export function PreGrammarHead({ view }: { view: "unit" | "topic" }) {
   return (
     <section className="intro">
       <p className="crumb"><Link href="/pre-ielts">Pre-IELTS</Link></p>
-      <h1>Grammar</h1>
-      <ChineseHelp tap={false}><p>{GRAMMAR_INTRO[view]}<Zh en={GRAMMAR_INTRO[view]} /></p></ChineseHelp>
-      <div className="unitbar">
-        <nav className="settabs" aria-label="Show the grammar">
-          <Link href="/pre-ielts/grammar" className="btn" aria-current={view === "unit" ? "page" : undefined}>By unit</Link>
-          <Link href="/pre-ielts/grammar/topics" className="btn" aria-current={view === "topic" ? "page" : undefined}>By topic</Link>
-        </nav>
-        <ChineseSwitch />
-      </div>
+      <ZhGroup><PageTitle en="Grammar">Grammar</PageTitle>
+      <p>{GRAMMAR_INTRO[view]}<Zh en={GRAMMAR_INTRO[view]} /></p></ZhGroup>
+      <nav className="settabs" aria-label="Show the grammar">
+        <Link href="/pre-ielts/grammar" className="btn" aria-current={view === "unit" ? "page" : undefined}>By unit</Link>
+        <Link href="/pre-ielts/grammar/topics" className="btn" aria-current={view === "topic" ? "page" : undefined}>By topic</Link>
+      </nav>
     </section>
   );
 }
@@ -343,25 +340,27 @@ export function PreGrammarRevision() {
       </nav>
       {PRE_GRAMMAR.map((t) => (
         <section key={t.id} id={t.id} className="gtopic">
-          <h2>{t.title}</h2>
-          <p>{t.blurb}</p>
+          <ZhGroup><h2>{t.title}</h2><Zh en={t.title} head />
+          <p>{t.blurb}<Zh en={t.blurb} /></p></ZhGroup>
           {PRE_UNITS.filter((u) => t.units.includes(u.number)).map((u) => {
             const p = preSetProgress(progress, u, "grammar");
             return (
-              <details key={u.slug} className="grev">
+              <ChineseHelp key={u.slug} slug={u.slug}><ZhCard>
+              <details className="grev">
                 <summary>
                   <b>{u.grammar.title}</b>
                   <span className="lvl-chip">{levelOf(u).name}</span>
+                  <Zh en={u.grammar.title} />
                   <span className={`st ${p.done >= p.total ? "ok" : ""}`}>{p.done >= p.total ? `✓ Practised · ${p.first} of ${p.total} right first time` : p.done ? `${p.done} of ${p.total} questions done` : "Not practised yet"}</span>
                 </summary>
-                <ChineseHelp slug={u.slug} tap={u.stage > 1}>
-                  <p className="gzh"><Zh en={u.grammar.title} /></p>
+                <ChineseHelp slug={u.slug}>
                   <GrammarPoints unit={u} />
-                  <h3 className="sub3">Common mistakes</h3>
+                  <h3 className="sub3">Common mistakes</h3><Zh zh="常見錯誤" />
                   <GrammarMistakes unit={u} />
                 </ChineseHelp>
                 <p className="gmore"><Link className="btn primary" href={preStepHref(u, "grammar")}>Practise in Unit {u.number}: {u.name}</Link></p>
               </details>
+              </ZhCard></ChineseHelp>
             );
           })}
         </section>
@@ -369,6 +368,9 @@ export function PreGrammarRevision() {
     </>
   );
 }
+
+/** The Chinese of the set titles that are the same in every unit. */
+const SET_TITLES_ZH: Partial<Record<PreSetId, string>> = { sounds: "練習", grammar: "練習", quiz: "單元小測" };
 
 const SET_TITLES: Record<PreSetId, (unit: PreUnit) => string> = {
   sounds: () => "Practise",
@@ -385,7 +387,7 @@ function CheckedSet({ unit, id }: { unit: PreUnit; id: PreSetId }) {
   const set = preSet(unit, id);
   return (
     <section className="levels">
-      <h2>{SET_TITLES[id](unit)}</h2>
+      <h2>{SET_TITLES[id](unit)}</h2><Zh en={SET_TITLES[id](unit)} zh={SET_TITLES_ZH[id]} />
       {set.texts?.filter((t) => t.text).map((t) => (
         <div className={`extract ${t.scene ? "scened" : ""}`} key={t.title}>
           {t.scene && <Scene id={t.scene} />}
@@ -434,33 +436,33 @@ function ProduceStep({ unit, produce }: { unit: PreUnit; produce: PreProduce }) 
   return (
     <>
       <section>
-        <h2>{produce.title}</h2>
+        <ZhGroup><h2>{produce.title}</h2><Zh en={produce.title} head />
         <p>{produce.task}<Zh en={produce.task} /></p>
         {produce.pictures && <div className="prestory">{produce.pictures.map((id) => <Scene id={id} key={id} />)}</div>}
         {produce.visual && <WritingVisual visual={produce.visual} big />}
-        <ul className="tips">{produce.points.map((x) => <li key={x}>{x}<Zh en={x} /></li>)}</ul>
-        <h3 className="sub3">Useful phrases</h3>
+        <ul className="tips">{produce.points.map((x) => <li key={x}>{x}<Zh en={x} /></li>)}</ul></ZhGroup>
+        <h3 className="sub3">Useful phrases</h3><Zh zh="常用句子" />
         <ul className="prephrases">{produce.phrases.map((x) => <li key={x}>{x}</li>)}</ul>
         {produce.minWords && <MessageBox min={produce.minWords} />}
       </section>
       <section>
-        <h2>Model answer</h2>
-        <Ins text="Try the task yourself first. Then compare." />
+        <ZhGroup><h2>Model answer</h2><Zh zh="示範答案" head />
+        <Ins text="Try the task yourself first. Then compare." /></ZhGroup>
         <button type="button" className="btn" aria-expanded={shown} onClick={() => setShown((s) => !s)}>{shown ? "Hide the model answer" : "Show the model answer"}</button>
         {shown && (
           <div className="premodel">
             {produce.modelRecording && <AudioClip id={modelSegmentId(unit.slug)} {...produce.modelRecording} label="model answer" />}
             <div className="extract">{produce.model}</div>
-            <h3 className="sub3">Why it works</h3>
-            <ul className="tips">{produce.modelNotes.map((n) => <li key={n}>{n}</li>)}</ul>
+            <ZhGroup><h3 className="sub3">Why it works</h3><Zh zh="好在哪裏" head />
+            <ul className="tips">{produce.modelNotes.map((n) => <li key={n}>{n}<Zh en={n} /></li>)}</ul></ZhGroup>
           </div>
         )}
       </section>
       <section>
-        <h2>Check your work</h2>
+        <ZhGroup><h2>Check your work</h2><Zh zh="檢查自己的作答" head />
         <ul className="prechecks">
-          {produce.checklist.map((c) => <li key={c}><label><input type="checkbox" /> <span>{c}</span></label></li>)}
-        </ul>
+          {produce.checklist.map((c) => <li key={c}><label><input type="checkbox" /> <span>{c}</span></label><Zh en={c} /></li>)}
+        </ul></ZhGroup>
       </section>
     </>
   );
@@ -496,10 +498,10 @@ export function PreUnitStepView({ unit, stepId }: { unit: PreUnit; stepId: strin
   const after = nextPreUnit(unit);
   const s = unitStatus(progress, unit);
   return (
-    <ChineseHelp slug={unit.slug} tap={unit.stage > 1}>
+    <ChineseHelp slug={unit.slug}>
     <article className="lesson jae">
       <p className="crumb"><Link href="/pre-ielts">Pre-IELTS</Link> · <Link href={preLevelHref(levelOf(unit).id)}>{levelOf(unit).name}</Link> · Unit {unit.number}</p>
-      <h1>{unit.name}</h1>
+      <h1>{unit.name}</h1><Zh en={unit.name} />
       <div className="unitbar">
         <p className={`status ${s.ok ? "ok" : ""}`}>{s.label}</p>
         <ChineseSwitch />
@@ -518,10 +520,10 @@ export function PreUnitStepView({ unit, stepId }: { unit: PreUnit; stepId: strin
       {(step.id === "speaking" || step.id === "writing") && <ProduceStep key={step.id} unit={unit} produce={unit[step.id]} />}
 
       {step.id === "quiz" && <LevelMove unit={unit} />}
-      {step.id === "quiz" && unit.leadsTo && <div className="lvl-tips"><p><b>Ready for more?</b> This unit leads to <Link href={unit.leadsTo.href}>{unit.leadsTo.label}</Link>. It is harder, so {after ? "finish the bridge units first if you like" : "take the IELTS placement test first if you like"}.</p></div>}
+      {step.id === "quiz" && unit.leadsTo && <div className="lvl-tips"><p><b>Ready for more?</b> This unit leads to <Link href={unit.leadsTo.href}>{unit.leadsTo.label}</Link>. It is harder, so {after ? "finish the bridge units first if you like" : "take the IELTS placement test first if you like"}.<Zh zh={`這個單元之後，可以學習 IELTS 的 ${unit.leadsTo.label}。內容較難，${after ? "可以先完成其餘的 Bridge 單元" : "可以先做 IELTS 分級測試"}。`} /></p></div>}
 
       <div className="next">
-        <p>{next ? <b>Next: {next.name}.</b> : after ? <><b>Next unit:</b> {after.name}.</> : <><b>That is the last unit. Well done!</b> Now find out where to start in IELTS. The IELTS placement test takes about 15 minutes.</>}</p>
+        <p>{next ? <b>Next: {next.name}.</b> : after ? <><b>Next unit:</b> {after.name}.</> : <><b>That is the last unit. Well done!</b> Now find out where to start in IELTS. The IELTS placement test takes about 15 minutes.<Zh zh="這是最後一個單元，做得好！現在看看應該從哪裏開始學習 IELTS。IELTS 分級測試大約需要 15 分鐘。" /></>}</p>
         {prev && <Link className="btn" href={preStepHref(unit, prev.id)}>Back: {prev.name}</Link>}
         {next ? (
           <Link className="btn primary" href={preStepHref(unit, next.id)}>Next: {next.name}</Link>

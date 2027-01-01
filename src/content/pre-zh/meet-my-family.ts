@@ -74,4 +74,56 @@ export const FAMILY_ZH: ZhNotes = {
   "A quiet person doesn't talk much.": "第二句說他不多說話，這就是 quiet 的意思。",
   "She takes doesn't before a verb.": "my grandmother 即是 she，在動詞前面要用 doesn't。",
   "Who asks about a person.": "who 用來問人物。答句說「He's my cousin」，所以問的是人。",
+  "Meet my family":
+    "認識我的家人",
+  "People and personal details":
+    "人物與個人資料",
+  "Talk about your family, and ask and answer questions about people.":
+    "談論你的家人，並就人物提問和回答。",
+  "One word, many people":
+    "一個字，代表很多親戚",
+  "How to say -s with he and she":
+    "he 和 she 後面的 -s 怎樣讀",
+  "Facts and habits":
+    "事實與習慣",
+  "Negatives":
+    "否定句",
+  "Questions with be":
+    "用 be 的問句",
+  "Three teenagers and their families":
+    "三個青少年和他們的家人",
+  "Ben's family photos":
+    "Ben 的家庭照",
+  "Write an email about your family":
+    "寫電郵介紹家人",
+  "use 14 words about family and people":
+    "運用 14 個關於家庭和人物的生字",
+  "say and spell the sound in \"uncle\"":
+    "讀出並拼寫 uncle 裏的音",
+  "ask and answer questions in the present simple":
+    "用簡單現在式提問和回答",
+  "find facts about people in short texts":
+    "在短文中找出人物的資料",
+  "answer questions about yourself out loud":
+    "大聲回答關於自己的問題",
+  "write an email about your family":
+    "寫一封介紹家人的電郵",
+  "Chinese has different words for 表哥, 表妹, 堂哥 and 堂妹. In English, they are all \"cousin\". To say more, add a few words: \"my older cousin\", or \"my cousin on my dad's side\". Aunt and uncle work the same way: \"my mum's older sister\".":
+    "中文有表哥、表妹、堂哥和堂妹等不同稱呼，英文全部都叫 cousin。想說得清楚一點，可以加幾個字，例如 my older cousin（年紀比我大的），或 my cousin on my dad's side（爸爸那邊的）。aunt 和 uncle 也一樣，例如 my mum's older sister。",
+  "Jason adds one more fact to every answer.":
+    "Jason 每次回答都多說一項資料。",
+  "He uses -s with he: works, makes.":
+    "he 後面的動詞加上 -s：works、makes。",
+  "Ivy answers all three points.":
+    "Ivy 回答了全部三點。",
+  "She uses -s with she: makes.":
+    "she 後面的動詞加上 -s：makes。",
+  "Her question has do + you + verb.":
+    "她的問句結構是 do + you + 動詞。",
+  "I added one more fact each time.":
+    "我每次都多說一項資料。",
+  "I used -s with he and she.":
+    "he 和 she 後面的動詞，我都加了 -s。",
+  "I used because once.":
+    "我用了一次 because。",
 };

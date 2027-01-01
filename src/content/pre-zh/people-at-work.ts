@@ -107,4 +107,62 @@ export const PEOPLE_AT_WORK_ZH: ZhNotes = {
     "engineer 以母音開頭，所以前面用 an。",
   "Who takes the place of he.":
     "who 已經代替了 he，所以不用再加 he。",
+  "People at work":
+    "工作中的人",
+  "Talk about jobs, and describe people, places and things with who, which and that.":
+    "談論職業，並用 who、which 和 that 描述人、地方和東西。",
+  "Two sounds for th":
+    "th 的兩個音",
+  "Who or that for people":
+    "說人用 who 或 that",
+  "Which or that for things":
+    "說東西用 which 或 that",
+  "Don't say it two times":
+    "不要重複",
+  "A young baker":
+    "年輕麵包師",
+  "My family's jobs":
+    "我家人的職業",
+  "Guess the job":
+    "猜猜是甚麼職業",
+  "Write about a job you would like":
+    "寫一種你想做的職業",
+  "use 14 words about jobs and work":
+    "運用 14 個關於職業和工作的生字",
+  "say and spell the weak sound in \"doctor\", and the two th sounds":
+    "讀出並拼寫 doctor 裏的輕音，以及 th 的兩個音",
+  "join sentences with who, which, that and where":
+    "用 who、which、that 和 where 連接句子",
+  "understand a longer article about a young baker":
+    "看懂一篇較長的文章，內容關於一位年輕麵包師",
+  "match people to their jobs":
+    "為人物配對職業",
+  "describe a job so that others can guess it, and write about a job":
+    "描述一種職業讓別人猜，並寫一種職業",
+  "\"What do you do?\" is not a question about now. It means \"What's your job?\" The answer needs a or an: \"I'm a nurse\", \"She's an engineer\". You can work for a company, in a place, or with people and things: \"I work for a bank\", \"I work in an office\", \"I work with animals\".":
+    "What do you do? 不是問你現在做甚麼，而是問「你做甚麼工作？」。回答時要用 a 或 an：I'm a nurse、She's an engineer。可以說為公司工作、在某地方工作，或和人或動物一起工作：I work for a bank、I work in an office、I work with animals。",
+  "The student uses who, where and that to join ideas.":
+    "這個學生用 who、where 和 that 連接意思。",
+  "He uses they for one person, because we don't know if it is a man or a woman.":
+    "說一個人時，他用了 they，因為不知道那人是男是女。",
+  "He says the job only at the end.":
+    "他到最後才說出是甚麼職業。",
+  "The first sentence gives the answer.":
+    "第一句就說出答案。",
+  "It uses who for the person and where for the place.":
+    "說人用 who，說地方用 where。",
+  "The last sentence gives two reasons.":
+    "最後一句說出兩個原因。",
+  "I did not say the name of the job.":
+    "我沒有說出職業的名稱。",
+  "I used a person who.":
+    "我用了 a person who。",
+  "I used a place where or something that.":
+    "我用了 a place where 或 something that。",
+  "I said what is good or difficult.":
+    "我說明了好處或困難。",
+  "I used a or an before the job.":
+    "職業名稱前面，我用了 a 或 an。",
+  "I used who, that or where.":
+    "我用了 who、that 或 where。",
 };

@@ -113,4 +113,74 @@ export const WORKING_IT_OUT_TOGETHER_ZH: ZhNotes = {
     "it 放在中間：work it out。",
   "Use nor do I to agree with a negative sentence.":
     "同意否定句，用 Nor do I。",
+  "Working it out together":
+    "一起想辦法",
+  "Social interaction":
+    "與人相處",
+  "Work in a team, agree and disagree, and solve problems.":
+    "和別人合作，表示同意和不同意，並解決問題。",
+  "How to disagree politely":
+    "怎樣有禮貌地表示不同意",
+  "The strong part of phrasal verbs: work it OUT":
+    "片語動詞要重讀哪裏：work it OUT",
+  "So do I":
+    "So do I（我也是）",
+  "What is a phrasal verb?":
+    "甚麼是片語動詞？",
+  "Where do I put it or them?":
+    "it 或 them 放在哪裏？",
+  "Verbs that stay together":
+    "不能分開的動詞",
+  "So do I: the same for me":
+    "so do I：我也是",
+  "Nor do I: the same, but negative":
+    "nor do I：我也不……",
+  "Messages in a group project":
+    "小組專題研習的訊息",
+  "Two friends solve a problem":
+    "兩個朋友解決問題",
+  "Solve a problem with a partner":
+    "和同伴解決問題",
+  "use 14 words about working with other people":
+    "運用 14 個關於與人合作的生字",
+  "find the strong part of phrasal verbs":
+    "找出片語動詞要重讀哪個部分",
+  "use phrasal verbs, and answers like so do I and nor do I":
+    "運用片語動詞，以及 so do I 和 nor do I 這類回答",
+  "understand messages in a group project":
+    "看懂小組專題研習的訊息",
+  "understand two friends who are solving a problem":
+    "聽懂兩個朋友怎樣解決問題",
+  "solve a problem with a partner, and write a 100-word email":
+    "和同伴解決問題，並寫一封 100 字的電郵",
+  "In English, \"No, you're wrong\" sounds very strong, even between friends. People often agree with something small first, and then give their own idea: \"That's a good point, but …\" or \"I see what you mean, but …\". It keeps the conversation friendly, and people will listen to you.":
+    "在英文裏，就算對朋友說 No, you're wrong，語氣也很重。人們常常先同意一小部分，然後才提出自己的看法：That's a good point, but … 或 I see what you mean, but … 這樣對話會保持友善，別人也願意聽你說。",
+  "They agree with so am I and nor do I.":
+    "他們用 so am I 和 nor do I 表示同意。",
+  "They think about Max's feelings before they decide.":
+    "他們作決定之前，先考慮 Max 的感受。",
+  "They make a clear plan: what to do first, and what to do if it doesn't work.":
+    "他們訂出清楚的計劃：先做甚麼，以及行不通時怎樣做。",
+  "Priya starts with something kind before she gives advice.":
+    "Priya 先說關心的話，然後才提出建議。",
+  "She uses phrasal verbs: deal with, carried on, work it out, give up.":
+    "她用了片語動詞：deal with、carried on、work it out、give up。",
+  "She answers the last question and gives a reason.":
+    "她回答了最後一條問題，並說明原因。",
+  "I said what the problem was.":
+    "我說明了問題是甚麼。",
+  "I agreed or disagreed politely.":
+    "我有禮貌地表示同意或不同意。",
+  "I used so … I or nor … I.":
+    "我用了 so … I 或 nor … I。",
+  "I used two or more phrasal verbs.":
+    "我用了兩個或以上的片語動詞。",
+  "We decided what to do.":
+    "我們決定了怎樣做。",
+  "I answered all of Ollie's questions.":
+    "我回答了 Ollie 的全部問題。",
+  "I gave two pieces of advice.":
+    "我提出了兩個建議。",
+  "I put it or them in the right place.":
+    "我把 it 或 them 放在正確的位置。",
 };

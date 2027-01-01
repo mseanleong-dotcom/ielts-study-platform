@@ -105,4 +105,62 @@ export const WHAT_I_WEAR_AND_WHY_ZH: ZhNotes = {
     "結構是 not as + 形容詞 + as。",
   "Size comes before colour.":
     "大小放在顏色前面。",
+  "What I wear and why":
+    "我穿甚麼，為甚麼",
+  "Describe and compare clothes, and talk about second-hand fashion.":
+    "描述和比較衣服，並談論二手時裝。",
+  "Nice jacket!":
+    "外套很好看！",
+  "Two short vowels: cap and cup":
+    "兩個短母音：cap 和 cup",
+  "One letter changes the word":
+    "一個字母之差，就是另一個字",
+  "As … as: the same":
+    "as … as：一樣",
+  "Not as … as: less":
+    "not as … as：比不上",
+  "The order of adjectives":
+    "形容詞的次序",
+  "How many adjectives?":
+    "用多少個形容詞？",
+  "The girl who stopped buying new clothes":
+    "不再買新衣服的女孩",
+  "use 14 words about clothes and materials":
+    "運用 14 個關於衣服和物料的生字",
+  "hear the difference between \"cap\" and \"cup\"":
+    "聽出 cap 和 cup 的分別",
+  "compare things with not as … as":
+    "用 not as … as 比較東西",
+  "put adjectives in the right order":
+    "把形容詞按正確次序排好",
+  "understand opinions in a magazine article":
+    "看懂雜誌文章裏的意見",
+  "describe a photo out loud, and reply to an email":
+    "說出照片的內容，並回覆電郵",
+  "English speakers often say something nice about a friend's clothes: \"I love your jacket!\" In many English-speaking countries, people don't say \"No, it's old\" or \"No, it's ugly\". They say \"Thanks!\", and then they add something small: \"Thanks! It was my sister's.\"":
+    "說英文的人常常稱讚朋友的衣着：I love your jacket! 在很多說英文的國家，人們不會回答 No, it's old 或 No, it's ugly，而是說 Thanks!，然後補充一句：Thanks! It was my sister's.",
+  "He starts with the place, then the people, and then the things behind them.":
+    "他先說地方，再說人物，然後說他們後面的東西。",
+  "He puts the adjectives in the right order: a smart blue jacket.":
+    "他把形容詞按正確次序排好：a smart blue jacket。",
+  "He says perhaps and I think when he isn't sure.":
+    "不肯定時，他說 perhaps 和 I think。",
+  "Jun answers every question in Ellie's email.":
+    "Jun 回答了 Ellie 電郵裏的每條問題。",
+  "There is a reason for each piece of advice.":
+    "每個建議都有原因。",
+  "The adjectives are in the right order: an old brown leather bag.":
+    "形容詞的次序正確：an old brown leather bag。",
+  "I said where the people and things are.":
+    "我說明了人物和東西在哪裏。",
+  "I described the clothes with two adjectives.":
+    "我用兩個形容詞描述衣服。",
+  "I used the present continuous.":
+    "我用了現在進行式。",
+  "I said what I think, and why.":
+    "我說出了想法和原因。",
+  "I answered all of Ellie's questions.":
+    "我回答了 Ellie 的全部問題。",
+  "I used as … as or not as … as.":
+    "我用了 as … as 或 not as … as。",
 };

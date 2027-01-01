@@ -6,6 +6,7 @@ import { ACADEMIC_SETS, academicQuizKey, type AcademicSet } from "@/content/acad
 import { SPELLING_SETS, spellingItems, spellingKey, type SpellingSet } from "@/content/spelling";
 import type { DrillItem } from "@/content/types";
 import { EMPTY_LESSON, lessonStatus, recordLevelCheck, restartLevel, useProgress } from "@/lib/progress";
+import { PageTitle, Zh, ZhCard, ZhGroup } from "./Chinese";
 import { DrillSet, type DrillSetProps } from "./LevelPractice";
 import { hasRecording, SayButton, useWordPlayer } from "./WordPlayer";
 
@@ -14,19 +15,20 @@ export type SetInfo = { key: string; name: string; length: number };
 const ACADEMIC_INFO: SetInfo[] = ACADEMIC_SETS.map((s) => ({ key: academicQuizKey(s.slug), name: s.name, length: s.quiz.length }));
 const SPELLING_INFO: SetInfo[] = SPELLING_SETS.map((s) => ({ key: spellingKey(s.slug), name: s.name, length: s.words.length }));
 
-export function PartCard({ href, step, name, chip, what, sets }: { href: string; step: string; name: string; chip: string; what: string; sets: SetInfo[] }) {
+export function PartCard({ href, step, name, chip, what, zh, sets }: { href: string; step: string; name: string; chip: string; what: string; zh?: string; sets: SetInfo[] }) {
   const levels = useProgress().levels;
   const done = sets.filter((s) => lessonStatus(levels?.[s.key], s.length).practised).length;
   return (
-    <li>
+    <ZhCard as="li">
       <Link href={href} className="pathcard">
         <span className="step">{step}</span>
         <span>
           <span className="nm">{name}<span className="lvl-chip">{chip}</span></span>
+          <Zh zh={zh} />
           <span className={`st ${done === sets.length ? "ok" : ""}`}>{what} · {done} of {sets.length} sets done</span>
         </span>
       </Link>
-    </li>
+    </ZhCard>
   );
 }
 
@@ -88,6 +90,7 @@ export function PracticeSet({ info, items, next, onNext, ...drill }: {
         key={`${info.key}:${progress.round ?? 0}`}
         id={info.key}
         items={items}
+        note={(en) => <Zh en={en} />}
         progress={progress}
         record={(i, v, ok) => recordLevelCheck(info.key, i, v, ok)}
       />
@@ -102,7 +105,10 @@ export function PracticeSet({ info, items, next, onNext, ...drill }: {
   );
 }
 
-function Page({ crumb, title, blurb, sets, children }: { crumb: ReactNode; title: string; blurb: string; sets: SetInfo[]; children: (active: number, next: number, go: (i: number) => void) => ReactNode }) {
+/** The top of a page of sets. Pages with Chinese have the switch too. */
+type PageInfo = { crumb: ReactNode; title: string; blurb: string; zh?: { title: string; blurb: string } };
+
+function Page({ crumb, title, blurb, zh, sets, children }: PageInfo & { sets: SetInfo[]; children: (active: number, next: number, go: (i: number) => void) => ReactNode }) {
   const [active, setActive] = useState(0);
   const next = (active + 1) % sets.length;
   function go(i: number) {
@@ -112,8 +118,10 @@ function Page({ crumb, title, blurb, sets, children }: { crumb: ReactNode; title
   return (
     <article className="lesson vocab">
       <p className="crumb">{crumb}</p>
-      <h1>{title}</h1>
-      <p className="muted">{blurb}</p>
+      <ZhGroup>
+      {zh ? <PageTitle zh={zh.title}>{title}</PageTitle> : <h1>{title}</h1>}
+      <p className="muted">{blurb}<Zh zh={zh?.blurb} /></p>
+      </ZhGroup>
       <div id="sets"><SetPicker sets={sets} active={active} onChoose={setActive} /></div>
       {children(active, next, go)}
     </article>
@@ -123,7 +131,7 @@ function Page({ crumb, title, blurb, sets, children }: { crumb: ReactNode; title
 const IELTS_CRUMB = <><Link href="/ielts">IELTS</Link> · <Link href="/vocabulary">Vocabulary</Link></>;
 
 /** Academic words: meanings, phrases and word families, then a quiz, one set at a time. */
-export function AcademicSets({ sets, info, hear, ...page }: { crumb: ReactNode; title: string; blurb: string; sets: AcademicSet[]; info: SetInfo[]; /** Show a button to hear each word. */ hear?: boolean }) {
+export function AcademicSets({ sets, info, hear, ...page }: PageInfo & { sets: AcademicSet[]; info: SetInfo[]; /** Show a button to hear each word. */ hear?: boolean }) {
   const player = useWordPlayer();
   return (
     <Page {...page} sets={info}>
@@ -132,8 +140,8 @@ export function AcademicSets({ sets, info, hear, ...page }: { crumb: ReactNode; 
         return (
           <>
             <section>
-              <h2>{set.name}</h2>
-              <p className="ins">{set.blurb}</p>
+              <ZhGroup><h2>{set.name}</h2><Zh en={set.name} head />
+              <p className="ins">{set.blurb}<Zh en={set.blurb} /></p></ZhGroup>
               <ul className="vcoll">
                 {set.words.map((w) => (
                   <li key={w.word} className={hear ? "hears" : undefined}>
@@ -148,7 +156,7 @@ export function AcademicSets({ sets, info, hear, ...page }: { crumb: ReactNode; 
               </ul>
             </section>
             <section className="levels">
-              <h2>Quick quiz</h2>
+              <h2>Quick quiz</h2><Zh zh="小測" />
               <PracticeSet
                 info={info[active]}
                 items={set.quiz}
@@ -166,7 +174,7 @@ export function AcademicSets({ sets, info, hear, ...page }: { crumb: ReactNode; 
 }
 
 /** Spelling practice: hear a word, type it, check it. */
-export function SpellingSets({ sets, info, ...page }: { crumb: ReactNode; title: string; blurb: string; sets: SpellingSet[]; info: SetInfo[] }) {
+export function SpellingSets({ sets, info, ...page }: PageInfo & { sets: SpellingSet[]; info: SetInfo[] }) {
   const player = useWordPlayer();
   return (
     <Page {...page} sets={info}>
@@ -174,8 +182,8 @@ export function SpellingSets({ sets, info, ...page }: { crumb: ReactNode; title:
         const set = sets[active];
         return (
           <section className="levels">
-            <h2>{set.name}</h2>
-            <p className="ins">{set.blurb} British and American spellings are both accepted, and capital letters do not change your result here.</p>
+            <ZhGroup><h2>{set.name}</h2><Zh en={set.name} head />
+            <p className="ins">{set.blurb} British and American spellings are both accepted, and capital letters do not change your result here.<Zh en={set.blurb} /><Zh zh="英式和美式拼法都可以，大小寫也不影響這裏的結果。" /></p></ZhGroup>
             <PracticeSet
               info={info[active]}
               items={spellingItems(set)}

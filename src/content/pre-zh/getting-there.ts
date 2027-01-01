@@ -115,4 +115,66 @@ export const GETTING_THERE_ZH: ZhNotes = {
     "趕不上巴士、火車或飛機，用 miss。",
   "Use the present continuous to ask about plans.":
     "問別人的計劃，用現在進行式。",
+  "Getting there":
+    "怎樣前往",
+  "Transport":
+    "交通",
+  "Read timetables, understand announcements, and talk about plans for a journey.":
+    "看懂時間表，聽懂廣播，並談論行程計劃。",
+  "Get on or get in?":
+    "get on 還是 get in？",
+  "Clear endings: /t/ and /d/":
+    "清楚的詞尾：/t/ 和 /d/",
+  "Plans: present continuous":
+    "計劃：現在進行式",
+  "Timetables: present simple":
+    "時間表：簡單現在式",
+  "Now or the future?":
+    "現在還是將來？",
+  "Timetables and travel notices":
+    "時間表和交通告示",
+  "Attention, please!":
+    "請注意！",
+  "Compare ways to travel":
+    "比較不同的交通方式",
+  "Write a message about your journey":
+    "寫一個關於行程的訊息",
+  "use 14 words about transport":
+    "運用 14 個關於交通的生字",
+  "say and spell the sound in \"airport\"":
+    "讀出並拼寫 airport 裏的音",
+  "use the present continuous and the present simple for the future":
+    "用現在進行式和簡單現在式說將來的事",
+  "understand timetables and travel notices":
+    "看懂時間表和交通告示",
+  "understand the main idea of an announcement":
+    "聽懂廣播的主要意思",
+  "compare ways to travel, and write a message about a journey":
+    "比較不同的交通方式，並寫一個關於行程的訊息",
+  "In English, you get on a bus, a train, a tram or a plane, because you can stand up and walk inside. But you get in a car or a taxi, because you have to sit down. At the end, you get off a bus, but you get out of a car. And if you walk, you go on foot!":
+    "英文說上巴士、火車、電車或飛機，用 get on，因為可以在裏面站立和走動。上私家車或的士則用 get in，因為一定要坐下。到達時，下巴士用 get off，下私家車用 get out of。走路去就是 go on foot！",
+  "They give a good point and a bad point: fast, but expensive.":
+    "他們各說一個優點和一個缺點：fast, but expensive。",
+  "They use comparatives: cheaper, the easiest.":
+    "他們用了比較級和最高級：cheaper、the easiest。",
+  "They use the present continuous for a plan: How are we getting to …?":
+    "說計劃時，他們用了現在進行式：How are we getting to …?",
+  "Tom uses the present continuous for his plan: I'm coming.":
+    "說自己的計劃時，Tom 用了現在進行式：I'm coming.",
+  "He uses the present simple for the timetable: leaves, arrives.":
+    "說時間表時，他用了簡單現在式：leaves、arrives。",
+  "He says exactly where to meet.":
+    "他準確說出見面的地點。",
+  "I talked about three ways to travel.":
+    "我談論了三種交通方式。",
+  "I said something good and something bad.":
+    "我說了一些優點和缺點。",
+  "I used by + bus, train, bike or car.":
+    "我用了 by + bus、train、bike 或 car。",
+  "I chose one way and said why.":
+    "我選了一種方式，並說明原因。",
+  "I used am + -ing for my plan.":
+    "說我的計劃時，我用了 am + -ing。",
+  "I used the present simple for the times.":
+    "說班次時間時，我用了簡單現在式。",
 };

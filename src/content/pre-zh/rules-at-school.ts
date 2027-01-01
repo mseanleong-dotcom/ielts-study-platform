@@ -117,4 +117,66 @@ export const RULES_AT_SCHOOL_ZH: ZhNotes = {
     "放假就不必上學，所以用 don't have to。",
   "Must + verb: must be.":
     "must 後面直接加動詞：must be。",
+  "Rules at school":
+    "學校規則",
+  "School and study":
+    "學校與學習",
+  "Talk about school, and say what you can, must and have to do.":
+    "談論學校，並說出可以做、必須做和需要做的事。",
+  "Borrow or lend?":
+    "borrow 還是 lend？",
+  "The short sound in \"book\": /ʊ/":
+    "book 裏的短音：/ʊ/",
+  "Two strong sounds: /tʃ/ and /dʒ/":
+    "兩個有力的音：/tʃ/ 和 /dʒ/",
+  "Can and can't: is it OK?":
+    "can 和 can't：可以做嗎？",
+  "Must and mustn't: a strong rule":
+    "must 和 mustn't：嚴格的規則",
+  "Have to: you need to do it":
+    "have to：需要做的事",
+  "Don't have to is not mustn't":
+    "don't have to 不等於 mustn't",
+  "Join the cooking club!":
+    "參加烹飪學會！",
+  "A trip to the science museum":
+    "參觀科學館",
+  "Say three rules at your school":
+    "說出學校的三條規則",
+  "Write a note to a new student":
+    "寫便條給新同學",
+  "use 14 words about school":
+    "運用 14 個關於學校的生字",
+  "say and spell the sounds in \"school\" and \"book\"":
+    "讀出並拼寫 school 和 book 裏的音",
+  "use can, must and have to for rules":
+    "用 can、must 和 have to 說明規則",
+  "choose the missing words in a poster":
+    "為海報選出缺少的字",
+  "write down facts from a talk":
+    "聽演講並寫下資料",
+  "say three rules at your school, and write a note to a new student":
+    "說出學校的三條規則，並寫便條給新同學",
+  "In Chinese, 借 can mean both. In English, there are two words. You borrow something from a person: \"Can I borrow your ruler?\" The other person lends it to you: \"Can you lend me your ruler?\" Borrow is like take, and lend is like give.":
+    "中文的「借」可以指借入，也可以指借出，英文則要用兩個字。向別人借入是 borrow：Can I borrow your ruler? 對方借出給你是 lend：Can you lend me your ruler? borrow 像 take（拿），lend 像 give（給）。",
+  "The student uses have to, must, can and can't.":
+    "這個學生用了 have to、must、can 和 can't。",
+  "He adds a fact to each rule.":
+    "他為每條規則加上一項資料。",
+  "He says why he likes one rule.":
+    "他說明喜歡其中一條規則的原因。",
+  "Ben answers all three points.":
+    "Ben 回答了全部三點。",
+  "He uses the verb without to after must and can.":
+    "must 和 can 後面的動詞，他沒有加 to。",
+  "I said three rules.":
+    "我說了三條規則。",
+  "I used can, must or have to each time.":
+    "我每次都用了 can、must 或 have to。",
+  "I did not say \"must to\".":
+    "我沒有說 must to。",
+  "I said why I like or don't like one rule.":
+    "我說明了喜歡或不喜歡其中一條規則的原因。",
+  "I used have to, must or can.":
+    "我用了 have to、must 或 can。",
 };

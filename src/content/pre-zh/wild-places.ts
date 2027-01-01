@@ -105,4 +105,64 @@ export const WILD_PLACES_ZH: ZhNotes = {
     "用 where：我們在那個森林露營。",
   "That already means the bird, so don't add it.":
     "that 已經指那隻鳥，所以不用再加 it。",
+  "Wild places":
+    "野外",
+  "Describe wild places and animals, and join your ideas together.":
+    "描述大自然和動物，並把意思連接起來。",
+  "Take only photos":
+    "只帶走照片",
+  "Short and long: ship and sheep":
+    "短音和長音：ship 和 sheep",
+  "More spellings for the two sounds":
+    "這兩個音的更多串法",
+  "Who and that for people":
+    "說人用 who 和 that",
+  "Which and that for things and animals":
+    "說東西和動物用 which 和 that",
+  "When you can leave it out":
+    "甚麼時候可以省略",
+  "The forest at night":
+    "晚上的森林",
+  "An interview with a park ranger":
+    "訪問公園護林員",
+  "Describe a picture for one minute":
+    "用一分鐘描述圖片",
+  "Write an article about a natural place":
+    "寫一篇關於大自然景點的文章",
+  "use 14 words about nature and animals":
+    "運用 14 個關於大自然和動物的生字",
+  "hear the difference between \"ship\" and \"sheep\"":
+    "聽出 ship 和 sheep 的分別",
+  "join ideas with who, which, that and where":
+    "用 who、which、that 和 where 連接意思",
+  "understand an interview with a park ranger":
+    "聽懂公園護林員的訪問",
+  "describe a picture for one minute, and write a 100-word article":
+    "用一分鐘描述圖片，並寫一篇 100 字的文章",
+  "In many parks, you will see this sentence on a sign: \"Take only photos, leave only footprints.\" A footprint is the mark that your foot makes on the ground. It means that you shouldn't pick flowers or take stones home, and you should carry your rubbish out with you.":
+    "在很多公園的告示牌上，你會看到這句話：Take only photos, leave only footprints. footprint 是腳在地上留下的腳印。意思是不要摘花或把石頭帶回家，並要把垃圾帶走。",
+  "She starts with the place, and then describes the back, the front and the other side.":
+    "她先說那個地方，然後描述後面、前面和另一邊。",
+  "She joins ideas with where, that and who.":
+    "她用 where、that 和 who 連接意思。",
+  "She isn't sure about the animal, so she says I think and probably.":
+    "她不肯定那是甚麼動物，所以說 I think 和 probably。",
+  "The title makes you want to read more.":
+    "標題令人想讀下去。",
+  "It starts with a question to the reader.":
+    "文章以向讀者提問開頭。",
+  "Which, that, where and who join short ideas together.":
+    "which、that、where 和 who 把簡短的意思連接起來。",
+  "I said what kind of place it is.":
+    "我說明了那是怎樣的地方。",
+  "I used who, which, that or where three times.":
+    "我用了三次 who、which、that 或 where。",
+  "I said what might happen next.":
+    "我說出了接着可能發生甚麼事。",
+  "I described the place and what lives there.":
+    "我描述了那個地方，以及那裏的動物或植物。",
+  "I said why we should protect it.":
+    "我說明了為甚麼要保護它。",
+  "I used who, which, that or where.":
+    "我用了 who、which、that 或 where。",
 };

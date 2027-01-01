@@ -115,4 +115,56 @@ export const MY_ROOM_ZH: ZhNotes = {
     "問東西是誰的，用 whose。",
   "Use there are with two or more things.":
     "兩件或以上的東西，用 there are。",
+  "My room, my space":
+    "我的房間，我的空間",
+  "Describe a room, and say who things belong to.":
+    "描述房間，並說明東西屬於誰。",
+  "Breathe out: /h/":
+    "呼氣：/h/",
+  "There is, there are":
+    "there is 和 there are",
+  "Whose: asking who owns it":
+    "whose：問東西是誰的",
+  "My or mine?":
+    "my 還是 mine？",
+  "Three bedrooms":
+    "三間睡房",
+  "Moving house":
+    "搬家",
+  "Describe your room":
+    "描述你的房間",
+  "Write an email about your room":
+    "寫電郵介紹你的房間",
+  "use 14 words about homes and furniture":
+    "運用 14 個關於家居和傢俬的生字",
+  "say and spell the sound in \"home\"":
+    "讀出並拼寫 home 裏的音",
+  "use there is, there are and whose":
+    "運用 there is、there are 和 whose",
+  "find facts about three bedrooms":
+    "找出三間睡房的資料",
+  "understand a phone call about a new home":
+    "聽懂關於新居的電話對話",
+  "describe your room out loud and in an email":
+    "說出並用電郵描述你的房間",
+  "In British English, the floor at street level is the ground floor. The one above it is the first floor. In American English, and in many buildings in Asia, the floor at street level is the first floor. So be careful when a British friend says, \"I live on the first floor.\" You have to go up!":
+    "在英式英語裏，地面那層叫 ground floor，上一層才是 first floor。在美式英語和亞洲很多大廈裏，地面那層就是 first floor。所以英國朋友說 I live on the first floor. 時要留意，你還要上一層樓！",
+  "The student uses there is and there are correctly.":
+    "這個學生正確運用了 there is 和 there are。",
+  "She says where things are: above the desk, on the wall.":
+    "她說明東西在哪裏：above the desk、on the wall。",
+  "She gives a reason for the best thing.":
+    "她說明最好的東西好在哪裏。",
+  "Lily answers all three points.":
+    "Lily 回答了全部三點。",
+  "She uses there are with two beds and there's with a big window.":
+    "兩張床用 there are，一扇大窗用 there's。",
+  "She uses yours on its own.":
+    "yours 單獨使用，後面沒有名詞。",
+  "I used there is with one thing and there are with more.":
+    "一樣東西用 there is，多過一樣用 there are，我都用對了。",
+  "I used mine, his, hers or a name + 's.":
+    "我用了 mine、his、hers 或名字 + 's。",
+  "I used there is and there are.":
+    "我用了 there is 和 there are。",
 };
