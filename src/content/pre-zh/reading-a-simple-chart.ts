@@ -7,7 +7,7 @@ export const READING_A_SIMPLE_CHART_ZH: ZhNotes = {
   "Look at the bar chart. Then listen to Mr Tam, who works at a swimming pool, and choose the right answer for each question.":
     "先看看棒形圖，然後聆聽在泳池工作的 Mr Tam 說話，為每條問題選出正確答案。",
   "Look at the graph. Describe it to someone who can't see it. Use the four steps: the title, the axes, the highest and lowest figures, and the changes. Speak for about one minute.":
-    "看看圖表，向看不到它的人描述。運用四個步驟：標題、座標軸、最高和最低的數字，以及變化。說大約一分鐘。",
+    "看看圖表，向看不到它的人描述。運用四個步驟：標題、坐標軸、最高和最低的數字，以及變化。說大約一分鐘。",
   "Look at the graph. Write a short description of it, in about 90 words. Say what it shows, and choose the most important changes. Don't write about every number, and don't explain why.":
     "看看圖表，寫一段簡短的描述，大約 90 個字。說明圖表顯示甚麼，並選出最重要的變化。不要把每個數字都寫出來，也不要解釋原因。",
   "say what the graph shows, and when":
