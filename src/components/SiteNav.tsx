@@ -4,7 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 
-type Item = { href: string; label: string };
+/** `also`: another address of the same page, so the item stays marked there. */
+type Item = { href: string; label: string; also?: string };
 type Menu = { id: string; label: string; items: Item[]; match: (path: string) => boolean };
 
 const PRE_IELTS: Menu = {
@@ -18,10 +19,9 @@ const PRE_IELTS: Menu = {
     { href: "/pre-ielts/practise/speaking", label: "Speaking" },
     { href: "/pre-ielts/practise/writing", label: "Writing" },
     { href: "/pre-ielts/vocabulary", label: "Vocabulary" },
-    { href: "/pre-ielts/practise/grammar", label: "Grammar" },
+    { href: "/pre-ielts/grammar", label: "Grammar", also: "/pre-ielts/grammar/topics" },
     { href: "/pre-ielts/practise/sounds", label: "Sounds" },
     { href: "/pre-ielts/sound-chart", label: "Sound chart" },
-    { href: "/pre-ielts/grammar", label: "Grammar revision" },
   ],
   match: (p) => p.startsWith("/pre-ielts"),
 };
@@ -140,7 +140,7 @@ export function SiteNav() {
             <ul id={`menu-${m.id}`} className="ddmenu">
               {m.items.map((it) => (
                 <li key={it.href}>
-                  <Link href={it.href} aria-current={path === it.href ? "page" : undefined} onClick={close}>{it.label}</Link>
+                  <Link href={it.href} aria-current={path === it.href || path === it.also ? "page" : undefined} onClick={close}>{it.label}</Link>
                 </li>
               ))}
             </ul>

@@ -4,7 +4,8 @@ import { PreSkillUnits } from "@/components/PreIelts";
 import { PRE_SKILLS } from "@/lib/pre-ielts";
 
 export function generateStaticParams() {
-  return PRE_SKILLS.map((s) => ({ skill: s.id }));
+  // Grammar has its own page: next.config.ts sends its old address there.
+  return PRE_SKILLS.filter((s) => s.id !== "grammar").map((s) => ({ skill: s.id }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/pre-ielts/practise/[skill]">) {

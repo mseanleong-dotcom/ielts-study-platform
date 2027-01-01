@@ -846,8 +846,8 @@ details.ladder{scroll-margin-top:calc(var(--head) + 12px)}
 .prefocus b::before{content:counter(f) ". "}
 .prefocus i{font-family:var(--font-serif),Georgia,serif}
 
-/* Pre-IELTS: grammar revision and the starting check */
-.gjump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+/* Pre-IELTS: grammar by topic and the starting check */
+.gjump{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 8px}
 .gjump a{padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);text-decoration:none;font-size:16px}
 .gjump a:hover{border-color:var(--ink)}
 .gtopic{scroll-margin-top:calc(var(--head) + 12px)}
@@ -912,7 +912,7 @@ details.ladder{scroll-margin-top:calc(var(--head) + 12px)}
 /* Academic words and Listening spelling */
 #sets{scroll-margin-top:calc(var(--head) + 12px)}
 .settabs{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 8px}
-.settabs .btn[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--blue-ink)}
+.settabs .btn:is([aria-pressed=true],[aria-current=page]){background:var(--blue);border-color:var(--blue);color:var(--blue-ink)}
 .vcoll .awmean{flex-basis:100%}
 .vcoll li.hears{align-items:center}
 .q .t.led{display:flex;align-items:center;gap:12px;padding-top:0}

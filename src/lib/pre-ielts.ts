@@ -22,9 +22,12 @@ export const PRE_SKILLS = [
   { id: "reading", name: "Reading", blurb: "Messages, posters and short texts." },
   { id: "speaking", name: "Speaking", blurb: "Questions to answer out loud, with a recorded model." },
   { id: "writing", name: "Writing", blurb: "Short messages and emails, with a model and a checklist." },
-  { id: "grammar", name: "Grammar", blurb: "One clear point at a time, with practice." },
+  { id: "grammar", name: "Grammar", blurb: "One clear point at a time, by unit or by topic." },
   { id: "sounds", name: "Sounds", blurb: "Learn the sounds of English and their spellings, then how to speak clearly." },
 ] as const;
+
+/** The page that lists one skill across the units. Grammar has its own page, by unit or by topic. */
+export const preSkillHref = (skill: (typeof PRE_SKILLS)[number]["id"]) => (skill === "grammar" ? "/pre-ielts/grammar" : `/pre-ielts/practise/${skill}`);
 
 /** The levels students choose from. All of them are open, and each has its own progress. */
 export const PRE_LEVELS: { id: string; stage: PreUnit["stage"]; name: string; title: string; choose: string; about: string }[] = [
