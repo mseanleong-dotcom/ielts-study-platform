@@ -941,3 +941,5 @@ h2+.zh{margin:-4px 0 12px}
 .zhtap[aria-expanded=true]{background:var(--yellow)}
 h2+.zhtap{vertical-align:middle;margin:0 0 12px}
 h2+.zhtap+.zh{margin:-4px 0 12px}
+.gzh{margin:0 0 12px}
+.gzh:empty{display:none}
