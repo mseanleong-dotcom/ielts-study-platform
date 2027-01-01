@@ -133,7 +133,7 @@ function SoundsIntro({ unit }: { unit: PreUnit }) {
               <span className="ipa"><MarkedWord word={s.keyWord} /></span>
               <p>{s.how}<Zh en={s.how} /></p>
             </div>
-            <p className="ins">Tap each one. Listen and say it, and look at the yellow letters.</p>
+            <Ins text="Tap each one. Listen and say it, and look at the yellow letters." />
           </>
         ) : (
           <>
@@ -483,7 +483,7 @@ export function PreUnitStepView({ unit, stepId }: { unit: PreUnit; stepId: strin
   const after = nextPreUnit(unit);
   const s = unitStatus(progress, unit);
   return (
-    <ChineseHelp slug={unit.slug}>
+    <ChineseHelp slug={unit.slug} tap={unit.stage > 1}>
     <article className="lesson jae">
       <p className="crumb"><Link href="/pre-ielts">Pre-IELTS</Link> · <Link href={preLevelHref(levelOf(unit).id)}>{levelOf(unit).name}</Link> · Unit {unit.number}</p>
       <h1>{unit.name}</h1>

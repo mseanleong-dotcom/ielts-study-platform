@@ -2,6 +2,26 @@ import type { PreUnit } from "../pre-ielts";
 import { CHOOSE } from "../pre-units/kit";
 import { FAMILY_ZH } from "./meet-my-family";
 import { MY_DAY_ZH } from "./my-day";
+import { FRIENDS_AND_FEELINGS_ZH } from "./friends-and-feelings";
+import { THEN_AND_NOW_ZH } from "./then-and-now";
+import { WAYS_TO_LEARN_ZH } from "./ways-to-learn";
+import { ONE_FAMILY_THREE_LANGUAGES_ZH } from "./one-family-three-languages";
+import { A_STRANGE_EVENING_ZH } from "./a-strange-evening";
+import { HEALTHY_CHOICES_ZH } from "./healthy-choices";
+import { FROM_MARKET_TO_TABLE_ZH } from "./from-market-to-table";
+import { WHAT_I_WEAR_AND_WHY_ZH } from "./what-i-wear-and-why";
+import { THE_BIG_MATCH_ZH } from "./the-big-match";
+import { HOW_ITS_MADE_ZH } from "./how-its-made";
+import { GETTING_THINGS_FIXED_ZH } from "./getting-things-fixed";
+import { SMART_SHOPPING_ZH } from "./smart-shopping";
+import { READY_TO_TRAVEL_ZH } from "./ready-to-travel";
+import { CITY_ON_THE_MOVE_ZH } from "./city-on-the-move";
+import { WILD_PLACES_ZH } from "./wild-places";
+import { WHEN_THE_STORM_CAME_ZH } from "./when-the-storm-came";
+import { SMALL_STEPS_BIG_CHANGE_ZH } from "./small-steps-big-change";
+import { IN_THE_NEWS_ZH } from "./in-the-news";
+import { WORKING_IT_OUT_TOGETHER_ZH } from "./working-it-out-together";
+import { MY_FUTURE_JOB_ZH } from "./my-future-job";
 import { RULES_AT_SCHOOL_ZH } from "./rules-at-school";
 import { MY_ROOM_ZH } from "./my-room";
 import { WHAT_SHALL_WE_EAT_ZH } from "./what-shall-we-eat";
@@ -36,6 +56,7 @@ export const SHARED_ZH = {
   "Think about these questions, or ask a friend. Use any words you know.": "想一想這些問題，或者問問朋友。用你已經懂得的英文回答就可以了。",
   "Listen to each word and say it. Then read the example.": "聆聽每個生字，跟着讀出來，然後閱讀例句。",
   "Tap each word. Listen, say it, and look at the yellow letters: they all make the same sound.": "按一下每個生字，聆聽並跟着讀，同時留意黃色的字母：它們的讀音都相同。",
+  "Tap each one. Listen and say it, and look at the yellow letters.": "逐個按一下，聆聽並跟着讀，同時留意黃色的字母。",
   "Listen where there is a recording. Choose the best answer, then check it.": "如有錄音，請先聆聽。選出最合適的答案，然後按「Check」核對。",
   [CHOOSE]: "選出最合適的答案，然後按「Check」核對。如有需要，可按「Hint」看提示。",
   "Play each recording, then choose the right picture. You can listen as many times as you like.": "播放每段錄音，然後選出正確的圖片。你可以重複聆聽，次數不限。",
@@ -52,6 +73,19 @@ export const SHARED_ZH = {
   "Not quite. Look again, or use the hint.": "還未答對。再看一次題目，或按「Hint」看提示。",
   "You got every quiz question right first time. If the rest of this unit was easy too, you can go up a level. If not, carry on here.": "你每條題目都一次答對。如果這個單元的其他部分也很容易，可以升上一個程度；否則請繼續留在這裏學習。",
   "That's fine. The level below will help you to build a strong base, and you can come back here later.": "覺得太難也沒關係。先學習較淺的程度，打好基礎，之後可以再回來。",
+  "Use for with a length of time.": "後面是一段時間，所以用 for。",
+  "Play each short conversation, then choose the best answer. Listen for the main idea, not for single words.": "播放每段短對話，然後選出最合適的答案。留意主要意思，不要只聽個別的字。",
+  "Play each short recording and choose the right picture. You will hear about more than one picture, so listen to the end.": "播放每段短錄音，然後選出正確的圖片。錄音會提到多於一張圖片，所以要聽到最後。",
+  "Read the article. For each question, choose the right answer: A, B, C or D.": "閱讀文章，為每條問題在 A、B、C 或 D 中選出正確答案。",
+  "Five sentences are missing from this article. Choose the best sentence, A to H, for each gap. Look at the sentences before and after the gap. You do not need three of the sentences.": "這篇文章缺少了五個句子。為每個空格在 A 至 H 中選出最合適的句子。留意空格前後的句子。有三個句子是用不着的。",
+  "start with the sentence": "以那個句子開頭",
+  "give your story a clear ending": "為故事寫一個清楚的結局",
+  "Read the article and choose the best word for each gap. Read the whole sentence before you choose.": "閱讀文章，為每個空格選出最合適的字。先讀完整個句子，然後才選擇。",
+  "finish with a clear opinion": "最後清楚說出你的看法",
+  "We say more than + a number.": "「多於」某個數目，用 more than + 數字。",
+  "finish politely": "有禮貌地結尾",
+  "Use who or that for a person.": "說人用 who 或 that。",
+  "give your article a title": "為文章寫一個標題",
 } satisfies ZhNotes;
 
 /** Units that have Chinese help so far. */
@@ -76,6 +110,26 @@ export const PRE_ZH: Record<string, ZhNotes> = {
   "you-are-invited": YOU_ARE_INVITED_ZH,
   "people-at-work": PEOPLE_AT_WORK_ZH,
   "our-green-weekend": OUR_GREEN_WEEKEND_ZH,
+  "friends-and-feelings": FRIENDS_AND_FEELINGS_ZH,
+  "then-and-now": THEN_AND_NOW_ZH,
+  "ways-to-learn": WAYS_TO_LEARN_ZH,
+  "one-family-three-languages": ONE_FAMILY_THREE_LANGUAGES_ZH,
+  "a-strange-evening": A_STRANGE_EVENING_ZH,
+  "healthy-choices": HEALTHY_CHOICES_ZH,
+  "from-market-to-table": FROM_MARKET_TO_TABLE_ZH,
+  "what-i-wear-and-why": WHAT_I_WEAR_AND_WHY_ZH,
+  "the-big-match": THE_BIG_MATCH_ZH,
+  "how-its-made": HOW_ITS_MADE_ZH,
+  "getting-things-fixed": GETTING_THINGS_FIXED_ZH,
+  "smart-shopping": SMART_SHOPPING_ZH,
+  "ready-to-travel": READY_TO_TRAVEL_ZH,
+  "city-on-the-move": CITY_ON_THE_MOVE_ZH,
+  "wild-places": WILD_PLACES_ZH,
+  "when-the-storm-came": WHEN_THE_STORM_CAME_ZH,
+  "small-steps-big-change": SMALL_STEPS_BIG_CHANGE_ZH,
+  "in-the-news": IN_THE_NEWS_ZH,
+  "working-it-out-together": WORKING_IT_OUT_TOGETHER_ZH,
+  "my-future-job": MY_FUTURE_JOB_ZH,
 };
 
 /** The English in a unit that needs Chinese when the unit has Chinese help. */
