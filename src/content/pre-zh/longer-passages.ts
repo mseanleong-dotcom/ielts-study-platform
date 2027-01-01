@@ -1,7 +1,9 @@
 import type { ZhNotes } from ".";
 
-/** Unit 45. Bridge units have Chinese for the instructions only. */
+/** Unit 45. Bridge units have Chinese for the instructions and the grammar title only. */
 export const LONGER_PASSAGES_ZH: ZhNotes = {
+  "Short phrases with -ing and -ed: people living near the river":
+    "用 -ing 和 -ed 的短語：people living near the river",
   "First, skim the passage for one minute. Then read each question, choose your keywords, and scan for the answer.":
     "先用一分鐘快速瀏覽文章，掌握大意。然後閱讀每條問題，選出關鍵字，再回到文章尋找答案。",
   "Listen to Nina asking Mr Costa, a librarian, for help with a school project. Choose the right answer for each question.":

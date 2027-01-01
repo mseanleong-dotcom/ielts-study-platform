@@ -1,7 +1,9 @@
 import type { ZhNotes } from ".";
 
-/** Unit 42. Bridge units have Chinese for the instructions only. */
+/** Unit 42. Bridge units have Chinese for the instructions and the grammar title only. */
 export const WHAT_DO_YOU_THINK_ZH: ZhNotes = {
+  "It is … to, and sentences that start with -ing":
+    "It is … to，以及用 -ing 開頭的句子",
   "Read a student's essay. Then choose the right answer for each question.":
     "閱讀一個學生寫的文章，然後為每條問題選出正確答案。",
   "Listen to Mia and Leo talking about a plan at their school. The school café wants to stop selling sweet drinks. Who has each opinion? Choose A, B or C. You can use each letter more than once.":

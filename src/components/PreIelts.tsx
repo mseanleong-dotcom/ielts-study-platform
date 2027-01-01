@@ -77,7 +77,7 @@ export function PreSkillUnits({ skill }: { skill: (typeof PRE_SKILLS)[number]["i
   return PRE_LEVELS.filter((l) => levelUnits(l.stage).length).map((l) => (
     <section key={l.id}>
       <h2>{l.name}</h2>
-      <ol className="path">
+      <ol className="path level">
         {levelUnits(l.stage).map((u) => {
           const set = PRE_STEPS.find((s) => s.id === skill)?.set;
           const p = set && preSetProgress(progress, u, set);
@@ -88,8 +88,8 @@ export function PreSkillUnits({ skill }: { skill: (typeof PRE_SKILLS)[number]["i
                 <span className="step">{done ? "✓" : u.number}</span>
                 <span>
                   <span className="nm">{skillTitle(u, skill)}</span>
-                  {/* A card is a link, so it can't hold a 中 button: only A2, where the Chinese always shows, has it here. */}
-                  {skill === "grammar" && u.stage === 1 && <ChineseHelp slug={u.slug} tap={false}><Zh en={u.grammar.title} /></ChineseHelp>}
+                  {/* A card is a link, so it can't hold a 中 button: the Chinese title always shows here, at every level. */}
+                  {skill === "grammar" && <ChineseHelp slug={u.slug} tap={false}><Zh en={u.grammar.title} /></ChineseHelp>}
                   <span className="jsum">Unit {u.number}: {u.name}</span>
                   <span className={`st ${done ? "ok" : ""}`}>{p ? `${p.done} of ${p.total} questions done` : "Not marked · with a model answer"}</span>
                 </span>

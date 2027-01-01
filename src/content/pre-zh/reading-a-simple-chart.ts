@@ -1,7 +1,9 @@
 import type { ZhNotes } from ".";
 
-/** Unit 43. Bridge units have Chinese for the instructions only. */
+/** Unit 43. Bridge units have Chinese for the instructions and the grammar title only. */
 export const READING_A_SIMPLE_CHART_ZH: ZhNotes = {
+  "Rise, fall and stay: the past simple with numbers":
+    "上升、下降和不變：用簡單過去式描述數字",
   "Read the article and look at the line graph. You need both to answer some of the questions.":
     "閱讀文章，並看看線形圖。有些問題要兩樣都看過才能回答。",
   "Look at the bar chart. Then listen to Mr Tam, who works at a swimming pool, and choose the right answer for each question.":

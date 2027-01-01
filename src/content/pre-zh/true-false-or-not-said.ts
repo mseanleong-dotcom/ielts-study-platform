@@ -1,7 +1,9 @@
 import type { ZhNotes } from ".";
 
-/** Unit 46. Bridge units have Chinese for the instructions only. */
+/** Unit 46. Bridge units have Chinese for the instructions and the grammar title only. */
 export const TRUE_FALSE_OR_NOT_SAID_ZH: ZhNotes = {
+  "All, most, some, both, neither and none":
+    "all、most、some、both、neither 和 none",
   "Read the text. Choose TRUE if the text agrees with the sentence, FALSE if it says something different, and NOT GIVEN if it doesn't say.":
     "閱讀文章。如果句子和文章的意思相同，選 TRUE；如果文章的說法不同，選 FALSE；如果文章沒有提及，選 NOT GIVEN。",
   "Listen to Zoe telling Max about her class trip. Read each sentence. Is it true, false or not said?":

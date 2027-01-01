@@ -1,7 +1,9 @@
 import type { ZhNotes } from ".";
 
-/** Unit 47. Bridge units have Chinese for the instructions only. */
+/** Unit 47. Bridge units have Chinese for the instructions and the grammar title only. */
 export const LISTENING_TO_A_TALK_ZH: ZhNotes = {
+  "What kind of word is missing?":
+    "空格缺少的是哪一種字？",
   "Hana and Rui listened to the same talk about elephants. Read their notes. Then choose the right answer for each question.":
     "Hana 和 Rui 聽了同一個關於大象的演講。閱讀他們的筆記，然後為每條問題選出正確答案。",
   "You will hear a woman talking to students about her bees. First, read the notes and predict each answer. Then listen, and write one word or a number in each gap.":
