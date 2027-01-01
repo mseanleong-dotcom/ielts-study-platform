@@ -11,7 +11,7 @@ import type { DrillItem } from "./types";
  * - Spelling uses only words that students have met in the units of that level. A2 words are all on
  *   Cambridge's A2 Key list, and B1 words on its B1 Preliminary list but not the A2 one.
  * - The first academic words are for Bridge only. All of them are on the B1 Preliminary list, and none
- *   repeats a unit's word or one of the harder IELTS academic words.
+ *   repeats a unit's word. Six of them come back in the IELTS academic words.
  */
 
 /** Words in one unit that mean nearly the same, so they never stand against each other in a question. */

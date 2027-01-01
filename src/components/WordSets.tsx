@@ -52,16 +52,19 @@ export function SpellingCard() {
   return <ul className="path">{spellingCard}</ul>;
 }
 
-function SetTabs({ sets, active, onChoose }: { sets: SetInfo[]; active: number; onChoose: (i: number) => void }) {
+/** One menu for every set: dozens of buttons would fill a phone screen. */
+function SetPicker({ sets, active, onChoose }: { sets: SetInfo[]; active: number; onChoose: (i: number) => void }) {
   const levels = useProgress().levels;
+  const isDone = (s: SetInfo) => lessonStatus(levels?.[s.key], s.length).practised;
   return (
-    <div className="settabs" role="group" aria-label="Choose a set">
-      {sets.map((s, i) => (
-        <button key={s.key} type="button" className="btn sm" aria-pressed={i === active} onClick={() => onChoose(i)}>
-          {s.name}
-          {lessonStatus(levels?.[s.key], s.length).practised && <span aria-label="done"> ✓</span>}
-        </button>
-      ))}
+    <div className="setpick">
+      <label>
+        <b>Choose a set</b>
+        <select value={active} onChange={(e) => onChoose(Number(e.target.value))}>
+          {sets.map((s, i) => <option key={s.key} value={i}>{i + 1}. {s.name}{isDone(s) ? " ✓ done" : ""}</option>)}
+        </select>
+      </label>
+      <span className="status">{sets.filter(isDone).length} of {sets.length} sets done</span>
     </div>
   );
 }
@@ -111,7 +114,7 @@ function Page({ crumb, title, blurb, sets, children }: { crumb: ReactNode; title
       <p className="crumb">{crumb}</p>
       <h1>{title}</h1>
       <p className="muted">{blurb}</p>
-      <div id="sets"><SetTabs sets={sets} active={active} onChoose={setActive} /></div>
+      <div id="sets"><SetPicker sets={sets} active={active} onChoose={setActive} /></div>
       {children(active, next, go)}
     </article>
   );
