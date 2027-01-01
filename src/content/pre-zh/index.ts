@@ -94,6 +94,8 @@ export const SHARED_ZH = {
   "finish politely": "有禮貌地結尾",
   "Use who or that for a person.": "說人用 who 或 that。",
   "give your article a title": "為文章寫一個標題",
+  "Learn the grammar step by step, in the order of the units. Do the unit's words first if the topic is new.": "按單元的次序，逐步學習文法。如果題目對你來說是新的，先學習該單元的生字。",
+  "Revise one grammar topic at a time. Open a point to see the rules, examples and common mistakes, then practise it in its unit.": "每次溫習一個文法題目。按開一項，看看規則、例子和常見錯誤，然後到所屬單元練習。",
 } satisfies ZhNotes;
 
 /** Units that have Chinese help so far. */

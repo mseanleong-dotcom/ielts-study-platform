@@ -88,6 +88,8 @@ export function PreSkillUnits({ skill }: { skill: (typeof PRE_SKILLS)[number]["i
                 <span className="step">{done ? "✓" : u.number}</span>
                 <span>
                   <span className="nm">{skillTitle(u, skill)}</span>
+                  {/* A card is a link, so it can't hold a 中 button: only A2, where the Chinese always shows, has it here. */}
+                  {skill === "grammar" && u.stage === 1 && <ChineseHelp slug={u.slug} tap={false}><Zh en={u.grammar.title} /></ChineseHelp>}
                   <span className="jsum">Unit {u.number}: {u.name}</span>
                   <span className={`st ${done ? "ok" : ""}`}>{p ? `${p.done} of ${p.total} questions done` : "Not marked · with a model answer"}</span>
                 </span>
@@ -309,16 +311,24 @@ function GrammarIntro({ unit }: { unit: PreUnit }) {
 }
 
 /** The top of the grammar page, with the choice of how to list it. Each view has its own address, so Back returns to it. */
+const GRAMMAR_INTRO = {
+  unit: "Learn the grammar step by step, in the order of the units. Do the unit's words first if the topic is new.",
+  topic: "Revise one grammar topic at a time. Open a point to see the rules, examples and common mistakes, then practise it in its unit.",
+};
+
 export function PreGrammarHead({ view }: { view: "unit" | "topic" }) {
   return (
     <section className="intro">
       <p className="crumb"><Link href="/pre-ielts">Pre-IELTS</Link></p>
       <h1>Grammar</h1>
-      <p>{view === "unit" ? "Learn the grammar step by step, in the order of the units. Do the unit's words first if the topic is new." : "Revise one grammar topic at a time. Open a point to see the rules, examples and common mistakes, then practise it in its unit."}</p>
-      <nav className="settabs" aria-label="Show the grammar">
-        <Link href="/pre-ielts/grammar" className="btn" aria-current={view === "unit" ? "page" : undefined}>By unit</Link>
-        <Link href="/pre-ielts/grammar/topics" className="btn" aria-current={view === "topic" ? "page" : undefined}>By topic</Link>
-      </nav>
+      <ChineseHelp tap={false}><p>{GRAMMAR_INTRO[view]}<Zh en={GRAMMAR_INTRO[view]} /></p></ChineseHelp>
+      <div className="unitbar">
+        <nav className="settabs" aria-label="Show the grammar">
+          <Link href="/pre-ielts/grammar" className="btn" aria-current={view === "unit" ? "page" : undefined}>By unit</Link>
+          <Link href="/pre-ielts/grammar/topics" className="btn" aria-current={view === "topic" ? "page" : undefined}>By topic</Link>
+        </nav>
+        <ChineseSwitch />
+      </div>
     </section>
   );
 }
@@ -344,9 +354,12 @@ export function PreGrammarRevision() {
                   <span className="lvl-chip">{levelOf(u).name}</span>
                   <span className={`st ${p.done >= p.total ? "ok" : ""}`}>{p.done >= p.total ? `✓ Practised · ${p.first} of ${p.total} right first time` : p.done ? `${p.done} of ${p.total} questions done` : "Not practised yet"}</span>
                 </summary>
-                <GrammarPoints unit={u} />
-                <h3 className="sub3">Common mistakes</h3>
-                <GrammarMistakes unit={u} />
+                <ChineseHelp slug={u.slug} tap={u.stage > 1}>
+                  <p className="gzh"><Zh en={u.grammar.title} /></p>
+                  <GrammarPoints unit={u} />
+                  <h3 className="sub3">Common mistakes</h3>
+                  <GrammarMistakes unit={u} />
+                </ChineseHelp>
                 <p className="gmore"><Link className="btn primary" href={preStepHref(u, "grammar")}>Practise in Unit {u.number}: {u.name}</Link></p>
               </details>
             );
@@ -489,7 +502,7 @@ export function PreUnitStepView({ unit, stepId }: { unit: PreUnit; stepId: strin
       <h1>{unit.name}</h1>
       <div className="unitbar">
         <p className={`status ${s.ok ? "ok" : ""}`}>{s.label}</p>
-        <ChineseSwitch slug={unit.slug} />
+        <ChineseSwitch />
       </div>
       <StepBar
         items={steps.map((st) => {

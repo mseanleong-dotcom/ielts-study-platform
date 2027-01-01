@@ -7,10 +7,10 @@ import { saveChinese, useChinese } from "@/lib/pre-zh";
 /** The Chinese notes to show, or null when there are none or the student turned them off. */
 const Notes = createContext<{ notes: ZhNotes; tap: boolean } | null>(null);
 
-/** Turns on Chinese help for one unit, if the unit has any. With tap, each note waits behind a 中 button, so students read the English first. */
-export function ChineseHelp({ slug, tap, children }: { slug: string; tap: boolean; children: ReactNode }) {
+/** Turns on Chinese help for one unit, or only the shared instructions on a page with no unit. With tap, each note waits behind a 中 button, so students read the English first. */
+export function ChineseHelp({ slug, tap, children }: { slug?: string; tap: boolean; children: ReactNode }) {
   const on = useChinese();
-  return <Notes value={on && PRE_ZH[slug] ? { notes: { ...SHARED_ZH, ...PRE_ZH[slug] }, tap } : null}>{children}</Notes>;
+  return <Notes value={on ? { notes: slug ? { ...SHARED_ZH, ...PRE_ZH[slug] } : SHARED_ZH, tap } : null}>{children}</Notes>;
 }
 
 /** Endings (-s) and sound symbols (/s/), which must not be split at the end of a line. */
@@ -46,9 +46,8 @@ export function Ins({ text }: { text: keyof typeof SHARED_ZH }) {
   return <p className="ins">{text}<Zh en={text} /></p>;
 }
 
-export function ChineseSwitch({ slug }: { slug: string }) {
+export function ChineseSwitch() {
   const on = useChinese();
-  if (!PRE_ZH[slug]) return null;
   return (
     <button type="button" role="switch" aria-checked={on} aria-label="Chinese help" className="zhswitch" onClick={() => saveChinese(!on)}>
       <span lang="zh-Hant-HK">中文說明</span><i aria-hidden="true" />
