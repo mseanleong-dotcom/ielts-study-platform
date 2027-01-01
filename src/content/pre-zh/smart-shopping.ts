@@ -24,7 +24,7 @@ export const SMART_SHOPPING_ZH: ZhNotes = {
 
   // Grammar
   "If and unless":
-    "if 和 unless",
+    "if（如果）和 unless（除非）",
   "Use the present simple in both parts for something that is always true, or for a rule.":
     "永遠是這樣的事，或規則，兩部分都用簡單現在式。",
   "Use the present simple after if, and will in the other part. Don't use will after if.":

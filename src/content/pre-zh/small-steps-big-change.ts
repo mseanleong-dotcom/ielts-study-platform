@@ -24,7 +24,7 @@ export const SMALL_STEPS_BIG_CHANGE_ZH: ZhNotes = {
 
   // Grammar
   "May, might and could":
-    "may、might 和 could",
+    "may、might 和 could：表示可能",
   "Use may, might or could + verb when something is possible, but you aren't sure. The meaning is almost the same.":
     "有可能但不肯定的事，用 may、might 或 could + 動詞，三者意思差不多，都像中文的「可能」。",
   "You can use all three for the future. Compare them with will, which means that you are sure.":
