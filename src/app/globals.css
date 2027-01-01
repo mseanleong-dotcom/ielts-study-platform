@@ -919,3 +919,15 @@ details.ladder{scroll-margin-top:calc(var(--head) + 12px)}
 .vcoll li.hears{align-items:center}
 .q .t.led{display:flex;align-items:center;gap:12px;padding-top:0}
 .q .t.led+.ctl input{max-width:22em}
+
+/* Chinese help in Pre-IELTS: small text under the English it explains. */
+.zh{display:block;margin-top:4px;font:400 16px/1.65 "PingFang HK","PingFang TC","Noto Sans HK","Noto Sans TC","Microsoft JhengHei",sans-serif;color:var(--note)}
+.crit4 .zh{color:var(--note)}
+.zh .nb{white-space:nowrap;color:inherit}
+h2+.zh{margin:-4px 0 12px}
+.unitbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin-bottom:10px}
+.zhswitch{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0;border:0;background:none;color:var(--ink);font:inherit;font-size:16px;cursor:pointer}
+.zhswitch i{width:44px;height:26px;border-radius:13px;background:var(--soft);position:relative}
+.zhswitch i::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .15s}
+.zhswitch[aria-checked=true] i{background:var(--green)}
+.zhswitch[aria-checked=true] i::after{transform:translateX(18px)}

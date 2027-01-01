@@ -13,7 +13,7 @@ import { isMastered, isTooHard, type SkillName } from "@/lib/levels";
 import { AnswerInput } from "./AnswerInput";
 import { AudioClip } from "./Audio";
 
-type Feedback = { kind: "ok" | "no" | "hint"; text: string };
+type Feedback = { kind: "ok" | "no" | "hint"; text: string; /** The part of the text that a note can explain. */ about?: string };
 
 /** Everything a practice set needs to show its questions. */
 export type DrillSetProps = {
@@ -32,6 +32,8 @@ export type DrillSetProps = {
   itemAudio?: (index: number) => { id: string; script: ScriptLine[]; speakers: Record<string, VoiceSpec> } | undefined;
   /** A control before one question's text, such as a button that plays a word. */
   itemLead?: (index: number) => ReactNode;
+  /** Extra help under the instructions and the feedback, such as Chinese. Gets the English it explains. */
+  note?: (en: string) => ReactNode;
   /** What to say after a first wrong answer. */
   retryText?: string;
   /** A drawing beside one question's text. */
@@ -42,32 +44,36 @@ export type DrillSetProps = {
   onComplete?: (p: LessonProgress) => void;
 };
 
+const PICK_FIRST = "Choose or type an answer first.";
+
 /** A checked practice set: answer, check, hint, and the answer after two tries. */
 export function DrillSet(props: DrillSetProps) {
   const { id, type, items, progress, wordLimit } = props;
   const [responses, setResponses] = useState<Record<number, string>>({});
   const [feedback, setFeedback] = useState<Record<number, Feedback>>({});
 
+  const retry = props.retryText ?? "Not quite. Look again, or use the hint.";
+
   function check(i: number) {
     const item = items[i];
     const value = responses[i] ?? progress.ok[i] ?? "";
     if (!value.trim()) {
-      setFeedback((f) => ({ ...f, [i]: { kind: "hint", text: "Choose or type an answer first." } }));
+      setFeedback((f) => ({ ...f, [i]: { kind: "hint", text: PICK_FIRST, about: PICK_FIRST } }));
       return;
     }
     const ok = isCorrect(item.answers, value, wordLimit);
     const p = props.record(i, value, ok);
     let fb: Feedback;
-    if (ok) fb = { kind: "ok", text: `Correct. ${item.why}` };
-    else if ((p.tries[i] ?? 0) >= 2) fb = { kind: "no", text: `Not this time. The answer is ${item.answers[0]}. ${item.why}` };
-    else fb = { kind: "no", text: props.retryText ?? "Not quite. Look again, or use the hint." };
+    if (ok) fb = { kind: "ok", text: `Correct. ${item.why}`, about: item.why };
+    else if ((p.tries[i] ?? 0) >= 2) fb = { kind: "no", text: `Not this time. The answer is ${item.answers[0]}. ${item.why}`, about: item.why };
+    else fb = { kind: "no", text: retry, about: retry };
     setFeedback((f) => ({ ...f, [i]: fb }));
     if (Object.keys(p.ok).length === items.length) props.onComplete?.(p);
   }
 
   return (
     <>
-      <p className="ins">{props.instructions}</p>
+      <p className="ins">{props.instructions}{props.note?.(props.instructions)}</p>
       {props.extract && <div className="extract">{props.extract}</div>}
       {props.audio && <AudioClip id={props.audio.id} script={props.audio.script} speakers={props.audio.speakers} label="practice recording" />}
       {props.diagram && <Diagram id={props.diagram} />}
@@ -80,7 +86,7 @@ export function DrillSet(props: DrillSetProps) {
         const clip = props.itemAudio?.(i);
         const scene = props.itemScene?.(i);
         const lead = props.itemLead?.(i);
-        const fb = feedback[i] ?? (progress.ok[i] ? { kind: "ok" as const, text: `Correct. ${item.why}` } : undefined);
+        const fb: Feedback | undefined = feedback[i] ?? (progress.ok[i] ? { kind: "ok", text: `Correct. ${item.why}`, about: item.why } : undefined);
         return (
           <div className="q" key={i}>
             <span className="n">{i + 1}</span>
@@ -109,7 +115,7 @@ export function DrillSet(props: DrillSetProps) {
               <button type="button" className="btn sm primary" onClick={() => check(i)}>Check</button>
               <button type="button" className="btn sm" onClick={() => setFeedback((f) => ({ ...f, [i]: { kind: "hint", text: `Hint: ${item.hint}` } }))}>Hint</button>
             </div>
-            <p className={`fb ${fb?.kind ?? ""}`} aria-live="polite">{fb?.text}</p>
+            <p className={`fb ${fb?.kind ?? ""}`} aria-live="polite">{fb?.text}{fb?.about && props.note?.(fb.about)}</p>
           </div>
         );
       })}
