@@ -38,6 +38,9 @@ export const levelOf = (unit: PreUnit) => PRE_LEVELS.find((l) => l.stage === uni
 export const levelUnits = (stage: number) => PRE_UNITS.filter((u) => u.stage === stage);
 export const preLevelHref = (id: string) => `/pre-ielts/level/${id}`;
 
+/** Vocabulary practice: a level, or one part of it (a unit's words, "spelling" or "academic-words"). */
+export const preVocabHref = (level: string, part?: string) => `/pre-ielts/vocabulary/${level}${part ? `/${part}` : ""}`;
+
 /** What a unit covers for one skill, for the lists. */
 export const skillTitle = (unit: PreUnit, skill: (typeof PRE_SKILLS)[number]["id"]) =>
   skill === "sounds" ? unit.sounds.title ?? `/${unit.sounds.ipa}/ as in ${plainWord(unit.sounds.keyWord)}` : unit[skill].title;

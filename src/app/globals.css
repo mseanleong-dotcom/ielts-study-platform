@@ -816,6 +816,7 @@ details.ladder{scroll-margin-top:calc(var(--head) + 12px)}
 @media (max-width:600px){.sndrows>div,.sndrows.wide>div{grid-template-columns:minmax(0,1fr);gap:4px}}
 .sndchart{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17em),1fr));gap:12px}
 .sndchart>li{display:grid;gap:10px;align-content:start;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.jtiles.fit{grid-template-columns:repeat(auto-fit,minmax(min(100%,18em),1fr))}
 .jtiles.short .jtile{min-height:0;align-content:start}
 
 .scened{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,15em);gap:18px;align-items:start}
@@ -913,5 +914,6 @@ details.ladder{scroll-margin-top:calc(var(--head) + 12px)}
 .settabs{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 8px}
 .settabs .btn[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--blue-ink)}
 .vcoll .awmean{flex-basis:100%}
+.vcoll li.hears{align-items:center}
 .q .t.led{display:flex;align-items:center;gap:12px;padding-top:0}
 .q .t.led+.ctl input{max-width:22em}

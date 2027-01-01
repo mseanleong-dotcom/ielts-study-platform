@@ -25,7 +25,7 @@ This is stage 1 (foundations) of the [product plan](https://claude.ai/artifact/D
 | Photo frames (swap in your own designs here) | `src/content/frames.ts`, `public/frames/` |
 | Academic words, and Listening spelling (words to hear and type) | `src/content/academic-words.ts`, `src/content/spelling.ts`, `src/components/WordSets.tsx` |
 | Personal progress dashboard: band history per skill, lessons completed, vocabulary | `src/components/ProgressDashboard.tsx`, `src/lib/dashboard.ts` |
-| Pre-IELTS path for teens (A2 to B1): units, steps and pictures. Original content; no score | `src/content/pre-ielts.ts`, `src/content/sounds.ts`, `src/content/pictures.tsx`, `src/content/scenes.tsx`, `src/components/PreIelts.tsx`, `src/app/pre-ielts` |
+| Pre-IELTS path for teens (A2 to B1): units, steps and pictures. Original content; no score | `src/content/pre-ielts.ts`, `src/content/pre-words.ts` (vocabulary page), `src/content/sounds.ts`, `src/content/pictures.tsx`, `src/content/scenes.tsx`, `src/components/PreIelts.tsx`, `src/app/pre-ielts` |
 | Database schema with row-level security | `supabase/migrations/0001_init.sql` |
 
 All passages, questions and lessons are original. Do not add Cambridge or official IELTS material.
