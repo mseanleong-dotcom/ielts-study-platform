@@ -299,8 +299,23 @@ function GrammarIntro({ unit }: { unit: PreUnit }) {
         <h2>Common mistakes</h2>
         <GrammarMistakes unit={unit} />
       </section>
-      <p><Link href="/pre-ielts/grammar">See all the grammar in one place</Link></p>
+      <p><Link href="/pre-ielts/grammar/topics">See all the grammar in one place</Link></p>
     </>
+  );
+}
+
+/** The top of the grammar page, with the choice of how to list it. Each view has its own address, so Back returns to it. */
+export function PreGrammarHead({ view }: { view: "unit" | "topic" }) {
+  return (
+    <section className="intro">
+      <p className="crumb"><Link href="/pre-ielts">Pre-IELTS</Link></p>
+      <h1>Grammar</h1>
+      <p>{view === "unit" ? "Learn the grammar step by step, in the order of the units. Do the unit's words first if the topic is new." : "Revise one grammar topic at a time. Open a point to see the rules, examples and common mistakes, then practise it in its unit."}</p>
+      <nav className="settabs" aria-label="Show the grammar">
+        <Link href="/pre-ielts/grammar" className="btn" aria-current={view === "unit" ? "page" : undefined}>By unit</Link>
+        <Link href="/pre-ielts/grammar/topics" className="btn" aria-current={view === "topic" ? "page" : undefined}>By topic</Link>
+      </nav>
+    </section>
   );
 }
 
