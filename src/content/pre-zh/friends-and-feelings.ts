@@ -51,8 +51,6 @@ export const FRIENDS_AND_FEELINGS_ZH: ZhNotes = {
     "last week 已經完結，所以用簡單過去式。",
   "Use the present perfect with since: I have known.":
     "since 要和現在完成式一起用：I have known。",
-  "Use for with a length of time.":
-    "three months 是一段時間，所以用 for。",
   "Use since with the time when something started.":
     "Tuesday 是開始的時間，所以用 since。",
   "Use yet at the end of a question.":
@@ -77,8 +75,6 @@ export const FRIENDS_AND_FEELINGS_ZH: ZhNotes = {
     "「Don't say a word to Marco」表示不能讓 Marco 知道。",
 
   // Listening
-  "Play each short conversation, then choose the best answer. Listen for the main idea, not for single words.":
-    "播放每段短對話，然後選出最合適的答案。留意主要意思，不要只聽個別的字。",
   "Both friends say that Nora is friendly and easy to talk to.":
     "兩個朋友都說 Nora 很友善，容易傾談。",
   "His brother won first prize, and the boy told everybody at school.":
