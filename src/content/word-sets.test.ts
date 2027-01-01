@@ -6,6 +6,9 @@ import { isCorrect } from "@/lib/scoring";
 
 describe("academic words", () => {
   const words = ACADEMIC_SETS.flatMap((s) => s.words.map((w) => w.word));
+  it("has unique set names for saving progress", () => {
+    for (const sets of [ACADEMIC_SETS, SPELLING_SETS]) expect(new Set(sets.map((s) => s.slug)).size).toBe(sets.length);
+  });
   it("has no word twice", () => expect(new Set(words).size).toBe(words.length));
   for (const s of ACADEMIC_SETS)
     it(`${s.name} has ten full entries and a sound quiz`, () => {
