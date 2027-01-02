@@ -7,6 +7,7 @@ import { countWords, instructionsFor, WRITING_PROMPTS } from "@/content/writing/
 import { readDraft, recordWritingAttempt, saveDraft } from "@/lib/writing-progress";
 import { fullWritingBand, type WritingFeedback } from "@/lib/writing-score";
 import { WritingVisual } from "./WritingVisual";
+import { StudyPlan } from "./StudyPlan";
 import { WritingFeedbackView } from "./WritingFeedbackView";
 
 const fmt = (s: number) => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
@@ -240,6 +241,7 @@ function Results({ results, texts, test, formal }: { results: WritingFeedback[];
         {results.map((r) => (
           <WritingFeedbackView key={r.promptId} feedback={r} answer={(texts[r.promptId] ?? "").trim()} />
         ))}
+        <StudyPlan />
       </div>
     </div>
   );

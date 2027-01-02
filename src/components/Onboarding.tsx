@@ -8,6 +8,8 @@ import { allQuestions, PLACEMENT_TEST } from "@/content/tests";
 import { listeningQuestions, PLACEMENT_LISTENING } from "@/content/listening-tests";
 import { gapToTarget, preIeltsAverage, recommendLessonOrder, weakestStart } from "@/lib/placement";
 import { recordPlacement, recordPlacementListening, saveGoal, skipPlacement, useProgress } from "@/lib/progress";
+import { studyPlan } from "@/lib/study-plan";
+import { useWriting } from "@/lib/writing-progress";
 import { Result, TestPlayer, type Submitted } from "./TestPlayer";
 import { ListeningPlayer, ListeningResult } from "./ListeningPlayer";
 import { PreIeltsSuggestion } from "./PreIeltsSuggestion";
@@ -173,7 +175,9 @@ function ExtrasChoice({ listening, onPick }: { listening: Submitted | null; onPi
 }
 
 function PlacementResult({ r, l, target, onPick }: { r: Submitted; l: Submitted | null; target: number; onPick: (s: Step) => void }) {
-  const { placement } = useProgress();
+  const progress = useProgress();
+  const writing = useWriting();
+  const { placement } = progress;
   const w = placement?.writing;
   const sp = placement?.speaking;
   const byType = [...r.score.byType, ...(l?.score.byType ?? [])];
@@ -192,6 +196,8 @@ function PlacementResult({ r, l, target, onPick }: { r: Submitted; l: Submitted 
   const weaker = weakestStart(measured)!;
   const gap = gapToTarget(weaker.band, target);
   const first = lessonForType(order[0])!;
+  // The same first step as the weekly plan further down the page.
+  const next = studyPlan(progress, writing)?.next ?? { name: first.name, href: `/learn/${first.slug}` };
   const perfect = byType.every((b) => b.correct === b.total);
   return (
     <>
@@ -233,7 +239,7 @@ function PlacementResult({ r, l, target, onPick }: { r: Submitted; l: Submitted 
               This is your baseline: your progress is measured against it. A short test is a rough guide, so expect it to move as you practise.
             </p>
             <PreIeltsSuggestion bands={bands} />
-            <h2 className="sm">{low ? "If you start IELTS now, do these lessons in this order" : perfect ? "Suggested next step" : "Do these lessons in this order"}</h2>
+            <h2 className="sm">{low ? "If you start IELTS now: your question types, weakest first" : perfect ? "Suggested next step" : "Your question types, weakest first"}</h2>
             <ol className="recs">
               {tested.map((t) => {
                 const tr = byType.find((b) => b.type === t)!;
@@ -253,7 +259,7 @@ function PlacementResult({ r, l, target, onPick }: { r: Submitted; l: Submitted 
               {perfect ? (
                 <Link className="btn primary" href="/test/green-roofs">Take a practice passage</Link>
               ) : (
-                <Link className={`btn ${low ? "" : "primary"}`} href={`/learn/${first.slug}`}>Start with {first.name}</Link>
+                <Link className={`btn ${low ? "" : "primary"}`} href={next.href}>Start with {next.name}</Link>
               )}
               <Link className="btn" href="/ielts">Go to my learning path</Link>
             </div>

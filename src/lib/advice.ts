@@ -211,12 +211,6 @@ export function diagnose(groups: QuestionGroup[], answers: Record<number, string
   return [...byType.values()];
 }
 
-export type PlanWeek = {
-  week: number;
-  focus: QuestionType | "mixed";
-  tasks: { label: string; href: string }[];
-};
-
 const DAY = 864e5;
 
 /** Whole weeks from today until the exam, at least 1 and at most 12; 4 when no date is set. */
@@ -226,41 +220,4 @@ export function weeksUntil(examDate: string | undefined, today: Date): number {
   const start = new Date(today.getFullYear(), today.getMonth(), today.getDate()).getTime();
   const weeks = Math.floor((exam - start) / (7 * DAY));
   return Math.min(12, Math.max(1, weeks));
-}
-
-/**
- * A weekly plan: one weak type per week (weakest first, repeating while weeks remain),
- * each with its lesson, drill and a timed passage; the final week is a full timed test.
- */
-export function weeklyPlan(
-  weakOrder: QuestionType[],
-  weeks: number,
-  lessonHref: (t: QuestionType) => string,
-  practiceHref: string,
-  skill: "reading" | "listening" = "reading",
-): PlanWeek[] {
-  const timed = skill === "listening"
-    ? "Take a practice listening test and check this type's answers against the transcript"
-    : "Take a timed practice passage and check this type's answers";
-  const plan: PlanWeek[] = [];
-  const focusWeeks = weeks > 1 ? weeks - 1 : 1;
-  for (let i = 0; i < focusWeeks && weakOrder.length; i++) {
-    const t = weakOrder[i % weakOrder.length];
-    const repeat = i >= weakOrder.length;
-    plan.push({
-      week: i + 1,
-      focus: t,
-      tasks: [
-        { label: repeat ? "Review the lesson and redo the drill" : "Study the lesson and finish the guided drill", href: lessonHref(t) },
-        { label: timed, href: practiceHref },
-      ],
-    });
-  }
-  if (weeks > 1 || !weakOrder.length)
-    plan.push({
-      week: plan.length + 1,
-      focus: "mixed",
-      tasks: [{ label: "Take a timed practice test and compare your band with your starting band", href: practiceHref }],
-    });
-  return plan;
 }

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { getTest } from "@/content/tests";
-import { classify, diagnose, weeklyPlan, weeksUntil } from "./advice";
+import { classify, diagnose, weeksUntil } from "./advice";
 
 const test = getTest("green-roofs")!;
 const [mh, tf, sc] = test.parts[0].groups;
@@ -63,18 +63,6 @@ describe("weeksUntil", () => {
   it("uses at least 1 week, and 4 when no date is set", () => {
     expect(weeksUntil("2026-12-10", today)).toBe(1);
     expect(weeksUntil(undefined, today)).toBe(4);
-  });
-});
-
-describe("weeklyPlan", () => {
-  const href = (t: string) => `/learn/${t}`;
-  it("covers weak types first and ends with a full practice test", () => {
-    const plan = weeklyPlan(["tfng", "matching_headings"], 4, href, "/test/x");
-    expect(plan.map((w) => w.focus)).toEqual(["tfng", "matching_headings", "tfng", "mixed"]);
-    expect(plan[2].tasks[0].label).toMatch(/Review/);
-  });
-  it("fits a one-week runway", () => {
-    expect(weeklyPlan(["tfng"], 1, href, "/test/x").map((w) => w.focus)).toEqual(["tfng"]);
   });
 });
 

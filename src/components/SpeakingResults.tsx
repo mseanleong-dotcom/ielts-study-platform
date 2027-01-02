@@ -2,12 +2,12 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { CRITERIA, CRITERION_NAMES, SPEAKING_TESTS, type SpeakingPart } from "@/content/speaking";
-import { weeksUntil } from "@/lib/advice";
+import { CRITERIA, CRITERION_NAMES, type SpeakingPart } from "@/content/speaking";
 import { gapToTarget } from "@/lib/placement";
 import { recordSpeakingAttempt, useProgress } from "@/lib/progress";
-import { LESSON_FOR, speakingPlan, timingNotes, weakOrder } from "@/lib/speaking-advice";
+import { LESSON_FOR, timingNotes, weakOrder } from "@/lib/speaking-advice";
 import { MIN_WORDS, totalWords, wordsIn, wordsPerMinute, type SpeakingFeedback, type SpokenAnswer } from "@/lib/speaking-feedback";
+import { StudyPlan } from "./StudyPlan";
 
 type Answered = SpokenAnswer & { audioUrl?: string };
 
@@ -118,8 +118,6 @@ function FeedbackSummary({ feedback, title, answers }: { feedback: SpeakingFeedb
   const order = weakOrder(feedback);
   const gap = gapToTarget(feedback.overall, goal?.targetBand);
   const notes = timingNotes(answers);
-  const weeks = weeksUntil(goal?.examDate, new Date());
-  const plan = speakingPlan(order, weeks, `/speaking/test/${SPEAKING_TESTS[0].id}`);
   return (
     <>
       <section className="hero">
@@ -213,21 +211,7 @@ function FeedbackSummary({ feedback, title, answers }: { feedback: SpeakingFeedb
           </div>
         )}
 
-        <h3 className="planh">
-          Your {plan.length}-week Speaking plan{goal?.examDate ? ` to your exam on ${new Date(`${goal.examDate}T00:00`).toLocaleDateString()}` : ""}
-        </h3>
-        {!goal?.examDate && <p className="note">No exam date set, so this is a 4-week plan. <Link href="/start">Set your exam date</Link> to pace it.</p>}
-        <ol className="plan">
-          {plan.map((w) => (
-            <li key={w.week}>
-              <span className="wk">Week {w.week}</span>
-              <div>
-                <b>{w.focus === "mixed" ? "Check your progress" : CRITERION_NAMES[w.focus]}</b>
-                <ul>{w.tasks.map((t) => <li key={t.label}><Link href={t.href}>{t.label}</Link></li>)}</ul>
-              </div>
-            </li>
-          ))}
-        </ol>
+        <StudyPlan />
       </section>
     </>
   );

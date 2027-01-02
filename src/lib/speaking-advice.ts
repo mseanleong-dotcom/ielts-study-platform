@@ -63,35 +63,6 @@ export function timingNotes(answers: SpokenAnswer[]): TimingNote[] {
   return notes;
 }
 
-export type SpeakingWeek = { week: number; focus: SpeakingCriterion | "mixed"; tasks: { label: string; href: string }[] };
-
-/**
- * A weekly plan: one criterion per week, weakest first (repeating while weeks remain),
- * each with its lesson and a daily drill; the final week is a full test.
- */
-export function speakingPlan(order: SpeakingCriterion[], weeks: number, testHref: string): SpeakingWeek[] {
-  const plan: SpeakingWeek[] = [];
-  const focusWeeks = weeks > 1 ? weeks - 1 : 1;
-  for (let i = 0; i < focusWeeks && order.length; i++) {
-    const c = order[i % order.length];
-    plan.push({
-      week: i + 1,
-      focus: c,
-      tasks: [
-        { label: `Study “${LESSON_FOR[c].name}” and record its practice questions`, href: `/speaking/learn/${LESSON_FOR[c].slug}` },
-        { label: DRILL_FOR[c], href: `/speaking/learn/${LESSON_FOR[c].slug}` },
-      ],
-    });
-  }
-  if (weeks > 1)
-    plan.push({
-      week: plan.length + 1,
-      focus: "mixed",
-      tasks: [{ label: "Take a full Speaking test and compare each criterion with this one", href: testHref }],
-    });
-  return plan;
-}
-
 /** Status of a Speaking lesson, from its saved practice attempts. */
 export function speakingLessonStatus(slug: string, attempts: SpeakingAttempt[] = []) {
   const mine = attempts.filter((a) => a.kind === "lesson" && a.id === slug);
