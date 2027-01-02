@@ -3,9 +3,10 @@
 import Link from "next/link";
 import type { QuestionGroup, QuestionType, Skill } from "@/content/types";
 import { lessonForType, TYPE_NAMES } from "@/content/lessons";
-import { diagnose, PATTERN_TEXT, weeklyPlan, weeksUntil } from "@/lib/advice";
+import { diagnose, PATTERN_TEXT } from "@/lib/advice";
 import { gapToTarget } from "@/lib/placement";
 import { useProgress } from "@/lib/progress";
+import { StudyPlan } from "./StudyPlan";
 
 const PRACTICE: Record<Skill, string> = { reading: "/test/green-roofs", listening: "/listening/listening-practice-1" };
 const lessonHref = (t: QuestionType) => `/learn/${lessonForType(t)?.slug ?? ""}`;
@@ -26,8 +27,6 @@ export function ImprovePlan({
   const advice = diagnose(groups, answers)
     .filter((a) => a.correct < a.total)
     .sort((a, b) => a.correct / a.total - b.correct / b.total);
-  const weeks = weeksUntil(goal?.examDate, new Date());
-  const plan = weeklyPlan(advice.map((a) => a.type), weeks, lessonHref, practice, skill);
   const gap = gapToTarget(band, goal?.targetBand);
 
   if (!advice.length) {
@@ -36,6 +35,7 @@ export function ImprovePlan({
         <h2>How to improve</h2>
         <p>No marks lost{skill === "listening" ? "" : " on this passage"}. Keep your level by taking a full test under exam conditions.</p>
         <Link className="btn primary" href={practice}>{skill === "listening" ? "Take a listening test" : "Take a practice passage"}</Link>
+        <StudyPlan />
       </section>
     );
   }
@@ -70,23 +70,7 @@ export function ImprovePlan({
         ))}
       </div>
 
-      <h3 className="planh">
-        Your {plan.length}-week plan{goal?.examDate ? ` to your exam on ${new Date(`${goal.examDate}T00:00`).toLocaleDateString()}` : ""}
-      </h3>
-      {!goal?.examDate && (
-        <p className="note">No exam date set, so this is a 4-week plan. <Link href="/start">Set your exam date</Link> to pace it.</p>
-      )}
-      <ol className="plan">
-        {plan.map((w) => (
-          <li key={w.week}>
-            <span className="wk">Week {w.week}</span>
-            <div>
-              <b>{w.focus === "mixed" ? "Check your progress" : TYPE_NAMES[w.focus]}</b>
-              <ul>{w.tasks.map((t) => <li key={t.label}><Link href={t.href}>{t.label}</Link></li>)}</ul>
-            </div>
-          </li>
-        ))}
-      </ol>
+      <StudyPlan />
     </section>
   );
 }

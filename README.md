@@ -11,7 +11,8 @@ This is stage 1 (foundations) of the [product plan](https://claude.ai/artifact/D
 | Learning path home, lesson pages, test player, results | `src/app`, `src/components` |
 | Optional entry placement test: goal, starting band, lesson order, baseline | `src/app/start`, `src/components/Onboarding.tsx`, `src/lib/placement.ts` |
 | Original lessons and the first practice passage | `src/content` |
-| How to improve: mistake patterns, tips and a weekly plan (rule-based) | `src/lib/advice.ts`, `src/components/ImprovePlan.tsx` |
+| How to improve: mistake patterns and tips (rule-based) | `src/lib/advice.ts`, `src/components/ImprovePlan.tsx` |
+| The one weekly study plan for all four skills, worked out from saved results (rule-based) | `src/lib/study-plan.ts`, `src/components/StudyPlan.tsx` |
 | Listening lessons, tests and scripts (original) | `src/content/listening-lessons.ts`, `src/content/listening-tests.ts` |
 | Listening audio (browser speech), test player and results | `src/lib/speech.ts`, `src/components/Audio.tsx`, `src/components/ListeningPlayer.tsx` |
 | Answer checking and raw-score-to-band conversion | `src/lib/scoring.ts` (tests in `scoring.test.ts`) |

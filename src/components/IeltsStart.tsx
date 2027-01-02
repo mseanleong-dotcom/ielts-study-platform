@@ -1,11 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { lessonForType } from "@/content/lessons";
 import { roundBand } from "@/lib/ai/bands";
 import { measuredBand } from "@/lib/levels";
 import { gapToTarget, IELTS_START, preIeltsAverage } from "@/lib/placement";
-import { lessonStatus, useProgress } from "@/lib/progress";
+import { useProgress } from "@/lib/progress";
+import { studyPlan } from "@/lib/study-plan";
 import { useWriting } from "@/lib/writing-progress";
 import { StartCard, StartChoice } from "./StartHere";
 
@@ -13,7 +13,7 @@ import { StartCard, StartChoice } from "./StartHere";
 export function IeltsStart() {
   const progress = useProgress();
   const writing = useWriting();
-  const { placement, goal, lessons } = progress;
+  const { placement, goal } = progress;
 
   if (!placement) {
     return (
@@ -42,12 +42,8 @@ export function IeltsStart() {
     !placement.writing && { href: "/start/writing", label: "Writing (20 min, marked by AI)" },
     !placement.speaking && { href: "/start/speaking", label: "Speaking (3 min, marked by AI)" },
   ].filter((m): m is { href: string; label: string } => Boolean(m));
-  const nextType = placement.recommended.find((t) => {
-    const l = lessonForType(t);
-    return l && !lessonStatus(lessons[t], l.drill.length).practised;
-  });
-  const lesson = nextType && lessonForType(nextType);
-  const next = lesson ? { name: lesson.name, href: `/learn/${lesson.slug}` } : { name: "a practice passage", href: "/test/green-roofs" };
+  // The same first step as the weekly plan, so the two never disagree.
+  const next = studyPlan(progress, writing)?.next ?? { name: "a practice passage", href: "/test/green-roofs", lesson: false };
   const facts = [
     parts.map((p) => `${p.skill} ${p.band.toFixed(1)}`).join(", "),
     target != null && `your target is ${target.toFixed(1)}${gap ? `: ${gap.toFixed(1)} to go` : ""}`,
@@ -62,7 +58,7 @@ export function IeltsStart() {
       mark={target != null ? target / 9 : undefined}
       text={low ? <>{facts}<br />The IELTS lessons start at about band {IELTS_START}. Pre-IELTS builds the English you need first, step by step.</> : facts}
       href={low ? "/pre-ielts/check" : next.href}
-      action={low ? "Find my Pre-IELTS level" : lesson ? "Start the lesson" : "Start the passage"}
+      action={low ? "Find my Pre-IELTS level" : next.lesson ? "Start the lesson" : "Start the test"}
       test={{ href: "/start", label: "Take the placement test again" }}
     >
       {low && <p>Want to look at IELTS now? <Link href={next.href}>Start with {next.name}</Link></p>}
@@ -72,6 +68,7 @@ export function IeltsStart() {
           {missing.map((m, i) => <span key={m.href}>{i > 0 && " · "}<Link href={m.href}>{m.label}</Link></span>)}
         </p>
       )}
+      {!low && <p><Link href="/profile#study-plan">See your weekly study plan</Link></p>}
     </StartCard>
   );
 }

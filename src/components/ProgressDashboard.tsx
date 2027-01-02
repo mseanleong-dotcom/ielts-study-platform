@@ -7,6 +7,7 @@ import { preSummary } from "@/lib/pre-ielts";
 import { useProgress } from "@/lib/progress";
 import { useWriting } from "@/lib/writing-progress";
 import { BandChart } from "./BandChart";
+import { StudyPlan } from "./StudyPlan";
 
 const pct = (done: number, total: number) => (total ? Math.round((done / total) * 100) : 0);
 
@@ -51,6 +52,8 @@ export function ProgressDashboard() {
           <span className="note">{vocab.questions.done} of {vocab.questions.total} questions right</span>
         </div>
       </div>
+
+      <StudyPlan />
 
       <h2>Band history</h2>
       <p className="muted">Each dot is one estimated band, oldest on the left.{target != null ? ` The dashed line is your target of ${target.toFixed(1)}.` : ""}</p>

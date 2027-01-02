@@ -15,6 +15,8 @@ export type LessonProgress = {
   tries: Record<number, number>;
   /** How many times the student has started the set again. */
   round?: number;
+  /** When the student last answered, so the study plan can tell work done before a result from work done since. */
+  at?: string;
 };
 
 export type AttemptRecord = {
@@ -136,6 +138,7 @@ export function recordDrillCheck(type: QuestionType, index: number, response: st
     ok: correct ? { ...prev.ok, [index]: response } : prev.ok,
     first: index in prev.first ? prev.first : { ...prev.first, [index]: correct },
     tries: { ...prev.tries, [index]: (prev.tries[index] ?? 0) + 1 },
+    at: new Date().toISOString(),
   };
   write({ ...s, lessons: { ...s.lessons, [type]: next } });
   return next;
@@ -163,6 +166,7 @@ export function recordLevelCheck(key: string, index: number, response: string, c
     ok: correct ? { ...prev.ok, [index]: response } : prev.ok,
     first: index in prev.first ? prev.first : { ...prev.first, [index]: correct },
     tries: { ...prev.tries, [index]: (prev.tries[index] ?? 0) + 1 },
+    at: new Date().toISOString(),
   };
   write({ ...s, levels: { ...s.levels, [key]: next } });
   return next;

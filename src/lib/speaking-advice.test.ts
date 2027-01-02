@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { overallFromCriteria } from "./ai/bands";
-import { speakingPlan, timingNotes, weakOrder } from "./speaking-advice";
+import { timingNotes, weakOrder } from "./speaking-advice";
 import { gradingPrompt, requestSchema, totalWords, wordsPerMinute, type SpokenAnswer } from "./speaking-feedback";
 
 const ans = (part: 1 | 2 | 3, words: number, seconds = 30, longPauses = 0, question = "Q"): SpokenAnswer => ({
@@ -44,14 +44,6 @@ describe("timingNotes", () => {
   it("flags frequent long pauses but ignores typed answers", () => {
     expect(timingNotes([ans(3, 100, 60, 5)]).some((n) => n.text.includes("paused"))).toBe(true);
     expect(timingNotes([{ ...ans(1, 5), spoken: false }])).toEqual([]);
-  });
-});
-
-describe("speakingPlan", () => {
-  it("covers the weakest criteria first and ends with a full test", () => {
-    const plan = speakingPlan(["fluency", "grammar", "lexical", "pronunciation"], 4, "/speaking/test/speaking-1");
-    expect(plan.map((w) => w.focus)).toEqual(["fluency", "grammar", "lexical", "mixed"]);
-    expect(plan[0].tasks[0].href).toBe("/speaking/learn/speaking-part-2");
   });
 });
 
